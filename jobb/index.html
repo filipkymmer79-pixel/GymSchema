@@ -168,11 +168,6 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
 .set-step .sn { width: 26px; height: 26px; border-radius: 50%; background: var(--glass2); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; margin-top: 1px; }
 .state { display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--glass2); color: var(--ink2); margin-left: 6px; vertical-align: 2px; }
 .state.on { background: rgba(52, 211, 153, 0.16); color: var(--green); }
-#fireMore { margin-top: 14px; }
-#fireMore > summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--ink2); list-style: none; padding: 6px 0; }
-#fireMore > summary::-webkit-details-marker { display: none; }
-#fireMore > summary::before { content: "›"; display: inline-block; width: 14px; transition: transform .15s ease; }
-#fireMore[open] > summary::before { transform: rotate(90deg); }
 .msg { margin: 12px 0 0; font-size: 14px; color: var(--amber); }
 .nownote { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: rgba(255, 181, 71, 0.12); color: var(--amber); font-size: 14px; font-weight: 600; }
 .prefs { margin-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
@@ -295,18 +290,16 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
       </div>
     </section>
     <section class="card" id="fireCard">
-      <div class="rt">Sök jobb nu<span class="state on" id="fireState">Direkt</span></div>
-      <p class="rs" id="fireChat">Knappen öppnar Claude-sidan Sök jobb nu, och den startar sökningen direkt. Du skickar inget själv. Ansökningarna går från din Gmail med ditt CV, och du får en notis när de har gått. Första gången frågar Claude om sidan får starta dina schemalagda uppgifter: tryck Tillåt. Sen räcker ett tryck.</p>
-      <div class="btns" id="fireTry"><a class="btn" id="sokLink" href="https://claude.ai/artifact/BN4rhuSoDTkThmGk32eueM" target="_blank" rel="noopener">Öppna Claude-sidan</a></div>
-      <details id="fireMore"><summary>Annat sätt: API-token</summary>
-      <p class="rs">Behövs inte. Det går bara om ditt Claude-konto kan skapa en utlösare av typen API, och då startar workern uppgiften utan Claude-sidan.</p>
+      <div class="rt">Sök jobb nu<span class="state" id="fireState">Via Claude-sidan</span></div>
+      <p class="rs" id="fireChat">Just nu öppnar knappen Claude-sidan, som startar sökningen. Vill du stanna kvar i appen när du trycker: gör stegen här en gång. Sen startar knappen sökningen direkt härifrån.</p>
       <div id="fireSetup">
-        <div class="set-step"><span class="sn">1</span><div><div class="rt">Uppdatera workern en gång till</div><p class="rs">Kopiera koden, klistra in den i workern i Cloudflare och tryck Deploy, som förra gången.</p><div class="btns"><button class="btn copyWorker" type="button">Kopiera koden</button><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Öppna Cloudflare</a></div></div></div>
-        <div class="set-step"><span class="sn">2</span><div><div class="rt">Skapa en token</div><p class="rs">Öppna dina schemalagda uppgifter i Safari och välj "Jobbmotorn: Sök nu". Tryck på pilen vid namnet, Edit, och välj API under Trigger. Tryck Generate token och kopiera den direkt, den visas bara en gång.</p><div class="btns"><a class="btn" href="https://claude.ai/code/routines" target="_blank" rel="noopener">Öppna schemalagda uppgifter</a></div></div></div>
-        <div class="set-step"><span class="sn">3</span><div style="flex:1;min-width:0"><div class="rt">Klistra in token</div><input class="field" id="fireToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-oat01-…" aria-label="Token"><div class="btns"><button class="btn pri wide" type="button" id="fireSave">Spara</button></div></div></div>
+        <div class="set-step"><span class="sn">1</span><div><div class="rt">Kopiera texten</div><p class="rs">Den blir en ny schemalagd uppgift, som startar Jobbmotorn: Sök nu åt dig.</p><div class="btns"><button class="btn" type="button" id="fireCopy">Kopiera texten</button></div></div></div>
+        <div class="set-step"><span class="sn">2</span><div><div class="rt">Skapa uppgiften i Safari</div><p class="rs">Gå till claude.ai/code/routines i Safari och tryck New task (välj Set up manually om den frågar). Skriv namnet Jobbmotorn: Sök nu direkt och klistra in texten under Instructions. Välj API under Trigger och tryck Create. Kopiera token direkt, den visas bara en gång. Finns bara Schedule under Trigger: säg till Claude.</p><div class="btns"><button class="btn" type="button" id="fireAddr">Kopiera adressen till Safari</button></div></div></div>
+        <div class="set-step"><span class="sn">3</span><div style="flex:1;min-width:0"><div class="rt">Klistra in token</div><input class="field" id="fireToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-oat01-…" aria-label="Token"></div></div>
+        <div class="set-step"><span class="sn">4</span><div style="flex:1;min-width:0"><div class="rt">Klistra in uppgiftens adress</div><p class="rs">I Safari: tryck på pilen vid uppgiftens namn och sedan Edit. Under Trigger står Fire URL. Kopiera den och klistra in här.</p><input class="field" id="fireUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://api.anthropic.com/…/trig_…/fire" aria-label="Fire URL"><div class="btns"><button class="btn pri wide" type="button" id="fireSave">Spara</button></div></div></div>
       </div>
-      </details>
-      <div id="fireOkBox" hidden><p class="rs" style="margin-top:12px">Klart. Sök jobb nu startar Claude direkt, och du får en notis när ansökningarna har gått.</p><div class="btns"><button class="btn" type="button" id="fireReset">Byt token</button></div></div>
+      <div id="fireOld" hidden><p class="rs" style="margin-top:12px">Workern i Cloudflare behöver den nya koden: kopiera den, öppna workern, välj Edit code, markera allt, klistra in och tryck Deploy. Tryck sedan Spara igen.</p><div class="btns"><button class="btn copyWorker" type="button">Kopiera koden</button><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Öppna Cloudflare</a></div></div>
+      <div id="fireOkBox" hidden><p class="rs" style="margin-top:12px">Klart. Knappen startar sökningen direkt härifrån, och du stannar kvar i appen. Du får en notis när ansökningarna har gått.</p><div class="btns"><button class="btn" type="button" id="fireReset">Byt token</button></div></div>
       <p class="msg" id="fireMsg" hidden></p>
     </section>
     <section class="card">
@@ -341,7 +334,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     <p class="rs">Claude tar först det som redan ligger i kön och letar sedan upp fler. Breven skrivs med dina ord och går direkt från din Gmail med ditt CV. Du får en notis när de har gått.</p>
     <div class="nums" id="nums"></div>
     <p class="msg" id="nowMsg" hidden></p>
-    <p class="cap" id="nowVia" hidden style="margin-top:10px">Claude-sidan öppnas och startar direkt. Första gången frågar Claude om lov: tryck Tillåt.</p>
+    <p class="cap" id="nowVia" hidden style="margin-top:10px">Claude-sidan öppnas och startar sökningen. Vill du stanna kvar i appen: Inställningar, Sök jobb nu.</p>
     <div class="btns"><button class="btn pri wide" type="button" id="nowGo">Sök 6 jobb nu</button></div>
     <div class="btns" style="margin-top:6px"><button class="btn wide" type="button" id="nowCancel" style="background:none;border:0;color:var(--ink2)">Avbryt</button></div>
   </div>
@@ -754,17 +747,39 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
   /* ---------- Sök nu automatiskt (workern startar Claudes uppgift "Jobbmotorn: Sök nu") ---------- */
   var FIRE_ID = "trig_01W8BjtkKJs8CtgXQWEhkC7L";   // 28 nov kväll: ny uppgift, den gamla (trig_01Fd8VTZ…) gick inte att starta och är avstängd
   var FIRE_MSG = { setup: "Sök nu är inte inställt än. Gör stegen under Inställningar.", token: "Token stämmer inte. Skapa en ny under Inställningar och klistra in den.", id: "Uppgiften hittades inte. Säg till Claude.",
+    notoken: "Klistra in token i steg 3. Den börjar med sk-ant- och visades när du skapade uppgiften.", noid: "Klistra in uppgiftens adress i steg 4. Den innehåller trig_ och står under Trigger när du trycker Edit.",
     wait: "Du tryckte nyss. Vänta två minuter och tryck igen.", limit: "Gränsen för körningar den här timmen är nådd. Försök om en stund.", fire: "Claude gick inte att starta just nu. Försök igen om en stund.",
-    old: "Workern har inte den nya koden än. Gör steg 1 och försök igen.", net: "Fick ingen kontakt med workern. Kolla nätet.", taken: "Workern är kopplad till en annan installation.", worker: "Workern svarade konstigt. Har du klistrat in hela koden och tryckt Deploy?" };
+    old: "Workern har inte den nya koden än. Gör som det står här under och tryck Spara igen.", net: "Fick ingen kontakt med workern. Kolla nätet.", taken: "Workern är kopplad till en annan installation.", worker: "Workern svarade konstigt. Har du klistrat in hela koden och tryckt Deploy?" };
   function showFireMsg(code) { var m = $("fireMsg"); m.textContent = code ? (FIRE_MSG[code] || "Något gick fel (" + code + ").") : ""; m.hidden = !code; }
-  function paintFire() { var ok = !!pushCfg().fireOk; $("fireState").textContent = "Direkt"; $("fireState").className = "state on"; $("fireChat").hidden = ok; $("fireTry").hidden = ok; $("fireMore").hidden = ok; $("fireSetup").hidden = ok; $("fireOkBox").hidden = !ok; }
+  function paintFire() {
+    var ok = !!pushCfg().fireOk;
+    $("fireState").textContent = ok ? "Direkt i appen" : "Via Claude-sidan"; $("fireState").className = "state" + (ok ? " on" : "");
+    $("fireChat").hidden = ok; $("fireSetup").hidden = ok; $("fireOkBox").hidden = !ok; if (ok) $("fireOld").hidden = true;
+  }
   function checkFire() { var c = pushCfg(); api(c, "/push/jm/fire/status", {}).then(function (j) { var c2 = pushCfg(); c2.fireOk = !!j.set; savePush(c2); paintFire(); }, function () {}); }
+  // Den nya uppgiften ("Jobbmotorn: Sök nu direkt", med API-utlösare) startar bara den vanliga Sök nu-uppgiften. Inga hemligheter i texten.
+  var RELAY_TEXT = "SÖK NU-KNAPPEN. Filip tryckte på Sök jobb nu i sin app Jobbmotorn, och den här körningen startades av knappen. " +
+    "Blocket routine-fire-payload säger hur många ansökningar som ska skickas, som \"antal: N\".\n\n" +
+    "Gör bara detta: starta Filips schemalagda uppgift \"Jobbmotorn: Sök nu\" (id " + FIRE_ID + ") en gång, direkt, med verktyget fire_trigger " +
+    "(ladda det med ToolSearch, sök på \"fire_trigger\"). Skicka med texten \"antal: N\", där N är talet i routine-fire-payload (ett heltal från 1 till 15, annars 6). " +
+    "Den uppgiften skickar ansökningarna själv, och Filip får en notis när den är klar.\n\n" +
+    "Skicka inga mejl, ändra ingenting och starta inget annat. Starta den bara en gång. Går det inte, skriv varför.\n\n" +
+    "Avsluta med en kort mening på svenska, till exempel \"Sök nu startad: 6 jobb.\"";
+  $("fireCopy").addEventListener("click", function () { copy(RELAY_TEXT).then(function (ok) { toast(ok ? "Texten är kopierad. Klistra in den under Instructions." : "Det gick inte att kopiera. Tryck igen."); }); });
+  $("fireAddr").addEventListener("click", function () { copy("https://claude.ai/code/routines").then(function (ok) { toast(ok ? "Adressen är kopierad. Klistra in den i Safari." : "Skriv claude.ai/code/routines i Safari."); }); });
+  // Token och adress får klistras in i vilken ruta som helst; appen plockar ut rätt delar
+  function pickFire() {
+    var all = $("fireToken").value + " " + $("fireUrl").value;
+    return { token: (all.match(/sk-ant-[A-Za-z0-9_-]{20,300}/) || [""])[0], id: (all.match(/trig_[A-Za-z0-9]{8,60}/) || [""])[0] };
+  }
   $("fireSave").addEventListener("click", function () {
-    var t = $("fireToken").value.trim(); showFireMsg("");
-    if (!t) { showFireMsg("token"); return; }
+    var p = pickFire(); showFireMsg(""); $("fireOld").hidden = true;
+    if (!p.token) { showFireMsg("notoken"); return; }
+    if (!p.id) { showFireMsg("noid"); return; }
     var c = pushCfg(); $("fireSave").disabled = true;
-    api(c, "/push/key").then(function (j) { if (!(j.v >= 4)) throw err("old"); return api(c, "/push/jm/fire/setup", { id: FIRE_ID, token: t }); })
-      .then(function () { var c2 = pushCfg(); c2.fireOk = true; savePush(c2); $("fireToken").value = ""; paintFire(); toast("Sök nu är klart ✓"); }, function (e) { showFireMsg(e.code || "worker"); })
+    api(c, "/push/key").then(function (j) { if (!(j.v >= 4)) throw err("old"); return api(c, "/push/jm/fire/setup", { id: p.id, token: p.token }); })
+      .then(function () { var c2 = pushCfg(); c2.fireOk = true; savePush(c2); $("fireToken").value = ""; $("fireUrl").value = ""; paintFire(); toast("Klart ✓ Sök jobb nu startar direkt härifrån"); },
+        function (e) { var code = e.code || "worker"; showFireMsg(code); if (code === "old") { loadWorkerCode(); $("fireOld").hidden = false; } })
       .then(function () { $("fireSave").disabled = false; });
   });
   $("fireReset").addEventListener("click", function () { var c = pushCfg(); c.fireOk = false; savePush(c); paintFire(); $("fireToken").focus(); });
