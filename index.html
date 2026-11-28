@@ -5598,7 +5598,7 @@ svg.mk48{display:block;width:100%;height:auto}
   --shadow:0 1px 2px rgba(14,15,18,.04),0 10px 26px -12px rgba(14,15,18,.14);
   --float:0 14px 34px -10px rgba(14,15,18,.28),0 2px 8px rgba(14,15,18,.06);
   --lk-sh:var(--shadow); --lk-sm:none; --lk-o:none;
-  --l51-dark:#15161A; --l51-glass:rgba(255,255,255,.82); --l51-hair:rgba(14,15,18,.06);
+  --l51-dark:#15161A; --l51-glass:#FFFFFF; --l51-hair:rgba(14,15,18,.06);
   --kap-bg:#FFFFFF;
 }
 :root.ny[data-theme="dark"]{
@@ -5613,7 +5613,7 @@ svg.mk48{display:block;width:100%;height:auto}
   --shadow:inset 0 0 0 1px rgba(255,255,255,.05);
   --float:0 0 0 1px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.65);
   --lk-sh:var(--shadow); --lk-sm:none; --lk-o:none;
-  --l51-dark:#252930; --l51-glass:rgba(33,36,43,.8); --l51-hair:rgba(255,255,255,.07);
+  --l51-dark:#252930; --l51-glass:#1F2229; --l51-hair:rgba(255,255,255,.07);
   --kap-bg:#1B1E24;
 }
 
@@ -5734,7 +5734,7 @@ svg.mk48{display:block;width:100%;height:auto}
 :root.ny[data-theme] #strip .dg-btn.night{background:var(--day,var(--yellow));color:#0E0F12;box-shadow:none}
 
 /* ---------------- Nu-knappen och underflikarna (Dagen, Passet …) ---------------- */
-:root.ny[data-theme] .kap{background:color-mix(in srgb,var(--ground) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
+:root.ny[data-theme] .kap{background:color-mix(in srgb,var(--ground) 94%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px)}
 :root.ny[data-theme] .kap-c{background:var(--card);color:var(--muted);box-shadow:var(--shadow);font-family:var(--l51-f);font-weight:650;font-size:14.5px;min-height:38px;padding:0 16px}
 :root.ny[data-theme="light"] .kap-c{box-shadow:0 1px 2px rgba(14,15,18,.05),0 4px 12px -6px rgba(14,15,18,.12)}
 :root.ny[data-theme] .kap-c[aria-current="true"]{background:var(--ink);color:var(--on-ink);box-shadow:none}
@@ -5773,7 +5773,7 @@ svg.mk48{display:block;width:100%;height:auto}
   --tab-mer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='52' cy='128' r='20'/%3E%3Ccircle cx='128' cy='128' r='20'/%3E%3Ccircle cx='204' cy='128' r='20'/%3E%3C/svg%3E");
   --tab-mer-f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='52' cy='128' r='24'/%3E%3Ccircle cx='128' cy='128' r='24'/%3E%3Ccircle cx='204' cy='128' r='24'/%3E%3C/svg%3E");
 }
-:root.ny[data-theme] .tabs{border-radius:26px;background:var(--l51-glass);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);box-shadow:var(--float);padding:0 6px}
+:root.ny[data-theme] .tabs{border-radius:26px;background:var(--l51-glass);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--float);padding:0 6px}
 /* ikonen är ::before (som förut), kapseln bakom den är ::after */
 :root.ny[data-theme] .tab{position:relative;z-index:0;isolation:isolate;max-width:none;width:100%;height:58px;padding:5px 0 0;border-radius:18px;display:grid;grid-template-rows:32px auto;align-content:start;justify-items:center;row-gap:3px;background:transparent;box-shadow:none;color:var(--faint);font-family:var(--l51-f);font-size:11px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
 :root.ny[data-theme] .tab::before{width:23px;height:23px;align-self:center}
@@ -10701,7 +10701,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "28 nov 20.36" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "28 nov 20.55" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -26378,7 +26378,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202611282036, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202611282055, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -26410,7 +26410,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "28 nov 20.36", BUILD_NOTE = "Hoppen tillbaka: Spänst på tisdagar och Hopp varje dag";
+const BUILD = "28 nov 20.55", BUILD_NOTE = "Ny look – fem flikar: Idag, Program, Vanor, Mat och Mer";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
