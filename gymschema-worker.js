@@ -12,7 +12,9 @@
 // 6) Sök nu (version 4): knappen i Jobbmotorn startar Claudes schemalagda uppgift "Jobbmotorn: Sök nu" via dess API.
 //    Uppgiftens token sparas bara här i KV (jm:fire), aldrig i appen eller på GitHub.
 // 7) AI-luckorna i önskelistan: Claude letar fram nya idéer till adventsluckorna (KV-nycklarna ol:aiko och ol:aivis:*, hemligheten ANTHROPIC_API_KEY).
-const V = 4;
+// 8) Flytta hit (version 5): har en annan Jobbmotorn-ikon påminnelserna (ofta en gammal som är borttagen) kan Filip flytta dem
+//    till ikonen han använder nu. Den gamla får en notis om flytten om den finns kvar.
+const V = 5;
 const SLOT = 10e3, REST_MAX = 12 * 60e3;
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
 const APP = "https://filipkymmer79-pixel.github.io";
@@ -565,7 +567,11 @@ async function jmApi(request, env, path, json){
   if (path.startsWith("/push/jm/fire")) return jmFire(env, path, b, await sha(key), json);
   const kh = await sha(key), cfg = await env.GS.get("jm:cfg", "json");
   const sub = b && b.sub && typeof b.sub.endpoint === "string" && /^https:\/\//.test(b.sub.endpoint) && b.sub.keys && b.sub.keys.p256dh && b.sub.keys.auth ? b.sub : null;
-  if (cfg && cfg.kh !== kh && !(sub && cfg.sub && sub.endpoint === cfg.sub.endpoint)) return json({error: "taken"}, 409);
+  if (cfg && cfg.kh !== kh && !(sub && cfg.sub && sub.endpoint === cfg.sub.endpoint)){
+    // En annan ikon har påminnelserna. Bara ett uttryckligt "flytta hit" från appen tar över dem (version 5).
+    if (!(path === "/push/jm/save" && sub && b.flytta === true)) return json({error: "taken"}, 409);
+    if (cfg.sub) try { await push(env, cfg.sub, {title: "Påminnelserna har flyttat", body: "Jobbmotorns påminnelser kommer nu till den Jobbmotorn-ikon du använder.", url: "./", tag: "jm-flytt"}); } catch(e){}
+  }
   if (path === "/push/jm/save"){
     if (!sub) return json({error: "sub"}, 400);
     const events = (Array.isArray(b.events) ? b.events : []).filter(e => e && typeof e.at === "number" && e.title).slice(0, 400)
@@ -585,7 +591,7 @@ async function jmApi(request, env, path, json){
 // Sök nu: sparar uppgiftens id och token (setup), säger om det är klart (status) och startar en körning (fire).
 async function jmFire(env, path, b, kh, json){
   const f = await env.GS.get("jm:fire", "json");
-  if (f && f.kh !== kh) return json({error: "taken"}, 409);
+  if (f && f.kh !== kh && !(path === "/push/jm/fire/setup" && b.flytta === true)) return json({error: "taken"}, 409);
   if (path === "/push/jm/fire/setup"){
     const id = String(b.id || ""), token = String(b.token || "").trim();
     if (!/^trig_[A-Za-z0-9]{8,60}$/.test(id)) return json({error: "id"}, 400);

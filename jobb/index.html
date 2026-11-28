@@ -281,6 +281,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
       </div>
       <div id="pushOnBox" hidden><p class="rs" id="pushInfo" style="margin-top:12px"></p><div class="btns"><button class="btn" type="button" id="pushTest">Skicka en testnotis</button><button class="btn" type="button" id="pushOff">Stäng av</button></div></div>
       <p class="msg" id="pushMsg" hidden></p>
+      <div class="btns" id="pushMoveBox" hidden><button class="btn pri wide" type="button" id="pushMove">Flytta påminnelserna hit</button></div>
       <div class="prefs">
         <div class="pref"><span>Försäkringskassan</span><button class="sw" type="button" role="switch" aria-checked="true" data-pref="fk" aria-label="Påminn om Försäkringskassan"></button></div>
         <div class="pref"><span>Aktivitetsrapporten</span><button class="sw" type="button" role="switch" aria-checked="true" data-pref="af" aria-label="Påminn om aktivitetsrapporten"></button></div>
@@ -623,7 +624,8 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
   var PUSH_LS = "jm-push", workerCode = "", WORKER = "https://gymschema-switchbot.filipkymmer79.workers.dev";   // samma mellanhand som önskelistan
   var PUSH_MSG = { url: "Klistra in workerns adress först (steg 2).", net: "Fick ingen kontakt med workern. Stämmer adressen?", worker: "Workern svarade konstigt. Har du klistrat in hela koden och tryckt Deploy?",
     old: "Workern har inte den nya koden än. Gör steg 1 och tryck Slå på igen.", perm: "Notiser är avstängda för Jobbmotorn. Slå på dem i telefonens Inställningar → Notiser → Jobbmotorn och tryck igen.",
-    sub: "Telefonen gick inte att koppla till notiser. Öppna Jobbmotorn från ikonen på hemskärmen och försök igen.", taken: "Workern är redan kopplad till en annan telefon. Stäng av påminnelserna där först.",
+    sub: "Telefonen gick inte att koppla till notiser. Öppna Jobbmotorn från ikonen på hemskärmen och försök igen.", taken: "Påminnelserna är kopplade till en annan Jobbmotorn-ikon, troligen en gammal som du har tagit bort. Tryck Flytta hit, så kommer de till den här i stället.",
+    old5: "Workern behöver den nya koden för att kunna flytta påminnelserna. Gör steg 1 här ovanför (Kopiera koden, klistra in den i Cloudflare och tryck Deploy) och tryck sedan Flytta hit igen.",
     nosupport: "Notiser fungerar bara när Jobbmotorn är öppnad från ikonen på hemskärmen.", off: "Påminnelserna är inte på i workern. Tryck Slå på igen." };
   function pushCfg() { try { return JSON.parse(localStorage.getItem(PUSH_LS) || "{}"); } catch (e) { return {}; } }
   function savePush(c) { try { localStorage.setItem(PUSH_LS, JSON.stringify(c)); } catch (e) {} }
@@ -685,12 +687,13 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     });
     return out.sort(function (a, b) { return a.at - b.at; }).slice(0, 400);
   }
-  function pushSync(quiet) {
+  function pushSync(quiet, flytta) {
     var c = pushCfg(); if (!c.on || !c.sub) return Promise.resolve();
-    return api(c, "/push/jm/save", { sub: c.sub, events: reminderEvents() }).then(function (j) { var c2 = pushCfg(); c2.n = j.n; c2.synced = Date.now(); c2.lastAt = data && data.at; savePush(c2); paintPush(); },
+    var body = { sub: c.sub, events: reminderEvents() }; if (flytta) body.flytta = true;   // flytta: ta över påminnelserna från en annan ikon (workern version 5)
+    return api(c, "/push/jm/save", body).then(function (j) { var c2 = pushCfg(); c2.n = j.n; c2.synced = Date.now(); c2.lastAt = data && data.at; savePush(c2); paintPush(); },
       function (e) { if (!quiet) throw e; });
   }
-  function showPushMsg(code) { var m = $("pushMsg"); m.textContent = code ? (PUSH_MSG[code] || "Något gick fel (" + code + ").") : ""; m.hidden = !code; }
+  function showPushMsg(code) { var m = $("pushMsg"); m.textContent = code ? (PUSH_MSG[code] || "Något gick fel (" + code + ").") : ""; m.hidden = !code; $("pushMoveBox").hidden = code !== "taken" && code !== "old5"; }
   function paintPush() {
     var c = pushCfg(), on = !!c.on;
     $("pushState").textContent = on ? "På" : "Av"; $("pushState").className = "state" + (on ? " on" : "");
@@ -709,24 +712,28 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     $("appInfo").textContent = data && data.at ? "Senast uppdaterad " + dayLabel(new Date(data.at), new Date()).toLowerCase() + " kl " + hhmm(new Date(data.at)) + ". Morgonkörningen uppdaterar appen varje dag efter 07:17." : "";
     if (on) { var ev = reminderEvents()[0]; $("pushInfo").textContent = ev ? "Nästa påminnelse: " + dayLabel(new Date(ev.at), new Date()).toLowerCase() + " kl " + hhmm(new Date(ev.at)) + "." : "Inga påminnelser kvar just nu. Allt är avbockat."; }
   }
-  function pushOn() {
+  function pushOn(flytta) {
+    flytta = flytta === true;
     showPushMsg("");
     var c = pushCfg(); c.url = $("workerUrl").value.trim(); savePush(c);
     if (!/^https:\/\/[^/]+\.[^/]+/.test(c.url)) { showPushMsg("url"); return; }
     if (!("serviceWorker" in navigator) || !("PushManager" in window) || !window.Notification) { showPushMsg("nosupport"); return; }
     var ask = Notification.requestPermission();   // måste anropas direkt i trycket på iPhone
-    $("pushOn").disabled = true; $("pushOn").textContent = "Slår på…";
+    var btn = flytta ? $("pushMove") : $("pushOn"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = flytta ? "Flyttar…" : "Slår på…";
     Promise.resolve(ask).then(function (p) { if (p !== "granted") throw err("perm"); return api(c, "/push/key"); }).then(function (j) {
       if (!(j.v >= 3)) throw err("old");
+      if (flytta && !(j.v >= 5)) throw err("old5");
       return navigator.serviceWorker.ready.then(function (reg) {
         return reg.pushManager.getSubscription().then(function (sub) { return sub && c.vk && c.vk !== j.key ? sub.unsubscribe().then(function () { return null; }) : sub; })
           .then(function (sub) { return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(j.key) }); })
-          .then(function (sub) { c.vk = j.key; c.sub = sub.toJSON(); c.on = true; savePush(c); return pushSync(false); });
+          .then(function (sub) { c.vk = j.key; c.sub = sub.toJSON(); c.on = true; savePush(c); return pushSync(false, flytta); });
       });
-    }).then(function () { toast("Påminnelserna är på ✓"); }, function (e) { var c2 = pushCfg(); c2.on = false; savePush(c2); showPushMsg(e.code || (e.name === "NotAllowedError" ? "perm" : "sub")); })
-      .then(function () { $("pushOn").disabled = false; $("pushOn").textContent = "Slå på påminnelser"; paintPush(); });
+    }).then(function () { toast(flytta ? "Påminnelserna är flyttade hit ✓" : "Påminnelserna är på ✓"); }, function (e) { var c2 = pushCfg(); c2.on = false; savePush(c2); showPushMsg(e.code || (e.name === "NotAllowedError" ? "perm" : "sub")); })
+      .then(function () { btn.disabled = false; btn.textContent = label; paintPush(); });
   }
-  $("pushOn").addEventListener("click", pushOn);
+  $("pushOn").addEventListener("click", function () { pushOn(false); });
+  $("pushMove").addEventListener("click", function () { pushOn(true); });
   var apN = null;
   function setPref(k, v) { var c = pushCfg(); c[k] = v; savePush(c); paintPush(); if (c.on) pushSync(false).then(function () { toast("Sparat"); }, function (e) { showPushMsg(e.code); }); }
   document.querySelectorAll("[data-pref]").forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-pref"); setPref(k, !prefs()[k]); }); });
@@ -777,7 +784,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     if (!p.token) { showFireMsg("notoken"); return; }
     if (!p.id) { showFireMsg("noid"); return; }
     var c = pushCfg(); $("fireSave").disabled = true;
-    api(c, "/push/key").then(function (j) { if (!(j.v >= 4)) throw err("old"); return api(c, "/push/jm/fire/setup", { id: p.id, token: p.token }); })
+    api(c, "/push/key").then(function (j) { if (!(j.v >= 4)) throw err("old"); return api(c, "/push/jm/fire/setup", { id: p.id, token: p.token, flytta: true }); })
       .then(function () { var c2 = pushCfg(); c2.fireOk = true; savePush(c2); $("fireToken").value = ""; $("fireUrl").value = ""; paintFire(); toast("Klart ✓ Sök jobb nu startar direkt härifrån"); },
         function (e) { var code = e.code || "worker"; showFireMsg(code); if (code === "old") { loadWorkerCode(); $("fireOld").hidden = false; } })
       .then(function () { $("fireSave").disabled = false; });
