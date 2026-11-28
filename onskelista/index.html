@@ -740,6 +740,24 @@ fieldset.falt{border:0;padding:0;margin-left:0;margin-right:0;min-width:0}
 .lucka-in .lank.blanda[disabled]{opacity:.5;cursor:default}
 /* AI-idéerna får bara teckningen: inga mått eller vikter som hör till en annan sak */
 .sak.ai .matt{display:none}
+/* Vakuumsetet: pumpen surrar, luften sugs upp till ventilen, locket sätter sig och en bock visar att det är klart */
+.vk-luft circle{transform-box:fill-box;transform-origin:center}
+.sug .vk-luft circle{animation:vk-upp 1.05s cubic-bezier(.55,0,.85,.45) both;animation-delay:calc(var(--i)*110ms)}
+@keyframes vk-upp{0%{transform:translate(0,0) scale(1);opacity:1}75%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}}
+.sug .vk-pump{animation:vk-surr .08s linear 16}
+@keyframes vk-surr{0%,100%{transform:translateX(0)}50%{transform:translateX(1.6px)}}
+.vk-ring{fill:var(--is)}
+.sug .vk-ring{animation:vk-ring 1.7s ease both}
+@keyframes vk-ring{0%{fill:var(--is)}15%,78%{fill:var(--ljus)}100%{fill:var(--is)}}
+.sug .vk-lock{animation:vk-tryck 1.7s ease both}
+@keyframes vk-tryck{0%,62%{transform:translateY(0)}76%,100%{transform:translateY(2.5px)}}
+.vk-klar{opacity:0;transform-box:fill-box;transform-origin:center}
+.sug .vk-klar{animation:vk-klar 1.8s ease both}
+@keyframes vk-klar{0%,68%{opacity:0;transform:scale(.5)}82%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+/* Femlådorssetet: lådorna landar i traven en i taget, nerifrån och upp */
+.vl-l{transform-box:fill-box}
+.stapla .vl-l{animation:vl-in .46s cubic-bezier(.3,1.5,.55,1) both;animation-delay:calc(var(--i)*150ms)}
+@keyframes vl-in{0%{transform:translateY(-70px);opacity:0}60%{opacity:1}100%{transform:translateY(0);opacity:1}}
 </style>
 </head>
 <body>
@@ -1024,6 +1042,16 @@ var SAKER=[
   url:'https://www.kitchenlab.se/p/perforerad-stekspade-cristel/',
   fakta:'Rostfritt stål, 35 cm lång. Tillverkad i Frankrike, med livstidsgaranti.',
   rim:'Den vänder, lyfter, har små hål –\noch är förstås av rostfritt stål.'},
+ {id:'vakuum',t:1,namn:'Zwilling Fresh & Save, vakuumpump och fem matlådor i glas',hos:'Hos Zwilling',butik:'Zwilling',pris:1499,var:1994,
+  url:'https://www.zwilling.com/se/zwilling-fresh-save-vakuumset-matlagning-6-st%2F-m-gra%2F-vit-glas/00024-SET-DK.html',
+  fakta:'Den sladdlösa pumpen och fem matlådor i borosilikatglas, 0,9 liter var. Pumpen suger ut luften med ett knapptryck och stannar av sig själv, och lådorna tål mikro, frys och diskmaskin.',
+  lapp:'Jag vill ha runt tio lådor, så gärna femlådorssetet också.',
+  rim:'Ett sus, ett klick, och luften drar –\nså håller maten flera dar.'},
+ {id:'vakuumlador',t:0,namn:'Zwilling Fresh & Save, fem matlådor i glas',hos:'Hos Zwilling',butik:'Zwilling',pris:929,var:1095,
+  url:'https://www.zwilling.com/se/zwilling-fresh-save-vakuum-set-5-st%2Fm-gra-glas/00284-SET-EU.html',
+  fakta:'Fem lådor till av samma sort, 0,9 liter var, utan pump. De går att stapla och tål mikro, frys och diskmaskin.',
+  lapp:'Tillsammans med vakuumsetet blir det tio lådor.',
+  rim:'Här är fem till, i glas så klara –\nnu kan du hela veckans mat förvara.'},
  {id:'hantel',t:0,namn:'Ställbar hantel, 1,5–12,5 kg',hos:'Hos Gymbutiken',butik:'Gymbutiken',pris:1044,var:1395,
   url:'https://www.gymbutiken.se/stallbar-hantel-12-5kg',
   fakta:'Tio viktsteg som ställs in med ett vred, från 1,5 till 12,5 kg. Tar lika lite plats som en enda hantel.',
@@ -1164,7 +1192,7 @@ var FORSLAG=[
 var RIM_EGEN='Hårt eller mjukt, det säger jag ej –\nmen tomten vet att det passar dig.';
 var TINTER=['#F2F6FA','#FBEED2','#FADCD9','#D9E8F5'];
 var ORD=['noll','en','två','tre','fyra','fem','sex','sju','åtta','nio','tio','elva','tolv','tretton','fjorton','femton','sexton','sjutton','arton','nitton','tjugo','tjugoen','tjugotvå','tjugotre','tjugofyra','tjugofem','tjugosex','tjugosju','tjugoåtta','tjugonio','trettio','trettioen','trettiotvå','trettiotre','trettiofyra','trettiofem','trettiosex','trettiosju','trettioåtta','trettionio','fyrtio'];
-var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
+var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',vakuum:'Vakuumpump',vakuumlador:'Matlådor i glas',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
 /* ---------- Bilderna ---------- */
 function toffel(dx,dy,cls){return '<g class="'+cls+'"><g transform="translate('+dx+' '+dy+')"><rect class="fi o" x="4" y="64" width="174" height="16" rx="8"/><path class="fn o" d="M10 66V50a10 10 0 0 1 16-8a10 10 0 0 1 18 2a12 12 0 0 1 20-12a13 13 0 0 1 24-6a14 14 0 0 1 26 2a14 14 0 0 1 24 8a13 13 0 0 1 20 10a12 12 0 0 1 14 20Z"/><ellipse class="fs o" cx="34" cy="43" rx="17" ry="6"/><path d="M60 52q5-5 10 0M88 44q5-5 10 0M116 48q5-5 10 0M76 60q5-5 10 0M106 60q5-5 10 0M136 56q5-5 10 0M152 62q4-4 8 0" fill="none" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round"/></g></g>';}
 function skivor(){var s='';for(var k=0;k<5;k++){s+='<rect class="h-p" data-k="'+k+'" x="'+(104-k*15)+'" y="58" width="12" height="84" rx="4"/><rect class="h-p" data-k="'+k+'" x="'+(204+k*15)+'" y="58" width="12" height="84" rx="4"/>';}return s;}
@@ -1344,6 +1372,34 @@ KONST.mugg='<path class="l t" d="M40 184H280" opacity=".3"/>'+
   '<path d="M96 84H208" stroke="#fff" stroke-width="6" opacity=".9"/><path d="M110 94V160" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".28"/>'+
   '<circle cx="152" cy="126" r="22" fill="#fff" stroke="#102544" stroke-width="3"/>'+
   '<path class="fr" d="M152 114l3.2 7.6 8.2.6-6.3 5.3 2 8-7.1-4.4-7.1 4.4 2-8-6.3-5.3 8.2-.6Z"/></g>';
+/* Vakuumsetet och femlådorssetet från Zwilling: en matlåda i glas med pumpen på locket, och fem lådor i en trave.
+   Tryck på vakuumsetet så surrar pumpen, luften sugs upp ur lådan och locket sätter sig. Tryck på traven så landar lådorna en i taget. */
+function vkBubbla(x,y,i){                // en luftbubbla i lådan, som sugs upp till ventilen mitt på locket (160, 86)
+  return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="#fff" stroke="#102544" stroke-width="2.5" style="--i:'+i+';--dx:'+(160-x)+'px;--dy:'+(84-y)+'px"/>';
+}
+function vkLada(x,y,w,h,mat){            // en låda i glas med lock, ovanifrån lite snett; mat: färgen på det som ligger i
+  return '<rect class="fi" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(12,h/2)+'" fill-opacity=".38"/>'+
+   (mat?'<rect x="'+(x+8)+'" y="'+(y+h-Math.round(h*.45)-4)+'" width="'+(w-16)+'" height="'+Math.round(h*.45)+'" rx="'+Math.min(8,Math.round(h*.2))+'" fill="'+mat+'" opacity=".85"/>':'')+
+   '<rect class="o" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+Math.min(12,h/2)+'" fill="none"/>'+
+   '<path d="M'+(x+10)+' '+(y+7)+'V'+(y+h-8)+'" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>'+
+   '<rect class="fs o" x="'+(x-5)+'" y="'+(y-9)+'" width="'+(w+10)+'" height="10" rx="5"/>';
+}
+KONST.vakuum='<path class="l t" d="M40 182H280" opacity=".3"/>'+
+  '<rect class="fi" x="78" y="102" width="164" height="72" rx="14" fill-opacity=".35"/>'+
+  '<path d="M90 166Q100 132 128 140Q148 120 170 138Q196 126 214 142Q232 146 230 166Z" fill="#fff" stroke="#102544" stroke-width="3" stroke-linejoin="round"/>'+
+  '<circle class="fr o" cx="128" cy="150" r="11"/><circle class="fr o" cx="196" cy="152" r="10"/><circle class="fy" cx="160" cy="146" r="7"/><circle class="fy" cx="174" cy="158" r="6"/><circle class="fy" cx="146" cy="160" r="5"/>'+
+  '<g class="vk-luft">'+vkBubbla(104,120,0)+vkBubbla(134,116,1)+vkBubbla(118,134,2)+vkBubbla(206,118,3)+vkBubbla(226,132,4)+vkBubbla(184,114,5)+'</g>'+
+  '<rect class="o" x="78" y="102" width="164" height="72" rx="14" fill="none"/>'+
+  '<path d="M92 114V160" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/>'+
+  '<g class="vk-lock"><rect class="fs o" x="70" y="88" width="180" height="16" rx="8"/><path d="M84 98H136M184 98H236" stroke="#102544" stroke-width="2.5" stroke-linecap="round" opacity=".25"/>'+
+   '<g class="vk-pump"><rect class="fs o" x="138" y="22" width="44" height="66" rx="15"/><circle class="fn" cx="160" cy="38" r="7"/>'+
+   '<rect class="vk-ring" x="138" y="70" width="44" height="9" rx="4.5"/><path class="l t" d="M138 70H182M138 79H182"/><path d="M146 30V60" stroke="#A9C7E3" stroke-width="4" stroke-linecap="round" opacity=".8"/></g></g>'+
+  '<g class="vk-klar"><circle class="fy o" cx="222" cy="44" r="18"/><path class="l" d="M213 44l6 6 12-13"/></g>';
+KONST.vakuumlador=(function(){
+  var mat=['#E8443F','#F5B942','#ffffff','#E8443F','#F5B942'],s='<path class="l t" d="M40 184H280" opacity=".3"/>',i,y;
+  for(i=0;i<5;i++){y=152-i*31;s+='<g class="vl-l" style="--i:'+i+'">'+vkLada(88,y,144,24,mat[i])+'</g>';}
+  return s;
+})();
 
 /* ---------- Hjälp ---------- */
 function $(s,r){return (r||document).querySelector(s);}
@@ -2246,6 +2302,8 @@ var SPEL={
   satoro:function(el){el.classList.toggle('pa');},
   panna:function(el){kor(el,'vand',920);},
   stekspade:function(el){kor(el,'vand',720);kor(el,'glans',920);},
+  vakuum:function(el){kor(el,'sug',1900);},
+  vakuumlador:function(el){kor(el,'stapla',1500);},
   hantel:function(el){
     var i=el.hasAttribute('data-steg')?+el.getAttribute('data-steg'):9;i=(i+1)%10;el.setAttribute('data-steg',i);
     $$('.h-p',el).forEach(function(p){p.classList.toggle('av',+p.getAttribute('data-k')>=SKIVOR[i]);});

@@ -161,7 +161,8 @@ const OL_SLOTS = ["mamma", "pappa", "annan", "filip"];
 const OL_TAK = {mamma: 200, pappa: 200, annan: 150, filip: 120, push: 40, lucka: 8,   // skrivningar per dygn och nyckel (KV-kvoten är 1 000 om dagen)
   aiko: 40, "aivis:mamma": 60, "aivis:pappa": 60, "aivis:annan": 40};
 const OL_MAX_KOP = 60, OL_MAX_EGNA = 40, OL_MAX_CHATT = 60, OL_MAX_PUSH = 12, OL_DYGN = 864e5;
-const OL_BILDER = ["paket", "matta", "shorts", "airpods", "tofflor", "satoro", "panna", "stekspade", "hantel", "italki", "vinyl", "tungskrapa", "icebug", "hoodie", "dorr", "hopprep", "shaker", "tang", "glas", "borste", "bio", "ljuslist", "halsduk", "balans", "foamroller", "hantelset", "massagebollar", "gymgolv", "boxer"];
+const OL_BILDER = ["paket", "matta", "shorts", "airpods", "tofflor", "satoro", "panna", "stekspade", "hantel", "italki", "vinyl", "tungskrapa", "icebug", "hoodie", "dorr", "hopprep", "shaker", "tang", "glas", "borste", "bio", "ljuslist", "halsduk", "balans", "foamroller", "hantelset", "massagebollar", "gymgolv", "boxer",
+  "gluteband", "maghjul", "rivjarn", "skarbrada", "kamera", "fickor", "uttag", "mugg", "vakuum", "vakuumlador"];   // samma som BILDNAMN i appen
 const OL_PUSHVARD = /^https:\/\/[a-z0-9.-]+\.(push\.apple\.com|googleapis\.com|notify\.windows\.com|mozilla\.com|mozaws\.net)\//;
 const olText = (x, n) => String(x == null ? "" : x).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/ {2,}/g, " ").trim().slice(0, n);
 const olId = x => typeof x === "string" && /^[a-z0-9-]{1,32}$/.test(x) ? x : "";
