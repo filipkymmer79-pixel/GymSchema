@@ -5878,6 +5878,27 @@ html.l51-mer-open{overflow:hidden}
   :root.ny[data-theme] .rg-date b{font-size:17px}
   :root.ny[data-theme] .rg-wk{font-size:12.5px}
 }
+
+/* ---------- Välj dag i dagvyn och "Dagen byter kl 04" under datumet (lr35, 29 nov 2026) ---------- */
+.d52-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.d52-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:60px;padding:7px 2px 6px;border:0;border-radius:14px;font:inherit;color:var(--ink);cursor:pointer;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.d52-day .d52-dw{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.d52-day b{font-size:19px;line-height:1.05;font-weight:800}
+.d52-day .d52-dp{font-size:11.5px;font-weight:700;color:var(--muted)}
+.d52-day.done .d52-dp{color:var(--green,#1DB954)}
+.d52-day[aria-pressed="true"] .d52-dw,.d52-day[aria-pressed="true"] .d52-dp{color:inherit;opacity:.85}
+.d52-day:focus-visible{outline:3px solid var(--blue,#2F6BFF);outline-offset:2px}
+/* gamla ordningen: svarta konturer i ljust, grafit i mörkt */
+:root[data-theme="light"] .d52-day{background:#fff;box-shadow:0 0 0 2px #111214}
+:root[data-theme="light"] .d52-day[aria-pressed="true"]{background:#111214;color:#fff}
+:root[data-theme="dark"] .d52-day{background:#1B1E24;box-shadow:inset 0 0 0 1px #2C313A}
+:root[data-theme="dark"] .d52-day[aria-pressed="true"]{background:#F3F4F6;color:#0B0C0F;box-shadow:none}
+/* ny look: mjuka brickor utan konturer */
+:root.ny[data-theme] .d52-day{background:var(--p1);box-shadow:none}
+:root.ny[data-theme] .d52-day[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+@media (max-width:359px){.d52-days{gap:4px}.d52-day b{font-size:17px}.d52-day .d52-dw{font-size:11px}}
+/* under datumet efter midnatt */
+#rgDate .rg-wk.d52-late{font-weight:700}
 </style>
 
 <div class="app">
@@ -6159,7 +6180,9 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({"&":"&am
 const pad = n => String(n).padStart(2, "0");
 const iso = d => d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
 const parseIso = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y, (m||1)-1, d||1); };
-const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const DAY_START = 4;   // dagen byter kl 04 (29 nov 2026): efter midnatt är det fortfarande kvällens dag
+const todayCal = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };   // kalenderdagen
+const today = () => { const d = new Date(); if (d.getHours() < DAY_START) d.setDate(d.getDate() - 1); d.setHours(0,0,0,0); return d; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const dLabel = s => { const d = parseIso(s); return d.getDate() + " " + MON[d.getMonth()]; };
 const dLong = s => { const d = parseIso(s); return DOW[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()]; };
@@ -10701,7 +10724,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "28 nov 20.55" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "29 nov 00.51" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -11872,7 +11895,7 @@ document.addEventListener("input", e => { const f = e.target && e.target.dataset
 const GU = [
   ["Pass", [
     ["✦", "AI-coachen", "Fråga om passet, tekniken, maten eller sömnen – och be den byta en övning, fylla i set, ändra set och reps eller flytta ett pass. Varje ändring visas först, och du trycker Gör det. Kräver en Claude API-nyckel, som bara sparas på telefonen.", "pass", "#aiCmd", "", "Tryck Fråga coachen i appen under Framsteg → Coachen."],
-    ["‹", "Igår", "Se hela gårdagen igen – gympasset, alla block med övningarna och vanorna – och bocka av det du gör i efterhand; det räknas på den dagen. Ta med till i dag lägger blocken överst på Idag som ett stort extra-block, bara den dagen. Pilarna bläddrar bakåt en vecka.", "pass", "#strip .dg-btn", "", "Knappen ‹ Igår sitter i veckorutan på Idag."],
+    ["‹", "Igår", "Se hela gårdagen igen – gympasset, alla block med övningarna och vanorna – och bocka av det du gör i efterhand; det räknas på den dagen. Ta med till i dag lägger blocken överst på Idag som ett stort extra-block, bara den dagen. Välj dag i raden överst, upp till sex dagar bakåt. Dagen byter kl 04, så det du gör efter midnatt räknas på kvällen.", "pass", "#strip .dg-btn", "", "Knappen ‹ Igår sitter i veckorutan på Idag."],
     ["🎯", "Rutorna högst upp", "Den stora rutan är dagens pass i passets färg, och den runda knappen startar Kör passet. Under den: hur mycket som är klart, nästa set, Atlet i dag och hur länge passet tar. Varje flik har sina egna rutor.", "pass", "#rgHero"],
     ["🧭", "Kapitelraden", "De långa flikarna – Pass, Vanor och Framsteg – har en rad med kapitel under rutorna. Den följer med överst när du rullar och visar var du är. Ett tryck hoppar dit. Trycker du på fliken du redan står i åker du högst upp.", "pass", "#kapBar"],
     ["✎", "Anteckna", "Tryck på datumet högst upp, i vilken flik som helst, och skriv en rad till dig själv. Den sparas med tid och flik, följer med i backupen och i texten till Coachen.", "pass", "#rgDate"],
@@ -13618,7 +13641,7 @@ function rgPaint(){
   const root = document.documentElement, top = document.querySelector(".top"), hero = $("rgHero"); if (!top || !hero) return;
   if (root.dataset.view !== view) root.dataset.view = view;
   rgColors();
-  const t = today(), date = '<b>' + rgCap(DAYL[t.getDay()]) + " " + t.getDate() + " " + MON[t.getMonth()] + '</b><span class="rg-wk"><span class="rg-sep"> · </span>vecka ' + weekInfo().n + '</span>';
+  const t = today(), date = '<b>' + rgCap(DAYL[t.getDay()]) + " " + t.getDate() + " " + MON[t.getMonth()] + '</b>' + (new Date().getHours() < DAY_START ? '<span class="rg-wk d52-late" title="Efter midnatt räknas allt fortfarande på ' + DAYL[t.getDay()] + ' – dagen byter kl 0' + DAY_START + '"><span class="rg-sep"> · </span>dagen byter kl 0' + DAY_START + '</span>' : '<span class="rg-wk"><span class="rg-sep"> · </span>vecka ' + weekInfo().n + '</span>');   // 29 nov (lr35)
   if ($("rgDate").innerHTML !== date) $("rgDate").innerHTML = date;
   let h = "";
   try { h = view === "pass" ? rgPass() : view === "vanor" ? rgVanor() : view === "boxning" ? rgBox() : view === "framsteg" ? rgFram() : view === "historik" ? rgHist() : view === "vikt" ? rgKropp() : view === "program" ? rgProg() : ""; }
@@ -18683,7 +18706,8 @@ function v13Morning(){
 // Rutan Kvällen på Pass: från tre timmar före läggdags till tre på natten
 function v13Evening(){ const b = v13BedMin(); return v13In(v13Now(), ((b - 180) % 1440 + 1440) % 1440, 180); }
 // kvällen räknas till dagen den började, också efter midnatt
-const v13Night = () => iso(v13Now() < 180 ? addDays(today(), -1) : today());
+// 29 nov 2026 (lr35): today() byter dag först kl 04 (DAY_START), så kvällen ligger redan kvar på sin dag efter midnatt
+const v13Night = () => iso(today());
 const v13Started = () => v13.started === v13Night();
 function v13KvBlock(){
   try { const ti = iso(today()), day = atDay(ti), b = day.blocks.find(x => x.id === "kvall"); if (!b || !b.ex) return null; const c = atBlkCount(b, ti); return {min: b.min, done: c[1] > 0 && c[0] >= c[1]}; } catch(e){ return null; }
@@ -19324,7 +19348,8 @@ const d14P2 = n => String(n).padStart(2, "0");
 const D14_DAILY = {morgon: 1, hallning: 1, fotter: 1, kvall: 1, hopp_dag: 1};   // blocken som finns varje dag (Hopp varje dag: tre minuter, fyra dagar i veckan) – de står i beskrivningen, inte i rubriken
 function d14PassDur(k){ const ms = sessions.filter(s => s.type === k && s.min >= 20 && s.min <= 180).slice(0, 6).map(s => s.min); return ms.length >= 2 ? Math.max(30, Math.round(ms.reduce((a, b) => a + b, 0) / ms.length / 5) * 5) : 70; }
 function d14CalPlan(){
-  const t = today(), ti = iso(t), now = new Date().getHours() * 60 + new Date().getMinutes(), out = [];
+  // 29 nov 2026 (lr35): kalendern utgår från kalenderdagen – efter midnatt är appens dag (today()) fortfarande gårdagen
+  const t = todayCal(), ti = iso(t), now = new Date().getHours() * 60 + new Date().getMinutes(), out = [];
   for (let i = 0; i < d14CalDays; i++){
     const d = addDays(t, i), ds = iso(d), k = gymOn(d); let blocks = []; try { blocks = atDay(d).blocks || []; } catch(e){}
     const gymDay = !!(k && PROGRAM[k]);   // 26 nov 2026 (lr11): en dag utan gympass (tisdagens Spänst) står gymblocken med i Atlet-händelsen
@@ -20256,6 +20281,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["29 nov", "Dagen byter kl 04: tränar du efter midnatt räknas passet, blocken och vanorna fortfarande på kvällen. I Igår väljer du dag i raden överst – upp till sex dagar bakåt – och bockar allt på den dagen", ["Igår"]],
   ["28 nov", "Ny look: lugnare och skarpare – ett typsnitt, mjuka kort utan svarta ramar, en stor ruta i passets färg överst och svart botten i mörkt läge. Flikraden har fem flikar: Idag, Program, Vanor, Mat och Mer – Framsteg, Kropp, Historik, Boxning och Versioner ligger under Mer", ["Appens ordning", "Mörkt läge"]],
   ["28 nov", "Rörelserna rättade: händerna går rakt i pressarna, draget, rodden och dipsen, face pulls dras mot pannan med armbågarna högt, fötterna står kvar i golvet – och teckningarna framifrån (sidolyften, shrugsen, höftadduktionen …) rör sig mjukt i stället för att tona över", ["Programmet med bild", "Kör passet – ett set i taget"]],
   ["28 nov", "Mer rörelse och större firanden: flikarna glider in, en övning som blir klar får en stämpel, ett klart block i Atlet konfetti – och när passet sparas räknas seten och kilona upp på en stor skärm", ["Kör passet – ett set i taget", "Atlet idag"]],
@@ -24337,6 +24363,7 @@ const AI_SYS = [
   "Du ser hans program, dagens pass, veckan, Atlet i dag, vanorna och de senaste fyra veckornas pass under APPENS LÄGE. Använd det. Hämta mer med verktygen när du behöver: historiken för en övning eller tekniken för en övning. Filip förstår bilder bättre än text – när du förklarar en övning eller föreslår ett byte, visa den med show_exercise.",
   "Ändringar i appen gör du bara med verktygen. Varje ändring visas för Filip som ett kort som han själv godkänner (Gör det) – säg därför aldrig att något är gjort förrän verktyget svarat att det är klart. Gör bara det han ber om; vill du föreslå en ändring, fråga först. Kortet visar själv vad som ändras, så upprepa inte detaljerna i texten.",
   "Fyll bara i siffror som Filip själv har sagt – hitta aldrig på vikter, reps eller tider. Är något oklart (vilken övning, hur många set, vilken vikt) – fråga kort i stället för att gissa. Använd övningarnas nycklar (t.ex. benpress, larcurl) i verktygen. Undantag: mat – säger han inte kcal och protein får du uppskatta dem med log_food (kortet visar att det är ungefärligt).",
+  "Dagen i appen byter kl 04, inte vid midnatt: tränar han efter midnatt räknas allt fortfarande på kvällens dag (NU visar appens dag). En dag som varit, upp till sex dagar bakåt, öppnar han med knappen ‹ Igår i veckorutan på Idag – där syns gympasset, alla block med övningarna och vanorna, och allt han bockar räknas på den dagen. Vill han göra något för en tidigare dag: visa knappen med open_page (page igar) eller bocka åt honom med verktygen och rätt datum.",
   "Programmet är hans sjukgymnasts (Tobias) upplägg. Byten, pauser och små justeringar går bra. Vill han göra om programmet: säg att han ska stämma av med Tobias.",
   "Gör något ont: sluta med övningen eller byt till en som inte gör ont, och ta det med Tobias. Ställ inga diagnoser.",
   "Gymmet: ingen sidolyftsmaskin (sidolyft görs i kabel), axelpress i maskin, inga tricepsövningar över huvudet, all biceps på Över-dagarna. Ge inga råd om att dra in hakan.",
@@ -24347,7 +24374,7 @@ const aiHM = d => String(d.getHours()).padStart(2, "0") + "." + String(d.getMinu
 const aiExName = ex => ex ? (ex.alt ? ex.n + " (i stället för " + (SHORT[ex.k] || ex.k) + ")" : ex.n) : "";
 function aiContext(){
   const t = today(), td = iso(t), now = new Date(), L = [];
-  L.push("NU: " + atCap(DAYL[t.getDay()]) + " " + t.getDate() + " " + MON[t.getMonth()] + " " + t.getFullYear() + ", kl " + aiHM(now) + ".");
+  L.push("NU: " + atCap(DAYL[t.getDay()]) + " " + t.getDate() + " " + MON[t.getMonth()] + " " + t.getFullYear() + ", kl " + aiHM(now) + "." + (iso(t) !== iso(todayCal()) ? " (Efter midnatt – i appen är det fortfarande " + DAYL[t.getDay()] + " till kl 0" + DAY_START + ".)" : ""));
   // dagens gympass
   try {
     const tk = t < START ? null : gymOn(t);
@@ -24445,7 +24472,7 @@ const aiOk = text => ({text}), aiErr = err => ({err});
 const aiNum = (v, lo, hi) => { const n = typeof v === "number" ? v : num(v); return n == null || !isFinite(n) || n < lo || n > hi ? null : n; };
 const aiDateOk = (d, back) => { const s = String(d || ""), t = iso(today()); if (!s) return t; if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; return s <= t && s >= iso(addDays(today(), -(back || 13))) ? s : null; };
 const aiDayTxt = ds => ds === iso(today()) ? "i dag" : ds === iso(addDays(today(), -1)) ? "i går" : dLong(ds);
-const AI_PAGES = {pass: ["pass", "Idag"], program: ["program", "Program"], vanor: ["vanor", "Vanor"], mat: ["vikt/mat", "Mat"], framsteg: ["framsteg", "Framsteg"], kropp: ["vikt", "Kropp"], historik: ["historik", "Historik"], boxning: ["boxning", "Boxning"]};
+const AI_PAGES = {pass: ["pass", "Idag"], program: ["program", "Program"], vanor: ["vanor", "Vanor"], mat: ["vikt/mat", "Mat"], framsteg: ["framsteg", "Framsteg"], kropp: ["vikt", "Kropp"], historik: ["historik", "Historik"], boxning: ["boxning", "Boxning"], igar: ["igar", "Igår"]};   // igar (29 nov, lr35): dagvyn för en dag som varit
 // Övningen (och ett byte) som Teknikbladet visar den: teckningen, namnet, dosen och nyckeln
 function aiExInfo(a){
   try {
@@ -24481,7 +24508,7 @@ const AI_TOOLS = {
     }},
   show_exercise: {read: true, def: {description: "Show Filip the app's drawing of an exercise with its key cue, right in the chat, with a button to the full technique sheet (steps, common mistakes, video). He understands pictures much better than text – use it whenever you explain technique or suggest an exercise or a swap.", input_schema: {type: "object", properties: {exercise: {type: "string", description: "Exercise key, e.g. larcurl"}, alternative: {type: "string", description: "Optional: exact name of one of the exercise's swaps, to show that one instead"}}, required: ["exercise"]}},
     run(a){ const x = aiExInfo(a); return !x ? aiErr("Ingen bild för " + a.exercise + ".") : aiOk((a.alternative && !x.nm ? "Hittar inget byte som heter " + a.alternative + " – visar " : "Bilden på ") + x.info.name + " visas i chatten, med knappen till tekniken."); }},
-  open_page: {read: true, def: {description: "Show Filip a button that opens a page in the app (it does not open by itself).", input_schema: {type: "object", properties: {page: {type: "string", enum: Object.keys(AI_PAGES)}}, required: ["page"]}},
+  open_page: {read: true, def: {description: "Show Filip a button that opens a page in the app (it does not open by itself). igar opens the day view for yesterday (‹ Igår): the whole day, where everything he checks off counts on that day, and he can step back up to six days.", input_schema: {type: "object", properties: {page: {type: "string", enum: Object.keys(AI_PAGES)}}, required: ["page"]}},
     run(a){ return AI_PAGES[a.page] ? aiOk("Knappen till " + AI_PAGES[a.page][1] + " visas i chatten.") : aiErr("Okänd sida."); }},
   log_sets: {def: {description: "Log sets in today's gym pass (the one in the Pass tab) and tick them as done. Only use numbers Filip said. Fills the first sets that are not done.", input_schema: {type: "object", properties: {exercise: {type: "string", description: "Exercise key in today's pass"}, sets: {type: "array", items: {type: "object", properties: {kg: {type: "number", description: "Weight in kg (machine assistance kg for assisted exercises)"}, reps: {type: "integer"}, seconds: {type: "integer", description: "For timed exercises"}, kg_right: {type: "number", description: "Right side, for exercises logged per side"}, reps_right: {type: "integer"}}}}}, required: ["exercise", "sets"]}},
     check(a){
@@ -24984,7 +25011,7 @@ document.addEventListener("click", async e => {
   if (a === "retry"){ aiErrMsg = ""; const lm = aiS.msgs[aiS.msgs.length - 1]; if (lm && lm.role === "assistant" && !lm.content.some(x => x.type === "tool_use")) aiS.msgs.pop(); aiRun(); return; }   // ett avbrutet svar tas bort och frågan ställs igen
   if (a === "cam"){ const f = $("aiFile"); if (f){ f.value = ""; f.click(); } return; }
   if (a === "noimg"){ aiImg = null; aiPaint(); return; }
-  if (a === "go"){ const g = b.dataset.go; aiClose(); go(g); return; }
+  if (a === "go"){ const g = b.dataset.go; aiClose(); if (g === "igar"){ try { if (!dgOpen()) toast("Det finns ingen dag före i dag i appen än"); } catch(e2){} return; } go(g); return; }
   if (a === "tek"){ const k = b.dataset.k, n = b.dataset.n || undefined, g = b.dataset.g || undefined; aiClose(); try { t32Sheet(k, n, g); } catch(e2){} return; }
 });
 document.addEventListener("submit", e => {
@@ -25061,8 +25088,9 @@ function dgCount(ds){
 }
 const dgGymSaved = ds => sessions.filter(s => s.date === ds);
 const dgGymMissed = ds => { const k = gymOn(parseIso(ds)); return k && PROGRAM[k] && !dgGymSaved(ds).length ? k : null; };
-// Efter midnatt (före kl 5) är gårdagen ofta inte slut för dig – då står det på knappen hur mycket som är klart
-const dgNight = () => new Date().getHours() < 5;
+// Första timmarna efter att dagen bytt (kl 04–06) är gårdagen ofta inte slut för dig – då står det på knappen hur mycket som är klart.
+// (29 nov 2026, lr35: dagen byter kl 04, så mellan midnatt och 04 är kvällen fortfarande i dag – förut gällde det här 00–05.)
+const dgNight = () => { const h = new Date().getHours(); return h >= DAY_START && h < DAY_START + 2; };
 function dgGymHTML(ds){
   const saved = dgGymSaved(ds), k = gymOn(parseIso(ds)), lateNow = !!(draft && draft.late && draft.date === ds);
   if (saved.length) return saved.map(s => { const p = PROGRAM[s.type]; return p ? '<div class="card dg-gym ok" style="' + sessColor(s.type) + '"><span class="dg-ab" aria-hidden="true">' + esc(p.ab) + '</span><span class="dg-gt"><b>' + esc(p.name) + '</b><small>' + (s.bare ? "Sparat som kört, utan set" : "Passet är sparat") + ' ✓</small></span><a class="exlink" href="#historik">Historik →</a></div>' : ''; }).join("");
@@ -26269,6 +26297,59 @@ id50HabSoon();   // läget när appen öppnas
   try { window.__gs = window.__gs || {}; window.__gs.l51Mer = {open, close}; } catch(e){}
 })();
 
+/* ---------- Dagen byter kl 04, och välj dag i dagvyn (29 nov 2026, lr35) ----------
+   Filip 29 nov 00.04: "började träna nu 23 och den slog 00 försvann allt på dagen" – och via coachen: gå tillbaka till en dag,
+   se och bocka allt den dagen, tillbaka till idag, och "om jag börjar träna 23.00 och klockan passerar midnatt ska passet och
+   blocken fortfarande räknas på kvällens datum. Ett förslag är att dagen byter först klockan 04.00."
+   Dagen byter nu kl 04: today() i grunden (build_app.py, DAY_START) – Idag, blocken, vanorna och passet ligger kvar på kvällen
+   till kl 04. Under datumet högst upp står "Dagen byter kl 04" efter midnatt, så att det inte ser ut som ett fel.
+   Dagvyn (Igår, igar45.js) får en rad med dagarna överst – välj en dag upp till sex dagar bakåt med ett tryck. Dagen som visas
+   följer det schema som gällde den dagen (atDay med from/to, som förut). */
+// Under datumet står "Dagen byter kl 04" i stället för veckan mellan midnatt och 04 – det ritar rgPaint själv (bento.js, lr35-patchen).
+
+/* ----- Välj dag: dagarna i en rad överst i dagvyn (äldst till vänster, Igår längst till höger) ----- */
+function d52Days(){
+  const out = [];
+  for (let i = DG_MAX; i >= 1; i--){ const ds = iso(addDays(today(), -i)); if (dgCan(ds)) out.push(ds); }
+  return out;
+}
+function d52DaysHTML(cur){
+  const days = d52Days(); if (days.length < 2) return "";
+  return '<div class="d52-days" role="group" aria-label="Välj dag">' + days.map(ds => {
+    const d = parseIso(ds), c = dgCount(ds), on = ds === cur, done = c.n > 0 && c.a >= c.n;
+    return '<button type="button" class="d52-day' + (done ? ' done' : '') + '" data-d52="day" data-d="' + ds + '" aria-pressed="' + on + '" aria-label="' + esc(rgCap(efDayL(ds))) + (c.n ? ', ' + c.a + ' av ' + c.n + ' klart' : '') + '">' +
+      '<span class="d52-dw">' + (ds === dgYest() ? 'Igår' : rgCap(DOW[d.getDay()])) + '</span><b class="num">' + d.getDate() + '</b>' +
+      '<span class="d52-dp num">' + (c.n ? (done ? '✓' : c.a + '/' + c.n) : '–') + '</span></button>';
+  }).join("") + '</div>';
+}
+dgHTML = (f => function(ds){
+  let h = f.apply(this, arguments);
+  try { const row = d52DaysHTML(ds); if (row){ const i = h.indexOf('<div class="dg-nav">'); if (i >= 0) h = h.slice(0, i) + row + h.slice(i); } } catch(e){}
+  return h;
+})(dgHTML);
+document.addEventListener("click", e => {
+  const b = e.target.closest('[data-d52="day"]'); if (!b) return;
+  const ds = b.dataset.d; if (!dgCan(ds) || ds === dgDate) return;
+  dgDate = ds; dgPick = null; dgPickFor = null; dgPaint();
+  const o = $("dgOv"); if (o) o.scrollTop = 0;
+});
+
+/* ----- När dagen byter (kl 04) medan appen är öppen: rita om, men aldrig mitt i ett pass ----- */
+let d52Day = iso(today());
+function d52Tick(){
+  const d = iso(today()); if (d === d52Day) return;
+  if (document.visibilityState !== "visible") return;
+  if (view === "pass" && draft && draft.started && !draft.late) return;   // mitt i passet: dagen byts nästa gång
+  if (Array.from(document.querySelectorAll(".sheet")).some(x => !x.hidden)) return;   // ett blad är öppet
+  d52Day = d;
+  try { render(); } catch(e){}
+  try { rgPaint(); } catch(e){}
+}
+setInterval(d52Tick, 60e3);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(d52Tick, 300); });
+
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {dayStart: DAY_START, appDay: () => iso(today()), calDay: () => iso(todayCal()), d52Days, d52Tick});
+
 /* ---------- Versioner (natten 24–25 nov 2026, omgång lr7) ---------- */
 // Filip: "lägg till en stor knapp i en egen flik där jag kan återställa till tidigare versioner av appen" – hela appen som den var
 // det datumet, och datan följer med. De senaste byggena ligger i v/<id>.html (samma fil som index.html i den committen) och listan
@@ -26378,7 +26459,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202611282055, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202611290051, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -26410,7 +26491,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "28 nov 20.55", BUILD_NOTE = "Ny look – fem flikar: Idag, Program, Vanor, Mat och Mer";
+const BUILD = "29 nov 00.51", BUILD_NOTE = "Dagen byter kl 04 – och välj dag i Igår";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
