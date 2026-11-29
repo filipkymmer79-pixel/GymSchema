@@ -758,6 +758,29 @@ fieldset.falt{border:0;padding:0;margin-left:0;margin-right:0;min-width:0}
 .vl-l{transform-box:fill-box}
 .stapla .vl-l{animation:vl-in .46s cubic-bezier(.3,1.5,.55,1) both;animation-delay:calc(var(--i)*150ms)}
 @keyframes vl-in{0%{transform:translateY(-70px);opacity:0}60%{opacity:1}100%{transform:translateY(0);opacity:1}}
+
+/* inköpslista när en present består av flera delar */
+.delar{margin:16px 0 0;padding:14px 16px 12px;border:1.5px dashed rgba(169,199,227,.55);border-radius:12px;max-width:30em}
+.delar .d-rubrik{margin:0 0 6px;font-weight:700;line-height:1.35}
+.delar ol{margin:0;padding:0;list-style:none;counter-reset:d}
+.delar li{counter-increment:d;position:relative;padding:10px 0 10px 38px;border-top:1px solid rgba(169,199,227,.2)}
+.delar li:first-child{border-top:0}
+.delar li::before{content:counter(d);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ljus);color:var(--natt);font-weight:800;font-size:14px;line-height:26px;text-align:center}
+.delar a{color:var(--sno);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.delar .d-val{display:block;margin-top:3px;color:var(--is);font-size:15px;line-height:1.4}
+.delar .d-pris{display:block;margin-top:2px;color:var(--ljus);font-weight:700;font-size:15px}
+.delar .d-summa{margin:6px 0 0;padding-top:10px;border-top:1px solid rgba(169,199,227,.35);font-size:15px;line-height:1.45}
+.sak.liten .delar{grid-column:1/-1}
+/* viktvästen: plattorna glider in i västen, och västen gungar till */
+@keyframes vv-in{0%{transform:translate(0,0);opacity:1}38%{transform:translate(-96px,-30px);opacity:0}39%,78%{transform:translate(0,0);opacity:0}100%{opacity:1}}
+@keyframes vv-gung{0%,40%,100%{transform:translateY(0)}52%{transform:translateY(-12px)}66%{transform:translateY(0)}78%{transform:translateY(-5px)}88%{transform:translateY(0)}}
+.vv-fart{opacity:0}
+.vast .vv-plattor{animation:vv-in 1.6s ease-in-out}.vast .vv-vast{animation:vv-gung 1.6s ease-in-out}.vast .vv-fart{animation:blinka .5s .75s 2}
+/* handgreppet kläms ihop två gånger */
+@keyframes gr-v{0%,100%{transform:rotate(0)}35%,50%{transform:rotate(-12deg)}}
+@keyframes gr-h{0%,100%{transform:rotate(0)}35%,50%{transform:rotate(12deg)}}
+.gr-v,.gr-h{transform-origin:160px 58px}.gr-ans{opacity:0}
+.klam .gr-v{animation:gr-v .9s ease-in-out 2}.klam .gr-h{animation:gr-h .9s ease-in-out 2}.klam .gr-ans{animation:blinka .9s 2}
 </style>
 </head>
 <body>
@@ -1093,6 +1116,10 @@ var SAKER=[
   url:'https://www.motivon.se/sv/produkt/massagerulle_dinox_foam_roller_90cm',
   fakta:'Svart massagerulle i medelhårt skum, 15 cm tjock och 90 cm lång, så att den räcker till hela ryggen. Slät yta som är lätt att torka av.',
   rim:'Rulla rygg och rulla lår –\nså känns det bättre när du går.'},
+ {id:'blackroll',t:3,namn:'BLACKROLL Standard 45, massagerulle',hos:'Blackroll, hos Gå & Löpkliniken',butik:'Gå & Löpkliniken',pris:529,
+  url:'https://gaochlopkliniken.se/butik/tillbehor/traningsredskap/blackroll-standard-45-foam-roller/',
+  fakta:'Blackrolls klassiska massagerulle i svart, 45\u00a0cm lång och 15\u00a0cm tjock. Lagom stor att ta med till gymmet, och det finns övningar i Blackrolls app.',
+  rim:'En liten rulle, svart och rund,\nsom mjukar upp dig på en stund.'},
  {id:'hantelset',t:1,namn:'Body-Solid hantelpaket, 5–25 kg med ställ',hos:'Body-Solid, hos Träningsprodukter',butik:'Träningsprodukter',pris:8390,
   url:'https://traningsprodukter.se/produkt/hantelpaket-5-kg-25-kg-inkl-stativ/',
   fakta:'Sju par gummerade hexhantlar på 5, 7, 10, 12,5, 15, 20 och 25 kg, 189 kg sammanlagt, och ett ställ som tar lite golvplats. Leveranstiden är ungefär 1–2 veckor.',
@@ -1111,7 +1138,31 @@ var SAKER=[
   url:'https://www.outnorth.com/se/varumarken/craft/men-s-active-extreme-x-wind-boxer-96356-FS145151',
   fakta:'Funktionskalsonger med vindtät front, för löpning och träning i kyla från −5 till +10 grader. Svarta och grå.',
   lapp:'Fråga mig om storlek. Priset gäller till och med 21 december.',
-  rim:'Där vinden biter som allra mest\när ett vindskydd fram det allra bäst.'}
+  rim:'Där vinden biter som allra mest\när ett vindskydd fram det allra bäst.'},
+ {id:'tights',t:0,namn:'Craft SubZ Tights 4 W, svarta',hos:'Craft, hos SkiStarshop',butik:'SkiStarshop',pris:749,var:999,
+  url:'https://www.skistarshop.com/se/dam/klader/byxor/traningstights/subz-tights-4-w-black-820047',
+  fakta:'Varma löpartights för hårda pass i vinterkyla. Framsidan har tre lager med vindtätt ytertyg och tunn vaddering, baksidan och underbenen är i borstat tyg, och midjan är bred och skön.',
+  lapp:'Fråga mig om storlek.',
+  rim:'När kylan biter i Umeå-snön\när benen varma och rundan skön.'},
+ {id:'viktvast',t:2,namn:'Rogue Plate Carrier, viktväst med plattor',hos:'Rogue, hos Rogue Fitness',butik:'Rogue',pris:4100,ca:true,
+  url:'https://www.roguefitness.com/eu/rogue-plate-carrier-eu?sku=EU-BE1503-S',
+  fakta:'En viktväst som är sydd i USA, med fickor fram och bak för viktplattor och kardborre för märken. Med axelvaddering, två par plattor och ett märke blir det en present i fem delar.',
+  lapp:'Beställ i god tid. Axelvadderingen och märket skickas först efter 7–10\u00a0arbetsdagar.',
+  delarRubrik:'Köp de här fem sakerna hos Rogue. Börja på västens sida, där finns det mesta under tillbehören.',
+  delar:[
+   {namn:'Rogue Plate Carrier',val:'Färg Gray, storlek S.',pris:'186,25\u00a0€',url:'https://www.roguefitness.com/eu/rogue-plate-carrier-eu?sku=EU-BE1503-S'},
+   {namn:'Rogue Plate Carrier Shoulder Pad Set',val:'Färg Black. Ligger under tillbehören på västens sida.',pris:'28,75\u00a0€',url:'https://www.roguefitness.com/eu/rogue-plate-carrier-eu?sku=EU-BE1503-S'},
+   {namn:'Rogue KG Echo Weight Vest Plates, 5\u00a0kg',val:'Välj 5KG Pair. Det är två plattor på 5\u00a0kg.',pris:'85,00\u00a0€, förr 93,75\u00a0€',url:'https://www.roguefitness.com/eu/rogue-kg-echo-weight-vest-plates'},
+   {namn:'Samma plattor en gång till, 2,5\u00a0kg',val:'Välj 2.5KG Pair. Det är två plattor på 2,5\u00a0kg.',pris:'62,50\u00a0€, förr 68,75\u00a0€',url:'https://www.roguefitness.com/eu/rogue-kg-echo-weight-vest-plates'},
+   {namn:'Mat Fraser MF 16 Patch',val:'Det svartvita märket. Under tillbehören heter det #15 - Mat Fraser Patch.',pris:'11,25\u00a0€',url:'https://www.roguefitness.com/eu/rogue-fraser-patch'}
+  ],
+  delarSumma:'Totalt 373,75\u00a0€ med svensk moms, ungefär 4\u00a0100\u00a0kr. Frakten är gratis, eftersom alla fem är märkta 3 Ships Free.',
+  rim:'Med plattor fram och plattor bak\nblir varje armhävning en tyngre sak.'},
+ {id:'grepp',t:3,namn:'IronMind Captains of Crush, handgrepp',hos:'IronMind, hos Svenskt Kosttillskott',butik:'Svenskt Kosttillskott',pris:495,
+  url:'https://www.svensktkosttillskott.se/ironmind-captains-of-crush',
+  fakta:'Ett handgrepp med stålfjäder som både tränar och testar greppstyrkan. Det finns i elva motstånd, från Guide på 25\u00a0kg och Sport på 35\u00a0kg till nummer 4 på 165\u00a0kg.',
+  lapp:'Fråga mig vilket motstånd.',
+  rim:'Kläm den ihop och släpp den sen –\nsnart har du händer av stål, min vän.'}
 ];
 
 /* ---------- Adventsluckorna: små förslag, inget måste ---------- */
@@ -1192,7 +1243,7 @@ var FORSLAG=[
 var RIM_EGEN='Hårt eller mjukt, det säger jag ej –\nmen tomten vet att det passar dig.';
 var TINTER=['#F2F6FA','#FBEED2','#FADCD9','#D9E8F5'];
 var ORD=['noll','en','två','tre','fyra','fem','sex','sju','åtta','nio','tio','elva','tolv','tretton','fjorton','femton','sexton','sjutton','arton','nitton','tjugo','tjugoen','tjugotvå','tjugotre','tjugofyra','tjugofem','tjugosex','tjugosju','tjugoåtta','tjugonio','trettio','trettioen','trettiotvå','trettiotre','trettiofyra','trettiofem','trettiosex','trettiosju','trettioåtta','trettionio','fyrtio'];
-var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',vakuum:'Vakuumpump',vakuumlador:'Matlådor i glas',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
+var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',vakuum:'Vakuumpump',vakuumlador:'Matlådor i glas',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',blackroll:'Kort massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',tights:'Löpartights',viktvast:'Viktväst',grepp:'Handgrepp',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
 /* ---------- Bilderna ---------- */
 function toffel(dx,dy,cls){return '<g class="'+cls+'"><g transform="translate('+dx+' '+dy+')"><rect class="fi o" x="4" y="64" width="174" height="16" rx="8"/><path class="fn o" d="M10 66V50a10 10 0 0 1 16-8a10 10 0 0 1 18 2a12 12 0 0 1 20-12a13 13 0 0 1 24-6a14 14 0 0 1 26 2a14 14 0 0 1 24 8a13 13 0 0 1 20 10a12 12 0 0 1 14 20Z"/><ellipse class="fs o" cx="34" cy="43" rx="17" ry="6"/><path d="M60 52q5-5 10 0M88 44q5-5 10 0M116 48q5-5 10 0M76 60q5-5 10 0M106 60q5-5 10 0M136 56q5-5 10 0M152 62q4-4 8 0" fill="none" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round"/></g></g>';}
 function skivor(){var s='';for(var k=0;k<5;k++){s+='<rect class="h-p" data-k="'+k+'" x="'+(104-k*15)+'" y="58" width="12" height="84" rx="4"/><rect class="h-p" data-k="'+k+'" x="'+(204+k*15)+'" y="58" width="12" height="84" rx="4"/>';}return s;}
@@ -1294,6 +1345,36 @@ KONST.boxer='<path class="l t" d="M40 182H280" opacity=".3"/>'+
   '<path class="fi o" d="M130 72H190L184 112Q160 126 136 112Z"/><path class="l t" d="M142 86h36M144 98h32" opacity=".35"/>'+
   '<rect class="fr" x="196" y="140" width="18" height="6" rx="3"/></g>'+
   '<text x="160" y="198" text-anchor="middle" font-size="14">−5 till +10 °C</text>';
+KONST.blackroll='<path class="l t" d="M30 176H290" opacity=".3"/>'+
+  '<path class="l t matt" d="M102 88v12M218 88v12M102 94H218"/><text class="matt" x="160" y="80" text-anchor="middle" font-size="14">45 cm</text>'+
+  '<g class="rl-fart"><path class="l t" d="M70 140h18M64 152h24M70 164h18"/></g>'+
+  '<g class="rl-rulle"><rect class="fn o" x="102" y="128" width="116" height="46" rx="6"/>'+
+  '<g class="rl-rand"><path d="M124 138v26M148 138v26M172 138v26M196 138v26" stroke="#2B4A75" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 6"/></g>'+
+  '<path d="M114 136H206" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".16"/>'+
+  '<ellipse class="o" cx="218" cy="151" rx="11" ry="23" fill="#24426E"/><ellipse cx="218" cy="151" rx="5.5" ry="12" fill="none" stroke="#102544" stroke-width="2"/></g>';
+KONST.viktvast='<path class="l t" d="M24 186H296" opacity=".3"/>'+
+  '<g class="vv-fart"><path class="l t" d="M78 40v14M66 48v10M90 48v10"/></g>'+
+  '<g class="vv-vast"><rect class="o" x="122" y="20" width="18" height="44" rx="5" fill="#8A94A3"/><rect class="o" x="180" y="20" width="18" height="44" rx="5" fill="#8A94A3"/>'+
+  '<rect class="fn o" x="118" y="26" width="26" height="22" rx="7"/><rect class="fn o" x="176" y="26" width="26" height="22" rx="7"/>'+
+  '<rect class="o" x="110" y="52" width="100" height="104" rx="14" fill="#8A94A3"/>'+
+  '<rect x="134" y="66" width="52" height="28" rx="3" fill="#6F7886"/><rect class="fn" x="145" y="71" width="30" height="18" rx="2"/><path d="M151 77h18M151 83h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+
+  '<rect class="o" x="98" y="124" width="124" height="22" rx="6" fill="#6F7886"/><path d="M112 135H208" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6" opacity=".7"/></g>'+
+  '<g class="vv-plattor"><g transform="rotate(-8 252 146)"><rect class="fn o" x="233" y="112" width="38" height="66" rx="9"/><rect x="244" y="118" width="16" height="6" rx="3" fill="#24426E"/><rect x="244" y="166" width="16" height="6" rx="3" fill="#24426E"/><text x="252" y="151" text-anchor="middle" font-size="14" fill="#A9C7E3">5 kg</text></g>'+
+  '<g transform="rotate(7 284 156)"><rect class="fn o" x="268" y="128" width="32" height="56" rx="8"/><rect x="277" y="133" width="14" height="5" rx="2.5" fill="#24426E"/><rect x="277" y="173" width="14" height="5" rx="2.5" fill="#24426E"/><text x="284" y="161" text-anchor="middle" font-size="12" fill="#A9C7E3">2,5</text></g></g>';
+KONST.grepp='<path class="l t" d="M40 186H280" opacity=".3"/>'+
+  '<g class="gr-ans"><path class="l t" d="M86 92l-14-6M84 108h-16M234 92l14-6M236 108h16"/></g>'+
+  '<g class="gr-v"><rect class="o" x="140" y="60" width="20" height="124" rx="7" fill="#A9C7E3" transform="rotate(17 150 60)"/>'+
+  '<path d="M137 96l8 4M134 108l8 4M131 120l8 4M128 132l8 4M125 144l8 4M122 156l8 4" stroke="#102544" stroke-width="2" stroke-linecap="round" opacity=".45"/></g>'+
+  '<g class="gr-h"><rect class="o" x="160" y="60" width="20" height="124" rx="7" fill="#A9C7E3" transform="rotate(-17 170 60)"/>'+
+  '<path d="M175 100l8-4M178 112l8-4M181 124l8-4M184 136l8-4M187 148l8-4M190 160l8-4" stroke="#102544" stroke-width="2" stroke-linecap="round" opacity=".45"/></g>'+
+  '<g class="gr-fjader"><path class="o" d="M138 48h44v18h-44Z" fill="#24426E"/><path d="M146 34v46M154 34v46M162 34v46M170 34v46M178 34v46" stroke="#102544" stroke-width="7" stroke-linecap="round"/>'+
+  '<path d="M146 34v46M154 34v46M162 34v46M170 34v46M178 34v46" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></g>';
+KONST.tights='<path class="l t" d="M58 34v16M51 38l14 8M51 46l14-8M262 58v16M255 62l14 8M255 70l14-8M238 132v12M233 135l10 6M233 141l10-6" opacity=".55"/>'+
+  '<g class="bx-vind"><path class="l t" d="M14 76q16-8 32 0t32 0M8 106q18-8 36 0t36 0M18 136q14-7 28 0t28 0"/></g>'+
+  '<g class="bx"><path class="fn o" d="M118 34L112 62L122 128L128 184H146L150 128L158 86H162L170 128L174 184H192L198 128L208 62L202 34Z"/>'+
+  '<path class="o" d="M122 40H156V84L153 110H120L115 62Z" fill="#24426E"/><path class="o" d="M164 40H198L205 62L200 110H167L164 84Z" fill="#24426E"/>'+
+  '<rect class="fn o" x="114" y="22" width="92" height="15" rx="5"/><path d="M123 29.5H197" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>'+
+  '<path d="M128 154l2 14M190 154l-2 14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>';
 /* Bilderna till de nya idéerna i luckorna: träningsbanden, maghjulet, rivjärnet, skärbrädan, kameran, skivfickorna, kontakten och muggen.
    De visas små i luckan, så de har stora former och ingen liten text. */
 function kaStadion(x,y,w,h){var r=h/2;return 'M'+(x+r)+' '+y+'H'+(x+w-r)+'A'+r+' '+r+' 0 0 1 '+(x+w-r)+' '+(y+h)+'H'+(x+r)+'A'+r+' '+r+' 0 0 1 '+(x+r)+' '+y+'Z';}
@@ -1834,11 +1915,16 @@ $('#lasDialog').addEventListener('close',function(){if(!upplast())efterLas=null;
 var INGRESS='<strong id="hej">Hej!</strong> Här är <span id="antalOrd">fjorton</span> saker jag önskar mig i jul. Tryck på en bild så rör den sig. När du har bestämt dig trycker du på <strong>Jag köper den</strong>. Då slås paketet in, och du får ett rim till etiketten.';
 function prisHtml(s){
   if(s.pris==null)return s.utanPris?'<b class="lang">Priset står hos butiken</b>':'<b>Valfritt belopp</b>';
-  var h='<b>'+(s.fran?'<small>från</small>':'')+kr(s.pris)+'</b>';
+  var h='<b>'+(s.fran?'<small>från</small>':s.ca?'<small>ungefär</small>':'')+kr(s.pris)+'</b>';
   if(s.var){h+='<span class="vh">Tidigare </span><s>'+kr(s.var)+'</s><span class="rea">−'+Math.round((1-s.pris/s.var)*100)+' %</span>';}
   return h;
 }
-function prisText(s){return s.pris==null?(s.utanPris?'pris hos butiken':'valfritt belopp'):(s.fran?'från ':'')+kr(s.pris);}
+function prisText(s){return s.pris==null?(s.utanPris?'pris hos butiken':'valfritt belopp'):(s.fran?'från ':s.ca?'ungefär ':'')+kr(s.pris);}
+function delarHtml(s){
+  return '<div class="delar"><p class="d-rubrik">'+esc(s.delarRubrik||('Köp de här '+(ORD[s.delar.length]||s.delar.length)+' sakerna'))+'</p><ol>'+
+    s.delar.map(function(d){return '<li><a target="_blank" rel="noopener" href="'+esc(https(d.url))+'">'+esc(d.namn)+'</a>'+(d.val?'<span class="d-val">'+esc(d.val)+'</span>':'')+(d.pris?'<span class="d-pris">'+esc(d.pris)+'</span>':'')+'</li>';}).join('')+
+    '</ol>'+(s.delarSumma?'<p class="d-summa">'+esc(s.delarSumma)+'</p>':'')+'</div>';
+}
 function agarKnappar(s){
   var h='<button class="lank" type="button" data-lapp="'+s.id+'">'+(s.lapp?'Ändra lappen':'Skriv en lapp')+'</button>';
   if(s.egen)h+='<button class="lank" type="button" data-andra="'+s.id+'">Ändra</button><button class="lank" type="button" data-tabort="'+s.id+'">Ta bort</button>';
@@ -1857,6 +1943,7 @@ function sakHtml(s,i,liten){
    '<p class="pris">'+prisHtml(s)+'</p>'+
    (s.fakta?'<p class="fakta">'+esc(s.fakta)+'</p>':'')+
    (s.lapp?'<p class="lapp">'+esc(s.lapp)+'</p>':'')+
+   (s.delar&&s.delar.length?delarHtml(s):'')+
    (dold?'<p class="dold-rad">'+dold+'</p>':'')+
    '<div class="knappar"><button class="knapp kop" type="button" data-kop="'+s.id+'">Jag köper den</button>'+
    '<p class="vald-rad"><span class="bock" aria-hidden="true"></span><span class="vald-text">Du köper den här.</span><button class="lank" type="button" data-angra="'+s.id+'">Ångra</button></p>'+
@@ -2044,7 +2131,8 @@ function summaText(v){
   if(!tal.length)return v.some(function(s){return s.utanPris;})?'Pris hos butiken':'Valfritt belopp';
   var sum=tal.reduce(function(a,s){return a+s.pris;},0);
   var osaker=v.some(function(s){return s.pris==null||s.fran;});
-  return (osaker?'minst ':'')+kr(sum);
+  var ca=v.some(function(s){return s.ca;});
+  return (osaker?'minst ':ca?'ungefär ':'')+kr(sum);
 }
 function uppdatera(){
   Object.keys(noder).forEach(function(id){
@@ -2326,10 +2414,14 @@ var SPEL={
   halsduk:function(el){kor(el,'vaja',920);},
   balans:function(el){kor(el,'gung',1450);},
   foamroller:function(el){kor(el,'rulla',1250);},
+  blackroll:function(el){kor(el,'rulla',1250);},
   hantelset:function(el){kor(el,'vag',1050);},
   massagebollar:function(el){kor(el,'studs',1050);},
   gymgolv:function(el){kor(el,'dunk',1050);},
   boxer:function(el){kor(el,'blas',1450);},
+  tights:function(el){kor(el,'blas',1450);},
+  viktvast:function(el){kor(el,'vast',1700);},
+  grepp:function(el){kor(el,'klam',1900);},
   gluteband:function(el){kor(el,'toj',800);},
   maghjul:function(el){kor(el,'rullut',1050);},
   rivjarn:function(el){kor(el,'riv',1100);},
