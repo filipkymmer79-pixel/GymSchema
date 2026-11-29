@@ -305,6 +305,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
         <div class="set-step"><span class="sn">3</span><div style="flex:1"><button class="btn pri wide" type="button" id="pushOn">Slå på påminnelser</button></div></div>
       </div>
       <div id="pushOnBox" hidden><p class="rs" id="pushInfo" style="margin-top:12px"></p><div class="btns"><button class="btn" type="button" id="pushTest">Skicka en testnotis</button><button class="btn" type="button" id="pushOff">Stäng av</button></div></div>
+      <div id="mailOld" hidden><p class="rs" style="margin-top:12px">Notiserna om mejl behöver den nya koden i workern. Tryck Kopiera koden, öppna workern i Cloudflare, välj Edit code, markera allt, klistra in och tryck Deploy. Tryck sedan Klar.</p><div class="btns"><button class="btn copyWorker" type="button">Kopiera koden</button><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Öppna Cloudflare</a><button class="btn pri" type="button" id="mailOldDone">Klar</button></div></div>
       <p class="msg" id="pushMsg" hidden></p>
       <div class="btns" id="pushMoveBox" hidden><button class="btn pri wide" type="button" id="pushMove">Flytta påminnelserna hit</button></div>
       <div class="prefs">
@@ -686,7 +687,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     old: "Workern har inte den nya koden än. Gör steg 1 och tryck Slå på igen.", perm: "Notiser är avstängda för Jobbmotorn. Slå på dem i telefonens Inställningar → Notiser → Jobbmotorn och tryck igen.",
     sub: "Telefonen gick inte att koppla till notiser. Öppna Jobbmotorn från ikonen på hemskärmen och försök igen.", taken: "Påminnelserna är kopplade till en annan Jobbmotorn-ikon, troligen en gammal som du har tagit bort. Tryck Flytta hit, så kommer de till den här i stället.",
     old5: "Workern behöver den nya koden för att kunna flytta påminnelserna. Gör steg 1 här ovanför (Kopiera koden, klistra in den i Cloudflare och tryck Deploy) och tryck sedan Flytta hit igen.",
-    nosupport: "Notiser fungerar bara när Jobbmotorn är öppnad från ikonen på hemskärmen.", off: "Påminnelserna är inte på i workern. Tryck Slå på igen." };
+    nosupport: "Notiser fungerar bara när Jobbmotorn är öppnad från ikonen på hemskärmen.", old6: "Workern har inte den nya koden än. Klistra in den i Cloudflare, tryck Deploy och tryck Klar igen.", off: "Påminnelserna är inte på i workern. Tryck Slå på igen." };
   function pushCfg() { try { return JSON.parse(localStorage.getItem(PUSH_LS) || "{}"); } catch (e) { return {}; } }
   function savePush(c) { try { localStorage.setItem(PUSH_LS, JSON.stringify(c)); } catch (e) {} }
   // Påminnelsernas nyckel räknas fram ur appens nyckel, så en ny ikon på hemskärmen med samma nyckel tar över påminnelserna
@@ -765,6 +766,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     var c = pushCfg(), on = !!c.on;
     $("pushState").textContent = on ? "På" : "Av"; $("pushState").className = "state" + (on ? " on" : "");
     $("pushSetup").hidden = on; $("pushOnBox").hidden = !on;
+    $("mailOld").hidden = !(on && !c.nk6 && c.mail !== false);
     if (!$("workerUrl").value) $("workerUrl").value = c.url || WORKER;
     var pr = prefs(c);
     document.querySelectorAll("[data-pref]").forEach(function (b) { b.setAttribute("aria-checked", String(!!pr[b.getAttribute("data-pref")])); });
@@ -800,6 +802,11 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
       .then(function () { btn.disabled = false; btn.textContent = label; paintPush(); });
   }
   $("pushOn").addEventListener("click", function () { pushOn(false); });
+  $("mailOldDone").addEventListener("click", function () {
+    var b = $("mailOldDone"); showPushMsg(""); b.disabled = true; b.textContent = "Kollar…";
+    pushSync(false).then(function () { if (pushCfg().nk6) toast("Klart – mejlnotiserna är på ✓"); else showPushMsg("old6"); }, function (e) { showPushMsg(e.code || "worker"); })
+      .then(function () { b.disabled = false; b.textContent = "Klar"; paintPush(); });
+  });
   $("pushMove").addEventListener("click", function () { pushOn(true); });
   var apN = null;
   function setPref(k, v) { var c = pushCfg(); c[k] = v; savePush(c); paintPush(); if (c.on) pushSync(false).then(function () { toast("Sparat"); }, function (e) { showPushMsg(e.code); }); }
