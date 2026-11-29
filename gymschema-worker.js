@@ -14,7 +14,10 @@
 // 7) AI-luckorna i önskelistan: Claude letar fram nya idéer till adventsluckorna (KV-nycklarna ol:aiko och ol:aivis:*, hemligheten ANTHROPIC_API_KEY).
 // 8) Flytta hit (version 5): har en annan Jobbmotorn-ikon påminnelserna (ofta en gammal som är borttagen) kan Filip flytta dem
 //    till ikonen han använder nu. Den gamla får en notis om flytten om den finns kvar.
-const V = 5;
+// 9) Mejlnotiserna (version 6): Claude kollar Filips Gmail varannan timme 08–22 och lägger svar på ansökningar och viktiga mejl i
+//    jobb/notis.json, krypterat med en nyckel som appen räknar fram ur sin egen nyckel och lämnar här (jm:cfg.nk). Workern kan läsa
+//    notiserna men inte resten av datan. Cron-körningen tittar var femte minut och skickar varje mejl som notis en gång (jm:notis:*).
+const V = 6;
 const SLOT = 10e3, REST_MAX = 12 * 60e3;
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
 const APP = "https://filipkymmer79-pixel.github.io";
@@ -576,7 +579,8 @@ async function jmApi(request, env, path, json){
     if (!sub) return json({error: "sub"}, 400);
     const events = (Array.isArray(b.events) ? b.events : []).filter(e => e && typeof e.at === "number" && e.title).slice(0, 400)
       .map(e => ({id: String(e.id || e.at).slice(0, 60), at: e.at, title: String(e.title).slice(0, 90), body: String(e.body || "").slice(0, 300), url: String(e.url || "./").slice(0, 80), tag: String(e.tag || "").slice(0, 40)}));
-    await env.GS.put("jm:cfg", JSON.stringify({kh, sub: {endpoint: sub.endpoint, keys: {p256dh: String(sub.keys.p256dh), auth: String(sub.keys.auth)}}, events}));
+    const nk = typeof b.nk === "string" && /^[A-Za-z0-9_-]{43}$/.test(b.nk) ? b.nk : (cfg && cfg.kh === kh && cfg.nk) || undefined;   // version 6: mejlnotisernas nyckel
+    await env.GS.put("jm:cfg", JSON.stringify({kh, sub: {endpoint: sub.endpoint, keys: {p256dh: String(sub.keys.p256dh), auth: String(sub.keys.auth)}}, events, nk, mail: b.mail !== false}));
     return json({ok: true, n: events.length, cron: Number(await env.GS.get("cron")) || 0, v: V});
   }
   if (path === "/push/jm/test"){
@@ -621,6 +625,35 @@ async function jmFire(env, path, b, kh, json){
     return json({error: "fire", status: r.status, msg: j && j.error && j.error.message || ""}, 502);
   }
   return json({error: "path"}, 404);
+}
+// Mejlnotiserna (version 6): var femte minut – finns det en nyare jobb/notis.json skickas mejlen i den som notiser, varje mejl en gång
+const JM_NOTIS = "https://filipkymmer79-pixel.github.io/GymSchema/jobb/notis.json";
+async function jmMail(env, t){
+  if (!env.GS) return;
+  const min = Math.floor((Number(t) || Date.now()) / 60e3); if (min % 5) return;
+  const cfg = await env.GS.get("jm:cfg", "json");
+  if (!cfg || !cfg.sub || !cfg.nk || cfg.mail === false) return;
+  let j = null; try { const r = await fetch(JM_NOTIS + "?t=" + min, {headers: {"Cache-Control": "no-cache"}}); if (!r.ok) return; j = await r.json(); } catch(e){ return; }
+  if (!j || j.v !== 1 || typeof j.iv !== "string" || typeof j.ct !== "string" || !(Number(j.at) > 0)) return;
+  const seenAt = Number(await env.GS.get("jm:notis:at")) || 0;
+  if (!(Number(j.at) > seenAt)) return;
+  let items = [];
+  try {
+    const key = await crypto.subtle.importKey("raw", unb64u(cfg.nk), "AES-GCM", false, ["decrypt"]);
+    const raw = await crypto.subtle.decrypt({name: "AES-GCM", iv: unb64u(j.iv), additionalData: te.encode("jobbmotorn-notis-v1")}, key, unb64u(j.ct));
+    const d = JSON.parse(new TextDecoder().decode(raw)); items = Array.isArray(d.items) ? d.items : [];
+  } catch(e){ await env.GS.put("jm:notis:at", String(j.at)); return; }   // fel nyckel: hoppa över just den filen
+  const sent = (await env.GS.get("jm:notis:sent", "json")) || {}, now = Date.now();
+  for (const it of items.slice(0, 8)){
+    const id = it && String(it.id || "").slice(0, 60);
+    if (!id || sent[id] || !(now - (Number(it.at) || 0) < 864e5)) continue;   // bara nya mejl, högst ett dygn gamla
+    const st = await push(env, cfg.sub, {title: String(it.title || "Nytt mejl").slice(0, 90), body: String(it.body || "").slice(0, 300), url: "./#mejl", tag: "jm-mail-" + id.slice(0, 30)});
+    if (st === 404 || st === 410){ await env.GS.delete("jm:cfg"); return; }
+    sent[id] = now;
+  }
+  for (const k in sent) if (now - sent[k] > 7 * 864e5) delete sent[k];
+  await env.GS.put("jm:notis:sent", JSON.stringify(sent));
+  await env.GS.put("jm:notis:at", String(j.at));
 }
 async function jmTick(env){
   if (!env.GS) return;
@@ -669,7 +702,7 @@ export default {
   },
   async scheduled(event, env, ctx){
     const t = Number(event && event.scheduledTime) || Date.now();
-    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), aiFyll(env, t).catch(() => {})]);
+    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), jmMail(env, t).catch(() => {}), aiFyll(env, t).catch(() => {})]);
     ctx.waitUntil(p); await p;
   }
 };

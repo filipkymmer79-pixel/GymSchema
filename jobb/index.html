@@ -126,6 +126,25 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
 .li .lr { flex: none; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--glass2); color: var(--ink2); }
 .li .lr.hot { background: rgba(255, 107, 129, 0.18); color: var(--hot); }
 .li .lr.auto { background: rgba(52, 211, 153, 0.14); color: var(--green); }
+/* Mejl (29 nov 2026): svar på ansökningar och viktiga mejl, som Claude hittar i Gmail varannan timme 08–22 */
+.mailbox .mi { display: flex; align-items: flex-start; gap: 12px; padding: 12px 2px; text-decoration: none; color: inherit; }
+.mailbox .mi + .mi { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.mailbox .mk { flex: none; min-width: 74px; text-align: center; font-size: 12px; font-weight: 800; padding: 5px 8px; border-radius: 999px; margin-top: 1px; background: var(--glass2); color: var(--ink2); }
+.mailbox .mk.k-intervju { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+.mailbox .mk.k-svar, .mailbox .mk.k-fraga { background: rgba(111, 243, 220, 0.14); color: var(--mint); }
+.mailbox .mk.k-nej { background: rgba(255, 255, 255, 0.08); color: var(--mute); }
+.mailbox .mk.k-myndighet { background: rgba(96, 165, 250, 0.16); color: #93c5fd; }
+.mailbox .mk.k-jobb { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; }
+.mailbox .mk.k-bank { background: rgba(255, 181, 71, 0.15); color: var(--amber); }
+.mailbox .mb { flex: 1; min-width: 0; }
+.mailbox .mb b { display: block; font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mailbox .mb span { display: block; color: var(--ink2); font-size: 14px; margin-top: 2px; }
+.mailbox .mb small { display: block; color: var(--mute); font-size: 12.5px; margin-top: 3px; }
+.mailbox .mt { flex: none; color: var(--mute); font-size: 12.5px; font-weight: 700; margin-top: 3px; text-align: right; }
+.mailbox .mt i { display: block; width: 9px; height: 9px; margin: 6px 0 0 auto; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 4px rgba(255, 107, 129, 0.18); }
+.mailbox .more { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--mint); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+.li .lr.reply { background: rgba(111, 243, 220, 0.14); color: var(--mint); }
+.li .lr.reply.k-intervju { background: rgba(52, 211, 153, 0.16); color: var(--green); }
 .mhead { margin: 18px 6px 4px; font-size: 13px; font-weight: 800; color: var(--mute); text-transform: none; }
 
 .rows { display: grid; gap: 10px; }
@@ -237,6 +256,12 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
       <div class="btns"><button class="btn pri wide" type="button" id="searchNow">Sök jobb nu</button></div>
     </section>
 
+    <section class="card mailbox" id="mailCard" hidden aria-labelledby="mailLbl">
+      <div class="hero-top"><span class="lbl" id="mailLbl"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>Mejl</span><span class="chip" id="mailChip" hidden></span></div>
+      <div id="mailList"></div>
+      <button class="more" type="button" id="mailMore" hidden></button>
+    </section>
+
     <div class="tiles">
       <a class="tile" id="tileClaude" target="_blank" rel="noopener"><span class="ti" style="background:linear-gradient(135deg,#f472b6,#db2777)"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 19.5h3.8L18.9 8.9a2.7 2.7 0 0 0-3.8-3.8L4.5 15.7z"/></svg></span>Ändra brev och jobb</a>
       <button class="tile" type="button" data-go="hemsidor"><span class="ti" style="background:linear-gradient(135deg,#7c6bff,#5b8cff)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.2l-1.8-5.6L4.5 10.8 10.2 9Z"/></svg></span><span id="tileWeb">Söks på hemsidan</span></button>
@@ -286,6 +311,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
         <div class="pref"><span>Försäkringskassan</span><button class="sw" type="button" role="switch" aria-checked="true" data-pref="fk" aria-label="Påminn om Försäkringskassan"></button></div>
         <div class="pref"><span>Aktivitetsrapporten</span><button class="sw" type="button" role="switch" aria-checked="true" data-pref="af" aria-label="Påminn om aktivitetsrapporten"></button></div>
         <div class="pref"><span>Hemsidejobb dagen innan sista ansökningsdag</span><button class="sw" type="button" role="switch" aria-checked="true" data-pref="web" aria-label="Påminn om hemsidejobb"></button></div>
+        <div class="pref col"><span style="display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%">Svar på ansökningar och viktiga mejl<button class="sw" type="button" role="switch" aria-checked="true" data-pref="mail" aria-label="Notis om svar och viktiga mejl"></button></span><p class="cap" style="margin-top:4px">Claude kollar din Gmail varannan timme 08–22: svar från arbetsgivare, AF och Försäkringskassan, intervjuer och jobbsajter, bank och räkningar. Inget skickas eller ändras i din mejl.</p></div>
         <div class="pref col"><span>Hur ofta</span><div class="seg" id="freqSeg"><button type="button" data-freq="lugnt">Lugnt</button><button type="button" data-freq="normalt">Normalt</button><button type="button" data-freq="ofta">Ofta</button></div><p class="cap" id="freqText" style="margin-top:4px"></p></div>
         <div class="pref"><span>Påminn mellan</span><span><select class="sel" id="fromH" aria-label="Från klockan"></select> – <select class="sel" id="toH" aria-label="Till klockan"></select></span></div>
       </div>
@@ -394,13 +420,20 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
   function getKey() { try { return localStorage.getItem(KEY_LS) || ""; } catch (e) { return ""; } }
   function setKey(k) { try { localStorage.setItem(KEY_LS, k); } catch (e) {} }
   function cached() { try { return JSON.parse(localStorage.getItem(DATA_LS) || "null"); } catch (e) { return null; } }
+  // Mejlen (mail.enc) – mejlkollen varannan timme lägger dem där, krypterade med samma nyckel
+  var MAIL_LS = "jm-mail", MSEEN_LS = "jm-mail-seen", mail = (function () { try { return JSON.parse(localStorage.getItem(MAIL_LS) || "null"); } catch (e) { return null; } })(), mailAll = false;
+  function loadMail(key) {
+    return fetch("mail.enc?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (env) { return env ? decrypt(env, key) : null; })
+      .then(function (m) { if (!m || !Array.isArray(m.mail)) return; mail = m; try { localStorage.setItem(MAIL_LS, JSON.stringify(m)); } catch (e) {} if (data) render(); }, function () {});
+  }
 
   function load() {
     var key = getKey();
     if (!key) { showLock(); return; }
     fetchEnv().then(function (env) { return decrypt(env, key); }).then(function (d) {
       try { localStorage.setItem(DATA_LS, JSON.stringify(d)); } catch (e) {}
-      show(d);
+      show(d); loadMail(key);
     }).catch(function (e) {
       var c = cached();
       if (e.message === "badkey" && !c) { showLock("Nyckeln stämmer inte. Kopiera den igen från Claude."); return; }
@@ -415,7 +448,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     $("unlockBtn").disabled = true;
     fetchEnv().then(function (env) { return decrypt(env, k); }).then(function (d) {
       setKey(k); try { localStorage.setItem(DATA_LS, JSON.stringify(d)); } catch (e) {}
-      show(d); toast("Upplåst");
+      show(d); loadMail(k); toast("Upplåst");
     }).catch(function (e) {
       $("keyErr").textContent = e.message === "badkey" ? "Nyckeln stämmer inte. Kopiera hela nyckeln från Claude och försök igen." : "Det gick inte att hämta datan. Kolla nätet och försök igen.";
       $("keyErr").hidden = false;
@@ -459,6 +492,31 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
       : "Stäng av autopiloten i min app Jobbmotorn (" + APP_URL + "): sätt auto.on till false i settings/profile. Ansökningarna i kön ska inte skickas.";
   }
 
+  /* ---------- mejlen: svar på ansökningar och viktiga mejl ---------- */
+  var MAIL_SUB = { intervju: "Intervju", nej: "Nej tack", fraga: "Fråga", "fråga": "Fråga", annat: "Svar" };
+  var MAIL_KIND = { myndighet: "Myndighet", jobb: "Jobb", bank: "Bank" };
+  function mailItems() { var now = Date.now(); return (mail && Array.isArray(mail.mail) ? mail.mail : []).filter(function (m) { return m && m.at && now - m.at < 14 * 864e5; }).sort(function (a, b) { return b.at - a.at; }); }
+  function mailWhen(t, now) { var d = new Date(t); return daysBetween(d, now) === 0 ? hhmm(d) : daysBetween(d, now) === 1 ? "I går" : d.getDate() + " " + M[d.getMonth()].slice(0, 3); }
+  function renderMail(now) {
+    var items = mailItems(), card = $("mailCard");
+    card.hidden = !items.length; if (!items.length) return;
+    var seen = 0; try { seen = +localStorage.getItem(MSEEN_LS) || 0; } catch (e) {}
+    var fresh = items.filter(function (m) { return m.at > seen; }).length;
+    $("mailChip").hidden = !fresh; $("mailChip").textContent = fresh + (fresh === 1 ? " nytt" : " nya");
+    var list = mailAll ? items : items.slice(0, 3);
+    $("mailList").innerHTML = list.map(function (m) {
+      var k = m.kind === "svar" ? (m.sub === "fråga" ? "fraga" : m.sub || "svar") : m.kind, lab = m.kind === "svar" ? (MAIL_SUB[m.sub] || "Svar") : (MAIL_KIND[m.kind] || "Mejl");
+      var due = m.due ? "Sista dag " + parseYmd(m.due).getDate() + " " + M[parseYmd(m.due).getMonth()] : "";
+      var href = /^https:\/\/mail\.google\.com\//.test(m.link || "") ? m.link : "https://mail.google.com/mail/u/0/#inbox";
+      return '<a class="mi" href="' + esc(href) + '" target="_blank" rel="noopener"><span class="mk k-' + esc(k) + '">' + esc(lab) + "</span>" +
+        '<span class="mb"><b>' + esc(m.kind === "svar" ? short(m.from) : m.from) + "</b><span>" + esc(m.summary || m.subject || "") + "</span>" + (due ? "<small>" + esc(due) + "</small>" : "") + "</span>" +
+        '<span class="mt">' + esc(mailWhen(m.at, now)) + (m.at > seen ? '<i aria-label="Nytt"></i>' : "") + "</span></a>";
+    }).join("");
+    $("mailMore").hidden = items.length <= 3; $("mailMore").textContent = mailAll ? "Visa färre" : "Visa alla " + items.length;
+    // det du har sett räknas inte som nytt nästa gång
+    if (fresh && document.visibilityState === "visible") setTimeout(function () { try { localStorage.setItem(MSEEN_LS, String(items[0].at)); } catch (e) {} }, 4000);
+  }
+
   /* ---------- appen ---------- */
   var navDone = false;
   function show(d) {
@@ -470,7 +528,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
       var h = location.hash.replace("#", "");
       if (h && !/nyckel=/.test(h)) navTo(h);
     }
-    var c = pushCfg(); if (c.on && (!c.synced || c.lastAt !== d.at || Date.now() - c.synced > 5 * 864e5)) pushSync(true);
+    var c = pushCfg(); if (c.on && (!c.synced || c.lastAt !== d.at || !c.nk6 || Date.now() - c.synced > 5 * 864e5)) pushSync(true);
   }
   function render() {
     if (!data) return;
@@ -554,13 +612,15 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
       return '<button class="li" type="button" data-web="' + esc(j.id) + '"><div class="lb"><div class="lt">' + esc(j.title) + '</div><div class="ls">' + esc(short(j.company)) + "</div></div>" + (tag ? '<span class="lr' + (hot ? " hot" : "") + '">' + esc(tag) + "</span>" : "") + "</button>";
     }).join("") : '<div class="empty">Inga jobb som söks på hemsidan just nu.</div>';
 
+    renderMail(now);
     // skickat
+    var replies = {}; mailItems().forEach(function (m) { if (m.kind === "svar" && m.jobId && !replies[m.jobId]) replies[m.jobId] = m; });
     var sent = (data.sent || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
     var month = "", html = "";
     sent.forEach(function (j) {
       var d = parseYmd(j.date), mk = M[d.getMonth()] + " " + d.getFullYear();
       if (mk !== month) { month = mk; var cnt = sent.filter(function (x) { var y = parseYmd(x.date); return y.getMonth() === d.getMonth() && y.getFullYear() === d.getFullYear(); }).length; html += '<div class="mhead">' + esc(mk.charAt(0).toUpperCase() + mk.slice(1)) + " · " + cnt + (cnt === 1 ? " ansökan" : " ansökningar") + "</div>"; }
-      var via = j.via === "autopilot" ? '<span class="lr auto">Autopilot</span>' : j.via === "claude" ? '<span class="lr">Claude</span>' : "";
+      var rp = replies[j.id], via = rp ? '<span class="lr reply k-' + esc(rp.sub || "svar") + '">' + esc(MAIL_SUB[rp.sub] || "Svar") + "</span>" : j.via === "autopilot" ? '<span class="lr auto">Autopilot</span>' : j.via === "claude" ? '<span class="lr">Claude</span>' : "";
       html += '<div class="li"><div class="lb"><div class="lt">' + esc(short(j.company)) + '</div><div class="ls">' + d.getDate() + " " + M[d.getMonth()].slice(0, 3) + " · " + esc(j.title) + "</div></div>" + via + "</div>";
     });
     $("sentList").innerHTML = html || '<div class="empty">Inget skickat än.</div>';
@@ -647,7 +707,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
         function (e) { if (e && e.code) throw e; throw err("net"); });
   }
   var FREQ_TEXT = { lugnt: "En gång om dagen, två gånger dagen före sista dagen och var tredje timme sista dagen.", normalt: "Två gånger om dagen, varannan timme de två sista dagarna och varje timme sista dagen.", ofta: "Var tredje timme, varje timme de två sista dagarna och varje halvtimme sista dagen." };
-  function prefs(c) { c = c || pushCfg(); return { fk: c.fk !== false, af: c.af !== false, web: c.web !== false, freq: FREQ_TEXT[c.freq] ? c.freq : "normalt", from: c.from == null ? 8 : +c.from, to: c.to == null ? 22 : +c.to }; }
+  function prefs(c) { c = c || pushCfg(); return { fk: c.fk !== false, af: c.af !== false, web: c.web !== false, mail: c.mail !== false, freq: FREQ_TEXT[c.freq] ? c.freq : "normalt", from: c.from == null ? 8 : +c.from, to: c.to == null ? 22 : +c.to }; }
   function slots(pr, d, last) {
     var step = function (mins) { var out = []; for (var t = pr.from * 60; t <= pr.to * 60; t += mins) out.push(t); return out; };
     var fixed = function (list) { var seen = {}; return list.map(function (t) { return Math.min(Math.max(t, pr.from * 60), pr.to * 60); }).filter(function (t) { if (seen[t]) return false; seen[t] = 1; return true; }); };
@@ -687,10 +747,17 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     });
     return out.sort(function (a, b) { return a.at - b.at; }).slice(0, 400);
   }
+  // Mejlnotisernas nyckel räknas fram ur appens nyckel (SHA-256 av "jobbmotorn-notis:" + nyckeln) – workern kan bara läsa notiserna med den
+  function notisKey() {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode("jobbmotorn-notis:" + getKey())).then(function (h) {
+      return btoa(String.fromCharCode.apply(null, new Uint8Array(h))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    });
+  }
   function pushSync(quiet, flytta) {
     var c = pushCfg(); if (!c.on || !c.sub) return Promise.resolve();
-    var body = { sub: c.sub, events: reminderEvents() }; if (flytta) body.flytta = true;   // flytta: ta över påminnelserna från en annan ikon (workern version 5)
-    return api(c, "/push/jm/save", body).then(function (j) { var c2 = pushCfg(); c2.n = j.n; c2.synced = Date.now(); c2.lastAt = data && data.at; savePush(c2); paintPush(); },
+    var body = { sub: c.sub, events: reminderEvents(), mail: prefs(c).mail }; if (flytta) body.flytta = true;   // flytta: ta över påminnelserna från en annan ikon (workern version 5)
+    return notisKey().then(function (nk) { body.nk = nk; return api(c, "/push/jm/save", body); })
+      .then(function (j) { var c2 = pushCfg(); c2.n = j.n; c2.synced = Date.now(); c2.lastAt = data && data.at; if (j.v >= 6) c2.nk6 = true; savePush(c2); paintPush(); },
       function (e) { if (!quiet) throw e; });
   }
   function showPushMsg(code) { var m = $("pushMsg"); m.textContent = code ? (PUSH_MSG[code] || "Något gick fel (" + code + ").") : ""; m.hidden = !code; $("pushMoveBox").hidden = code !== "taken" && code !== "old5"; }
@@ -829,6 +896,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
   function navTo(h) {
     if (!data) return;
     if (h === "rapporter") { go("skickat"); setTimeout(function () { var r = $("rep"); if (r) r.scrollIntoView({ block: "center" }); }, 60); }
+    else if (h === "mejl") { go("hem"); setTimeout(function () { var m = $("mailCard"); if (m && !m.hidden) m.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); }
     else if (h === "installningar" || h === "hemsidor" || h === "skickat" || h === "hem") go(h);
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.nav) navTo(e.data.nav); });
@@ -854,6 +922,7 @@ h1 { margin: 2px 0 0; font: 900 34px/1.05 var(--round); letter-spacing: -0.5px; 
     }
   });
   $("qMore").addEventListener("click", function () { showAll = !showAll; render(); });
+  $("mailMore").addEventListener("click", function () { mailAll = !mailAll; render(); });
   $("autoPill").addEventListener("click", function () { var box = $("autoBox"); box.hidden = !box.hidden; $("autoPill").setAttribute("aria-expanded", String(!box.hidden)); });
   $("autoBtn").addEventListener("click", function () { var on = !!(data && data.auto && data.auto.on); $("autoBox").hidden = true; openClaude(autoText(!on), "Texten är kopierad. Skicka den i Claude."); });
   $("applyAll").addEventListener("click", function () {
