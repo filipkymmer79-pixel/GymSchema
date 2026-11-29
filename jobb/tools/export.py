@@ -2,6 +2,7 @@
 """Jobbmotorn: krypterar en ögonblicksbild av jobben till jobb/data.enc, som appen på telefonen läser.
 
 Användning:  JM_KEY=<nyckel> python3 jobb/tools/export.py snapshot.json jobb/data.enc
+        och:  JM_KEY=<nyckel> python3 jobb/tools/export.py mejl.json jobb/mail.enc   (mejlkollen: {"at", "mail": [...]})
 
 Nyckeln är 32 slumpbyte i base64url utan "=". Samma nyckel finns bara i Filips telefon och i morgonkörningen,
 så det som ligger här på GitHub går inte att läsa utan den (AES-256-GCM).
@@ -37,7 +38,10 @@ def main():
     ct = AESGCM(key).encrypt(iv, raw, AAD)
     with open(sys.argv[2], "w", encoding="utf-8") as f:
         json.dump({"v": 1, "iv": b64u(iv), "ct": b64u(ct)}, f)
-    print("ok:", len(data.get("queue", [])), "i kön,", len(data.get("sent", [])), "skickade,", len(data.get("web", [])), "hemsidejobb")
+    if isinstance(data.get("mail"), list):   # mail.enc (mejlkollen): samma kryptering, en lista med mejl
+        print("ok:", len(data["mail"]), "mejl")
+    else:
+        print("ok:", len(data.get("queue", [])), "i kön,", len(data.get("sent", [])), "skickade,", len(data.get("web", [])), "hemsidejobb")
 
 
 if __name__ == "__main__":
