@@ -17,6 +17,8 @@
 // 9) Mejlnotiserna (version 6): Claude kollar Filips Gmail varannan timme 08–22 och lägger svar på ansökningar och viktiga mejl i
 //    jobb/notis.json, krypterat med en nyckel som appen räknar fram ur sin egen nyckel och lämnar här (jm:cfg.nk). Workern kan läsa
 //    notiserna men inte resten av datan. Cron-körningen tittar var femte minut och skickar varje mejl som notis en gång (jm:notis:*).
+// 10) Kom ihåg: familjens påminnelselappar, låsta med en nyckel som bara finns i mobilerna, och notiserna inför tiderna
+//     (KV-nycklarna ki:filip, ki:mamma, ki:pappa, ki:push, ki:sant och ki:ai). Se del 10 längre ner.
 const V = 6;
 const SLOT = 10e3, REST_MAX = 12 * 60e3;
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
@@ -671,6 +673,269 @@ async function jmTick(env){
   for (const k in sent) if (now - sent[k] > 3 * 864e5) delete sent[k];
   await env.GS.put("jm:sent", JSON.stringify(sent));
 }
+// 10) Kom ihåg (GymSchema/komihag/): familjens påminnelselappar. Filip, mamma och pappa har samma länk, och i den
+//     står en nyckel som aldrig lämnar mobilerna. Ur nyckeln räknar appen fram ett lösen till mellanhanden – här står
+//     bara dess SHA-256 (KI_NYCKEL) – och en krypteringsnyckel som mellanhanden aldrig får se. Det som står på
+//     lapparna ligger alltså låst här: mellanhanden ser bara lapparnas id, klockslag och när något ändrades.
+//     Var och en skriver i sin egen KV-nyckel (ki:filip, ki:mamma och ki:pappa), precis som i önskelistan, och den
+//     nyaste versionen av en lapp vinner (u). Bredvid lappen har var och en en egen liten post (id + ~f, ~m eller ~p)
+//     med sina bockar, kommentarer och knuffar, så att två som trycker samtidigt aldrig skriver över varandra.
+//     Varje lapp bär sina påminnelser: [klockslag, låst text, vem den gäller, sort, tillfälle]. Cron-körningen skickar
+//     dem när det är dags, alla som ska till samma mobil samma minut i en enda notis, och ki:sant minns vad som har gått.
+//     Appen låser upp notisen i mobilen. AI-tolken (/komihag/tolka) gör om en kallelse, ett sms eller ett foto till
+//     lappar med Claude och sparar ingenting; den behöver hemligheten ANTHROPIC_API_KEY, annars är den avstängd.
+const KI_V = 1;
+const KI_NYCKEL = "JtZ-zfDsYFa1WpPpbmKAGeo-hygskE9y84LctHyLvfA";
+const KI_VEM = ["filip", "mamma", "pappa"], KI_BOKSTAV = {filip: "f", mamma: "m", pappa: "p"};
+const KI_TAK = {filip: 240, mamma: 160, pappa: 160, push: 40, sant: 200, ai: 60};   // skrivningar per dygn och nyckel
+const KI_TYPER = ["ny", "andrad", "klar", "komm", "knuff", "over", "precis"];       // over: översikterna (kvällen innan, morgonen, veckan), precis: inför klockslaget
+const KI_MAX = 400, KI_MAX_UPP = 60, KI_MAX_PUSH = 12, KI_MAX_NOTIS = 120, KI_AI_TAK = 40;
+const KI_AI_MODELL = "claude-sonnet-5-5";
+const KI_SORTER = ["vard", "prov", "vaccin", "medicin", "tand", "telefon", "traning", "mote", "handla", "pengar", "bil", "resa", "fira", "hem", "djur", "skola", "sova", "annat"];   // samma som MAGNETER i appen
+const kiId = x => typeof x === "string" && /^[a-z0-9][a-z0-9~-]{0,39}$/.test(x) ? x : "";
+const kiC = (x, n) => typeof x === "string" && x.length > 0 && x.length <= n && /^[A-Za-z0-9_-]+$/.test(x) ? x : "";
+async function kiLas(env, k){
+  let v = null;
+  try { v = await env.GS.get("ki:" + k, {type: "json", cacheTtl: 30}); }
+  catch(e){ v = await env.GS.get("ki:" + k, "json"); }
+  return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+}
+async function kiSpara(env, k, v){
+  const dag = new Date().toISOString().slice(0, 10), antal = v.n && v.n.dag === dag ? (v.n.antal || 0) + 1 : 1;
+  if (antal > KI_TAK[k]) return "tak";
+  const fore = v.r || 0;
+  v.n = {dag, antal}; v.r = Math.max(Date.now(), fore + 1);
+  try { await env.GS.put("ki:" + k, JSON.stringify(v)); } catch(e){ v.r = fore; return "snabbt"; }
+  return "";
+}
+// En post så som den sparas: bara det mellanhanden behöver stå utanför låset. Svarar null om den inte håller måttet.
+function kiPost(x, nu){
+  if (!x || typeof x !== "object") return null;
+  const i = kiId(x.i), u = Math.floor(Number(x.u));
+  if (!i || !(u > 17e11) || u > nu + 10 * 60e3) return null;                 // en stämpel långt fram i tiden hade låst lappen för alla andra
+  const o = {i, u};
+  if (x.x) o.x = 1;
+  else { const c = kiC(x.c, 9000); if (!c) return null; o.c = c; }
+  if (typeof x.t === "number" && x.t > 0) o.t = Math.floor(x.t);
+  if (typeof x.e === "number" && x.e > 0) o.e = Math.floor(x.e);
+  if (Array.isArray(x.k) && x.k.length >= 2) o.k = [x.k[0] ? 1 : 0, Math.floor(Number(x.k[1]) || 0), Math.floor(Number(x.k[2]) || 0)];
+  if (Array.isArray(x.n) && !o.x){
+    const n = [];
+    for (const q of x.n.slice(0, 16)){
+      if (!Array.isArray(q)) continue;
+      const t = Math.floor(Number(q[0])), c = kiC(q[1], 900);
+      if (!(t > 0) || !c) continue;
+      n.push([t, c, ["f", "m", "p", "a"].indexOf(q[2]) >= 0 ? q[2] : "a", q[3] === "p" ? "p" : "o", Math.floor(Number(q[4]) || 0)]);
+    }
+    if (n.length) o.n = n;
+  }
+  return o;
+}
+// Notiser till dem som har slagit på dem. till väljer mottagare, typ är vad det gäller, och den som har stängt av
+// en typ slipper den. Adresser som push-tjänsten har glömt städas bort.
+async function kiNotis(env, till, msg, typ, ttl){
+  const P = await kiLas(env, "push"), subs = Array.isArray(P.subs) ? P.subs : [];
+  const mot = subs.filter(x => till(x) && !(typ && Array.isArray(x.nej) && x.nej.indexOf(typ) >= 0));
+  if (!mot.length) return 0;
+  const st = await Promise.all(mot.map(x => push(env, {endpoint: x.e, keys: {p256dh: x.k, auth: x.a}}, msg, ttl || 12 * 3600).catch(() => 0)));
+  const dod = mot.filter((x, i) => st[i] === 404 || st[i] === 410);
+  if (dod.length){ P.subs = subs.filter(x => dod.indexOf(x) < 0); await kiSpara(env, "push", P); }
+  return mot.length - dod.length;
+}
+// Cron: påminnelserna inför tiderna. Den nyaste versionen av varje lapp gäller, och en avbockad lapp påminner inte.
+async function kiTick(env, nu){
+  if (!env.GS) return;
+  const L = await Promise.all(KI_VEM.map(k => kiLas(env, k))), vinn = new Map();
+  for (const s of L) for (const x of (Array.isArray(s.l) ? s.l : [])){ const y = vinn.get(x.i); if (!y || y.u < x.u) vinn.set(x.i, x); }
+  const klar = {};
+  for (const x of vinn.values()){
+    const m = /^(.+)~[fmp]$/.exec(x.i);
+    if (m && !x.x && Array.isArray(x.k)){ const y = klar[m[1]]; if (!y || y[1] < x.k[1]) klar[m[1]] = x.k; }
+  }
+  const dags = [];
+  for (const x of vinn.values()){
+    if (x.x || !Array.isArray(x.n) || x.i.indexOf("~") >= 0) continue;
+    const kl = klar[x.i];
+    for (const q of x.n){
+      if (!(q[0] <= nu + 20e3 && nu - q[0] < 15 * 60e3)) continue;
+      if (kl && kl[0] && (kl[2] || 0) === (q[4] || 0)) continue;
+      dags.push({id: x.i + ":" + q[0] + ":" + q[3], lapp: x.i, t: q[0], c: q[1], fo: q[2], sort: q[3]});
+    }
+  }
+  if (!dags.length) return;
+  const M = await kiLas(env, "sant"), sant = M.s && typeof M.s === "object" ? M.s : (M.s = {}), kvar = dags.filter(x => !sant[x.id]);
+  if (!kvar.length) return;
+  kvar.forEach(x => { sant[x.id] = nu; });
+  for (const k in sant) if (nu - sant[k] > 2 * 864e5) delete sant[k];
+  // Går det inte att minnas vad som har gått iväg skickas bara det som är alldeles nytt, så att inget kommer femton gånger
+  const skicka = (await kiSpara(env, "sant", M)) ? kvar.filter(x => nu - x.t < 75e3) : kvar;
+  if (!skicka.length) return;
+  skicka.sort((a, b) => a.t - b.t);
+  const P = await kiLas(env, "push"), subs = Array.isArray(P.subs) ? P.subs : [], dod = [];
+  await Promise.all(subs.map(async s => {
+    const nej = Array.isArray(s.nej) ? s.nej : [], b = KI_BOKSTAV[s.v];
+    const mina = skicka.filter(x => nej.indexOf(x.sort === "p" ? "precis" : "over") < 0 && (!s.mina || x.fo === b || x.fo === "a"));
+    if (!mina.length) return;
+    const cs = []; let langd = 0;
+    for (const x of mina){ if (cs.length >= 8 || langd + x.c.length > 2600) break; cs.push(x.c); langd += x.c.length; }
+    const msg = {ki: 1, typ: "tid", cs, n: mina.length, url: mina.length === 1 ? "./#lapp-" + mina[0].lapp : "./", tag: "ki-t-" + Math.floor(nu / 60e3)};
+    const st = await push(env, {endpoint: s.e, keys: {p256dh: s.k, auth: s.a}}, msg, 3 * 3600).catch(() => 0);
+    if (st === 404 || st === 410) dod.push(s);
+  }));
+  if (dod.length){ P.subs = subs.filter(x => dod.indexOf(x) < 0); await kiSpara(env, "push", P); }
+}
+// AI-tolken: text eller ett foto blir förslag på lappar. Ingenting sparas här.
+async function kiTolka(env, meta, kropp, json){
+  if (!env.ANTHROPIC_API_KEY) return json({error: "ai-av"}, 501);
+  const bild = ["image/jpeg", "image/png", "image/webp"].indexOf(meta.bild) >= 0 ? meta.bild : "";
+  if (bild ? (kropp.length < 100 || kropp.length > 2.4e6 || !/^[A-Za-z0-9+/]+=*$/.test(kropp)) : (!kropp.trim() || kropp.length > 8000)) return json({error: "in"}, 400);
+  const A = await kiLas(env, "ai"), dag = new Date().toISOString().slice(0, 10);
+  if (A.dag !== dag){ A.dag = dag; A.antal = 0; }
+  if ((A.antal || 0) >= KI_AI_TAK) return json({error: "tak"}, 429);
+  A.antal = (A.antal || 0) + 1;
+  if (await kiSpara(env, "ai", A)) return json({error: "tak"}, 429);
+  const idag = /^\d{4}-\d\d-\d\d$/.test(meta.idag) ? meta.idag : new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
+  const vd = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"][new Date(idag + "T12:00:00Z").getUTCDay()];
+  const system = [
+    "Du gör om det någon har skrivit, klistrat in eller fotat – en kallelse från vården, ett sms, ett mejl eller egna anteckningar – till påminnelselappar för en familj i Umeå.",
+    "I dag är det " + vd + " " + idag + ". Alla datum ska ligga i dag eller framåt i tiden. Saknas år gäller nästa gång datumet infaller.",
+    meta.stil === "md"
+      ? "Den som skriver brukar skriva månad/dag i egna anteckningar: 12/10 betyder 10 december. Tryckta kallelser och sms från vården skriver däremot dag/månad."
+      : "Datum som 10/12 betyder dag/månad: 10 december.",
+    "En lapp per sak som ska göras eller tid som ska passas. Två tider efter varandra på samma ställe (först sjuksköterska, sedan läkare) blir två lappar.",
+    "titel: kort och konkret, det man ska göra eller dit man ska, högst 60 tecken. Inget datum och ingen tid i titeln.",
+    "datum: ÅÅÅÅ-MM-DD, eller tom sträng om inget datum står. tid: TT:MM i 24-timmarsformat, eller tom sträng. ungefar: true om tiden är ungefärlig (\"ish\", \"cirka\", \"vid\").",
+    "plats: mottagningens eller ställets namn och gärna adress eller våning om det står, annars tom sträng.",
+    "forberedelser: det man ska göra eller ta med innan, en kort punkt var, i samma ordning som i texten. Till exempel fasteregler, legitimation, remiss eller att komma i god tid. Tom lista om inget står.",
+    "anteckning: annat som är bra att veta, till exempel vem man ska träffa, telefonnummer, hur man avbokar eller vad det kostar. Skriv inte samma sak två gånger. Tom sträng om inget.",
+    "sort: den som passar bäst av " + KI_SORTER.join(", ") + " (vard = vårdbesök, prov = provtagning, mote = möte eller intervju, hem = hemma och hushåll, annat = övrigt).",
+    "Hitta inte på något som inte står. Rätta uppenbara stavfel och skriv på svenska. Det som redan har varit tar du inte med.",
+    "Anropa spara_lappar en enda gång, med en tom lista om det inte finns något att påminna om."
+  ].join("\n");
+  const verktyg = {name: "spara_lappar", description: "Sparar lapparna.", input_schema: {type: "object", required: ["lappar"], properties: {lappar: {type: "array", items: {type: "object",
+    required: ["titel", "datum", "tid", "plats", "forberedelser", "anteckning", "sort"], properties: {
+      titel: {type: "string"}, datum: {type: "string"}, tid: {type: "string"}, ungefar: {type: "boolean"}, plats: {type: "string"},
+      forberedelser: {type: "array", items: {type: "string"}}, anteckning: {type: "string"}, sort: {type: "string", enum: KI_SORTER}}}}}}};
+  const fraga = bild ? "Gör lappar av det som står på bilden." : "Gör lappar av det här:\n\n" + kropp;
+  // Bilden klistras in som den är, så att mellanhanden slipper packa upp och packa om flera megabyte
+  const inne = bild ? '[{"type":"image","source":{"type":"base64","media_type":"' + bild + '","data":"' + kropp + '"}},{"type":"text","text":' + JSON.stringify(fraga) + "}]" : JSON.stringify(fraga);
+  const body = '{"model":' + JSON.stringify(KI_AI_MODELL) + ',"max_tokens":3000,"system":' + JSON.stringify(system) + ',"tools":' + JSON.stringify([verktyg]) +
+    ',"tool_choice":{"type":"tool","name":"spara_lappar"},"messages":[{"role":"user","content":' + inne + "}]}";
+  let j = {}, status = 0;
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {method: "POST", signal: AbortSignal.timeout(90e3),
+      headers: {"x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2026-10-21", "content-type": "application/json"}, body});
+    status = r.status; j = await r.json().catch(() => ({}));
+  } catch(e){ return json({error: "ai-fel", text: "Claude svarade inte i tid."}, 502); }
+  if (status < 200 || status >= 300) return json({error: "ai-fel", text: olText(j && j.error && j.error.message, 200) || "Claude svarade " + status}, 502);
+  const blk = (Array.isArray(j.content) ? j.content : []).find(x => x && x.type === "tool_use" && x.name === "spara_lappar");
+  const rad = blk && blk.input && Array.isArray(blk.input.lappar) ? blk.input.lappar : [];
+  const lappar = rad.slice(0, 20).map(x => {
+    const titel = olText(x && x.titel, 80);
+    if (!titel) return null;
+    return {titel, datum: /^\d{4}-\d\d-\d\d$/.test(x.datum) ? x.datum : "", tid: /^([01]\d|2[0-3]):[0-5]\d$/.test(x.tid) ? x.tid : "", ungefar: !!x.ungefar,
+      plats: olText(x.plats, 80), anteckning: olText(x.anteckning, 500),
+      forberedelser: (Array.isArray(x.forberedelser) ? x.forberedelser : []).map(s => olText(s, 140)).filter(Boolean).slice(0, 10),
+      sort: KI_SORTER.indexOf(x.sort) >= 0 ? x.sort : "annat"};
+  }).filter(Boolean);
+  return json({ki: 1, v: KI_V, lappar, kvar: KI_AI_TAK - A.antal});
+}
+async function kiApi(request, env, ctx, url, json){
+  const path = url.pathname, fel = (kod, status) => json({error: kod}, status || 400);
+  if (path === "/komihag/v") return json({ki: 1, v: KI_V, t: Date.now(), kv: !!env.GS});      // så ser appen att den här delen finns
+  if (!env.GS) return fel("kv", 503);
+  if (request.method !== "POST") return fel("method", 405);
+  const raw = await request.text();
+  // AI-tolken skickar en rad med uppgifter och sedan texten eller bilden som den är; allt annat är vanlig JSON
+  const tolka = path === "/komihag/tolka", radslut = tolka ? raw.indexOf("\n") : -1;
+  if (tolka ? (radslut < 0 || radslut > 600 || raw.length > 2.5e6) : raw.length > 140e3) return fel("in", 413);
+  let b = {};
+  try { b = JSON.parse(tolka ? raw.slice(0, radslut) : raw); } catch(e){}
+  if (!b || typeof b !== "object") b = {};
+  if (typeof b.n !== "string" || b.n.length < 30 || b.n.length > 80 || (await sha(b.n)) !== KI_NYCKEL) return fel("nyckel", 403);
+  const nu = Date.now();
+  const vem = KI_VEM.indexOf(b.vem) >= 0 ? b.vem : "";
+  const d = typeof b.d === "string" && /^[A-Za-z0-9_-]{16,40}$/.test(b.d) ? b.d : "";
+  if (tolka) return vem && d ? kiTolka(env, b, raw.slice(radslut + 1), json) : fel("in");
+  const L = await Promise.all(KI_VEM.map(k => kiLas(env, k))), S = {};
+  KI_VEM.forEach((k, i) => { S[k] = L[i]; if (!Array.isArray(S[k].l)) S[k].l = []; });
+  const kand = typeof b.r === "string" && /^\d{1,16}(\.\d{1,16}){2}$/.test(b.r) ? b.r.split(".").map(Number) : null;
+  const svar = async (extra, status) => {
+    const rev = {}, slots = {};
+    KI_VEM.forEach((k, i) => { rev[k] = S[k].r || 0; if (!kand || kand[i] !== rev[k]) slots[k] = {r: rev[k], l: S[k].l}; });
+    const o = {ki: 1, v: KI_V, rev, slots, t: Date.now(), ai: !!env.ANTHROPIC_API_KEY};
+    if (b.p) o.push = (await vapid(env)).pub;                              // notisernas publika nyckel, när appen ber om den
+    return json(Object.assign(o, extra || null), status);
+  };
+  if (path === "/komihag/hamta") return svar();
+  if (!vem || !d) return fel("in");
+  const p = (await sha(d)).slice(0, 12);
+  const efter = jobb => { const j = jobb.catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(j); return j; };
+
+  if (path === "/komihag/skriv"){
+    const s = S[vem], karta = new Map(s.l.map(x => [x.i, x])), avvisade = [];
+    let andrat = false;
+    for (const q of (Array.isArray(b.upp) ? b.upp : []).slice(0, KI_MAX_UPP)){
+      const x = kiPost(q, nu);
+      if (!x){ const i = kiId(q && q.i); if (i) avvisade.push(i); continue; }   // oftast en mobil vars klocka går fel: appen stämplar om och skickar igen
+      const har = karta.get(x.i);
+      if (har && har.u >= x.u) continue;                                    // personens andra mobil har redan något nyare
+      karta.set(x.i, x); andrat = true;
+    }
+    // bort: [id, u] – det appen har städat (utgånget, eller ersatt av någon annans nyare version). Bara om inget nyare har kommit.
+    for (const q of (Array.isArray(b.bort) ? b.bort : []).slice(0, 200)){
+      const i = kiId(Array.isArray(q) ? q[0] : ""), har = i && karta.get(i);
+      if (har && har.u <= Number(q[1])){ karta.delete(i); andrat = true; }
+    }
+    for (const x of Array.from(karta.values())) if (x.e && x.e < nu - 3600e3){ karta.delete(x.i); andrat = true; }   // det som har ramlat ner städas bort här också
+    if (karta.size > KI_MAX) return fel("full");
+    // Notiserna som följer med: varje bara en gång, även om appen skickar om samma skrivning
+    const sedda = Array.isArray(s.ns) ? s.ns : [], notiser = [];
+    for (const q of (Array.isArray(b.notis) ? b.notis : []).slice(0, 6)){
+      const id = kiId(q && q.id), c = kiC(q && q.c, 1200), typ = q && KI_TYPER.indexOf(q.typ) >= 0 && q.typ !== "over" && q.typ !== "precis" ? q.typ : "";
+      if (!id || !c || !typ || sedda.indexOf(id) >= 0 || notiser.some(y => y.id === id)) continue;
+      notiser.push({id, c, typ, till: KI_VEM.indexOf(q.till) >= 0 ? q.till : "", lapp: kiId(q.lapp)});
+    }
+    const dag = new Date(nu).toISOString().slice(0, 10), nn = s.nn && s.nn.dag === dag ? s.nn.antal || 0 : 0;
+    const far = notiser.slice(0, Math.max(0, KI_MAX_NOTIS - nn));
+    if (far.length){ s.ns = sedda.concat(far.map(y => y.id)).slice(-40); s.nn = {dag, antal: nn + far.length}; andrat = true; }
+    if (andrat){
+      s.l = Array.from(karta.values());
+      const f = await kiSpara(env, vem, s); if (f) return fel(f, 429);
+    }
+    for (const y of far) efter(kiNotis(env, x => x.p !== p && (!y.till || x.v === y.till), {ki: 1, typ: y.typ, cs: [y.c], n: 1, url: y.lapp ? "./#lapp-" + y.lapp : "./", tag: "ki-" + y.typ + "-" + (y.lapp || y.id)}, y.typ));
+    return svar(Object.assign({ok: true, du: p}, avvisade.length ? {avvisade} : null));
+  }
+
+  if (path === "/komihag/push"){
+    const P = await kiLas(env, "push"), subs = Array.isArray(P.subs) ? P.subs : [], u = b.sub;
+    const nej = Array.isArray(b.nej) ? KI_TYPER.filter(t => b.nej.indexOf(t) >= 0) : null, mina = b.mina == null ? null : (b.mina ? 1 : 0);
+    if (b.test){                                                           // en notis till den här mobilen, för att se att det fungerar
+      if (!subs.some(x => x.p === p)) return fel("ingen", 404);
+      const n = await kiNotis(env, x => x.p === p, {ki: 1, typ: "test", cs: [], n: 1, url: "./", tag: "ki-test"});
+      return json({ki: 1, v: KI_V, ok: n > 0});
+    }
+    if ((nej || mina != null) && !u && !b.av){                             // bara valen ändras
+      if (!subs.some(x => x.p === p)) return fel("ingen", 404);
+      P.subs = subs.map(x => { if (x.p !== p) return x; const y = Object.assign({}, x); if (nej){ if (nej.length) y.nej = nej; else delete y.nej; } if (mina != null){ if (mina) y.mina = 1; else delete y.mina; } return y; });
+      const f = await kiSpara(env, "push", P); if (f) return fel(f, 429);
+      return json({ki: 1, v: KI_V, ok: true});
+    }
+    const ok = u && typeof u.endpoint === "string" && u.endpoint.length < 600 && OL_PUSHVARD.test(u.endpoint) && u.keys
+      && typeof u.keys.p256dh === "string" && u.keys.p256dh.length < 200 && typeof u.keys.auth === "string" && u.keys.auth.length < 80;
+    if (!b.av && !ok) return fel("in");
+    const gammal = subs.find(x => x.p === p), valen = nej || (gammal && gammal.nej) || [], barMina = mina != null ? mina : (gammal && gammal.mina ? 1 : 0);
+    if (b.av ? !gammal : subs.some(x => x.p === p && x.e === u.endpoint && x.k === u.keys.p256dh && x.a === u.keys.auth && x.v === vem && (x.nej || []).join() === valen.join() && (x.mina ? 1 : 0) === barMina)) return json({ki: 1, v: KI_V, ok: true});
+    P.subs = subs.filter(x => x.p !== p && (b.av || x.e !== u.endpoint));
+    if (!b.av){
+      P.subs.push(Object.assign({e: u.endpoint, k: u.keys.p256dh, a: u.keys.auth, p, v: vem, t: nu}, valen.length ? {nej: valen} : null, barMina ? {mina: 1} : null));
+      while (P.subs.length > KI_MAX_PUSH) P.subs.shift();
+    }
+    const f = await kiSpara(env, "push", P); if (f) return fel(f, 429);
+    return json({ki: 1, v: KI_V, ok: true});
+  }
+  return fel("path", 404);
+}
 export default {
   async fetch(request, env, ctx){
     const cors = {
@@ -687,6 +952,7 @@ export default {
     if (url.pathname.startsWith("/push/jm/")) return jmApi(request, env, url.pathname, json);
     if (url.pathname.startsWith("/push/")) return pushApi(request, env, url.pathname, json);
     if (url.pathname === "/onskelista" || url.pathname.startsWith("/onskelista/")) return wishApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
+    if (url.pathname.startsWith("/komihag/")) return kiApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
     if (!/^\/v1\.1\/devices(\/[A-Za-z0-9_-]+\/(commands|status))?$/.test(url.pathname)) return json({message: "not allowed"}, 403);
     const headers = new Headers();
     for (const h of ["Authorization", "sign", "t", "nonce", "Content-Type"]){
@@ -702,7 +968,7 @@ export default {
   },
   async scheduled(event, env, ctx){
     const t = Number(event && event.scheduledTime) || Date.now();
-    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), jmMail(env, t).catch(() => {}), aiFyll(env, t).catch(() => {})]);
+    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), jmMail(env, t).catch(() => {}), aiFyll(env, t).catch(() => {}), kiTick(env, t).catch(() => {})]);
     ctx.waitUntil(p); await p;
   }
 };

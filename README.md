@@ -700,6 +700,53 @@ Typsnitten är Fraunces, Schibsted Grotesk och Caveat (`onskelista/fonts/`, alla
 
 **Inte provat:** en riktig iPhone eller Android, den riktiga mellanhanden på Cloudflare (koden måste klistras in där först), riktiga notiser genom Apples och Googles push-tjänster, och hur långa KV:s fördröjningar blir i verkligheten. Guidens steg för iPhone bygger på hur Safari 26 beskrivs, inte på en mobil i handen.
 
+## Kom ihåg
+
+`komihag/index.html` är familjens gemensamma kylskåp med påminnelser: Filip, mamma och pappa har samma länk, sätter upp lappar åt varandra och får notiser inför tiderna. Adressen är `https://filipkymmer79-pixel.github.io/GymSchema/komihag/` följd av `#k=` och en nyckel på 22 tecken. Nyckeln står inte i repot. Den finns i länken som Filip har fått och skickat vidare, och appen visar den under Mer → Länken.
+
+Mappen är fristående: sidan, `sw.js`, två manifest, ikoner och sex typsnitt (`fonts/`: Bagel Fat One, Figtree, Gochi Hand, Caveat, Architects Daughter och DSEG7, alla SIL OFL). Allt som delas går genom `gymschema-worker.js` del 10.
+
+### Det man ser
+
+- **Kylskåpsdörren**: överst frysfacket med magnetbokstäverna KOM IHÅG, almanacksblocket med dagens datum och veckonummer och äggklockan som räknar ner till nästa lapp. Under fogen sitter lapparna, dag för dag under präglade Dymo-remsor.
+- **Lappen** visar vem som skrev den: Filips är gula, mammas rosa och linjerade, pappas blå och rutade, var och en med egen handstil. **Magneten** visar vad lappen gäller (18 sorter, valda efter orden i texten) och rör sig när man trycker på den i arket.
+- **Utan datum** ligger på ett spiralblock längst ner.
+- **Almanackan** (månad med röda dagar, veckonummer och prickar för lapparna) och **Stjärnburken** (en stjärna per avbockad lapp och ett kvitto över klara saker) nås från magnetlisten längst ner. Den röda magneten i mitten sätter upp en ny lapp.
+- Dörren kan byta färg under Mer: vit emalj, retromint, smörgul, rostfritt, röd eller natt. Från start följer den mobilens ljusa eller mörka läge.
+
+### Det man kan göra
+
+- **Skriva som man brukar**: `12/10 08:15 hälsocentralen teg` blir en lapp den 10 december 08:15. Tolken (`tolkaRad`) kan `12/10`, `10 dec`, `i morgon`, `på fredag`, `om två veckor`, `kl 14`, `12.45`, `14-tiden` och `ish`. Filip skriver månad/dag och de andra dag/månad; har den ena läsningen redan varit väljs den andra, och man kan byta med ett tryck. Flera rader blir flera lappar, och det som redan har varit hoppas över.
+- **AI-tolken**: klistra in en kallelse eller fota den, så gör Claude lappar med plats, förberedelser och anteckning. Kräver hemligheten `ANTHROPIC_API_KEY` i mellanhanden (samma som AI-luckorna); annars säger appen att den är av. Texten eller bilden skickas då till Claude genom mellanhanden och sparas inte.
+- **Mallar** för fastande prov, läkarbesök, vaccin, telefontid, träning, födelsedag och räkning.
+- Varje lapp kan ha plats (med vägbeskrivning), restid (påminner när det är dags att åka), förberedelser som bockas av, frågor att ta upp, anteckning (telefonnummer och 1177 blir länkar), upprepning, vem den gäller och om den är viktig.
+- **Klar** stämplar lappen och lägger en stjärna i burken. Efteråt kan man skriva hur det gick och göra en uppföljningslapp.
+- **Knuffa** skickar en notis till den lappen gäller. **Skriv till varandra** är en liten tråd på varje lapp, med snabbsvar. Under lappen står vilka som har sett den.
+- **Gamla lappar ramlar ner av sig själva**: en daterad lapp när dagen är slut, en avbockad dagen efter. Lappar som upprepas flyttar sig till nästa gång. Den som slår på *Ligg kvar tills den är klar* stannar som försenad.
+- Väder i Umeå (Open-Meteo) står vid dagarna och på lappar med klockslag.
+
+### Nyckeln och låset
+
+Sidan och repot är öppna, och lapparna handlar om vårdtider. Därför är allt som står på en lapp krypterat i mobilen (AES-GCM) innan det lämnar den. Ur nyckeln i länken räknas tre saker fram med HKDF: nyckeln till innehållet, nyckeln till de lappar som följde med från start (`FRO` i sidan, också krypterade) och ett lösen till mellanhanden. I `gymschema-worker.js` står bara lösenets SHA-256 (`KI_NYCKEL`). Mellanhanden och Cloudflare ser alltså lapparnas id, klockslag och när något ändrades, men aldrig texten.
+
+Nyckeln sparas i mobilen och ligger kvar i adressen, så att den följer med till hemskärmen. iPhone får därför ett manifest utan `start_url` (`manifest-ios.webmanifest`); alla andra får det vanliga. Saknas nyckeln visar appen ett lås där länken klistras in. Ska nyckeln bytas: slumpa 16 byte, räkna fram det nya avtrycket på samma sätt som appen (`harled(K, 'mellanhand')`, sedan SHA-256), byt `KI_NYCKEL` och lägg ut workern igen.
+
+### Delningen
+
+Var och en skriver i sin egen KV-nyckel (`ki:filip`, `ki:mamma`, `ki:pappa`), som i önskelistan. En post är `{i, u, c}` plus det mellanhanden behöver kunna läsa: `t` (när), `e` (när den ramlar ner), `n` (påminnelserna) och `x` (borttagen). Den nyaste versionen av en post vinner (`u`). Bredvid varje lapp har var och en en egen liten post (`id~f`, `~m`, `~p`) med sina bockar, kommentarer och knuffar, så två som trycker samtidigt skriver aldrig över varandra. Appen jämkar sitt fack mot mellanhandens vid varje svar och skickar om det som saknas. Den hämtar var trettionde sekund, var sjunde en stund efter att något har hänt.
+
+Har mellanhanden kvar den gamla koden svarar den 403 `not allowed`. Då fungerar appen som vanligt men bara i den egna mobilen, och allt delas av sig självt när koden är bytt. Filip ser tre steg (kopiera koden, öppna Cloudflare, kolla om det är igång), de andra en rad om att delningen inte är igång än.
+
+### Notiserna
+
+Varje lapp bär sina påminnelser till mellanhanden: klockslag, låst text, vem den gäller, sort och tillfälle. Från start är det söndagen före (18:00), kvällen innan (19:00), samma morgon (07:30, för tider från nio) och en timme innan; man kan också välja 2 timmar, 30 och 15 minuter, när det är dags och en egen påminnelse per förberedelse. Cron-körningen skickar dem, och allt som ska till samma mobil samma minut blir en enda notis ("I morgon: 3 lappar"). `sw.js` låser upp texten med nyckeln som appen har lagt i cachen `ki-nyckel`; går det inte står det bara att det finns en påminnelse. När någon sätter upp, ändrar, bockar av, skriver eller knuffar går en notis till de andra. Varje mobil väljer själv vilka sorter den vill ha.
+
+### Provat
+
+Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tjänsten och Claude på låtsas. Appen: tre webbläsare (Filip, mamma, pappa) i Chrome mot samma lokala mellanhand, 68 kontroller: första start med lås och fel nyckel, den gamla mellanhanden och bytet till den nya, lappar från start, snabbraden, flera rader, AI-tolken, sedd, kommentarer, knuff, förberedelser, klar med kvitto, ändra, ta ner, almanackan och burken. Tolken: 33 rader, bland dem Filips egna.
+
+**Inte provat:** en riktig iPhone, riktiga Cloudflare och riktiga notiser. Att nyckeln följer med till hemskärmen i iPhone bygger på att Safari använder sidans adress när manifestet saknar `start_url`; gör den inte det frågar appen efter länken en gång.
+
 ## Frågor till syrrans gymapp
 
 Ett frågeformulär till Filips syster, så att hennes gymapp kan byggas efter vad hon själv vill ha: https://filipkymmer79-pixel.github.io/GymSchema/fragor/ – länken skickas till henne. Den öppnas som en vanlig sida, och går också att lägga på hemskärmen (*Dela → Lägg till på hemskärmen*).
