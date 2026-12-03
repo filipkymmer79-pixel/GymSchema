@@ -781,6 +781,11 @@ fieldset.falt{border:0;padding:0;margin-left:0;margin-right:0;min-width:0}
 @keyframes gr-h{0%,100%{transform:rotate(0)}35%,50%{transform:rotate(12deg)}}
 .gr-v,.gr-h{transform-origin:160px 58px}.gr-ans{opacity:0}
 .klam .gr-v{animation:gr-v .9s ease-in-out 2}.klam .gr-h{animation:gr-h .9s ease-in-out 2}.klam .gr-ans{animation:blinka .9s 2}
+/* parfymen: locket trycks ner och en puff dimma svävar iväg */
+@keyframes pf-dimma{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(-34px,-12px) scale(1.5)}}
+@keyframes pf-tryck{0%,100%{transform:translateY(0)}40%,60%{transform:translateY(4px)}}
+.pf-dimma{opacity:0;transform-origin:120px 48px}
+.spraya .pf-dimma{animation:pf-dimma 1.1s .15s ease-out}.spraya .pf-lock{animation:pf-tryck .45s ease-in-out}
 </style>
 </head>
 <body>
@@ -1162,7 +1167,12 @@ var SAKER=[
   url:'https://www.svensktkosttillskott.se/ironmind-captains-of-crush',
   fakta:'Ett handgrepp med stålfjäder som både tränar och testar greppstyrkan. Det finns i elva motstånd, från Guide på 25\u00a0kg och Sport på 35\u00a0kg till nummer 4 på 165\u00a0kg.',
   lapp:'Fråga mig vilket motstånd.',
-  rim:'Kläm den ihop och släpp den sen –\nsnart har du händer av stål, min vän.'}
+  rim:'Kläm den ihop och släpp den sen –\nsnart har du händer av stål, min vän.'},
+ {id:'parfym',t:1,namn:'Louis Vuitton Imagination, parfym 200\u00a0ml',hos:'Hos Louis Vuitton',butik:'Louis Vuitton',pris:4800,ca:true,
+  url:'https://en.louisvuitton.com/eng-nl/products/imagination-nvprod7340011v/LP0491?dispatchCountry=SE',
+  fakta:'En doft av bärnsten, svart te och bergamott, gjord av Louis Vuittons parfymör Jacques Cavallier Belletrud. Den stora flaskan kostar 440\u00a0€ på Louis Vuittons sida, ungefär 4\u00a0800\u00a0kr. Flaskan kan graveras med initialer utan kostnad, och i kassan kan man välja ett prov, så att den oöppnade flaskan går att lämna tillbaka om doften inte passar.',
+  lapp:'Helst den stora, 200\u00a0ml.',
+  rim:'Bärnsten och te i en flaska så fin –\nnu doftar du lyx varje dag, gubben min.'}
 ];
 
 /* ---------- Adventsluckorna: små förslag, inget måste ---------- */
@@ -1243,7 +1253,7 @@ var FORSLAG=[
 var RIM_EGEN='Hårt eller mjukt, det säger jag ej –\nmen tomten vet att det passar dig.';
 var TINTER=['#F2F6FA','#FBEED2','#FADCD9','#D9E8F5'];
 var ORD=['noll','en','två','tre','fyra','fem','sex','sju','åtta','nio','tio','elva','tolv','tretton','fjorton','femton','sexton','sjutton','arton','nitton','tjugo','tjugoen','tjugotvå','tjugotre','tjugofyra','tjugofem','tjugosex','tjugosju','tjugoåtta','tjugonio','trettio','trettioen','trettiotvå','trettiotre','trettiofyra','trettiofem','trettiosex','trettiosju','trettioåtta','trettionio','fyrtio'];
-var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',vakuum:'Vakuumpump',vakuumlador:'Matlådor i glas',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',blackroll:'Kort massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',tights:'Löpartights',viktvast:'Viktväst',grepp:'Handgrepp',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
+var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',vakuum:'Vakuumpump',vakuumlador:'Matlådor i glas',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',blackroll:'Kort massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',tights:'Löpartights',viktvast:'Viktväst',grepp:'Handgrepp',parfym:'Parfym',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
 /* ---------- Bilderna ---------- */
 function toffel(dx,dy,cls){return '<g class="'+cls+'"><g transform="translate('+dx+' '+dy+')"><rect class="fi o" x="4" y="64" width="174" height="16" rx="8"/><path class="fn o" d="M10 66V50a10 10 0 0 1 16-8a10 10 0 0 1 18 2a12 12 0 0 1 20-12a13 13 0 0 1 24-6a14 14 0 0 1 26 2a14 14 0 0 1 24 8a13 13 0 0 1 20 10a12 12 0 0 1 14 20Z"/><ellipse class="fs o" cx="34" cy="43" rx="17" ry="6"/><path d="M60 52q5-5 10 0M88 44q5-5 10 0M116 48q5-5 10 0M76 60q5-5 10 0M106 60q5-5 10 0M136 56q5-5 10 0M152 62q4-4 8 0" fill="none" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round"/></g></g>';}
 function skivor(){var s='';for(var k=0;k<5;k++){s+='<rect class="h-p" data-k="'+k+'" x="'+(104-k*15)+'" y="58" width="12" height="84" rx="4"/><rect class="h-p" data-k="'+k+'" x="'+(204+k*15)+'" y="58" width="12" height="84" rx="4"/>';}return s;}
@@ -1369,6 +1379,15 @@ KONST.grepp='<path class="l t" d="M40 186H280" opacity=".3"/>'+
   '<path d="M175 100l8-4M178 112l8-4M181 124l8-4M184 136l8-4M187 148l8-4M190 160l8-4" stroke="#102544" stroke-width="2" stroke-linecap="round" opacity=".45"/></g>'+
   '<g class="gr-fjader"><path class="o" d="M138 48h44v18h-44Z" fill="#24426E"/><path d="M146 34v46M154 34v46M162 34v46M170 34v46M178 34v46" stroke="#102544" stroke-width="7" stroke-linecap="round"/>'+
   '<path d="M146 34v46M154 34v46M162 34v46M170 34v46M178 34v46" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></g>';
+KONST.parfym='<path class="l t" d="M40 186H280" opacity=".3"/>'+
+  '<g opacity=".7"><rect class="o" x="216" y="116" width="38" height="68" rx="6" fill="#E6EFF8"/><rect x="220" y="130" width="30" height="50" rx="4" fill="#C5D2EE"/>'+
+  '<rect class="o" x="229" y="106" width="12" height="12" fill="#E6EFF8"/><rect class="o" x="224" y="86" width="22" height="22" rx="4" fill="#C8D3DF"/></g>'+
+  '<g class="pf-dimma"><circle cx="128" cy="46" r="3" fill="#A9C7E3"/><circle cx="118" cy="40" r="4" fill="#A9C7E3" opacity=".8"/><circle cx="116" cy="52" r="3.5" fill="#A9C7E3" opacity=".7"/><circle cx="104" cy="44" r="5" fill="#A9C7E3" opacity=".55"/><circle cx="100" cy="56" r="3" fill="#A9C7E3" opacity=".5"/></g>'+
+  '<rect class="o" x="132" y="74" width="66" height="110" rx="9" fill="#E6EFF8"/><rect x="138" y="94" width="54" height="84" rx="5" fill="#C5D2EE"/>'+
+  '<path d="M143 86v86" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path class="l t" d="M152 150H178" opacity=".55"/>'+
+  '<rect class="o" x="156" y="60" width="18" height="16" fill="#E6EFF8"/>'+
+  '<g class="pf-lock"><rect class="o" x="148" y="30" width="34" height="32" rx="5" fill="#C8D3DF"/><path d="M155 36v20" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></g>'+
+  '<text class="matt" x="165" y="198" text-anchor="middle" font-size="13">200 ml</text><text class="matt" x="235" y="198" text-anchor="middle" font-size="13" opacity=".7">100 ml</text>';
 KONST.tights='<path class="l t" d="M58 34v16M51 38l14 8M51 46l14-8M262 58v16M255 62l14 8M255 70l14-8M238 132v12M233 135l10 6M233 141l10-6" opacity=".55"/>'+
   '<g class="bx-vind"><path class="l t" d="M14 76q16-8 32 0t32 0M8 106q18-8 36 0t36 0M18 136q14-7 28 0t28 0"/></g>'+
   '<g class="bx"><path class="fn o" d="M118 34L112 62L122 128L128 184H146L150 128L158 86H162L170 128L174 184H192L198 128L208 62L202 34Z"/>'+
@@ -2422,6 +2441,7 @@ var SPEL={
   tights:function(el){kor(el,'blas',1450);},
   viktvast:function(el){kor(el,'vast',1700);},
   grepp:function(el){kor(el,'klam',1900);},
+  parfym:function(el){kor(el,'spraya',1500);},
   gluteband:function(el){kor(el,'toj',800);},
   maghjul:function(el){kor(el,'rullut',1050);},
   rivjarn:function(el){kor(el,'riv',1100);},
