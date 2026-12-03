@@ -743,7 +743,7 @@ Varje lapp bär sina påminnelser till mellanhanden: klockslag, låst text, vem 
 
 ### Provat
 
-Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tjänsten och Claude på låtsas. Appen: tre webbläsare (Filip, mamma, pappa) i Chrome mot samma lokala mellanhand, 68 kontroller: första start med lås och fel nyckel, den gamla mellanhanden och bytet till den nya, lappar från start, snabbraden, flera rader, AI-tolken, sedd, kommentarer, knuff, förberedelser, klar med kvitto, ändra, ta ner, almanackan och burken. Tolken: 33 rader, bland dem Filips egna.
+Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tjänsten och Claude på låtsas. Appen: tre webbläsare (Filip, mamma, pappa) i Chrome mot samma lokala mellanhand, 91 kontroller: första start med lås och fel nyckel, den gamla mellanhanden och bytet till den nya, lappar från start, snabbraden, flera rader, AI-tolken, sedd, kommentarer, knuff, förberedelser, klar med kvitto, ändra, ta ner, almanackan och burken, och med klockan styrd: har varit, midnatt, lappar som ramlar ner, upprepning och försenat. Service workern: start utan nät, och 24 notistexter. Tolken: 34 rader, bland dem Filips egna. Sidan håller sig inom skärmen från 320 till 1200 px, ljust och mörkt.
 
 **Inte provat:** en riktig iPhone, riktiga Cloudflare och riktiga notiser. Att nyckeln följer med till hemskärmen i iPhone bygger på att Safari använder sidans adress när manifestet saknar `start_url`; gör den inte det frågar appen efter länken en gång.
 

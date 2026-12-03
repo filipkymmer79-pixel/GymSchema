@@ -59,7 +59,7 @@
 :root[data-dorr="rod"]{--dorr:#D8454B;--dorr2:#B72F36;--fog:#7F1D22;--pa-dorr:#FFF4F2;--pa-dorr2:#FFD3CF;--krom1:#FFFFFF;--krom2:#B9C1C6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
-html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 body{margin:0;min-height:100%;background:var(--dorr2);color:var(--pa-dorr);font:500 16px/1.45 var(--text);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.07),rgba(0,0,0,0) 7%,rgba(255,255,255,.10) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.09)),linear-gradient(180deg,var(--dorr),var(--dorr2))}
 :root[data-dorr="stal"] body::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.035) 1px 3px),linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.25) 28%,rgba(0,0,0,.02) 60%,rgba(0,0,0,.14)),linear-gradient(180deg,var(--dorr),var(--dorr2))}
@@ -476,6 +476,7 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 }
 @media (max-width:350px){
   .frys,.kyl{padding-left:12px;padding-right:12px}
+  .filter{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
   .dagblock{width:84px}.dagblock .nr{font-size:42px}
   .hylla{gap:10px}
   .atgarder{grid-template-columns:repeat(2,1fr)}
@@ -2050,18 +2051,19 @@ function mellanhandArk() {
   return {typ: 'mellanhand',
     bygg() { return {titel: 'Slå på delningen', html: '<p class="stycke">Mellanhanden är den lilla koden på Cloudflare som önskelistan och GymSchema redan använder. Den behöver bytas mot den nya, som också kan Kom ihåg. Gör det helst på en dator. Det gamla följer med i den nya koden, så inget försvinner.</p>' +
       '<ol class="steg3" style="padding:0"><li><button class="knapp liten" type="button" data-gor="kod">' + ik('kopiera') + 'Kopiera koden</button><small>Hela gymschema-worker.js, ungefär 76 000 tecken.</small></li>' +
-      '<li><a class="knapp lugn liten" href="https://dash.cloudflare.com/?to=/:account/workers/services/view/gymschema-switchbot/production" target="_blank" rel="noopener">' + ik('ut') + 'Öppna Cloudflare</a><small>Tryck Edit code. Markera allt som står där, klistra in den nya koden över det och tryck Deploy.</small></li>' +
+      '<li><a class="knapp lugn liten" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages" target="_blank" rel="noopener">' + ik('ut') + 'Öppna Cloudflare</a><small>Tryck på gymschema-switchbot och sedan Edit code. Markera allt som står där, klistra in den nya koden över det och tryck Deploy.</small></li>' +
       '<li><button class="knapp lugn liten" type="button" data-gor="kolla">' + ik('bock') + 'Kolla om det är igång</button><small id="mhStatus">' + esc(status) + '</small></li></ol>' +
       '<textarea class="kodruta" id="mhKod" readonly' + (kod ? '' : ' hidden') + ' aria-label="Koden till mellanhanden">' + esc(kod) + '</textarea>' +
       '<p class="aitext" style="margin-top:14px">Blir kodrutan i Cloudflare tom när du klistrar in: tryck inte Deploy. Tillåt inklistring om webbläsaren frågar och klistra in igen. Claude kan också skicka koden som en fil i chatten.</p>'}; },
+    // Koden hämtas redan när arket öppnas. Då kan den kopieras i samma stund som man trycker, vilket iPhone kräver.
+    efter(nytt) { if (nytt && !kod) fetch('../gymschema-worker.js', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').then(t => { kod = t || ''; }, () => {}); },
     click(e) {
       const n = e.target.closest('[data-gor]'); if (!n) return;
       if (n.dataset.gor === 'kod') {
+        const visa = t => { kod = t; const ruta = $('#mhKod'); ruta.value = t; ruta.hidden = false; kopiera(t, () => toast('Koden är kopierad. Klistra in den i Cloudflare.'), () => { ruta.focus(); ruta.select(); toast('Markera allt i rutan och kopiera.'); }); };
+        if (kod) { visa(kod); return; }
         n.disabled = true;
-        fetch('../gymschema-worker.js', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
-          kod = t; const ruta = $('#mhKod'); ruta.value = t; ruta.hidden = false;
-          kopiera(t, () => toast('Koden är kopierad. Klistra in den i Cloudflare.'), () => { ruta.focus(); ruta.select(); toast('Markera allt i rutan och kopiera.'); });
-        }, () => toast('Det gick inte att hämta koden. Kolla nätet och prova igen.')).then(() => { n.disabled = false; });
+        fetch('../gymschema-worker.js', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.text(); }).then(visa, () => toast('Det gick inte att hämta koden. Kolla nätet och prova igen.')).then(() => { n.disabled = false; });
       } else if (n.dataset.gor === 'kolla') {
         $('#mhStatus').textContent = 'Kollar …';
         hamta().then(ok => { status = ok ? 'Igång! Nu delas lapparna. Slå på notiserna härnäst.' : LAGE === 'gammal' ? 'Inte än: mellanhanden har kvar den gamla koden.' : LAGE === 'kv' ? 'Koden är ny, men lagringen (KV-bindningen GS) saknas.' : LAGE === 'nyckel' ? 'Koden är ny, men nyckeln i den passar inte den här länken.' : 'Fick inget svar. Kolla nätet och prova igen.'; if ($('#mhStatus')) $('#mhStatus').textContent = status; if (ok) { ljud('pling'); skickaSnart(0); } });
