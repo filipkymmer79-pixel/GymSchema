@@ -703,48 +703,51 @@ Typsnitten är Fraunces, Schibsted Grotesk och Caveat (`onskelista/fonts/`, alla
 
 ## Kom ihåg
 
-`komihag/index.html` är familjens gemensamma kylskåp med påminnelser: Filip, mamma och pappa har samma länk, sätter upp lappar åt varandra och får notiser inför tiderna. Adressen är `https://filipkymmer79-pixel.github.io/GymSchema/komihag/` följd av `#k=` och en nyckel på 22 tecken. Nyckeln står inte i repot. Den finns i länken som Filip har fått och skickat vidare, och appen visar den under Mer → Länken.
+`komihag/index.html` är familjens gemensamma tider och påminnelser: Filip, mamma och pappa har samma länk, lägger till tider åt varandra och får notiser inför dem. Adressen är `https://filipkymmer79-pixel.github.io/GymSchema/komihag/` följd av `#k=` och en nyckel på 22 tecken. Nyckeln står inte i repot. Den finns i länken som Filip har fått och skickat vidare, och appen visar den under Mer → Länken.
 
-Mappen är fristående: sidan, `sw.js`, två manifest, ikoner och sex typsnitt (`fonts/`: Bagel Fat One, Figtree, Gochi Hand, Caveat, Architects Daughter och DSEG7, alla SIL OFL). Allt som delas går genom `gymschema-worker.js` del 10.
+Mappen är fristående: sidan, `sw.js`, två manifest, ikoner och ett typsnitt (`fonts/archivo.woff2`: Archivo, variabelt i vikt och bredd, SIL OFL). Allt som delas går genom `gymschema-worker.js` del 10.
 
 ### Det man ser
 
-- **Kylskåpsdörren**: överst frysfacket med magnetbokstäverna KOM IHÅG, almanacksblocket med dagens datum och veckonummer och äggklockan som räknar ner till nästa lapp. Under fogen sitter lapparna, dag för dag under präglade Dymo-remsor.
-- **Lappen** visar vem som skrev den: Filips är gula, mammas rosa och linjerade, pappas blå och rutade, var och en med egen handstil. **Magneten** visar vad lappen gäller (18 sorter, valda efter orden i texten) och rör sig när man trycker på den i arket.
-- **Utan datum** ligger på ett spiralblock längst ner.
-- **Almanackan** (månad med röda dagar, veckonummer och prickar för lapparna) och **Stjärnburken** (en stjärna per avbockad lapp och ett kvitto över klara saker) nås från magnetlisten längst ner. Den röda magneten i mitten sätter upp en ny lapp.
-- Dörren kan byta färg under Mer: vit emalj, retromint, smörgul, rostfritt, röd eller natt. Från start följer den mobilens ljusa eller mörka läge.
+Utseendet är version 2: mörkt, stilla och byggt för att många tider ska få plats. Version 1 var ett kylskåp med lappar och magneter; den finns kvar i historiken (commit `fdf7bd4`). Data, delning och notiser är desamma.
+
+- **Nästa tid** överst: nedräkning på vändblad som en flipklocka (dagar, timmar och minuter; sista dygnet timmar, minuter och sekunder), med vad, var och när, och de tre som kommer sedan. Tider med klockslag går före det som gäller hela dagen.
+- **Remsan**: fjorton dagar framåt med antalet tider per dag. Ett tryck hoppar till dagen, eller lägger till något där om dagen är tom.
+- **Agendan**: en rad per tid, dag för dag, med klockslaget först, ikon, rubrik, plats och en ring att bocka av. Det som saknar datum ligger sist under *Utan datum*. Från åtta saker går listan att filtrera och söka i.
+- **Kalendern** (månad med röda dagar, veckonummer och prickar i färgen för den som lade till) och **Klart** (det som är avbockat, med siffror för veckan, månaden och totalt) nås från listen längst ner. Plusknappen i mitten lägger till något.
+- Ett typsnitt (Archivo) i tre bredder och en accentfärg. Under Mer → Utseende: mörkt (från start), ljust eller följ mobilen, och sju accentfärger. Ljudet är av från start.
+- Vem som lade till något syns på färgen: Filip gul, mamma rosa, pappa blå.
 
 ### Det man kan göra
 
-- **Skriva som man brukar**: `12/10 08:15 hälsocentralen teg` blir en lapp den 10 december 08:15. Tolken (`tolkaRad`) kan `12/10`, `10 dec`, `i morgon`, `på fredag`, `om två veckor`, `kl 14`, `12.45`, `14-tiden` och `ish`. Filip skriver månad/dag och de andra dag/månad; har den ena läsningen redan varit väljs den andra, och man kan byta med ett tryck. Flera rader blir flera lappar, och det som redan har varit hoppas över.
-- **AI-tolken**: klistra in en kallelse eller fota den, så gör Claude lappar med plats, förberedelser och anteckning. Kräver hemligheten `ANTHROPIC_API_KEY` i mellanhanden (samma som AI-luckorna); annars säger appen att den är av. Texten eller bilden skickas då till Claude genom mellanhanden och sparas inte.
+- **Skriva som man brukar**: `12/14 15:00 tandläkaren` blir en påminnelse den 14 december 15:00. Tolken (`tolkaRad`) kan `12/10`, `10 dec`, `i morgon`, `på fredag`, `om två veckor`, `kl 14`, `12.45`, `14-tiden` och `ish`. Filip skriver månad/dag och de andra dag/månad; har den ena läsningen redan varit väljs den andra, och man kan byta med ett tryck. Flera rader blir flera påminnelser, och det som redan har varit hoppas över.
+- **AI-tolken**: klistra in en kallelse eller fota den, så gör Claude påminnelser med plats, förberedelser och anteckning. Kräver hemligheten `ANTHROPIC_API_KEY` i mellanhanden (samma som AI-luckorna); annars säger appen att den är av. Texten eller bilden skickas då till Claude genom mellanhanden och sparas inte.
 - **Mallar** för fastande prov, läkarbesök, vaccin, telefontid, träning, födelsedag och räkning.
-- Varje lapp kan ha plats (med vägbeskrivning), restid (påminner när det är dags att åka), förberedelser som bockas av, frågor att ta upp, anteckning (telefonnummer och 1177 blir länkar), upprepning, vem den gäller och om den är viktig.
-- **Klar** stämplar lappen och lägger en stjärna i burken. Efteråt kan man skriva hur det gick och göra en uppföljningslapp.
-- **Knuffa** skickar en notis till den lappen gäller. **Skriv till varandra** är en liten tråd på varje lapp, med snabbsvar. Under lappen står vilka som har sett den.
-- **Gamla lappar ramlar ner av sig själva**: en daterad lapp när dagen är slut, en avbockad dagen efter. Lappar som upprepas flyttar sig till nästa gång. Den som slår på *Ligg kvar tills den är klar* stannar som försenad.
-- Väder i Umeå (Open-Meteo) står vid dagarna och på lappar med klockslag.
+- Varje påminnelse kan ha plats (med vägbeskrivning), restid (påminner när det är dags att åka), förberedelser som bockas av, frågor att ta upp, anteckning (telefonnummer och 1177 blir länkar), upprepning, vem den gäller och om den är viktig.
+- **Klar** bockar av och lägger den under Klart. Efteråt kan man skriva hur det gick och lägga till en uppföljning.
+- **Påminn** skickar en notis till den det gäller. **Kommentarer** är en liten tråd på varje påminnelse, med snabbsvar. I listan står vilka som har sett den.
+- **Gamla tider tas bort av sig själva**: en daterad när dagen är slut, en avbockad dagen efter. Det som upprepas flyttar sig till nästa gång. Med *Ligg kvar tills den är klar* stannar den som försenad.
+- Väder i Umeå (Open-Meteo) står vid dagarna och vid tider med klockslag.
 
 ### Nyckeln och låset
 
-Sidan och repot är öppna, och lapparna handlar om vårdtider. Därför är allt som står på en lapp krypterat i mobilen (AES-GCM) innan det lämnar den. Ur nyckeln i länken räknas tre saker fram med HKDF: nyckeln till innehållet, nyckeln till de lappar som följde med från start (`FRO` i sidan, också krypterade) och ett lösen till mellanhanden. I `gymschema-worker.js` står bara lösenets SHA-256 (`KI_NYCKEL`). Mellanhanden och Cloudflare ser alltså lapparnas id, klockslag och när något ändrades, men aldrig texten.
+Sidan och repot är öppna, och tiderna handlar om vård. Därför är allt som står i en påminnelse krypterat i mobilen (AES-GCM) innan det lämnar den. Ur nyckeln i länken räknas tre saker fram med HKDF: nyckeln till innehållet, nyckeln till tiderna som följde med från start (`FRO` i sidan, också krypterade) och ett lösen till mellanhanden. I `gymschema-worker.js` står bara lösenets SHA-256 (`KI_NYCKEL`). Mellanhanden och Cloudflare ser alltså påminnelsernas id, klockslag och när något ändrades, men aldrig texten.
 
 Nyckeln sparas i mobilen och ligger kvar i adressen, så att den följer med till hemskärmen. iPhone får därför ett manifest utan `start_url` (`manifest-ios.webmanifest`); alla andra får det vanliga. Saknas nyckeln visar appen ett lås där länken klistras in. Ska nyckeln bytas: slumpa 16 byte, räkna fram det nya avtrycket på samma sätt som appen (`harled(K, 'mellanhand')`, sedan SHA-256), byt `KI_NYCKEL` och lägg ut workern igen.
 
 ### Delningen
 
-Var och en skriver i sin egen KV-nyckel (`ki:filip`, `ki:mamma`, `ki:pappa`), som i önskelistan. En post är `{i, u, c}` plus det mellanhanden behöver kunna läsa: `t` (när), `e` (när den ramlar ner), `n` (påminnelserna) och `x` (borttagen). Den nyaste versionen av en post vinner (`u`). Bredvid varje lapp har var och en en egen liten post (`id~f`, `~m`, `~p`) med sina bockar, kommentarer och knuffar, så två som trycker samtidigt skriver aldrig över varandra. Appen jämkar sitt fack mot mellanhandens vid varje svar och skickar om det som saknas. Den hämtar var trettionde sekund, var sjunde en stund efter att något har hänt.
+Var och en skriver i sin egen KV-nyckel (`ki:filip`, `ki:mamma`, `ki:pappa`), som i önskelistan. En post är `{i, u, c}` plus det mellanhanden behöver kunna läsa: `t` (när), `e` (när den tas bort), `n` (påminnelserna) och `x` (borttagen). Den nyaste versionen av en post vinner (`u`). Bredvid varje påminnelse har var och en en egen liten post (`id~f`, `~m`, `~p`) med sina bockar, kommentarer och påminnelser till de andra, så två som trycker samtidigt skriver aldrig över varandra. Appen jämkar sitt fack mot mellanhandens vid varje svar och skickar om det som saknas. Den hämtar var trettionde sekund, var sjunde en stund efter att något har hänt.
 
 Har mellanhanden kvar den gamla koden svarar den 403 `not allowed`. Då fungerar appen som vanligt men bara i den egna mobilen, och allt delas av sig självt när koden är bytt. Filip ser tre steg (kopiera koden, öppna Cloudflare, kolla om det är igång), de andra en rad om att delningen inte är igång än.
 
 ### Notiserna
 
-Varje lapp bär sina påminnelser till mellanhanden: klockslag, låst text, vem den gäller, sort och tillfälle. Från start är det söndagen före (18:00), kvällen innan (19:00), samma morgon (07:30, för tider från nio) och en timme innan; man kan också välja 2 timmar, 30 och 15 minuter, när det är dags och en egen påminnelse per förberedelse. Cron-körningen skickar dem, och allt som ska till samma mobil samma minut blir en enda notis ("I morgon: 3 lappar"). `sw.js` låser upp texten med nyckeln som appen har lagt i cachen `ki-nyckel`; går det inte står det bara att det finns en påminnelse. När någon sätter upp, ändrar, bockar av, skriver eller knuffar går en notis till de andra. Varje mobil väljer själv vilka sorter den vill ha.
+Varje tid bär sina påminnelser till mellanhanden: klockslag, låst text, vem den gäller, sort och tillfälle. Från start är det söndagen före (18:00), kvällen innan (19:00), samma morgon (07:30, för tider från nio) och en timme innan; man kan också välja 2 timmar, 30 och 15 minuter, när det är dags och en egen påminnelse per förberedelse. Cron-körningen skickar dem, och allt som ska till samma mobil samma minut blir en enda notis ("I morgon: 3 tider"). `sw.js` låser upp texten med nyckeln som appen har lagt i cachen `ki-nyckel`; går det inte står det bara att det finns en påminnelse. När någon lägger till, ändrar, bockar av, kommenterar eller påminner går en notis till de andra. Varje mobil väljer själv vilka sorter den vill ha.
 
 ### Provat
 
-Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tjänsten och Claude på låtsas. Appen: tre webbläsare (Filip, mamma, pappa) i Chrome mot samma lokala mellanhand, 91 kontroller: första start med lås och fel nyckel, den gamla mellanhanden och bytet till den nya, lappar från start, snabbraden, flera rader, AI-tolken, sedd, kommentarer, knuff, förberedelser, klar med kvitto, ändra, ta ner, almanackan och burken, och med klockan styrd: har varit, midnatt, lappar som ramlar ner, upprepning och försenat. Service workern: start utan nät, och 24 notistexter. Tolken: 34 rader, bland dem Filips egna. Sidan håller sig inom skärmen från 320 till 1200 px, ljust och mörkt.
+Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tjänsten och Claude på låtsas. Appen: tre webbläsare (Filip, mamma, pappa) i Chrome mot samma lokala mellanhand, 94 kontroller: första start med lås och fel nyckel, den gamla mellanhanden och bytet till den nya, tiderna från start, snabbraden, flera rader, AI-tolken, sedd, kommentarer, påminn, förberedelser, klar med hur det gick, ändra, ta bort, utseendet (mörkt, ljust, accentfärg), kalendern och Klart, och med klockan styrd: nedräkningen, har varit, midnatt, gamla tider som tas bort, upprepning och försenat. Service workern: start utan nät, och 24 notistexter. Tolken: 34 rader, bland dem Filips egna. Sidan håller sig inom skärmen från 320 till 1200 px, ljust och mörkt.
 
 **Inte provat:** en riktig iPhone, riktiga Cloudflare och riktiga notiser. Att nyckeln följer med till hemskärmen i iPhone bygger på att Safari använder sidans adress när manifestet saknar `start_url`; gör den inte det frågar appen efter länken en gång.
 

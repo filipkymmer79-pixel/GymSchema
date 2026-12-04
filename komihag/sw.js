@@ -3,9 +3,9 @@
 //    kommer av sig själva.
 // 2) Tar emot notiserna. Texten kommer låst från mellanhanden och låses upp här, med nyckeln som appen har lagt i
 //    cachen ki-nyckel. Går den inte att låsa upp visas bara att det finns en påminnelse.
-const C = 'komihag-1';
+const C = 'komihag-2';
 const SKAL = ['./', 'index.html', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'badge-96.png',
-  'fonts/bagel-fat-one.woff2', 'fonts/figtree.woff2', 'fonts/gochi-hand.woff2', 'fonts/caveat-700.woff2', 'fonts/architects-daughter.woff2', 'fonts/dseg7.woff2'];
+  'fonts/archivo.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.all(SKAL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('komihag-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -50,16 +50,16 @@ function tidNotis(o) {
 // Något som någon har gjort
 function handelseNotis(o) {
   const vem = VILKA[o.vem] || 'Någon', s = o.s, nar = narRad(o);
-  if (s === 'ny') return {title: vem + ' satte upp en lapp', body: [o.ti, nar, o.pl].filter(Boolean).join(' · ')};
-  if (s === 'nya') return {title: vem + ' satte upp ' + (o.n || 'flera') + ' lappar', body: (o.ti || '') + ' med flera'};
-  if (s === 'an') return {title: vem + ' ändrade en lapp', body: [o.ti, nar, o.pl].filter(Boolean).join(' · ')};
-  if (s === 'bo') return {title: vem + ' tog ner en lapp', body: o.ti || ''};
-  if (s === 'kl') return {title: vem + ' bockade av en lapp ✓', body: o.ti || ''};
-  if (s === 'ko') return {title: vem + ' skriver', body: (o.ti ? o.ti + ': ' : '') + (o.x || '')};
-  if (s === 'kn') return {title: vem + ' påminner dig 👉', body: [o.ti, nar].filter(Boolean).join(' · ')};
+  if (s === 'ny') return {title: vem + ' la till en påminnelse', body: [o.ti, nar, o.pl].filter(Boolean).join(' · ')};
+  if (s === 'nya') return {title: vem + ' la till ' + (o.n || 'flera') + ' påminnelser', body: (o.ti || '') + ' med flera'};
+  if (s === 'an') return {title: vem + ' ändrade en påminnelse', body: [o.ti, nar, o.pl].filter(Boolean).join(' · ')};
+  if (s === 'bo') return {title: vem + ' tog bort en påminnelse', body: o.ti || ''};
+  if (s === 'kl') return {title: vem + ' bockade av ✓', body: o.ti || ''};
+  if (s === 'ko') return {title: vem + ' kommenterade', body: (o.ti ? o.ti + ': ' : '') + (o.x || '')};
+  if (s === 'kn') return {title: vem + ' påminner dig', body: [o.ti, nar].filter(Boolean).join(' · ')};
   return {title: 'Kom ihåg', body: o.ti || ''};
 }
-const RESERV = {tid: 'Du har en påminnelse.', ny: 'En ny lapp sitter på kylskåpet.', andrad: 'En lapp har ändrats.', klar: 'En lapp har bockats av.', komm: 'Någon har skrivit på en lapp.', knuff: 'Någon påminner dig om en lapp.', test: 'Notiserna fungerar i den här mobilen.'};
+const RESERV = {tid: 'Du har en påminnelse.', ny: 'En ny påminnelse har lagts till.', andrad: 'En påminnelse har ändrats.', klar: 'Något har bockats av.', komm: 'Någon har skrivit en kommentar.', knuff: 'Någon påminner dig.', test: 'Notiserna fungerar i den här mobilen.'};
 async function komponera(d) {
   if (d.typ === 'test') return {title: 'Kom ihåg', body: RESERV.test};
   const k = await nyckel(), P = [];
@@ -70,7 +70,7 @@ async function komponera(d) {
   // Flera samma minut: en översikt
   const sorter = new Set(P.map(o => o.s)), fler = d.n > P.length ? '\n… och ' + (d.n - P.length) + ' till' : '';
   const rader = P.map(o => (sorter.size === 1 && (o.s === 'kv' || o.s === 'mo') ? '' : (o.da ? stor(narOrd(o.da)) + ' ' : '')) + kortRad(o)).join('\n') + fler;
-  const antal = d.n + ' lappar';
+  const antal = d.n + (P.every(o => o.kl) ? ' tider' : ' saker');
   if (sorter.size === 1 && sorter.has('kv')) return {title: 'I morgon: ' + antal, body: rader};
   if (sorter.size === 1 && sorter.has('mo')) return {title: 'I dag: ' + antal, body: rader};
   if (sorter.size === 1 && sorter.has('vk')) return {title: 'Veckan som kommer: ' + antal, body: rader};
