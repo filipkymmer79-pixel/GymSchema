@@ -121,6 +121,7 @@ a{color:var(--sky)}
 .gh span{font-size:13px;color:var(--mu)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.sugmore{width:100%;margin:2px 0 6px}
 .chip{flex:none;height:36px;padding:0 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:650;color:var(--mu)}
 .chip.on{background:var(--tx);color:#0b0c10;border-color:var(--tx)}
 .search{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
@@ -297,7 +298,7 @@ const I = {
 };
 
 /* ---------- tillstånd ---------- */
-let KEY = null, KEYRAW = null, D = null, S = null, view = "home", filter = "alla", q = "", sheet = null, hiddenAt = 0, saving = null;
+let KEY = null, KEYRAW = null, D = null, S = null, view = "home", filter = "alla", q = "", sugMail = "", sugMore = {}, sheet = null, hiddenAt = 0, saving = null;
 let cfg = (() => { try { return Object.assign({auto: 5, curtain: true}, JSON.parse(lsGet(LS.cfg) || "{}")); } catch (e) { return {auto: 5, curtain: true}; } })();
 const saveCfg = () => lsSet(LS.cfg, JSON.stringify(cfg));
 const blank = () => ({v: 1, acc: {}, custom: [], added: {}, dismissed: {}, quick: {}, me: {}, log: [], streak: {d: "", n: 0}, intro: 0});
@@ -381,6 +382,7 @@ function progress(){
 }
 /* förslag från genomsökningen av mejlen: de som varken är tillagda eller bortvalda */
 const openSug = () => (D.suggest || []).filter(x => !S.added[x[0]] && !(S.dismissed || {})[x[0]]);
+const sugMailOf = x => (x.length > 4 && x[4]) || (D.me.emails || [])[0] || "";
 function addSug(x){
   // femte fältet är kontots mejladress när den är känd ("" = okänd, till exempel en läcka)
   const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: x[0], g: x[1], e: x.length > 4 ? x[4] : (D.me.emails || [])[0] || "", u: "", to: "", t: Date.now(), f: x[2], d: x[3] || ""};
@@ -553,13 +555,19 @@ function listView(){
     if (g[0] === "forum" && filter === "alla" && !ql) h += '<div class="sug" style="margin-top:8px"><span class="grow small">Fler forum eller skumma sidor du minns? Lägg till dem, så får de samma steg.</span><button class="btn sm" data-a="add" data-g="forum">' + I.plus + " Lägg till</button></div>";
   }
   if (!any) h += '<div class="empty">Inga konton här.</div>';
-  const sug = openSug(), gone = (D.suggest || []).filter(x => !S.added[x[0]] && (S.dismissed || {})[x[0]]);
-  if ((sug.length || gone.length) && filter === "alla" && !ql){
-    h += '<div class="sec" id="sug"><h2>Fler konton i din Gmail</h2><span>' + sug.length + '</span></div><p class="muted small" style="margin:-2px 2px 10px">Det här hittade Claude när hela mejlen söktes igenom. + lägger in kontot med alla steg. × om du vill behålla det.</p>';
+  const sugAll = openSug(), gone = (D.suggest || []).filter(x => !S.added[x[0]] && (S.dismissed || {})[x[0]]);
+  if ((sugAll.length || gone.length) && filter === "alla" && !ql){
+    const mails = [...new Set(sugAll.map(sugMailOf))];
+    if (sugMail && !mails.includes(sugMail)) sugMail = "";
+    const sug = sugMail ? sugAll.filter(x => sugMailOf(x) === sugMail) : sugAll;
+    h += '<div class="sec" id="sug"><h2>Fler konton i din Gmail</h2><span>' + sugAll.length + '</span></div><p class="muted small" style="margin:-2px 2px 10px">Det här hittade Claude när mejlen söktes igenom. + lägger in kontot med alla steg. × om du vill behålla det.</p>';
+    if (mails.length > 1) h += '<div class="chips" style="margin-bottom:6px">' + [["", "Alla " + sugAll.length]].concat(mails.map(m => [m, m.split("@")[0] + " · " + sugAll.filter(x => sugMailOf(x) === m).length])).map(c => '<button class="chip' + (sugMail === c[0] ? " on" : "") + '" data-a="sugmail" data-m="' + esc(c[0]) + '">' + esc(c[1]) + "</button>").join("") + "</div>";
     for (const g of D.groups){
       const gs = sug.filter(x => x[1] === g[0]); if (!gs.length) continue;
+      const lim = sugMore[g[0]] || gs.length <= 8 ? gs.length : 6;
       h += '<div class="gh"><h3>' + esc(g[1]) + '</h3><button class="btn sm" data-a="addsuggroup" data-g="' + esc(g[0]) + '">' + I.plus + " Alla " + gs.length + "</button></div>";
-      h += gs.map(x => '<div class="sug"><span class="av sm" style="--c:' + hueColor(x[0]) + '">' + esc(initials(x[0])) + '</span><span class="meta"><b>' + esc(x[0]) + "</b><small style=\"white-space:normal\">" + esc(x[2]) + '</small></span><span class="bk"><button class="btn sm ghost" data-a="dropsug" data-n="' + esc(x[0]) + '" aria-label="Behåll">' + I.x.replace("<svg", '<svg width="15" height="15"') + '</button><button class="btn sm" data-a="addsug" data-n="' + esc(x[0]) + '" aria-label="Lägg till">' + I.plus.replace("<svg", '<svg width="16" height="16"') + "</button></span></div>").join("");
+      h += gs.slice(0, lim).map(x => '<div class="sug"><span class="av sm" style="--c:' + hueColor(x[0]) + '">' + esc(initials(x[0])) + '</span><span class="meta"><b>' + esc(x[0]) + "</b><small style=\"white-space:normal\">" + esc(x[2]) + '</small></span><span class="bk"><button class="btn sm ghost" data-a="dropsug" data-n="' + esc(x[0]) + '" aria-label="Behåll">' + I.x.replace("<svg", '<svg width="15" height="15"') + '</button><button class="btn sm" data-a="addsug" data-n="' + esc(x[0]) + '" aria-label="Lägg till">' + I.plus.replace("<svg", '<svg width="16" height="16"') + "</button></span></div>").join("");
+      if (gs.length > lim) h += '<button class="btn sm ghost sugmore" data-a="sugmore" data-g="' + esc(g[0]) + '">Visa alla ' + gs.length + "</button>";
     }
     if (gone.length) h += '<div class="btns"><button class="btn sm ghost" data-a="undrop">Visa de ' + gone.length + " du behåller</button></div>";
   }
@@ -840,7 +848,9 @@ document.addEventListener("click", async e => {
       const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, g: $("#add-g").value, e: $("#add-e").value.trim(), u: $("#add-u").value.trim(), to: $("#add-to").value.trim(), t: Date.now()};
       S.custom.push(c); logIt(n + ": tillagt"); save(); sheet = {t: "acc", k: "c/" + c.id}; view = "list"; render(); renderSheet(); break; }
     case "addsug": { const x = (D.suggest || []).find(y => y[0] === el.dataset.n); if (!x) break; addSug(x); save(); render(); toast(x[0] + " ligger nu i listan"); break; }
-    case "addsuggroup": { const xs = openSug().filter(x => x[1] === el.dataset.g); xs.forEach(addSug); save(); render(); toast(xs.length + " konton ligger nu i listan"); break; }
+    case "sugmail": sugMail = el.dataset.m; sugMore = {}; render(); break;
+    case "sugmore": sugMore[el.dataset.g] = 1; render(); break;
+    case "addsuggroup": { const xs = openSug().filter(x => x[1] === el.dataset.g && (!sugMail || sugMailOf(x) === sugMail)); xs.forEach(addSug); save(); render(); toast(xs.length + " konton ligger nu i listan"); break; }
     case "dropsug": { (S.dismissed || (S.dismissed = {}))[el.dataset.n] = Date.now(); save(); render(); break; }
     case "undrop": { S.dismissed = {}; save(); render(); toast("Alla förslag visas igen"); break; }
     case "gosug": { view = "list"; filter = "alla"; q = ""; sheet = null; renderSheet(); render(); setTimeout(() => { const s = $("#sug"); if (s) scrollTo(0, s.getBoundingClientRect().top + scrollY - 12); }, 60); break; }
