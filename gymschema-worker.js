@@ -19,7 +19,9 @@
 //    notiserna men inte resten av datan. Cron-körningen tittar var femte minut och skickar varje mejl som notis en gång (jm:notis:*).
 // 10) Kom ihåg: familjens påminnelselappar, låsta med en nyckel som bara finns i mobilerna, och notiserna inför tiderna
 //     (KV-nycklarna ki:filip, ki:mamma, ki:pappa, ki:push, ki:sant och ki:ai). Se del 10 längre ner.
-const V = 6;
+// 11) Kira (version 7): loggen om Kira som Filip och mamma delar, och notiserna om mat, skötsel och hälsa
+//     (KV-nycklarna kira:d:*, kira:push och kira:sant). Se del 11 längre ner.
+const V = 7;
 const SLOT = 10e3, REST_MAX = 12 * 60e3;
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
 const APP = "https://filipkymmer79-pixel.github.io";
@@ -936,6 +938,226 @@ async function kiApi(request, env, ctx, url, json){
   }
   return fel("path", 404);
 }
+// 11) Kira (GymSchema/kira/): allt som Filip och mamma loggar om Kira, delat mellan deras mobiler, och notiserna.
+//     Allt kräver familjens nyckel, som följer med länken till appen. Här står bara nyckelns SHA-256.
+//     Loggen är små poster med id (i) och tidsstämpel (ts). De ligger i delar: "bas" och en del per månad.
+//     Var och en skriver bara i sin egen KV-nyckel per del (kira:d:<vem>:<del>), av samma skäl som i önskelistan:
+//     KV kan svara med ett gammalt värde, och med en gemensam nyckel hade två mobiler kunnat skriva över varandra.
+//     Appen skickar det som är nytt och en kontrollsumma över hur dess egen del ska se ut efteråt. Stämmer den inte
+//     sparas inget; appen får tillbaka det som finns här, lägger ihop och skickar hela delen.
+//     Notiserna: appen lämnar en plan med regler (klockslag och villkor) i kira:push. Cron-körningen skickar en regel
+//     när klockan är slagen och villkoret inte är uppfyllt, t.ex. "maten 17:00 är inte loggad". Villkoren läses ur
+//     posternas kvitto (k), t.ex. mat:2026-12-03:1 eller sk:borsta:2026-12-03. Texterna kommer från appen.
+const KR_NYCKEL = "U8G4zEl4uc-cRoo2Itlycci1yFk4vYjq0nhZRrz8rw0";
+const KR_V = 1;
+const KR_VEM = ["f", "m", "a", "b"];
+const KR_TAK = 160;                                               // skrivningar per dygn och KV-nyckel
+const KR_MAX = {bas: 900, man: 1600}, KR_POST = 700, KR_ENHETER = 10, KR_FONSTER = 20;
+const KR_KAT = ["mat", "missad", "gav", "skotsel", "halsa", "andning", "lapp", "larm", "prom"];
+const KR_TZ = "Europe/Stockholm";
+const krDel = x => typeof x === "string" && /^(bas|20\d\d-(0[1-9]|1[0-2]))$/.test(x);
+const krHor = (id, del) => del === "bas" ? id[0] === "b" : id.slice(0, 5) === "m" + del.slice(2, 4) + del.slice(5, 7);
+function krSumma(p){                                               // samma räkning som i appen
+  const s = p.map(x => x.i + ":" + x.ts).sort().join(";"); let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return p.length + ":" + (h >>> 0).toString(36);
+}
+function krPost(x, del){
+  if (!x || typeof x !== "object" || Array.isArray(x)) return null;
+  if (typeof x.i !== "string" || !/^[a-z0-9.]{3,28}$/.test(x.i) || !krHor(x.i, del)) return null;
+  if (typeof x.ts !== "number" || !(x.ts > 1.7e12) || x.ts > Date.now() + 864e5) return null;
+  if (x.k != null && (typeof x.k !== "string" || x.k.length > 48)) return null;
+  let s; try { s = JSON.stringify(x); } catch(e){ return null; }
+  return s.length > KR_POST ? null : JSON.parse(s);
+}
+async function krLas(env, nyckel){
+  let v = null;
+  try { v = await env.GS.get(nyckel, {type: "json", cacheTtl: 30}); } catch(e){ try { v = await env.GS.get(nyckel, "json"); } catch(e2){} }
+  return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+}
+async function krSpara(env, nyckel, v){
+  const dag = new Date().toISOString().slice(0, 10), antal = v.n && v.n.dag === dag ? (v.n.antal || 0) + 1 : 1;
+  if (antal > KR_TAK) return "tak";
+  const fore = v.r || 0;
+  v.n = {dag, antal}; v.r = Math.max(Date.now(), fore + 1);
+  try { await env.GS.put(nyckel, JSON.stringify(v)); } catch(e){ v.r = fore; return "snabbt"; }
+  return "";
+}
+function krLokal(ms){                                              // svensk dag och minut på dygnet
+  const f = new Intl.DateTimeFormat("sv-SE", {timeZone: KR_TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(new Date(ms));
+  const g = t => (f.find(x => x.type === t) || {}).value || "00";
+  return {dag: g("year") + "-" + g("month") + "-" + g("day"), min: (Number(g("hour")) % 24) * 60 + Number(g("minute"))};
+}
+const krDagar = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 864e5);
+const krMsg = x => ({title: olText(x && x.title, 80), body: olText(x && x.body, 180), url: typeof (x && x.url) === "string" && /^\.\/(#[a-z0-9=.&-]{0,60})?$/.test(x.url) ? x.url : "./",
+  tag: "kira-" + (olText(x && x.tag, 40).replace(/[^a-z0-9.:-]/gi, "") || "x")});
+// Skickar till de mobiler som vill ha den sortens notis. vill: 1 = alltid, 2 = bara när Kira är hos mig.
+async function krSkicka(env, P, till, lista){
+  const enh = Object.keys(P.enh || {}).filter(id => till(id, P.enh[id])), hos = P.lage && P.lage.hos, dod = [];
+  await Promise.all(enh.map(async id => {
+    const x = P.enh[id], vill = kat => { const v = x.vill && x.vill[kat]; return v === 1 || (v === 2 && hos === x.vem); };
+    for (const m of lista.filter(m => vill(m.kat))){
+      const st = await push(env, {endpoint: x.e, keys: {p256dh: x.k, auth: x.a}}, m.msg, 6 * 3600).catch(() => 0);
+      if (st === 404 || st === 410){ dod.push(id); break; }
+    }
+  }));
+  if (dod.length){ dod.forEach(id => delete P.enh[id]); await krSpara(env, "kira:push", P); }
+}
+function krPlan(p){
+  const id = x => typeof x === "string" && /^[a-z0-9.:-]{1,40}$/.test(x) ? x : "";
+  const regler = (Array.isArray(p.regler) ? p.regler : []).slice(0, 40).map(r => {
+    if (!r || !id(r.id) || KR_KAT.indexOf(r.kat) < 0 || !/^([01]\d|2[0-3]):[0-5]\d$/.test(r.tid || "")) return null;
+    const u = {id: r.id, kat: r.kat, tid: r.tid, ...krMsg(r)}; u.tag = "kira-" + r.id;
+    if (r.grupp){ u.grupp = olText(r.grupp, 40); u.kort = olText(r.kort, 40); }
+    if (r.om && typeof r.om === "object"){
+      if (typeof r.om.k === "string" && r.om.k.length <= 48) u.om = {k: r.om.k};
+      else if (typeof r.om.p === "string" && r.om.p.length <= 40 && r.om.dagar >= 1 && r.om.dagar <= 200)
+        u.om = {p: r.om.p, dagar: Math.round(r.om.dagar), fran: /^20\d\d-\d\d-\d\d$/.test(r.om.fran || "") ? r.om.fran : ""};
+    }
+    return u;
+  }).filter(Boolean);
+  const datum = (Array.isArray(p.datum) ? p.datum : []).slice(0, 40).map(e => {
+    if (!e || !id(e.id) || KR_KAT.indexOf(e.kat) < 0 || !(e.at > 1.7e12)) return null;
+    const u = {id: e.id, kat: e.kat, at: Math.round(e.at), ...krMsg(e)}; u.tag = "kira-" + e.id; return u;
+  }).filter(Boolean);
+  return {h: olText(p.h, 24), regler, datum};
+}
+// Kvittona i loggen: vilka k som finns, och senaste dag per början av k (sk:borsta: → 2026-12-01).
+async function krKvitton(env, dag, bak){
+  const man = [], start = new Date(Date.parse(dag + "T12:00:00Z") - Math.min(bak, 185) * 864e5);
+  for (let d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1)); d.toISOString().slice(0, 7) <= dag.slice(0, 7) && man.length < 8; d.setUTCMonth(d.getUTCMonth() + 1)) man.push(d.toISOString().slice(0, 7));
+  const docs = await Promise.all(man.flatMap(m => KR_VEM.map(v => krLas(env, "kira:d:" + v + ":" + m))));
+  const sist = new Map();
+  for (const doc of docs) for (const x of (Array.isArray(doc.p) ? doc.p : [])){ const f = sist.get(x.i); if (!f || x.ts > f.ts) sist.set(x.i, x); }
+  const finns = new Set();
+  for (const x of sist.values()) if (!x.x && typeof x.k === "string") finns.add(x.k);
+  return finns;
+}
+function krKlar(om, finns, dag){                                   // true = redan gjort, ingen notis
+  if (om.k) return finns.has(om.k.replace("{dag}", dag));
+  let senast = om.fran || "";
+  for (const k of finns) if (k.startsWith(om.p)){ const d = k.slice(om.p.length, om.p.length + 10); if (/^20\d\d-\d\d-\d\d$/.test(d) && d > senast) senast = d; }
+  return !!senast && krDagar(senast, dag) < om.dagar;
+}
+async function krTick(env, nu){
+  if (!env.GS) return;
+  const P = await krLas(env, "kira:push");
+  if (!P.plan || !P.enh || !Object.keys(P.enh).length) return;
+  const lok = krLokal(nu), min = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  // En notis går i sin egen minut. Missades den minuten skickas den i efterhand, men först från tredje minuten:
+  // KV kan visa ett upp till en minut gammalt kira:sant, och då hade samma notis annars kunnat komma två gånger.
+  const vanta = m => m >= 1 && m < 3;
+  const regler = P.plan.regler.filter(r => { const m = lok.min - min(r.tid); return m >= 0 && m < KR_FONSTER && !vanta(m); });
+  const datum = P.plan.datum.filter(e => { const m = Math.floor((nu - e.at) / 60e3); return e.at <= nu + 20e3 && m < KR_FONSTER && !vanta(m); });
+  if (!regler.length && !datum.length) return;
+  let S = null; try { S = await env.GS.get("kira:sant", "json"); } catch(e){}
+  if (!S || S.dag !== lok.dag) S = {dag: lok.dag, r: {}, d: (S && S.d) || {}};
+  S.r = S.r || {}; S.d = S.d || {};
+  const nyaR = regler.filter(r => !S.r[r.id]), nyaD = datum.filter(e => !S.d[e.id]);
+  if (!nyaR.length && !nyaD.length) return;
+  nyaR.forEach(r => { S.r[r.id] = 1; }); nyaD.forEach(e => { S.d[e.id] = nu; });
+  for (const k of Object.keys(S.d)) if (nu - S.d[k] > 2 * 864e5) delete S.d[k];
+  await env.GS.put("kira:sant", JSON.stringify(S));                  // först, så att ingen notis kan komma två gånger
+  const medOm = nyaR.filter(r => r.om);
+  const finns = medOm.length ? await krKvitton(env, lok.dag, Math.max(1, ...medOm.map(r => r.om.dagar || 1))) : new Set();
+  const ska = nyaR.filter(r => !r.om || !krKlar(r.om, finns, lok.dag));
+  const lista = [], grupper = {};
+  for (const r of ska){
+    if (r.grupp) (grupper[r.kat + "|" + r.grupp] = grupper[r.kat + "|" + r.grupp] || []).push(r);
+    else lista.push({kat: r.kat, msg: {title: r.title, body: r.body, url: r.url, tag: r.tag}});
+  }
+  for (const g of Object.keys(grupper)){
+    const l = grupper[g], namn = l.map(r => r.kort || r.title);
+    lista.push({kat: l[0].kat, msg: {title: l[0].grupp, body: namn.length > 1 ? namn.slice(0, -1).join(", ") + " och " + namn[namn.length - 1] : namn[0], url: l[0].url, tag: "kira-g-" + l[0].kat}});
+  }
+  for (const e of nyaD) lista.push({kat: e.kat, msg: {title: e.title, body: e.body, url: e.url, tag: e.tag}});
+  if (lista.length) await krSkicka(env, P, () => true, lista);
+}
+async function kiraApi(request, env, ctx, url, json){
+  if (!env.GS) return json({error: "kv"}, 503);
+  const path = url.pathname;
+  if (path === "/kira/pushnyckel" && request.method === "GET") return json({ki: KR_V, key: (await vapid(env)).pub});
+  if (request.method !== "POST") return json({error: "metod"}, 405);
+  let b = {};
+  try { const t = await request.text(); if (t.length > 9e5) return json({error: "stor"}, 413); b = JSON.parse(t || "{}"); } catch(e){ return json({error: "json"}, 400); }
+  if (!b || typeof b.k !== "string" || b.k.length < 20 || (await sha(b.k)) !== KR_NYCKEL) return json({error: "nyckel", ki: KR_V}, 403);
+  const vem = KR_VEM.indexOf(b.vem) >= 0 ? b.vem : "";
+  if (!vem) return json({error: "vem"}, 400);
+  const enhet = typeof b.d === "string" && /^[a-z0-9]{16,40}$/.test(b.d) ? (await sha("kira-enhet:" + b.d)).slice(0, 16) : "";
+  const nu = Date.now();
+
+  if (path === "/kira/synk"){
+    const ut = {ki: KR_V, t: nu, delar: {}};
+    const slots = KR_VEM.filter(x => x === vem || (Array.isArray(b.slots) && b.slots.indexOf(x) >= 0));
+    const delar = b.delar && typeof b.delar === "object" ? Object.keys(b.delar).filter(krDel).slice(0, 8) : [];
+    let skrev = false;
+    for (const del of delar){
+      const q = b.delar[del] || {}, har = q.har && typeof q.har === "object" ? q.har : {}, max = del === "bas" ? KR_MAX.bas : KR_MAX.man;
+      const docs = await Promise.all(slots.map(x => krLas(env, "kira:d:" + x + ":" + del)));
+      const egen = docs[slots.indexOf(vem)], fore = Array.isArray(egen.p) ? egen.p : [];
+      const ren = l => (Array.isArray(l) ? l : []).map(x => krPost(x, del)).filter(Boolean);
+      const svar = {r: {}, docs: {}, ok: true};
+      let S = fore, andrat = false;
+      if (Array.isArray(q.hel)){
+        const m = new Map(); for (const x of ren(q.hel)){ const f = m.get(x.i); if (!f || x.ts >= f.ts) m.set(x.i, x); }
+        S = [...m.values()]; andrat = krSumma(S) !== krSumma(fore);
+      } else if ((Array.isArray(q.ny) && q.ny.length) || (Array.isArray(q.bort) && q.bort.length)){
+        const m = new Map(fore.map(x => [x.i, x]));
+        for (const x of ren(q.ny)){ const f = m.get(x.i); if (!f || x.ts > f.ts){ m.set(x.i, x); andrat = true; } }
+        for (const i of (Array.isArray(q.bort) ? q.bort : [])) if (typeof i === "string" && m.delete(i)) andrat = true;
+        S = [...m.values()];
+      }
+      if (S.length > max) S = S.sort((x, y) => x.ts - y.ts).slice(-max);
+      if (!Array.isArray(q.hel) && typeof q.sum === "string" && krSumma(S) !== q.sum){ svar.ok = false; svar.egen = {r: egen.r || 0, p: fore}; }
+      else if (andrat){
+        const d = {r: egen.r || 0, n: egen.n, p: S}, f = await krSpara(env, "kira:d:" + vem + ":" + del, d);
+        if (f){ svar.ok = false; svar.fel = f; } else { egen.r = d.r; skrev = true; }
+      }
+      slots.forEach((x, i) => {
+        svar.r[x] = docs[i].r || 0;
+        if (x !== vem && docs[i].r && docs[i].r !== har[x]) svar.docs[x] = {r: docs[i].r, p: Array.isArray(docs[i].p) ? docs[i].p : []};
+      });
+      ut.delar[del] = svar;
+    }
+    if (b.lista){
+      try { const l = await env.GS.list({prefix: "kira:d:"}); ut.lista = [...new Set(l.keys.map(x => x.name.split(":")[3]).filter(krDel))]; } catch(e){ ut.lista = []; }
+    }
+    if (skrev && Array.isArray(b.notis) && b.notis.length){        // det som just hände, till de andra mobilerna
+      const lista = b.notis.slice(0, 3).filter(x => x && KR_KAT.indexOf(x.kat) >= 0).map(x => ({kat: x.kat, msg: krMsg(x)})).filter(x => x.msg.title);
+      if (lista.length){
+        const jobb = krLas(env, "kira:push").then(P => krSkicka(env, P, id => id !== enhet, lista)).catch(() => {});
+        if (ctx && ctx.waitUntil) ctx.waitUntil(jobb); else await jobb;
+      }
+    }
+    return json(ut);
+  }
+
+  if (path === "/kira/push"){
+    const P = await krLas(env, "kira:push");
+    P.enh = P.enh && typeof P.enh === "object" ? P.enh : {};
+    const vill = v => { const u = {}; for (const k of KR_KAT){ const n = v && v[k]; u[k] = n === 1 || n === 2 ? n : 0; } return u; };
+    let andrat = false;
+    if (b.sub && enhet){
+      const s = b.sub, e = String(s.endpoint || ""), kk = s.keys || {};
+      if (e.length > 600 || !OL_PUSHVARD.test(e) || !/^[A-Za-z0-9_-]{80,100}$/.test(kk.p256dh || "") || !/^[A-Za-z0-9_-]{16,32}$/.test(kk.auth || "")) return json({error: "sub"}, 400);
+      P.enh[enhet] = {vem, e, k: kk.p256dh, a: kk.auth, vill: vill(b.vill), t: nu};
+      const ids = Object.keys(P.enh).sort((x, y) => (P.enh[x].t || 0) - (P.enh[y].t || 0));
+      while (ids.length > KR_ENHETER) delete P.enh[ids.shift()];
+      andrat = true;
+    } else if (b.av && enhet && P.enh[enhet]){ delete P.enh[enhet]; andrat = true; }
+    else if (b.vill && enhet && P.enh[enhet]){ P.enh[enhet].vill = vill(b.vill); P.enh[enhet].vem = vem; andrat = true; }
+    if (b.lage && KR_VEM.indexOf(b.lage.hos) >= 0 && (!P.lage || P.lage.hos !== b.lage.hos)){ P.lage = {hos: b.lage.hos, t: nu}; andrat = true; }
+    if (b.plan && typeof b.plan === "object"){ const pl = krPlan(b.plan); if (pl.h && (!P.plan || P.plan.h !== pl.h)){ P.plan = pl; andrat = true; } }
+    if (andrat){ const f = await krSpara(env, "kira:push", P); if (f) return json({error: f, ki: KR_V}, 429); }
+    let test = null;
+    if (b.test && enhet && P.enh[enhet]){
+      const x = P.enh[enhet];
+      test = await push(env, {endpoint: x.e, keys: {p256dh: x.k, auth: x.a}}, {title: "Kira säger hej", body: "Notiserna fungerar på den här mobilen.", url: "./", tag: "kira-test"}, 600).catch(() => 0);
+    }
+    return json({ki: KR_V, h: P.plan ? P.plan.h : "", hos: P.lage ? P.lage.hos : "", pa: !!(enhet && P.enh[enhet]), antal: Object.keys(P.enh).length, test});
+  }
+  return json({error: "okand"}, 404);
+}
 export default {
   async fetch(request, env, ctx){
     const cors = {
@@ -953,6 +1175,7 @@ export default {
     if (url.pathname.startsWith("/push/")) return pushApi(request, env, url.pathname, json);
     if (url.pathname === "/onskelista" || url.pathname.startsWith("/onskelista/")) return wishApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
     if (url.pathname.startsWith("/komihag/")) return kiApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
+    if (url.pathname.startsWith("/kira/")) return kiraApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
     if (!/^\/v1\.1\/devices(\/[A-Za-z0-9_-]+\/(commands|status))?$/.test(url.pathname)) return json({message: "not allowed"}, 403);
     const headers = new Headers();
     for (const h of ["Authorization", "sign", "t", "nonce", "Content-Type"]){
@@ -968,7 +1191,7 @@ export default {
   },
   async scheduled(event, env, ctx){
     const t = Number(event && event.scheduledTime) || Date.now();
-    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), jmMail(env, t).catch(() => {}), aiFyll(env, t).catch(() => {}), kiTick(env, t).catch(() => {})]);
+    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), jmMail(env, t).catch(() => {}), aiFyll(env, t).catch(() => {}), kiTick(env, t).catch(() => {}), krTick(env, t).catch(() => {})]);
     ctx.waitUntil(p); await p;
   }
 };

@@ -748,6 +748,56 @@ Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tj
 
 **Inte provat:** en riktig iPhone, riktiga Cloudflare och riktiga notiser. Att nyckeln följer med till hemskärmen i iPhone bygger på att Safari använder sidans adress när manifestet saknar `start_url`; gör den inte det frågar appen efter länken en gång.
 
+## Kira
+
+`kira/index.html` är allt om Kira, mammas cavapoo, i en app som Filip och mamma delar: maten, magen, hälsan, promenaderna, tricken och minnena. Adressen är `https://filipkymmer79-pixel.github.io/GymSchema/kira/` följd av `#k=`, en nyckel på 24 tecken och `&v=f` eller `&v=m`, som säger vem länken är till. Nyckeln står inte i repot. Den finns i länkarna som Filip har fått av Claude, och i appen under *Kira → Familjen → Min länk*. Två till kan bjudas in med egna länkar (*Bjud in*).
+
+Mappen är fristående: sidan, `sw.js`, `manifest.webmanifest`, ikonerna och typsnitten Unbounded och Figtree (`kira/fonts/`, båda SIL OFL, licenserna ligger bredvid). Allt som delas går genom `gymschema-worker.js` del 11. Sidan är märkt `noindex`.
+
+### Det man ser
+
+- **Tröjan**: överst på *I dag* står Kira i sin röda matchtröja med *KIRA K.* och ett nummer, som är hennes ålder och byts av sig självt på födelsedagen. Kira är ritad med kod efter Filips foton: grå och svart lockig päls, svarta öron, ljusbruna ögonbryn, kinder och ben och vitt bröst. Appens ikon är hennes ansikte på tröjans rött.
+- **Kira lever**: hon andas, blinkar, viftar på svansen och säger något som passar stunden, till exempel att middagen är om en halvtimme, att hon har ätit eller att hon sover. Ett tryck på henne är en klapp. Hon klär sig efter dagen, med luva i december och partyhatt på födelsedagen, och i *Garderoben* kan man välja själv.
+- Färgerna är tröjans röda, gräsets gröna för det som är gjort och gult för det som bör ses över. Mörkt läge följer mobilen eller väljs under *Mer*.
+
+### Flikarna
+
+- **I dag**: det som är närmast (nästa mål, en pågående promenad, det som är sent), dagens lista med mat, promenader och skötsel, *Logga snabbt* (kiss, bajs, godis, nytt vatten, kräktes och annat), lappar till varandra och dagens logg. Vem Kira är hos väljs med ett tryck.
+- **Mat**: måltiderna (från start 17:00 och 22:00), fodret och hur länge påsen räcker, godiset, *Magen* med trettio dagar i färg, mönster i loggen (godis som ofta kom dygnet före en dålig magdag) och när man ska ringa veterinären, och *Får hon äta?* med 31 saker.
+- **Hälsa**: andningen i sömnen med en räknare (tryck vid varje andetag i en halv minut), skötseln (tänder, päls, ögon, tassar, öron, klor, bad, frisör och vägning, var och en med hur man gör), vikten med mål och diagram, och journalen med bokade tider, vaccinationer, kontakter, veterinärbesök och en rapport att visa veterinären.
+- **Ute**: vädret med råd om kyla, salt, mörker och värme, promenader med klocka och räknare för kiss och bajs, sju dagar i staplar mot målet, egna rundor (hur lång tid och om de är upplysta), tolv trick med steg och nivå, tre minuters träning och åtta lekar inne.
+- **Kira**: spelarkortet med ålder, vikt och dagar hos familjen, garderoben, året i siffror, *Minnen* (albumet och milstolparna), *Familjen* (vilka som är med, vad var och en har gjort i veckan och om delningen är igång) och *Mer* (notiserna, fodret, hemskärmen, väderorten, utseendet, säkerhetskopian och om appen).
+
+### Albumet
+
+Bilderna i *Minnen* sparas bara i mobilen där de lades in (IndexedDB), förminskade till 1600 pixlar, och sorteras efter dagen de togs (Exif). De skickas aldrig till mellanhanden eller någon annanstans och följer inte med i säkerhetskopian. Milstolparna delas.
+
+### Delningen
+
+Allt som loggas är små poster med id, sort, dag, klockslag, vem och tidsstämpel. De ligger i delar: `bas` (inställningar, rundor, vaccinationer och sådant) och en del per månad. Var och en skriver bara i sin egen KV-nyckel per del (`kira:d:<vem>:<del>`), som i önskelistan, och den nyaste versionen av en post vinner. Appen skickar bara det nya och en kontrollsumma över hur dess del ska se ut efteråt. Stämmer den inte sparas inget; appen får det som finns, lägger ihop och skickar hela delen. Det som bara kan hända en gång (en måltid, dagens magkoll) har samma id i båda mobilerna, så två tryck samtidigt blir en post. Taket är 160 skrivningar per dygn och nyckel, och appen frågar var 40:e sekund medan den är öppen.
+
+Utan nät sparas allt i mobilen och skickas när nätet är tillbaka. Har mellanhanden kvar den gamla koden svarar den 403 `not allowed`. Då fungerar appen som vanligt i den egna mobilen, och *Sätt igång delningen* visar tre steg: kopiera koden (den hämtas när arket öppnas, så att iPhone kopierar den i samma tryck, och den syns också i en ruta), öppna Cloudflare och klistra in den över den gamla med *Deploy*.
+
+### Notiserna
+
+Appen räknar fram en plan ur det som delas och lämnar den i `kira:push`: maten när klockan är slagen och ingen har loggat den, en påminnelse till 45 minuter senare, skötseln som är dags samlad i en notis 18:30, andningen var sjunde kväll 21:30, kvällen före en bokad tid, två veckor före ett vaccin, fem dagar innan fodret tar slut och på födelsedagen. Cron-körningen kollar varje minut och skickar en regel bara om det den gäller inte redan är loggat. En notis går i sin egen minut; missades den minuten skickas den tidigast tre minuter senare, så att ett gammalt `kira:sant` från KV inte ger samma notis två gånger. Dessutom får den andra en notis direkt när någon ger mat, går ut, skriver en lapp, flyttar Kira, eller loggar kräkning, lös mage, blod, hosta och annat som rör hälsan, eller en andning över 30.
+
+Varje sort väljs för sig i varje mobil: alltid, aldrig eller *bara när Kira är hos mig*. På iPhone går notiser först när appen ligger på hemskärmen.
+
+### Nyckeln
+
+Nyckeln sparas i mobilen och ligger kvar i adressen, så att den följer med till hemskärmen; därför har manifestet ingen `start_url`. I `gymschema-worker.js` står bara dess SHA-256 (`KR_NYCKEL`). Fel nyckel ger 403 och inga data.
+
+### Källor
+
+Andningen: under 30 andetag i minuten i sömnen är det vanliga för en hund, och ligger den över 30 eller stiger tydligt ska man höra av sig till veterinären (VCA Animal Hospitals och University of Missouri Veterinary Health Center). Klinikerna i Umeå (Djurkliniken i Umeå, UmeVet och Lapplands Djurklinik) är kollade på deras egna sidor 3 december 2026. Vädret kommer från Open-Meteo, för Umeå eller för platsen där mobilen är.
+
+### Provat
+
+Mellanhanden: 52 kontroller med den riktiga koden i Node, med KV (också med gamla värden) och push-tjänsten på låtsas, och att Kira och Kom ihåg inte rör varandras nycklar. Appen i Chromium: två mobiler (Filip och mamma) mot samma mellanhand, 63 kontroller: första start, maten när båda trycker samtidigt, bajs med blod, promenaden med klocka, trick och lek, skötsel, vikt, journal och rapport, albumet (fel fil, Exif, favorit, ta bort, inget till mellanhanden), utan nät, ta bort, lappar, var Kira är, säkerhetskopian, den gamla mellanhanden och fel nyckel. Service workern (öppnas utan nät, en push blir en notis), kopieringen av koden, alla flikar och blad i ljust och mörkt på 390 och 320 px.
+
+**Inte provat:** en riktig iPhone, den riktiga mellanhanden på Cloudflare och riktiga notiser genom Apples push-tjänst. Att nyckeln följer med till hemskärmen bygger på att Safari använder sidans adress när manifestet saknar `start_url`; gör den inte det frågar appen efter länken en gång.
+
 ## Frågor till syrrans gymapp
 
 Ett frågeformulär till Filips syster, så att hennes gymapp kan byggas efter vad hon själv vill ha: https://filipkymmer79-pixel.github.io/GymSchema/fragor/ – länken skickas till henne. Den öppnas som en vanlig sida, och går också att lägga på hemskärmen (*Dela → Lägg till på hemskärmen*).
