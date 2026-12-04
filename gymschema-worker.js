@@ -948,15 +948,22 @@ async function kiApi(request, env, ctx, url, json){
 //     Notiserna: appen lämnar en plan med regler (klockslag och villkor) i kira:push. Cron-körningen skickar en regel
 //     när klockan är slagen och villkoret inte är uppfyllt, t.ex. "maten 17:00 är inte loggad". Villkoren läses ur
 //     posternas kvitto (k), t.ex. mat:2026-12-03:1 eller sk:borsta:2026-12-03. Texterna kommer från appen.
+//     Albumet: varje bild är en post i delen "album" (id börjar med a), och själva bilden ligger i kira:bild:<id>
+//     som en enda fil, den lilla bilden först och den stora sedan (en skrivning per bild). Var den lilla slutar står
+//     i nyckelns metadata (tl). Alla med nyckeln kan hämta och ta bort bilder.
+//     Varje dels KV-nyckel har r i sin metadata, så att appen med en enda list kan se vilka delar som har ändrats.
 const KR_NYCKEL = "U8G4zEl4uc-cRoo2Itlycci1yFk4vYjq0nhZRrz8rw0";
-const KR_V = 1;
+const KR_V = 2;
 const KR_VEM = ["f", "m", "a", "b"];
 const KR_TAK = 160;                                               // skrivningar per dygn och KV-nyckel
-const KR_MAX = {bas: 900, man: 1600}, KR_POST = 700, KR_ENHETER = 10, KR_FONSTER = 20;
+const KR_MAX = {bas: 900, man: 1600, album: 3000}, KR_POST = 700, KR_ENHETER = 10, KR_FONSTER = 20;
 const KR_KAT = ["mat", "missad", "gav", "skotsel", "halsa", "andning", "lapp", "larm", "prom"];
 const KR_TZ = "Europe/Stockholm";
-const krDel = x => typeof x === "string" && /^(bas|20\d\d-(0[1-9]|1[0-2]))$/.test(x);
-const krHor = (id, del) => del === "bas" ? id[0] === "b" : id.slice(0, 5) === "m" + del.slice(2, 4) + del.slice(5, 7);
+const KR_BILD = {max: 6e6, tumme: 5e5};                         // största fil och största lilla bild, i byte
+const krDel = x => typeof x === "string" && /^(bas|album|20\d\d-(0[1-9]|1[0-2]))$/.test(x);
+const krHor = (id, del) => del === "bas" ? id[0] === "b" : del === "album" ? id[0] === "a" : id.slice(0, 5) === "m" + del.slice(2, 4) + del.slice(5, 7);
+const krBildId = x => typeof x === "string" && /^a[a-z0-9]{6,27}$/.test(x);
+const krJpeg = (u, o) => u.length > o + 3 && u[o] === 0xFF && u[o + 1] === 0xD8;
 function krSumma(p){                                               // samma räkning som i appen
   const s = p.map(x => x.i + ":" + x.ts).sort().join(";"); let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
@@ -980,7 +987,7 @@ async function krSpara(env, nyckel, v){
   if (antal > KR_TAK) return "tak";
   const fore = v.r || 0;
   v.n = {dag, antal}; v.r = Math.max(Date.now(), fore + 1);
-  try { await env.GS.put(nyckel, JSON.stringify(v)); } catch(e){ v.r = fore; return "snabbt"; }
+  try { await env.GS.put(nyckel, JSON.stringify(v), {metadata: {r: v.r}}); } catch(e){ v.r = fore; return "snabbt"; }
   return "";
 }
 function krLokal(ms){                                              // svensk dag och minut på dygnet
@@ -1073,11 +1080,25 @@ async function krTick(env, nu){
   for (const e of nyaD) lista.push({kat: e.kat, msg: {title: e.title, body: e.body, url: e.url, tag: e.tag}});
   if (lista.length) await krSkicka(env, P, () => true, lista);
 }
+// En bild till albumet: formulär med nyckel, vem, id, tl (var den lilla bilden slutar) och fil (liten + stor).
+async function krBildSpara(request, env, json){
+  let fd; try { fd = await request.formData(); } catch(e){ return json({error: "form"}, 400); }
+  const k = fd.get("k"), vem = fd.get("vem"), id = fd.get("id"), tl = Number(fd.get("tl")), fil = fd.get("fil");
+  if (typeof k !== "string" || k.length < 20 || (await sha(k)) !== KR_NYCKEL) return json({error: "nyckel", ki: KR_V}, 403);
+  if (KR_VEM.indexOf(vem) < 0) return json({error: "vem"}, 400);
+  if (!krBildId(id) || !fil || typeof fil === "string" || typeof fil.arrayBuffer !== "function") return json({error: "bild"}, 400);
+  if (fil.size > KR_BILD.max) return json({error: "stor"}, 413);
+  const u = new Uint8Array(await fil.arrayBuffer());
+  if (!(tl >= 200 && tl <= KR_BILD.tumme && tl <= u.length - 200) || !krJpeg(u, 0) || !krJpeg(u, tl)) return json({error: "bild"}, 400);
+  try { await env.GS.put("kira:bild:" + id, u, {metadata: {tl, vem, t: Date.now()}}); } catch(e){ return json({error: "snabbt"}, 429); }
+  return json({ok: true, ki: KR_V});
+}
 async function kiraApi(request, env, ctx, url, json){
   if (!env.GS) return json({error: "kv"}, 503);
   const path = url.pathname;
   if (path === "/kira/pushnyckel" && request.method === "GET") return json({ki: KR_V, key: (await vapid(env)).pub});
   if (request.method !== "POST") return json({error: "metod"}, 405);
+  if (path === "/kira/bild/spara") return krBildSpara(request, env, json);
   let b = {};
   try { const t = await request.text(); if (t.length > 9e5) return json({error: "stor"}, 413); b = JSON.parse(t || "{}"); } catch(e){ return json({error: "json"}, 400); }
   if (!b || typeof b.k !== "string" || b.k.length < 20 || (await sha(b.k)) !== KR_NYCKEL) return json({error: "nyckel", ki: KR_V}, 403);
@@ -1086,13 +1107,27 @@ async function kiraApi(request, env, ctx, url, json){
   const enhet = typeof b.d === "string" && /^[a-z0-9]{16,40}$/.test(b.d) ? (await sha("kira-enhet:" + b.d)).slice(0, 16) : "";
   const nu = Date.now();
 
+  if (path === "/kira/bild/hamta"){                                // s: "t" = den lilla bilden, annars den stora
+    if (!krBildId(b.id)) return json({error: "bild"}, 400);
+    let v = null; try { v = await env.GS.getWithMetadata("kira:bild:" + b.id, {type: "arrayBuffer", cacheTtl: 86400}); } catch(e){}
+    if (!v || !v.value) return json({error: "saknas"}, 404);
+    const u = new Uint8Array(v.value), tl = Number(v.metadata && v.metadata.tl) || 0, ok = tl > 0 && tl < u.length;
+    return new Response(b.s === "t" && ok ? u.subarray(0, tl) : u.subarray(ok ? tl : 0),
+      {headers: {"Access-Control-Allow-Origin": APP, "Vary": "Origin", "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable"}});
+  }
+  if (path === "/kira/bild/bort"){
+    if (!krBildId(b.id)) return json({error: "bild"}, 400);
+    try { await env.GS.delete("kira:bild:" + b.id); } catch(e){}
+    return json({ok: true, ki: KR_V});
+  }
+
   if (path === "/kira/synk"){
     const ut = {ki: KR_V, t: nu, delar: {}};
     const slots = KR_VEM.filter(x => x === vem || (Array.isArray(b.slots) && b.slots.indexOf(x) >= 0));
     const delar = b.delar && typeof b.delar === "object" ? Object.keys(b.delar).filter(krDel).slice(0, 8) : [];
     let skrev = false;
     for (const del of delar){
-      const q = b.delar[del] || {}, har = q.har && typeof q.har === "object" ? q.har : {}, max = del === "bas" ? KR_MAX.bas : KR_MAX.man;
+      const q = b.delar[del] || {}, har = q.har && typeof q.har === "object" ? q.har : {}, max = KR_MAX[del] || KR_MAX.man;
       const docs = await Promise.all(slots.map(x => krLas(env, "kira:d:" + x + ":" + del)));
       const egen = docs[slots.indexOf(vem)], fore = Array.isArray(egen.p) ? egen.p : [];
       const ren = l => (Array.isArray(l) ? l : []).map(x => krPost(x, del)).filter(Boolean);
@@ -1119,8 +1154,12 @@ async function kiraApi(request, env, ctx, url, json){
       });
       ut.delar[del] = svar;
     }
-    if (b.lista){
-      try { const l = await env.GS.list({prefix: "kira:d:"}); ut.lista = [...new Set(l.keys.map(x => x.name.split(":")[3]).filter(krDel))]; } catch(e){ ut.lista = []; }
+    if (b.lista){                                                  // alla delar, och hur nya de är per person (r)
+      try {
+        const l = await env.GS.list({prefix: "kira:d:"}), r = {};
+        for (const x of l.keys){ const [, , v, del] = x.name.split(":"); if (!krDel(del) || KR_VEM.indexOf(v) < 0) continue; (r[del] = r[del] || {})[v] = Number(x.metadata && x.metadata.r) || 0; }
+        ut.lista = Object.keys(r); ut.rlista = r;
+      } catch(e){ ut.lista = []; }
     }
     if (skrev && Array.isArray(b.notis) && b.notis.length){        // det som just hände, till de andra mobilerna
       const lista = b.notis.slice(0, 3).filter(x => x && KR_KAT.indexOf(x.kat) >= 0).map(x => ({kat: x.kat, msg: krMsg(x)})).filter(x => x.msg.title);
