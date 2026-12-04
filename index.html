@@ -4057,7 +4057,7 @@ button.k15-chip:focus-visible{outline:2.5px solid #fff;outline-offset:2px}
 /* Kapitelraden: ligger mellan rutorna och fliken, och fastnar överst när du rullar */
 .kap{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:10px calc(-1 * max(16px,env(safe-area-inset-left,0px))) -4px calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding:0;background:var(--ground);background:color-mix(in srgb,var(--ground) 84%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}
 .kap[hidden]{display:none}
-.kap::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:inherit;-webkit-backdrop-filter:inherit;backdrop-filter:inherit}
+.kap::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:inherit;-webkit-backdrop-filter:inherit;backdrop-filter:inherit}.kap::before{display:none}
 .kap-in{display:flex;gap:6px;overflow-x:auto;padding:8px max(16px,env(safe-area-inset-left,0px));scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;overscroll-behavior-x:contain}
 .kap-in::-webkit-scrollbar{display:none}
 .kap-c{all:unset;box-sizing:border-box;position:relative;flex:0 0 auto;min-height:38px;padding:0 15px;border-radius:999px;display:inline-flex;align-items:center;font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;color:var(--muted);background:var(--kap-bg,#FFFFFF);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .16s ease,color .16s ease}
@@ -10787,7 +10787,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "4 dec 13.40" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "4 dec 13.55" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -27069,7 +27069,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612041340, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612041355, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -27101,7 +27101,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "4 dec 13.40", BUILD_NOTE = "Bruce Lee och Batman från 5 december – stretch, mage, underarmar, skuggboxning och klubb";
+const BUILD = "4 dec 13.55", BUILD_NOTE = "Veckorutan blir inte mörk längre över Dagen och Passet";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
