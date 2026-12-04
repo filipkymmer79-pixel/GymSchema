@@ -55,6 +55,7 @@ a{color:var(--sky)}
 .btn.ghost{background:transparent}
 .btn.warn{background:rgba(255,123,107,.14);border-color:rgba(255,123,107,.4);color:#ffd0c9}
 .btn.sm{min-height:36px;padding:0 13px;font-size:14px;border-radius:11px}
+.btn svg{width:16px;height:16px;flex:none}
 .btn.wide{width:100%}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap;background:var(--card2);color:var(--mu)}
@@ -127,6 +128,8 @@ a{color:var(--sky)}
 .search svg{width:18px;height:18px;color:var(--mu)}
 .sug{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--bg2);border:1px dashed var(--line2)}
 .sug+.sug{margin-top:8px}
+.sug .bk{flex:none}
+.gh .btn.sm{min-height:32px}
 /* wait list */
 .wl{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);width:100%;text-align:left}
 .wl+.wl{margin-top:8px}
@@ -297,7 +300,7 @@ const I = {
 let KEY = null, KEYRAW = null, D = null, S = null, view = "home", filter = "alla", q = "", sheet = null, hiddenAt = 0, saving = null;
 let cfg = (() => { try { return Object.assign({auto: 5, curtain: true}, JSON.parse(lsGet(LS.cfg) || "{}")); } catch (e) { return {auto: 5, curtain: true}; } })();
 const saveCfg = () => lsSet(LS.cfg, JSON.stringify(cfg));
-const blank = () => ({v: 1, acc: {}, custom: [], added: {}, quick: {}, me: {}, log: [], streak: {d: "", n: 0}, intro: 0});
+const blank = () => ({v: 1, acc: {}, custom: [], added: {}, dismissed: {}, quick: {}, me: {}, log: [], streak: {d: "", n: 0}, intro: 0});
 
 /* ---------- kryptering ---------- */
 const importKey = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
@@ -322,17 +325,24 @@ const GENERIC = {
   exp: {u: "", s: ["Logga in och leta efter ”Ladda ner din data” eller ”Download your data”, oftast under inställningar eller integritet."], w: "", n: ""},
   dl: {u: "", s: ["Logga in → inställningar → konto → ”Radera konto” eller ”Delete account”."], w: "", n: ""}
 };
+/* egna konton sorteras efter hur privata de är: dejting först, webbutiker och jobbsök sist */
+const GORDER = {dejting: 15, socialt: 28, forum: 31, verktyg: 48, ai: 55, spel: 62, ovrigt: 64, pengar: 75, jobb: 86, butiker: 88};
 function customSvc(c){
-  const name = c.n || "Konto";
-  return {id: "c-" + c.id, n: name, g: c.g || "ovrigt", c: hueColor(name), o: 60, f: c.f || ("Tillagt av dig " + fmt(c.t || Date.now()) + "."), h: c.h || "", acc: [{id: "1", l: "", e: c.e || "", u: c.u || ""}],
-    exp: GENERIC.exp, dl: GENERIC.dl,
-    gd: {how: "mail", to: c.to || "", u: c.to ? "" : "https://www.google.com/search?q=" + encodeURIComponent(name + " privacy policy contact email"), n: c.to ? "" : "Leta upp deras mejladress för integritetsfrågor (privacy) i integritetspolicyn och skriv in den.", x: ""},
+  const name = c.n || "Konto", site = c.d ? "https://" + c.d : "";
+  return {id: "c-" + c.id, n: name, g: c.g || "ovrigt", c: hueColor(name), o: GORDER[c.g] || 64, f: c.f || ("Tillagt av dig " + fmt(c.t || Date.now()) + "."), h: c.h || "", acc: [{id: "1", l: "", e: c.e || "", u: c.u || ""}],
+    exp: Object.assign({}, GENERIC.exp, {u: site}), dl: Object.assign({}, GENERIC.dl, {u: site}),
+    gd: {how: "mail", to: c.to || "", u: c.to ? "" : "https://www.google.com/search?q=" + encodeURIComponent(name + (c.d ? " " + c.d : "") + " privacy policy contact email"), n: c.to ? "" : "Leta upp deras mejladress för integritetsfrågor (privacy) i integritetspolicyn och skriv in den.", x: ""},
     src: [], custom: true};
 }
 function items(){
   const out = [];
   for (const s of D.services) for (const a of s.acc) out.push({key: s.id + "/" + a.id, svc: s, acc: a, name: s.n, label: a.l, g: s.g, o: s.o + (+a.id || 0) / 100, flow: s.flow || "account"});
-  (S.custom || []).forEach((c, i) => { const s = customSvc(c); out.push({key: "c/" + c.id, svc: s, acc: s.acc[0], name: s.n, label: "", g: s.g, o: (s.g === "forum" ? 31 : 60) + i / 100, flow: "account", custom: true}); });
+  (S.custom || []).forEach((c, i) => { const s = customSvc(c); out.push({key: "c/" + c.id, svc: s, acc: s.acc[0], name: s.n, label: "", g: s.g, o: s.o + i / 1000, flow: "account", custom: true}); });
+  // adresser som lagts in under Mer får samma steg som de andra mejladresserna
+  const mails = D.services.filter(s => s.flow === "mail"), known = new Set(mails.map(s => String(s.acc[0].e || "").toLowerCase())), q0 = (mails[0] || {}).q || "";
+  me().emails.forEach((e, i) => { const k = String(e).trim().toLowerCase(); if (!k || known.has(k)) return; known.add(k);
+    const s = {id: "m-" + k, n: String(e).trim(), g: "mejl", c: hueColor(k), o: 84, flow: "mail", f: "Adressen lade du in under Mer.", h: "Alla konton som registrerats på adressen, och mejlen själva.", acc: [{id: "1", l: "", e: String(e).trim()}], q: q0, src: []};
+    out.push({key: "m/" + k, svc: s, acc: s.acc[0], name: s.n, label: "", g: "mejl", o: 84 + i / 1000, flow: "mail"}); });
   return out.sort((a, b) => a.o - b.o);
 }
 const byKey = k => items().find(i => i.key === k);
@@ -368,6 +378,12 @@ function progress(){
   const all = items(), live = all.filter(i => status(i) !== "skip"), done = live.filter(i => status(i) === "done").length;
   return {all, total: live.length, done, pct: live.length ? Math.round(done / live.length * 100) : 0,
     wait: all.filter(i => status(i) === "wait").length, late: all.filter(i => status(i) === "late").length, active: all.filter(i => status(i) === "active").length};
+}
+/* förslag från genomsökningen av mejlen: de som varken är tillagda eller bortvalda */
+const openSug = () => (D.suggest || []).filter(x => !S.added[x[0]] && !(S.dismissed || {})[x[0]]);
+function addSug(x){
+  const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: x[0], g: x[1], e: (D.me.emails || [])[0] || "", u: "", to: "", t: Date.now(), f: x[2], d: x[3] || ""};
+  S.custom.push(c); S.added[x[0]] = Date.now(); logIt(x[0] + ": tillagt");
 }
 /* Spara allt först: konton där datan inte är begärd än, och filer som är på väg */
 function batchLists(){
@@ -503,6 +519,8 @@ function homeView(){
     '<div class="hstat"><div><b class="num">' + p.done + "</b>av " + p.total + " konton borta</div>" + '<div><b class="num">' + (p.wait + p.late) + "</b>väntar på svar</div>" + (p.late ? '<div style="color:var(--coral)"><b class="num">' + p.late + "</b>svar dröjer</div>" : '<div><b class="num">' + p.active + "</b>pågår</div>") + (sk ? '<div><b class="num">' + sk + "</b>" + (sk === 1 ? "dag" : "dagar") + " i rad</div>" : "") + "</div></section>";
   if (nm) h += '<section class="next"><div class="k">' + esc(nm.k) + "</div><h3>" + esc(nm.t) + "</h3>" + (nm.d ? "<p>" + esc(nm.d) + "</p>" : "") + '<div class="btns"><button class="btn pri" data-a="open" data-k="' + esc(nm.it.key) + '">Öppna</button></div></section>';
   else h += '<section class="next"><div class="k">Klart</div><h3>Du är spårlös</h3><p>Varje konto på listan är borta eller bekräftat. Kolla Guiden för det som ingen radering fixar.</p></section>';
+  const ns = openSug().length;
+  if (ns) h += '<button class="card batch" data-a="gosug"><span class="gi" style="background:rgba(185,162,255,.12);color:var(--lilac)">' + I.search + '</span><span class="meta"><b>' + ns + ' fler konton hittade</b><small>Från hela din Gmail. Välj vilka som ska bort.</small></span><span class="btn sm">Visa</span></button>';
   const bt = batchLists();
   if (bt.req.length || bt.wait.length) h += '<button class="card batch" data-a="batch"><span class="gi">' + I.usb + '</span><span class="meta"><b>Spara allt först</b><small>' + [bt.req.length ? bt.req.length + " konton att begära ut" : "", bt.wait.length ? bt.wait.length + " filer på väg" : ""].filter(Boolean).join(" · ") + '</small></span><span class="btn sm">Öppna</span></button>';
   h += '<div class="sec"><h2>Ditt digitala fotavtryck</h2><span>' + its.length + " konton</span></div>";
@@ -534,10 +552,15 @@ function listView(){
     if (g[0] === "forum" && filter === "alla" && !ql) h += '<div class="sug" style="margin-top:8px"><span class="grow small">Fler forum eller skumma sidor du minns? Lägg till dem, så får de samma steg.</span><button class="btn sm" data-a="add" data-g="forum">' + I.plus + " Lägg till</button></div>";
   }
   if (!any) h += '<div class="empty">Inga konton här.</div>';
-  const sug = (D.suggest || []).filter(x => !S.added[x[0]]);
-  if (sug.length && filter === "alla" && !ql){
-    h += '<div class="sec"><h2>Fler konton i din Gmail</h2><span>' + sug.length + '</span></div><p class="muted small" style="margin:-2px 2px 10px">Det här hittade jag också. Lägg till de du vill bli av med.</p>';
-    h += sug.map(x => '<div class="sug"><span class="av" style="--c:' + hueColor(x[0]) + '">' + esc(initials(x[0])) + '</span><span class="meta"><b>' + esc(x[0]) + "</b><small style=\"white-space:normal\">" + esc(x[2]) + '</small></span><button class="btn sm" data-a="addsug" data-n="' + esc(x[0]) + '">' + I.plus + "</button></div>").join("");
+  const sug = openSug(), gone = (D.suggest || []).filter(x => !S.added[x[0]] && (S.dismissed || {})[x[0]]);
+  if ((sug.length || gone.length) && filter === "alla" && !ql){
+    h += '<div class="sec" id="sug"><h2>Fler konton i din Gmail</h2><span>' + sug.length + '</span></div><p class="muted small" style="margin:-2px 2px 10px">Det här hittade Claude när hela mejlen söktes igenom. + lägger in kontot med alla steg. × om du vill behålla det.</p>';
+    for (const g of D.groups){
+      const gs = sug.filter(x => x[1] === g[0]); if (!gs.length) continue;
+      h += '<div class="gh"><h3>' + esc(g[1]) + '</h3><button class="btn sm" data-a="addsuggroup" data-g="' + esc(g[0]) + '">' + I.plus + " Alla " + gs.length + "</button></div>";
+      h += gs.map(x => '<div class="sug"><span class="av sm" style="--c:' + hueColor(x[0]) + '">' + esc(initials(x[0])) + '</span><span class="meta"><b>' + esc(x[0]) + "</b><small style=\"white-space:normal\">" + esc(x[2]) + '</small></span><span class="bk"><button class="btn sm ghost" data-a="dropsug" data-n="' + esc(x[0]) + '" aria-label="Behåll">' + I.x.replace("<svg", '<svg width="15" height="15"') + '</button><button class="btn sm" data-a="addsug" data-n="' + esc(x[0]) + '" aria-label="Lägg till">' + I.plus.replace("<svg", '<svg width="16" height="16"') + "</button></span></div>").join("");
+    }
+    if (gone.length) h += '<div class="btns"><button class="btn sm ghost" data-a="undrop">Visa de ' + gone.length + " du behåller</button></div>";
   }
   return h;
 }
@@ -815,8 +838,11 @@ document.addEventListener("click", async e => {
     case "addsave": { const n = ($("#add-n").value || "").trim(); if (!n){ toast("Skriv namnet på tjänsten"); break; }
       const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n, g: $("#add-g").value, e: $("#add-e").value.trim(), u: $("#add-u").value.trim(), to: $("#add-to").value.trim(), t: Date.now()};
       S.custom.push(c); logIt(n + ": tillagt"); save(); sheet = {t: "acc", k: "c/" + c.id}; view = "list"; render(); renderSheet(); break; }
-    case "addsug": { const x = (D.suggest || []).find(y => y[0] === el.dataset.n); if (!x) break; const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n: x[0], g: x[1], e: "", u: "", to: "", t: Date.now(), f: x[2]};
-      S.custom.push(c); S.added[x[0]] = Date.now(); logIt(x[0] + ": tillagt"); save(); render(); toast(x[0] + " ligger nu i listan"); break; }
+    case "addsug": { const x = (D.suggest || []).find(y => y[0] === el.dataset.n); if (!x) break; addSug(x); save(); render(); toast(x[0] + " ligger nu i listan"); break; }
+    case "addsuggroup": { const xs = openSug().filter(x => x[1] === el.dataset.g); xs.forEach(addSug); save(); render(); toast(xs.length + " konton ligger nu i listan"); break; }
+    case "dropsug": { (S.dismissed || (S.dismissed = {}))[el.dataset.n] = Date.now(); save(); render(); break; }
+    case "undrop": { S.dismissed = {}; save(); render(); toast("Alla förslag visas igen"); break; }
+    case "gosug": { view = "list"; filter = "alla"; q = ""; sheet = null; renderSheet(); render(); setTimeout(() => { const s = $("#sug"); if (s) scrollTo(0, s.getBoundingClientRect().top + scrollY - 12); }, 60); break; }
     case "saveme": { const emails = $("#me-emails").value.split(/[\n,]+/).map(x => x.trim()).filter(Boolean);
       S.me = {name: $("#me-name").value.trim() || D.me.name, city: $("#me-city").value.trim(), phone: $("#me-phone").value.trim(), emails: emails.length ? emails : D.me.emails}; save(); toast("Sparat"); break; }
     case "pin": if (lsGet(LS.wrap)){ sheet = {t: "confirm", title: "Stänga av PIN-koden?", text: "Då öppnas appen utan kod på den här telefonen.", ok: "Stäng av", fn: () => { lsSet(LS.key, KEYRAW); lsDel(LS.wrap); cfg.pin = 0; saveCfg(); sheet = null; renderSheet(); render(); toast("PIN-koden är av"); }}; renderSheet(); } else { sheet = {t: "pin", p: "", stage: 1}; renderSheet(); } break;
