@@ -712,13 +712,14 @@ Mappen är fristående: sidan, `sw.js`, två manifest, ikoner och ett typsnitt (
 
 ### Det man ser
 
-Utseendet är version 2: mörkt, stilla och byggt för att många tider ska få plats. Version 1 var ett kylskåp med lappar och magneter; den finns kvar i historiken (commit `fdf7bd4`). Data, delning och notiser är desamma.
+Utseendet är version 3, i samma stil som GymSchema: ljus varmgrå botten, vita kort, ett stort färgat kort för nästa tid och ett svart kort för det som kommer sedan. Version 1 (kylskåpet, commit `fdf7bd4`) och version 2 (mörk flipklocka, commit `f4b2d70`) finns kvar i historiken. Data, delning och notiser är desamma i alla tre.
 
-- **Nästa tid** överst: nedräkning på vändblad som en flipklocka (dagar, timmar och minuter; sista dygnet timmar, minuter och sekunder), med vad, var och när, och de tre som kommer sedan. Tider med klockslag går före det som gäller hela dagen.
-- **Remsan**: fjorton dagar framåt med antalet tider per dag. Ett tryck hoppar till dagen, eller lägger till något där om dagen är tom.
-- **Agendan**: en rad per tid, dag för dag, med klockslaget först, ikon, rubrik, plats och en ring att bocka av. Det som saknar datum ligger sist under *Utan datum*. Från åtta saker går listan att filtrera och söka i.
-- **Kalendern** (månad med röda dagar, veckonummer och prickar i färgen för den som lade till) och **Klart** (det som är avbockat, med siffror för veckan, månaden och totalt) nås från listen längst ner. Plusknappen i mitten lägger till något.
-- Ett typsnitt (Archivo) i tre bredder och en accentfärg. Under Mer → Utseende: mörkt (från start), ljust eller följ mobilen, och sju accentfärger. Ljudet är av från start.
+- **Nästa tid** överst i ett stort orange kort: vad, när och var, och en nedräkning i dagar, timmar och minuter (sista dygnet timmar, minuter och sekunder; sista timmen står det "Om 12 min"). Tider med klockslag går före det som gäller hela dagen.
+- **Sedan**: ett svart kort med de tre som kommer efter. Ett tryck öppnar.
+- **Två veckor**: fjorton cirklar från i dag, fyllda där något finns och med antalet i hörnet. Ett tryck hoppar till dagen, eller lägger till något där om dagen är tom.
+- **Agendan**: dag för dag, ett vitt kort per tid med en färgad ikon efter vad det gäller (vård, prov, vaccin, telefon, träning och så vidare), klockslaget i samma färg, rubrik, plats och en ring att bocka av. Det som saknar datum ligger sist. Från åtta saker går listan att filtrera och söka i.
+- **Kalender** och **Klart** nås från flikraden längst ner. Plusknappen i mitten lägger till något. Arket för en tid har ett färgat kort överst i samma färg som ikonen.
+- Ett typsnitt (Archivo). Färgen på korten går att byta under Mer (orange, röd, rosa, blå, grön, lila eller svart). Ljudet är av från start.
 - Vem som lade till något syns på färgen: Filip gul, mamma rosa, pappa blå.
 
 ### Det man kan göra
@@ -750,7 +751,7 @@ Varje tid bär sina påminnelser till mellanhanden: klockslag, låst text, vem d
 
 ### Provat
 
-Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tjänsten och Claude på låtsas. Appen: tre webbläsare (Filip, mamma, pappa) i Chrome mot samma lokala mellanhand, 94 kontroller: första start med lås och fel nyckel, den gamla mellanhanden och bytet till den nya, tiderna från start, snabbraden, flera rader, AI-tolken, sedd, kommentarer, påminn, förberedelser, klar med hur det gick, ändra, ta bort, utseendet (mörkt, ljust, accentfärg), kalendern och Klart, och med klockan styrd: nedräkningen, har varit, midnatt, gamla tider som tas bort, upprepning och försenat. Service workern: start utan nät, och 24 notistexter. Tolken: 34 rader, bland dem Filips egna. Sidan håller sig inom skärmen från 320 till 1200 px, ljust och mörkt.
+Mellanhanden: 57 kontroller i en lokal Workers-miljö (`miniflare`), med push-tjänsten och Claude på låtsas. Appen: tre webbläsare (Filip, mamma, pappa) i Chrome mot samma lokala mellanhand, 93 kontroller: första start med lås och fel nyckel, den gamla mellanhanden och bytet till den nya, tiderna från start, snabbraden, flera rader, AI-tolken, sedd, kommentarer, påminn, förberedelser, klar med hur det gick, ändra, ta bort, färgen, kalendern och Klart, och med klockan styrd: nedräkningen, har varit, midnatt, gamla tider som tas bort, upprepning och försenat. Service workern: start utan nät, och 24 notistexter. Tolken: 34 rader, bland dem Filips egna. Sidan håller sig inom skärmen från 320 till 1200 px, ljust och mörkt.
 
 **Inte provat:** en riktig iPhone, riktiga Cloudflare och riktiga notiser. Att nyckeln följer med till hemskärmen i iPhone bygger på att Safari använder sidans adress när manifestet saknar `start_url`; gör den inte det frågar appen efter länken en gång.
 

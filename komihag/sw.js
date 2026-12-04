@@ -3,7 +3,7 @@
 //    kommer av sig själva.
 // 2) Tar emot notiserna. Texten kommer låst från mellanhanden och låses upp här, med nyckeln som appen har lagt i
 //    cachen ki-nyckel. Går den inte att låsa upp visas bara att det finns en påminnelse.
-const C = 'komihag-2';
+const C = 'komihag-3';
 const SKAL = ['./', 'index.html', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'badge-96.png',
   'fonts/archivo.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.all(SKAL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
