@@ -443,6 +443,159 @@ img.kira{display:block;height:auto}
   .garderob{gap:6px}
 }
 
+/* ============================================================
+   17. Mer: pulsen, snabbkollen, räknarna, dagens ringar och effekterna.
+   ============================================================ */
+/* --- pulsen på kortet: ett hjärta som slår i takt och en EKG-linje --- */
+.puls .slag{position:relative;flex:none;width:150px;height:104px;margin-right:-6px;color:#FF5A64}
+.puls.varn .slag{color:var(--rod)}
+.puls.larm .slag{color:#fff}
+.puls .slag .hj{position:absolute;right:34px;top:0;width:68px;height:68px;transform-origin:50% 58%;animation:hjslag var(--takt,1s) ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(242,75,83,.32))}
+.puls .slag .ekg{position:absolute;left:0;bottom:0;width:100%;height:34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 82%,transparent)}
+.ekg path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:ekg calc(var(--takt,1s) * 2) linear infinite}
+.puls .slag.stilla{opacity:.5}
+.puls .slag.stilla .hj,.puls .slag.stilla .ekg path{animation:none}
+@keyframes hjslag{0%,100%{transform:scale(1)}14%{transform:scale(1.17)}28%{transform:scale(.97)}42%{transform:scale(1.08)}60%{transform:scale(1)}}
+@keyframes ekg{to{transform:translateX(-140px)}}
+
+/* --- pulsmätaren --- */
+.hundsida{display:block;width:100%;max-width:330px;height:auto;margin:2px auto 0}
+.hs-kropp{fill:#D5DAE1}
+.hs-ora{fill:#A9B1BC}
+.hs-prick{fill:#5B6470}
+.hs-mark{stroke:var(--linje);stroke-width:2;stroke-linecap:round}
+:root[data-tema="mork"] .hs-kropp{fill:#3A4350}
+:root[data-tema="mork"] .hs-ora{fill:#566170}
+:root[data-tema="mork"] .hs-prick{fill:#A3ACB8}
+.k-punkt .karna{fill:var(--rod);stroke:var(--yta);stroke-width:2.5}
+.k-punkt .k-ring{fill:var(--rod);transform-box:fill-box;transform-origin:center;animation:punkt 1.5s ease-out infinite}
+.k-punkt:not(.pa){opacity:.32}
+.k-punkt:not(.pa) .k-ring{animation:none;opacity:0}
+@keyframes punkt{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+.pulsrakn .pu-hur{margin-top:10px;font-size:15px;line-height:1.42;min-height:4.2em}
+.raknare .tryck.pulsknapp{min-height:250px;margin:14px 0 6px;gap:8px}
+.pu-mitt{position:relative;width:150px;height:150px;display:grid;place-items:center;flex:none}
+.pu-mitt .stor-hj{width:82px;height:82px;color:#fff;transform-origin:50% 58%}
+.pulsknapp:not(.igang) .stor-hj{animation:hjslag 1.15s ease-in-out infinite}
+.stor-hj.slag-nu{animation:slag1 .32s ease-out}
+@keyframes slag1{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
+.pu-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pu-ring circle{fill:none;stroke-width:5;stroke:rgba(255,255,255,.22)}
+.pu-ring circle+circle{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+.pu-vag{position:absolute;left:50%;top:50%;width:82px;height:82px;margin:-41px 0 0 -41px;border-radius:50%;border:3px solid rgba(255,255,255,.75);animation:vag .7s ease-out forwards;pointer-events:none}
+@keyframes vag{from{transform:scale(.7);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.pulsknapp .s b{font:900 42px/1 var(--disp);letter-spacing:-.03em;margin-right:4px;font-variant-numeric:tabular-nums}
+.pulsknapp .pu-sm{opacity:.82;text-align:center;padding:0 26px;line-height:1.3}
+.pu-sjalv{display:block;margin:4px auto 2px;padding:10px 14px;font-size:15.5px}
+.pu-klocka{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:26px auto 0;display:grid;place-items:center}
+.pu-klocka .pu-ring circle{stroke:var(--sida);stroke-width:4}
+.pu-klocka .pu-ring circle+circle{stroke:var(--rod);stroke-width:5}
+.pu-klocka .klocka-stor{margin:0}
+.pulsrakn .puls{margin-top:6px}
+
+/* --- mätaren med det vanliga området --- */
+.intervall{margin-top:14px}
+.sk-spar{position:relative;height:12px;border-radius:6px;background:var(--sida)}
+.sk-band{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--gras);opacity:.32}
+.sk-prick{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--pals);border:3px solid var(--yta);box-shadow:0 2px 6px rgba(0,0,0,.22);transition:left .35s cubic-bezier(.2,.8,.2,1),background .2s;animation:prick .9s cubic-bezier(.2,.8,.2,1) backwards}
+.intervall.bra .sk-prick{background:var(--gras)}
+.intervall.varn .sk-prick{background:var(--gul)}
+.intervall.larm .sk-prick{background:var(--rod)}
+@keyframes prick{from{left:0}}
+.sk-text{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12.5px;color:var(--dov);font-weight:650}
+.sk-text span:nth-child(2){color:var(--gras)}
+.jamfor{display:flex;gap:10px;margin-top:14px}
+.jamfor>div{flex:1;background:var(--sida);border-radius:16px;padding:11px 13px}
+.jamfor b{display:block;font:800 20px/1 var(--disp);letter-spacing:-.02em}
+.jamfor span{display:block;font-size:13px;color:var(--dov);margin-top:5px;line-height:1.25}
+
+/* --- snabbkollen --- */
+.koll{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kollruta{background:var(--yta);border-radius:22px;padding:14px 14px 15px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:132px;color:inherit;transition:transform .08s}
+.kollruta:active{transform:scale(.97)}
+.kollruta .kr-ik{width:40px;height:40px;border-radius:13px;background:var(--yta2);display:grid;place-items:center;margin-bottom:6px}
+.kollruta b{font:800 20px/1.08 var(--disp);letter-spacing:-.02em}
+.kollruta>span:last-child{color:var(--dov);font-size:13.5px;line-height:1.28}
+.kollruta.bra .kr-ik{background:var(--gras-lj);color:var(--gras)}
+.kollruta.varn{background:var(--gul-lj);color:var(--gul-text)}
+.kollruta.varn>span:last-child{color:inherit}
+.kollruta.varn .kr-ik{background:rgba(255,255,255,.5)}
+.kollruta.larm{background:var(--rod);color:#fff}
+.kollruta.larm>span:last-child{color:#fff;opacity:.9}
+.kollruta.larm .kr-ik{background:rgba(255,255,255,.18)}
+.tandknapp{position:relative;overflow:hidden;width:100%;min-height:150px;border-radius:26px;background:var(--sida);color:var(--pals);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-top:16px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .25s,color .25s}
+.tandknapp:active{transform:scale(.985)}
+.tk-fyll{position:absolute;inset:0;background:#F4A7B1;transform:scaleY(0);transform-origin:50% 100%;opacity:0}
+.tandknapp.igang{background:#fff;color:#232932;box-shadow:inset 0 0 0 2px var(--linje)}
+.tandknapp.igang .tk-fyll{animation:tkfyll 2s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes tkfyll{from{transform:scaleY(0);opacity:0}8%{opacity:.9}to{transform:scaleY(1);opacity:.9}}
+.tk-tid{position:relative;font:900 54px/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tk-text{position:relative;font-weight:700;font-size:15.5px;text-align:center;padding:0 18px;line-height:1.3}
+.tandknapp.klar.bra{background:var(--gras-lj);color:var(--gras)}
+.tandknapp.klar.varn{background:var(--gul-lj);color:var(--gul-text)}
+.tandknapp.klar.larm{background:var(--rod);color:#fff}
+.tempdom{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--sida);font-weight:600;font-size:15px;line-height:1.4}
+.tempdom:empty{display:none}
+.tempdom.bra{background:var(--gras-lj);color:var(--gras)}
+.tempdom.varn{background:var(--gul-lj);color:var(--gul-text)}
+.tempdom.larm{background:var(--rod);color:#fff}
+
+/* --- räknarna --- */
+.rakna .svarrad{display:flex;gap:10px;align-items:stretch}
+.rakna .svar{flex:1;background:var(--sida);border-radius:18px;padding:14px 14px 13px;min-width:0}
+.rakna .svar b{display:block;font:800 25px/1.05 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+.rakna .svar b.lang{font-size:19.5px;letter-spacing:-.025em;line-height:1.3}
+.rakna .svar span{display:block;color:var(--dov);font-size:13.5px;line-height:1.28;margin-top:6px}
+.rakna .jmf{margin-top:12px;font-size:15px;line-height:1.45}
+.rakna .del{margin-top:16px}
+.rakna .del>label,.rakna .del>.et{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.rakna .seg{background:var(--sida)}
+.kgfalt.bred .falt{padding-right:112px}
+.rakna .glas{flex:none;width:58px;border:3px solid var(--linje);border-top:0;border-radius:6px 6px 16px 16px;position:relative;overflow:hidden;min-height:74px}
+.rakna .glas i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#8CCBF2,#3D8FD4);animation:glas 1.3s cubic-bezier(.2,.8,.2,1) both}
+.rakna .glas i::before{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;border-radius:50%;background:#A9D9F6}
+@keyframes glas{from{height:0}}
+
+/* --- dagens ringar --- */
+.ringar{display:flex;align-items:center;gap:16px;width:100%;background:var(--yta);border-radius:26px;padding:14px 18px 14px 14px;text-align:left;color:inherit;transition:transform .1s,background .3s}
+.ringar:active{transform:scale(.98)}
+.ringar svg{width:112px;height:112px;flex:none;transform:rotate(-90deg)}
+.ringar circle{fill:none;stroke-width:11.5}
+.ringar .spar{opacity:.16}
+.ringar .fyll{stroke-linecap:round;animation:ringin 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ringin{from{stroke-dashoffset:var(--fra)}}
+.ringtext{flex:1;min-width:0;display:block}
+.ringtext>b{display:block;font:800 17px/1.15 var(--disp);letter-spacing:-.01em;margin-bottom:8px}
+.ringtext>span{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14.5px;line-height:1.2;padding:3px 0}
+.ringtext i{width:10px;height:10px;border-radius:50%;flex:none}
+.ringtext em{font-style:normal;color:var(--dov);font-weight:600;margin-left:auto;white-space:nowrap;font-size:13.5px}
+.ringar.klart .ringtext>b{color:var(--gras)}
+
+/* --- effekterna --- */
+.fx-vader{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.fx-duk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.fx-hjarta,.fx-bit,.fx-tass{position:fixed;z-index:90;pointer-events:none}
+.fx-hjarta{animation:fxhj 1.45s cubic-bezier(.15,.7,.3,1) both}
+.fx-hjarta svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(120,10,20,.28))}
+@keyframes fxhj{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}12%{opacity:1}72%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));opacity:0}}
+.fx-bit{border-radius:50%;animation:fxbit .95s cubic-bezier(.25,.6,.4,1) both;box-shadow:inset -1px -1px 0 rgba(0,0,0,.18)}
+.fx-bit.gnista{border-radius:2px;box-shadow:none}
+@keyframes fxbit{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}12%{opacity:1}50%{transform:translate(calc(var(--dx) * .7),var(--dy)) scale(1) rotate(90deg)}100%{transform:translate(var(--dx),calc(var(--dy) + 80px)) scale(.8) rotate(200deg);opacity:0}}
+.fx-tass{color:var(--rod);animation:fxtass 1.5s ease-out both}
+.fx-tass svg{display:block;width:100%;height:100%;transform:rotate(var(--vrid,90deg))}
+@keyframes fxtass{0%{opacity:0;transform:scale(.4)}18%{opacity:.9;transform:scale(1.05)}30%{transform:scale(1)}70%{opacity:.85}100%{opacity:0}}
+
+@media (max-width:350px){
+  .puls .slag{width:122px}.puls .slag .hj{right:24px;width:58px;height:58px}
+  .rakna .svar b{font-size:21px}.rakna .svar b.lang{font-size:16.5px}
+  .ringar{gap:12px;padding-right:14px}.ringar svg{width:94px;height:94px}
+  .kollruta b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .puls .slag .hj,.ekg path,.k-punkt .k-ring,.stor-hj,.pu-vag,.ringar .fyll,.rakna .glas i,.tandknapp.igang .tk-fyll,.sk-prick{animation:none!important}
+  .sk-prick{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -2146,8 +2299,8 @@ Akt['logg-dagar'] = function () {
 var Inm = {};
 document.addEventListener('input', function (e) { var n = e.target.getAttribute && e.target.getAttribute('data-i'); if (n && Inm[n]) Inm[n](e.target); });
 Vyer.mat = function () {
-  var u = App.under.mat, delar = [{k: 'topp', h: topp('Mat och mage', '', Konst.ansikte({mun: 'tunga', ogon: 'glada', bild: 1}))}, underflikar('mat', [['mat', 'Mat'], ['mage', 'Magen'], ['farata', 'Får hon äta?']])];
-  return delar.concat(u === 'mage' ? matMage() : u === 'farata' ? matFarAta() : matMat());
+  var u = App.under.mat, delar = [{k: 'topp', h: topp('Mat och mage', '', Konst.ansikte({mun: 'tunga', ogon: 'glada', bild: 1}))}, underflikar('mat', [['mat', 'Mat'], ['mage', 'Magen'], ['farata', 'Får hon äta?'], ['rakna', 'Räkna']])];
+  return delar.concat(u === 'mage' ? matMage() : u === 'farata' ? matFarAta() : u === 'rakna' ? matRakna() : matMat());
 };
 function matMat() {
   var d = idag(), mal = Logik.maltider(), inst = Logik.matInst(), delar = [], kort = '';
@@ -2260,7 +2413,7 @@ Inm.matsok = function (el) {
    12. Hälsa: hjärtat (andningen i sömnen), skötseln, vikten och journalen.
    ============================================================ */
 Vyer.halsa = function () {
-  var u = App.under.halsa, delar = [{k: 'topp', h: topp('Hälsa', '', Konst.ansikte({blick: [1, -2], bild: 1}))}, underflikar('halsa', [['hjartat', 'Hjärtat'], ['skotsel', 'Skötsel'], ['vikt', 'Vikt'], ['journal', 'Journal']])];
+  var u = App.under.halsa, delar = [{k: 'topp', h: topp('Hälsa', '', Konst.ansikte({blick: [1, -2], bild: 1}))}, underflikar('halsa', [['hjartat', 'Mät'], ['skotsel', 'Skötsel'], ['vikt', 'Vikt'], ['journal', 'Journal']])];
   return delar.concat(u === 'skotsel' ? halsaSkotsel() : u === 'vikt' ? halsaVikt() : u === 'journal' ? halsaJournal() : halsaHjartat());
 };
 
@@ -2276,13 +2429,13 @@ function halsaHjartat() {
     '<div style="margin-top:12px">' + kn('Räkna andetagen', 'and-borja', 'stor', null, 'hjarta') + '</div>'});
   if (l.length >= 2) {
     var pk = l.slice(-30).map(function (x) { return {y: x.rpm, etikett: kortDatum(x.d), hog: x.rpm > Logik.ANDGRANS}; });
-    delar.push({k: 'graf', c: 'avs', h: '<h2>Mätningarna' + (L.vanlig ? '<span class="liten dov" style="font-family:var(--text);font-weight:600">Hon brukar ha ' + Math.round(L.vanlig) + '</span>' : '') + '</h2><div class="ruta">' + Diagram.linje(pk, {grans: Logik.ANDGRANS, min: Math.min(10, Math.min.apply(null, pk.map(function (p) { return p.y; }))), alt: 'Andetag per minut över tid'}) + '<p class="liten dov" style="margin-top:6px">Den röda linjen är 30 andetag i minuten.</p></div>'});
+    delar.push({k: 'graf', c: 'avs', h: '<h2>Andningen över tid' + (L.vanlig ? '<span class="liten dov" style="font-family:var(--text);font-weight:600">Hon brukar ha ' + Math.round(L.vanlig) + '</span>' : '') + '</h2><div class="ruta">' + Diagram.linje(pk, {grans: Logik.ANDGRANS, min: Math.min(10, Math.min.apply(null, pk.map(function (p) { return p.y; }))), alt: 'Andetag per minut över tid'}) + '<p class="liten dov" style="margin-top:6px">Den röda linjen är 30 andetag i minuten.</p></div>'});
   }
-  if (l.length) delar.push({k: 'lista', c: 'avs', h: '<h2>Senaste</h2><div class="rader">' + l.slice(-5).reverse().map(function (x) {
+  if (l.length) delar.push({k: 'lista', c: 'avs', h: '<h2>Senaste räkningarna</h2><div class="rader">' + l.slice(-5).reverse().map(function (x) {
     return rad({ikHtml: '<span class="tal" style="font-size:15px">' + x.rpm + '</span>', bricka: x.rpm > Logik.ANDGRANS ? 'rod' : '', t: storBokstav(narDag(x.d)) + ' ' + (x.h || ''), u: (x.somn === 0 ? 'Vaken och vilade' : 'Sov') + ', ' + namnPa(x.av) + (x.txt ? '. ' + x.txt : ''), a: 'post', data: {id: x.i}, h: ik('pil')}); }).join('') + '</div>'});
   var fran = plusDagar(idag(), -30), hand = Lager.mellan('hand', fran, idag()), rakna = function (s) { var n = hand.filter(function (h) { return h.sort === s; }).length; return n ? ' <span class="dov liten">' + n + ' på 30 dagar</span>' : ''; };
   delar.push({k: 'tecken', c: 'avs', h: '<h2>Har du sett något av det här?</h2><div class="tecken">' + ['hosta', 'tungt', 'trott', 'orolig', 'svimmade'].map(function (s) { return '<button type="button" data-a="tecken" data-v="' + s + '">' + HAND[s] + rakna(s) + '</button>'; }).join('') + '</div><p class="hjalp">Tryck för att logga. Då finns det med när ni pratar med veterinären.</p>'});
-  delar.push({k: 'sa', c: 'avs', h: '<h2>Så räknar du</h2><div class="ruta"><ol class="steg"><li><b>1</b><span>Vänta tills hon sover djupt och ligger still. Inte när hon drömmer och sprattlar.</span></li><li><b>2</b><span>Titta på bröstkorgen. Upp och ner är ett andetag.</span></li><li><b>3</b><span>Tryck en gång för varje andetag i en halv minut. Appen räknar om till en minut.</span></li></ol>' +
+  delar.push({k: 'sa', c: 'avs', h: '<h2>Så räknar du andetagen</h2><div class="ruta"><ol class="steg"><li><b>1</b><span>Vänta tills hon sover djupt och ligger still. Inte när hon drömmer och sprattlar.</span></li><li><b>2</b><span>Titta på bröstkorgen. Upp och ner är ett andetag.</span></li><li><b>3</b><span>Tryck en gång för varje andetag i en halv minut. Appen räknar om till en minut.</span></li></ol>' +
     '<p class="liten dov" style="margin-top:8px">För en del hundar är gränsen lägre än 30. Fråga veterinären vilket tal som gäller för Kira och hur ofta ni ska räkna. Andas hon tungt eller kämpar för att få luft: ring direkt, oavsett vad siffran säger.</p></div><div style="height:16px"></div>'});
   return delar;
 }
@@ -2571,7 +2724,7 @@ Akt['prom-oppna'] = function () {
   Akt['pr-slut'] = function () {
     var min = Math.max(1, Math.round((Date.now() - p.st) / 60e3));
     Lager.andra(p.i, {pa: undefined, min: min, ki: ki || undefined, ba: ba || undefined});
-    Blad.stang(); toast('Promenaden är sparad: ' + minTxt(min));
+    Blad.stang(); toast('Promenaden är sparad: ' + minTxt(min)); Effekt.tassar();
     if (ba) setTimeout(function () { bladBajs(); }, 400);
   };
   Akt['pr-bort'] = function () { Lager.tabort(p.i); Blad.stang(); toast('Borttagen'); };
@@ -2603,7 +2756,7 @@ Akt['trick-visa'] = function (el) {
   var b = Blad.oppna(bladHuvud(t.namn) + '<ol class="steg">' + t.steg.map(function (s, i) { return '<li><b>' + (i + 1) + '</b><span>' + esc(s) + '</span></li>'; }).join('') + '</ol>' +
     '<div class="del"><span class="et">Hur går det?</span><div class="val" data-val="niva" data-vid="trick-niva">' + NIVA.map(function (n, i) { return '<button type="button" data-a="val" data-v="' + i + '" aria-pressed="' + (trickNiva(t.id) === i) + '">' + n + '</button>'; }).join('') + '</div></div>' +
     '<p class="hjalp">' + (ganger ? 'Ni har tränat det här ' + ganger + (ganger === 1 ? ' gång.' : ' gånger.') : 'Ni har inte tränat det här än.') + '</p><div class="fot">' + kn('Träna i tre minuter', 'trick-trana', '', null, 'klocka') + '</div>', {namn: 'trick'});
-  Akt['trick-niva'] = function (x) { var n = +x.getAttribute('data-v'); Lager.sattBas('t.' + t.id, {niva: n}); if (n === 3) toast('Bra jobbat, Kira!'); };
+  Akt['trick-niva'] = function (x) { var n = +x.getAttribute('data-v'); Lager.sattBas('t.' + t.id, {niva: n}); if (n === 3) { toast('Bra jobbat, Kira!'); Effekt.konfetti(); } };
   Akt['trick-trana'] = function () {
     var slut = Date.now() + 180e3, godis = 0, tim;
     b.innerHTML = '<div class="grepp"></div>' + bladHuvud('Tränar ' + t.namn.toLowerCase()) + '<div class="klocka-stor" id="tr-klocka">3:00</div><div class="raknaknappar" style="grid-template-columns:1fr"><button type="button" data-a="tr-godis"><span>' + ik('godis') + '</span><span>Godis hon har fått</span><b id="tr-godis">0</b></button></div><div class="fot">' + kn('Klar', 'tr-klar', '') + '</div>';
@@ -2811,7 +2964,7 @@ function kiraInst() {
     rad({ik: 'ute', t: 'Väder för', u: (Jag.plats || {namn: 'Umeå'}).namn, a: 'plats', h: ik('pil')}) + '</div>'});
   delar.push({k: 'tema', c: 'avs', h: '<h2>Utseende</h2>' + seg('tema', Jag.tema || 'auto', [['auto', 'Som mobilen'], ['ljus', 'Ljust'], ['mork', 'Mörkt']])});
   delar.push({k: 'kopia', c: 'avs', h: '<h2>Säkerhetskopia</h2><div class="ruta"><p class="dov">Allt ni loggar ligger i mobilen och hos delningen. Bilderna i albumet ligger bara i den här mobilen. En kopia är en fil med hela loggen, utan bilderna.</p><div class="knrad" style="margin-top:12px">' + kn('Spara en kopia', 'kopia-spara', 'tyst2') + '<label class="kn tyst2" style="cursor:pointer;flex:1">Läs in en kopia<input type="file" accept="application/json,.json" data-i="kopia-fil" class="visa-ej"></label></div></div>'});
-  delar.push({k: 'om', c: 'avs', h: '<h2>Om appen</h2><div class="ruta"><p>Kira, version ' + VERSION + '. Gjord för Kira K. och hennes familj.</p><p class="liten dov">Råden om andning bygger på veterinärers anvisningar för hemmamätning (bland annat VCA Animal Hospitals och veterinärhögskolan i Missouri): under 30 andetag i minuten i sömnen är det vanliga. Råden om mage, mat och skötsel är allmänna. Appen ersätter aldrig veterinären. Ring hellre en gång för mycket.</p><p class="liten dov">Typsnitten Unbounded och Figtree används med licensen SIL OFL. Vädret kommer från Open-Meteo.</p></div>' +
+  delar.push({k: 'om', c: 'avs', h: '<h2>Om appen</h2><div class="ruta"><p>Kira, version ' + VERSION + '. Gjord för Kira K. och hennes familj.</p><p class="liten dov">Råden om andning bygger på veterinärers anvisningar för hemmamätning (bland annat VCA Animal Hospitals och veterinärhögskolan i Missouri): under 30 andetag i minuten i sömnen är det vanliga. Pulsen, tempen och tandköttet bygger på Animal Medical Center i New York, Amerikanska Röda korset, Preventive Vet, Vets Now, VCA, PetMD och PDSA. Räknarna bygger på MSD Veterinary Manual och AAHA (energi), UC Davis och WSAVA (godis), Cornell (vatten), AVMA och AKC (ålder) och Tufts (bantning). Råden om mage, mat och skötsel är allmänna. Appen ersätter aldrig veterinären. Ring hellre en gång för mycket.</p><p class="liten dov">Typsnitten Unbounded och Figtree används med licensen SIL OFL. Vädret kommer från Open-Meteo.</p></div>' +
     '<div style="margin-top:14px">' + kn('Töm den här mobilen', 'tom-allt', 'tyst') + '</div><div style="height:24px"></div>'});
   return delar;
 }
@@ -3063,6 +3216,497 @@ Akt.notiser = function () {
     Blad.stang();
   };
 };
+
+/* ============================================================
+   17. Mer att göra och se: pulsen, tandköttet och tempen, räknarna, dagens ringar och effekterna.
+   Siffrorna är riktmärken från veterinärer. Källorna står under Om appen. Har veterinären sagt något annat om Kira gäller det.
+   ============================================================ */
+var StegaKrok = {}, Bytt = {};
+Akt.stega = (function (orig) { return function (el) { orig(el); var g = el.parentNode, n = g.getAttribute('data-stega'); if (StegaKrok[n]) StegaKrok[n](+g.getAttribute('data-v'), g); }; })(Akt.stega);
+document.addEventListener('change', function (e) { var n = e.target.getAttribute && e.target.getAttribute('data-c'); if (n && Bytt[n]) Bytt[n](e.target); });
+function lasDec(s) { var t = String(s == null ? '' : s).replace(',', '.').replace(/[^\d.]/g, ''); if (!t) return null; var v = parseFloat(t); return isFinite(v) ? v : null; }
+/* Val som säger till när man trycker, via data-vid. */
+function valV(namn, vald, lista, vid) { return val(namn, vald, lista).replace('data-val="' + namn + '"', 'data-val="' + namn + '" data-vid="' + vid + '"'); }
+function hjartaSvg(klass) { return '<svg class="' + (klass || 'hj') + '" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.2S3.6 16.1 3.6 9.6A4.7 4.7 0 0 1 12 6.9a4.7 4.7 0 0 1 8.4 2.7c0 6.5-8.4 11.6-8.4 11.6Z"/></svg>'; }
+/* En EKG-linje som rullar i samma takt som hjärtat slår. Två slag syns åt gången. */
+function ekg() {
+  var slag = 'h22l5-9 5 20 5-26 6 24 4-9h23', d = 'M0 28' + slag + slag + slag + slag;
+  return '<svg class="ekg" viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
+}
+/* En mätare: det vanliga området är grönt och pricken visar värdet. */
+function intervallMatare(v, min, max, fran, till, klass, etiketter) {
+  var p = function (x) { return (Math.max(min, Math.min(max, x)) - min) / (max - min) * 100; };
+  return '<div class="intervall ' + (klass || '') + '" aria-hidden="true"><div class="sk-spar"><i class="sk-band" style="left:' + p(fran).toFixed(1) + '%;width:' + (p(till) - p(fran)).toFixed(1) + '%"></i>' +
+    (v == null ? '' : '<b class="sk-prick" style="left:' + p(v).toFixed(1) + '%"></b>') + '</div><div class="sk-text"><span>' + etiketter[0] + '</span><span>' + etiketter[1] + '</span><span>' + etiketter[2] + '</span></div></div>';
+}
+function pulsSkala(bpm, dom) { return intervallMatare(bpm, 40, 200, PULS.fran, PULS.till, dom.k, ['40', 'Vanligt ' + PULS.fran + '–' + PULS.till, '200']); }
+function tempSkala(c, dom) { return intervallMatare(c, 36, 42, 38, 39.2, dom.k, ['36°', 'Vanligt 38–39,2°', '42°']); }
+function takt(bpm) { return Math.max(.3, Math.min(1.6, 60 / bpm)).toFixed(2) + 's'; }
+
+/* ---------- En liten lockig hund från sidan, med punkterna där man känner pulsen ---------- */
+var PULSPUNKT = {hjarta: [144, 100], lar: [205, 110]};
+function hundSida(spot) {
+  var L = Konst.ludd, h = '<svg class="hundsida" viewBox="0 0 300 170" role="img" aria-label="' + (spot === 'lar' ? 'Pulsen känns inne på låret' : 'Pulsen känns bakom armbågen') + '">';
+  h += '<line x1="14" y1="161" x2="286" y2="161" class="hs-mark"/>';
+  h += '<path class="hs-kropp" d="' + L(250, 64, 13, 27, 9, .16, 7, 38) + L(165, 92, 72, 34, 18, .05, 3) + L(108, 96, 34, 34, 12, .06, 4) + L(222, 98, 30, 32, 11, .06, 5) + L(82, 54, 30, 28, 12, .06, 6) + L(50, 66, 18, 13, 8, .06, 8) + '"/>';
+  h += '<rect class="hs-kropp" x="98" y="104" width="17" height="56" rx="8.5"/><rect class="hs-kropp" x="123" y="108" width="16" height="52" rx="8"/><rect class="hs-kropp" x="200" y="118" width="16" height="42" rx="8"/><rect class="hs-kropp" x="222" y="114" width="17" height="46" rx="8.5"/>';
+  h += '<path class="hs-ora" d="' + L(94, 72, 13, 26, 9, .12, 9, 12) + '"/>';
+  h += '<circle class="hs-prick" cx="34" cy="64" r="5.2"/><circle class="hs-prick" cx="66" cy="48" r="3.4"/>';
+  ['hjarta', 'lar'].forEach(function (s) {
+    var p = PULSPUNKT[s], pa = s === spot;
+    h += '<g class="k-punkt' + (pa ? ' pa' : '') + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="16" class="k-ring"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="7.5" class="karna"/></g>';
+  });
+  return h + '</svg>';
+}
+
+/* ---------- Pulsen ---------- */
+/* Liten hund i vila: ungefär 90–140 slag i minuten (Animal Medical Center i New York: 90–120, Amerikanska Röda korset: 100–140).
+   Under 80 i vila är lågt för en liten hund (Preventive Vet). När hunden sover kan pulsen vara lägre. */
+var PULS = {lag: 80, lagSov: 60, fran: 90, till: 140, hog: 160};
+var PULSLAGE = [['vila', 'Vilade'], ['sov', 'Sov'], ['efter', 'Lekte eller gick']];
+var PULSHUR = {hjarta: 'Lägg handen platt på vänster sida av bröstet, precis bakom armbågen. Lättast när hon ligger på sidan eller står still.', lar: 'Lägg två fingrar högt upp på insidan av bakbenet, där låret möter magen. Tryck lätt, inte hårt.'};
+function pulsLista() { return Lager.typ('puls').slice().sort(function (a, b) { return (a.d + (a.h || '')) < (b.d + (b.h || '')) ? -1 : 1; }); }
+function pulsVanlig() { var l = pulsLista().filter(function (x) { return x.lage !== 'efter'; }).slice(-10).map(function (x) { return x.bpm; }).sort(function (a, b) { return a - b; }); return l.length >= 3 ? l[Math.floor(l.length / 2)] : null; }
+function pulsDom(bpm, lage) {
+  if (bpm < (lage === 'sov' ? PULS.lagSov : PULS.lag)) return {k: 'varn', t: 'Låg. Mät igen när hon är vaken men lugn. Ring veterinären om den är låg igen, eller om hon verkar svag eller väldigt trött.'};
+  if (bpm > PULS.hog) return lage === 'efter' ? {k: 'varn', t: 'Hög, men hon har just rört på sig. Låt henne vila en kvart och mät igen.'} :
+    {k: 'larm', t: 'Hög för en hund som vilar. Låt henne ligga still några minuter och mät igen. Ring veterinären om den är hög igen, och direkt om hon andas tungt, har blekt tandkött eller är svag.'};
+  if (bpm > PULS.till) return lage === 'efter' ? {k: '', t: 'Lite hög, men hon har just rört på sig. Det är vanligt.'} : {k: 'varn', t: 'Lite över det vanliga för en liten hund som vilar. Mät igen när hon har legat stilla en stund.'};
+  if (lage === 'sov' && bpm < PULS.fran) return {k: '', t: 'Lugn sömnpuls. När en hund sover kan pulsen vara lägre än när hon är vaken.'};
+  return {k: '', t: 'I det vanliga för en liten hund som vilar, ungefär ' + PULS.fran + ' till ' + PULS.till + ' slag i minuten.'};
+}
+function pulsRuta(bpm, under, dom) {
+  return '<div class="puls ' + dom.k + '"><div class="puls-rad"><div><div class="stor">' + (bpm || '–') + '</div><div class="enh">slag i minuten' + (under ? '<br>' + under : '') + '</div></div>' +
+    '<div class="slag' + (bpm ? '' : ' stilla') + '" style="--takt:' + (bpm ? takt(bpm) : '1s') + '">' + hjartaSvg() + ekg() + '</div></div><p class="dom2">' + dom.t + '</p></div>';
+}
+function pulsKort() {
+  var l = pulsLista(), s = l[l.length - 1], v = pulsVanlig();
+  var dom = s ? pulsDom(s.bpm, s.lage) : {k: '', t: 'Ingen mätning än. Mät några gånger när hon mår bra och ligger lugnt, så vet ni vad som är vanligt för just Kira.'};
+  if (s && v && !dom.k) dom = {k: '', t: dom.t + ' Hon brukar ha ungefär ' + v + '.'};
+  return pulsRuta(s ? s.bpm : 0, s ? narDag(s.d) + (s.h ? ' ' + s.h : '') + (s.lage === 'sov' ? ', sov' : s.lage === 'efter' ? ', efter rörelse' : '') : '', dom) +
+    '<div style="margin-top:12px">' + kn('Mät pulsen', 'puls-borja', 'stor', null, 'hjarta') + '</div>';
+}
+Akt['puls-borja'] = function () {
+  var sek = 15, spot = 'hjarta', lage = 'vila', tryck = [], tim = 0, el;
+  function knappVila() { return '<span class="pu-mitt">' + hjartaSvg('stor-hj') + '</span><span class="s">Tryck här vid varje slag du känner</span><span class="liten pu-sm">Klockan startar vid första trycket och går i ' + sek + '\u00a0sekunder</span>'; }
+  function intro() {
+    return '<div class="raknare pulsrakn">' + bladHuvud('Mät pulsen') + hundSida(spot) +
+      '<div class="del">' + valV('spot', spot, [['hjarta', 'Bakom armbågen'], ['lar', 'Inne på låret']], 'pu-val') + '</div><p class="dov pu-hur" id="pu-hur">' + PULSHUR[spot] + '</p>' +
+      '<div class="del"><span class="et">Vad gjorde hon nyss?</span>' + valV('lage', lage, PULSLAGE, 'pu-val') + '</div>' +
+      '<button type="button" class="tryck pulsknapp" data-a="pu-tryck">' + knappVila() + '</button>' +
+      '<button type="button" class="lank pu-sjalv" data-a="pu-sjalv">Jag räknar hellre själv</button></div>';
+  }
+  el = Blad.oppna(intro(), {hel: true, namn: 'puls', stangd: function () { clearInterval(tim); }});
+  Akt['pu-val'] = function () {
+    var v = varden(el);
+    if (v.spot && v.spot !== spot) { spot = v.spot; var s = el.querySelector('.hundsida'); if (s) s.outerHTML = hundSida(spot); var p = $('pu-hur'); if (p) p.textContent = PULSHUR[spot]; }
+    if (v.lage) lage = v.lage;
+  };
+  function igang() {
+    var ut = Math.max(0, sek - (Date.now() - tryck[0]) / 1000), k = $('pu-kvar'), r = $('pu-ring');
+    if (k) k.textContent = Math.ceil(ut);
+    if (r) r.style.strokeDashoffset = (283 * (1 - ut / sek)).toFixed(1);
+    if (ut <= 0) { clearInterval(tim); if (navigator.vibrate) try { navigator.vibrate([40, 60, 40]); } catch (e) {} resultat(); }
+  }
+  Akt['pu-tryck'] = function (b) {
+    var nu = Date.now();
+    if (!tryck.length) {
+      tryck.push(nu); b.classList.add('igang');
+      b.innerHTML = '<span class="pu-mitt"><svg class="pu-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle id="pu-ring" cx="50" cy="50" r="45" style="stroke-dasharray:283;stroke-dashoffset:0"/></svg>' + hjartaSvg('stor-hj') + '</span>' +
+        '<span class="s"><b id="pu-n">1</b> slag</span><span class="liten pu-sm"><span id="pu-kvar">' + sek + '</span> sekunder kvar</span>';
+      tim = setInterval(igang, 100);
+      var sj = el.querySelector('.pu-sjalv'); if (sj) { sj.textContent = 'Börja om'; sj.setAttribute('data-a', 'pu-om'); }
+    } else { tryck.push(nu); var n = $('pu-n'); if (n) n.textContent = tryck.length; }
+    var hj = b.querySelector('.stor-hj'), mitt = b.querySelector('.pu-mitt');
+    if (hj) { hj.classList.remove('slag-nu'); void hj.getBoundingClientRect(); hj.classList.add('slag-nu'); }
+    if (mitt && Effekt.pa()) { var v = document.createElement('i'); v.className = 'pu-vag'; mitt.appendChild(v); setTimeout(function () { v.remove(); }, 750); }
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
+  };
+  Akt['pu-sjalv'] = function () {
+    var start = 0;
+    clearInterval(tim); tryck = [];
+    el.innerHTML = '<div class="raknare pulsrakn">' + bladHuvud('Räkna själv') + '<p class="dov">Känn efter pulsen först. Tryck sedan på Starta och räkna slagen tyst tills klockan säger stopp.</p>' +
+      '<div class="pu-klocka"><svg class="pu-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle id="pu-ring" cx="50" cy="50" r="45" style="stroke-dasharray:283;stroke-dashoffset:0"/></svg><span class="klocka-stor" id="pu-klocka">' + sek + '</span></div>' +
+      '<div style="flex:1"></div><div class="fot" style="flex-direction:column">' + kn('Starta', 'pu-start', 'stor') + kn('Tillbaka', 'pu-om', 'tyst2 stor') + '</div></div>';
+    Akt['pu-start'] = function (b) {
+      if (start) return; start = Date.now(); b.disabled = true; b.textContent = 'Räkna nu';
+      tim = setInterval(function () {
+        var ut = Math.max(0, sek - (Date.now() - start) / 1000), k = $('pu-klocka'), r = $('pu-ring');
+        if (k) k.textContent = Math.ceil(ut); if (r) r.style.strokeDashoffset = (283 * (1 - ut / sek)).toFixed(1);
+        if (!ut) { clearInterval(tim); if (navigator.vibrate) try { navigator.vibrate([60, 60, 60]); } catch (e) {} antal(); }
+      }, 100);
+    };
+    function antal() {
+      el.innerHTML = '<div class="raknare pulsrakn">' + bladHuvud('Stopp') + '<p class="dov">Hur många slag räknade du på ' + sek + ' sekunder?</p><div class="del">' + stega('slag', 25, {min: 3, max: 90, enhet: 'slag'}) + '</div>' +
+        '<p class="hjalp">Appen räknar om till en minut, alltså gånger fyra.</p><div style="flex:1"></div><div class="fot">' + kn('Räkna ut', 'pu-sjalv-klar', 'stor') + '</div></div>';
+      Akt['pu-sjalv-klar'] = function () { var n = varden(el).slag; visa(Math.round(n * 60 / sek), n, 'sjalv'); };
+    }
+  };
+  Akt['pu-om'] = function () { clearInterval(tim); tryck = []; el.innerHTML = intro(); };
+  function resultat() {
+    if (tryck.length < 5) { tryck = []; el.innerHTML = intro(); toast('Det blev för få tryck. Prova igen, eller räkna själv.'); return; }
+    var tid = (tryck[tryck.length - 1] - tryck[0]) / 1000, bpm = Math.round((tryck.length - 1) / tid * 60);
+    visa(bpm, tryck.length, 'tryck');
+  }
+  function jamfor(bpm) {
+    var l = pulsLista(), s = l[l.length - 1], v = pulsVanlig(), r = [];
+    if (s) r.push('<div><b>' + s.bpm + '</b><span>förra gången, ' + narDag(s.d) + '</span></div>');
+    if (v) r.push('<div><b>' + v + '</b><span>brukar hon ha</span></div>');
+    return r.length ? '<div class="jamfor">' + r.join('') + '</div>' : '';
+  }
+  function visa(bpm, n, satt) {
+    var dom = pulsDom(bpm, lage);
+    el.innerHTML = '<div class="raknare pulsrakn">' + bladHuvud('Resultat') + pulsRuta(bpm, ({vila: 'Hon vilade', sov: 'Hon sov', efter: 'Efter lek eller promenad'})[lage], dom) + pulsSkala(bpm, dom) + jamfor(bpm) +
+      '<p class="hjalp" style="margin-top:12px">Varje hund har sin egen vanliga puls. Mät några gånger när hon mår bra, så ser ni vad som är normalt för just Kira. Har veterinären sagt något annat gäller det.</p>' +
+      '<div style="flex:1"></div><div class="fot">' + kn('Mät igen', 'pu-om', 'tyst2') + kn('Spara', 'pu-spara', '') + '</div></div>';
+    Akt['pu-spara'] = function () {
+      var x = Lager.ny('puls', {bpm: bpm, n: n, sek: sek, lage: lage, satt: satt, spot: spot});
+      if (dom.k === 'larm') Moln.notis({kat: 'larm', title: 'Kiras puls: ' + bpm + ' i minuten', body: namnPa(x.av) + ' mätte ' + x.h + ' när hon ' + ({vila: 'vilade', sov: 'sov', efter: 'just hade rört på sig'})[lage] + '.', tag: 'puls', url: './#g=hjartat'});
+      Blad.stang(); toast('Sparat: ' + bpm + ' slag i minuten', function () { Lager.tabort(x.i); });
+    };
+  }
+};
+
+/* ---------- Snabbkollen: tandköttet och tempen ---------- */
+/* Tandköttet ska bli rosa igen på under två sekunder (PetMD, PDSA). Blekt, blått, grått, gult eller mörkrött: ring veterinären. */
+var TANDFARG = [['rosa', 'Rosa'], ['blek', 'Blekt eller vitt'], ['bla', 'Blått eller grått'], ['gul', 'Gult'], ['rod', 'Mörkrött']];
+function fargNamn(f) { var x = TANDFARG.filter(function (t) { return t[0] === f; })[0]; return x ? x[1] : ''; }
+function tandDom(sek, farg) {
+  if (farg && farg !== 'rosa') return {k: 'larm', t: fargNamn(farg) + ' tandkött kan vara allvarligt. Ring veterinären nu.'};
+  if (sek == null) return {k: 'bra', t: 'Rosa tandkött är bra.'};
+  if (sek <= 2) return {k: 'bra', t: 'Bra. Färgen kom tillbaka på ' + tal(sek, 1) + ' sekunder. Under två är det vanliga.'};
+  if (sek <= 3) return {k: 'varn', t: 'Lite långsamt. Gör testet en gång till. Ring veterinären om det fortfarande tar mer än två sekunder.'};
+  return {k: 'larm', t: 'Långsamt. Det kan betyda att blodet inte når ut som det ska. Ring veterinären.'};
+}
+Akt['tand-borja'] = function () {
+  var start = 0, sek = null, rul = 0, el;
+  el = Blad.oppna(bladHuvud('Kolla tandköttet') + '<ol class="steg"><li><b>1</b><span>Lyft läppen vid hörntanden.</span></li><li><b>2</b><span>Tryck med fingret på tandköttet tills det blir vitt.</span></li><li><b>3</b><span>Tryck på knappen när du släpper, och igen när det är rosa.</span></li></ol>' +
+    '<button type="button" class="tandknapp" data-a="tand-tid"><i class="tk-fyll"></i><span class="tk-tid" id="ta-tid">0,0</span><span class="tk-text" id="ta-text">Tryck när du släpper</span></button>' +
+    '<div class="del"><span class="et">Vilken färg har tandköttet?</span>' + valV('farg', 'rosa', TANDFARG, 'tand-farg') + '</div><p class="dom2 tempdom" id="ta-dom"></p>' +
+    '<div class="fot">' + kn('Spara', 'tand-spara', 'stor') + '</div>', {namn: 'tand', stangd: function () { cancelAnimationFrame(rul); }});
+  function visaDom() { var d = tandDom(sek, varden(el).farg || 'rosa'), p = $('ta-dom'); if (p) { p.textContent = sek == null && d.k === 'bra' ? '' : d.t; p.className = 'dom2 tempdom ' + d.k; } }
+  function rulla() { var k = $('ta-tid'); if (k) k.textContent = tal((performance.now() - start) / 1000, 1); rul = requestAnimationFrame(rulla); }
+  Akt['tand-tid'] = function (b) {
+    if (!start || sek != null) { start = performance.now(); sek = null; b.className = 'tandknapp igang'; $('ta-text').textContent = 'Tryck när det är rosa igen'; rul = requestAnimationFrame(rulla); visaDom(); }
+    else { cancelAnimationFrame(rul); sek = Math.round((performance.now() - start) / 100) / 10; var d = tandDom(sek, 'rosa'); b.className = 'tandknapp klar ' + d.k; $('ta-tid').textContent = tal(sek, 1) + ' s'; $('ta-text').textContent = 'Tryck för att mäta igen'; visaDom(); }
+  };
+  Akt['tand-farg'] = visaDom;
+  Akt['tand-spara'] = function () {
+    var farg = varden(el).farg || 'rosa', d = tandDom(sek, farg), x = Lager.ny('tandkott', {sek: sek == null ? undefined : sek, farg: farg});
+    if (d.k === 'larm') Moln.notis({kat: 'larm', title: 'Kiras tandkött', body: namnPa(x.av) + ' kollade ' + x.h + ': ' + (farg !== 'rosa' ? fargNamn(farg).toLowerCase() : tal(sek, 1) + ' sekunder') + '.', tag: 'tand', url: './#g=hjartat'});
+    Blad.stang(); toast(d.k === 'larm' ? 'Sparat. Ring veterinären.' : 'Sparat', function () { Lager.tabort(x.i); });
+  };
+};
+/* Tempen: 38–39,2 grader är det vanliga för en hund (Vets Now, VCA). */
+function tempDom(c) {
+  if (c == null || c < 30 || c > 45) return {k: '', t: 'Skriv temperaturen, till exempel 38,6.'};
+  if (c >= 38 && c <= 39.2) return {k: 'bra', t: 'I det vanliga för en hund, 38 till 39,2 grader.'};
+  if (c < 37.5) return {k: 'larm', t: 'Låg temperatur. Håll henne varm och ring veterinären.'};
+  if (c > 39.6) return {k: 'larm', t: 'Hög temperatur, hon kan ha feber. Ring veterinären.' + (c >= 40.5 ? ' Över 40,5 är det bråttom.' : '')};
+  return {k: 'varn', t: 'Lite ' + (c < 38 ? 'låg' : 'hög') + '. Låt henne vila och mät igen om en halvtimme. Ring veterinären om det håller i sig eller om hon verkar sjuk.'};
+}
+Akt['temp-ny'] = function () {
+  var el = Blad.oppna(bladHuvud('Tempen') + '<p class="dov">Använd en digital termometer i rumpan, med lite vaselin på spetsen. Glastermometrar ska man inte använda. Vänta tills den piper.</p>' +
+    '<div class="del"><label for="te-c">Hur varm är hon?</label><div class="kgfalt"><input class="falt" id="te-c" inputmode="decimal" autocomplete="off" data-i="te-c" placeholder="38,6" data-fokus><span>°C</span></div></div>' +
+    '<div id="te-skala">' + tempSkala(null, {k: ''}) + '</div><p class="dom2 tempdom" id="te-dom">38 till 39,2 grader är det vanliga.</p><div class="fot">' + kn('Spara', 'temp-spara', 'stor') + '</div>', {namn: 'temp'});
+  Akt['temp-spara'] = function () {
+    var c = lasDec($('te-c').value); if (c != null) c = Math.round(c * 10) / 10;
+    if (c == null || c < 30 || c > 45) { toast('Skriv temperaturen i grader, till exempel 38,6'); return; }
+    var d = tempDom(c), x = Lager.ny('temp', {c: c});
+    if (d.k === 'larm') Moln.notis({kat: 'larm', title: 'Kiras temperatur: ' + tal(c, 1) + ' grader', body: namnPa(x.av) + ' mätte ' + x.h + '. ' + d.t, tag: 'temp', url: './#g=hjartat'});
+    Blad.stang(); toast('Sparat: ' + tal(c, 1) + ' grader', function () { Lager.tabort(x.i); });
+  };
+  return el;
+};
+Inm['te-c'] = function (f) {
+  var c = lasDec(f.value), d = tempDom(c), p = $('te-dom'), sk = $('te-skala'), ok = c != null && c >= 30 && c <= 45, pr = sk && sk.querySelector('.sk-prick');
+  if (sk) { if (ok && pr) { pr.style.left = ((Math.max(36, Math.min(42, c)) - 36) / 6 * 100).toFixed(1) + '%'; sk.firstChild.className = 'intervall ' + d.k; } else sk.innerHTML = tempSkala(ok ? c : null, d); }
+  if (p) { p.textContent = c == null ? '38 till 39,2 grader är det vanliga.' : d.t; p.className = 'dom2 tempdom ' + (c == null ? '' : d.k); } };
+function snabbkoll() {
+  var t = Lager.senaste('tandkott'), c = Lager.senaste('temp'), td = t ? tandDom(t.sek, t.farg) : null, cd = c ? tempDom(c.c) : null;
+  return '<h2>Snabbkoll</h2><div class="koll">' +
+    '<button type="button" class="kollruta ' + (td ? td.k : '') + '" data-a="tand-borja"><span class="kr-ik">' + ik('tand') + '</span><b>' + (t ? (t.farg && t.farg !== 'rosa' ? fargNamn(t.farg) : t.sek != null ? tal(t.sek, 1) + ' s' : 'Rosa') : 'Tandköttet') + '</b><span>' + (t ? 'Tandköttet ' + narDag(t.d) : 'Blir det rosa på två sekunder?') + '</span></button>' +
+    '<button type="button" class="kollruta ' + (cd ? cd.k : '') + '" data-a="temp-ny"><span class="kr-ik">' + ik('termo') + '</span><b>' + (c ? tal(c.c, 1) + '°' : 'Tempen') + '</b><span>' + (c ? 'Tempen ' + narDag(c.d) : '38 till 39,2 grader är vanligt') + '</span></button></div>' +
+    '<p class="hjalp">Bra att göra när hon verkar hängig, och några gånger när hon mår bra, så ni vet hur det brukar se ut.</p>';
+}
+/* Mät-fliken: rubriker, och pulsen och snabbkollen före tecknen. */
+halsaHjartat = (function (orig) {
+  return function () {
+    var d = orig(), l = pulsLista(), ny = [], i;
+    if (d[0] && d[0].k === 'puls') d[0].h = '<h2>Andningen i sömnen</h2>' + d[0].h;
+    ny.push({k: 'pulsen', c: 'avs', h: '<h2>Pulsen</h2>' + pulsKort()});
+    if (l.length >= 2) {
+      var pk = l.slice(-30).map(function (x) { return {y: x.bpm, etikett: kortDatum(x.d), hog: x.lage !== 'efter' && (x.bpm > PULS.till || x.bpm < PULS.lag)}; }), ys = pk.map(function (p) { return p.y; });
+      ny.push({k: 'pulsgraf', c: 'avs', h: '<h2>Pulsen över tid</h2><div class="ruta">' + Diagram.linje(pk, {band: [PULS.fran, PULS.till], min: Math.min(60, Math.min.apply(null, ys) - 10), max: Math.max(170, Math.max.apply(null, ys) + 10), alt: 'Pulsen över tid'}) +
+        '<p class="liten dov" style="margin-top:6px">Det ljusa fältet är det vanliga för en liten hund som vilar.</p></div>'});
+    }
+    ny.push({k: 'koll', c: 'avs', h: snabbkoll()});
+    for (i = 0; i < d.length; i++) if (d[i].k === 'tecken') break;
+    d.splice.apply(d, [i, 0].concat(ny));
+    return d;
+  };
+})(halsaHjartat);
+/* Loggen känner igen de nya mätningarna. */
+LOGGTYPER.push('puls', 'tandkott', 'temp');
+mening = (function (orig) { return function (x) {
+  if (x.t === 'puls') return 'Puls ' + x.bpm + ' i minuten' + (x.lage === 'sov' ? ', hon sov' : x.lage === 'efter' ? ', efter rörelse' : '');
+  if (x.t === 'tandkott') return 'Tandköttet: ' + (x.farg && x.farg !== 'rosa' ? fargNamn(x.farg).toLowerCase() : x.sek != null ? 'rosa igen på ' + tal(x.sek, 1) + ' sekunder' : 'rosa');
+  if (x.t === 'temp') return 'Tempen ' + tal(x.c, 1) + ' grader';
+  return orig(x);
+}; })(mening);
+postIk = (function (orig) { return function (x) { return {puls: 'hjarta', tandkott: 'tand', temp: 'termo'}[x.t] || orig(x); }; })(postIk);
+
+/* ---------- Räkna ut ---------- */
+/* Energi: 70 × vikten upphöjt till 0,75 är vilobehovet. Gånger 1,6 för en kastrerad vuxen hund och 1,8 för en okastrerad (MSD Veterinary Manual).
+   Lugna hundar behöver ofta mindre (AAHA). Godis: högst en tiondel av kalorierna (UC Davis, WSAVA). Vatten: 40–60 ml per kilo och dag (Cornell).
+   Ålder: 15 människoår första året, 9 det andra och sedan ungefär 4 om året för små hundar (AVMA, AKC). Bantning: 1–2 procent av vikten i veckan (Tufts, AAHA). */
+var Rakna = {
+  /* Faktorn som ett spann: kastrerad 1,4–1,6, okastrerad 1,6–1,8. Lugn drar ner, väldigt aktiv drar upp. */
+  faktor: function (kastr, aktiv) { var b = kastr ? [1.4, 1.6] : [1.6, 1.8]; return aktiv === 'lugn' ? [b[0] - .2, b[0]] : aktiv === 'aktiv' ? [b[1], 2] : b; },
+  energi: function (kg, kastr, aktiv) { var vila = 70 * Math.pow(kg, .75); return Rakna.faktor(kastr, aktiv).map(function (f) { return Math.round(vila * f / 5) * 5; }); },
+  gram: function (kcal, k100) { return kcal.map(function (k) { return Math.round(k / k100 * 100 / 5) * 5; }); },
+  ar: function (a) { return a <= 1 ? a * 15 : a <= 2 ? 15 + (a - 1) * 9 : 24 + (a - 2) * 4; },
+  dna: function (a) { return Math.round(16 * Math.log(Math.max(a, .3)) + 31); },
+  veckor: function (kg, mal, takt) { var v = 0; while (kg > mal && v < 300) { kg *= 1 - takt; v++; } return v; },
+  kcal100: function (v) { return v >= 1000 && v <= 7000 ? Math.round(v / 10) : v >= 100 && v <= 700 ? Math.round(v) : null; }
+};
+function alderAr() { var id = Lager.bas('id'); if (!id.fodd) return null; var a = dagarMellan(id.fodd, idag()) / 365.25; return a > 0 ? a : null; }
+function manniskoAr() { var a = alderAr(); return a ? Math.round(Rakna.ar(a)) : null; }
+function svarB(t, id) { return '<b' + (id ? ' id="' + id + '"' : '') + (String(t).length > 6 ? ' class="lang"' : '') + '>' + t + '</b>'; }
+function spann(l) { return l[0] === l[1] ? String(l[0]) : l[0] + '–' + l[1]; }
+function gramText(gram, mal) { return gram ? 'foder om dagen, ' + spann(gram.map(function (g) { return Math.round(g / mal); })) + '\u00a0g per mål' : 'fyll i energin nedan'; }
+function matRakna() {
+  var R = Lager.bas('rakna'), vikt = Lager.senaste('vikt'), kg = vikt ? vikt.kg : null, kastr = R.kastr !== 0, aktiv = R.aktiv || 'vanlig', m = Logik.matInst(), mal = m.tider.length || 2, delar = [];
+  var kcal = kg ? Rakna.energi(kg, kastr, aktiv) : null, gram = kcal && R.kcal100 ? Rakna.gram(kcal, R.kcal100) : null, ger = mal * m.gram;
+  var svar = kg ? '<div class="svarrad"><div class="svar">' + svarB(spann(kcal)) + '<span>kcal om dagen</span></div><div class="svar">' + svarB(gram ? spann(gram) + '\u00a0g' : '?', 'r-gram') + '<span id="r-gram-u">' + gramText(gram, mal) + '</span></div></div>' +
+    (gram && m.gram ? '<p class="jmf">Ni ger ' + mal + ' × ' + m.gram + '\u00a0g, alltså ' + ger + '\u00a0g om dagen. ' + (ger >= gram[0] * .95 && ger <= gram[1] * 1.05 ? 'Det stämmer bra med uträkningen.' : ger > gram[1] ? 'Det är mer än uträkningen. Väg henne oftare, så ser ni om hon går upp.' : 'Det är mindre än uträkningen. Väg henne oftare, så ser ni om hon går ner.') + '</p>' : '') :
+    '<p class="dov">Väg Kira först, så räknar appen ut det.</p><div style="margin-top:10px">' + kn('Väg Kira', 'vikt-ny', 'tyst2', null, 'vag') + '</div>';
+  delar.push({k: 'r-mat', c: 'avs', h: '<h2>Hur mycket mat om dagen?</h2><div class="ruta rakna">' + svar +
+    '<div class="del"><span class="et">Är hon kastrerad?</span>' + seg('r-kastr', kastr ? 'ja' : 'nej', [['ja', 'Ja'], ['nej', 'Nej']]) + '</div>' +
+    '<div class="del"><span class="et">Hur aktiv är hon?</span>' + seg('r-aktiv', aktiv, [['lugn', 'Lugn'], ['vanlig', 'Vanlig'], ['aktiv', 'Väldigt aktiv']]) + '</div>' +
+    '<div class="del"><label for="r-kcal">Energi i fodret</label><div class="kgfalt bred"><input class="falt" id="r-kcal" inputmode="numeric" autocomplete="off" data-i="r-kcal" data-c="r-kcal" value="' + (R.kcal100 || '') + '" placeholder="Till exempel 380"><span>kcal/100 g</span></div><p class="hjalp">Står på påsen. Står det per kilo går det också bra, appen räknar om.</p></div>' +
+    '<p class="hjalp">Uträkningen är en startpunkt' + (kg ? ' för ' + tal(kg, 1) + ' kg' : '') + '. Väg henne varannan vecka och ändra mängden om vikten går upp eller ner. Har veterinären sagt en mängd, eller äter hon specialfoder, gäller det.</p></div>'});
+  if (kcal) {
+    var gk = Math.round((kcal[0] + kcal[1]) / 20), gi = Lager.dag(idag(), ['godis']).reduce(function (s, x) { return s + (x.n || 1); }, 0);
+    delar.push({k: 'r-godis', c: 'avs', h: '<h2>Godis</h2><div class="ruta rakna"><div class="svarrad"><div class="svar"><b>' + gk + '</b><span>kcal godis om dagen, som mest</span></div>' + (R.kcal100 ? '<div class="svar"><b>' + Math.round(gk / R.kcal100 * 100) + ' g</b><span>om godiset är hennes vanliga foder</span></div>' : '') + '</div>' +
+      '<p class="jmf">' + (gi ? 'I dag har hon fått godis ' + gi + (gi === 1 ? ' gång. ' : ' gånger. ') : 'Inget godis loggat i dag. ') + 'Godis ska vara högst en tiondel av det hon äter. Ta gärna godiset från dagens mat.</p></div>'});
+  }
+  if (kg) {
+    var vl = kg * .4, vh = kg * .6, byten = Lager.dag(idag(), ['vatten']).length;
+    delar.push({k: 'r-vatten', c: 'avs', h: '<h2>Vatten</h2><div class="ruta rakna"><div class="svarrad"><div class="svar"><b>' + tal(vl, 1) + '–' + tal(vh, 1) + ' dl</b><span>om dagen, ungefär</span></div><div class="glas" aria-hidden="true"><i style="height:' + Math.round(Math.min(1, vh / 6) * 100) + '%"></i></div></div>' +
+      '<p class="jmf">Torrfoder gör henne törstigare än blötmat, och värme och lek också. Dricker hon mycket mer eller mycket mindre än vanligt några dagar i rad: hör med veterinären.' + (byten ? ' Nytt vatten i dag: ' + byten + (byten === 1 ? ' gång.' : ' gånger.') : '') + '</p>' +
+      '<div style="margin-top:10px">' + kn('Nytt vatten', 'snabb', 'tyst2', {v: 'vatten'}, 'vatten') + '</div></div>'});
+  }
+  var a = alderAr();
+  delar.push({k: 'r-alder', c: 'avs', h: '<h2>Hennes ålder i människoår</h2><div class="ruta rakna">' + (a ? '<div class="svarrad"><div class="svar"><b>' + Math.round(Rakna.ar(a)) + ' år</b><span>som människa</span></div><div class="svar"><b>' + tal(a, 1) + ' år</b><span>hennes egen ålder</span></div></div>' +
+    '<p class="jmf">Första året är som 15 människoår och andra året som 9. Sedan blir det ungefär 4 om året för en liten hund. En DNA-studie på labradorer kom fram till ungefär ' + Rakna.dna(a) + ' år, men den gäller stora hundar.</p>' :
+    '<p class="dov">Lägg in hennes födelsedag, så räknar appen ut det.</p><div style="margin-top:10px">' + kn('Om Kira', 'profil', 'tyst2', null, 'penna') + '</div>') + '</div><div style="height:16px"></div>'});
+  return delar;
+}
+Inm['r-kcal'] = function (f) {
+  var v = Rakna.kcal100(lasDec(f.value)), vikt = Lager.senaste('vikt'), R = Lager.bas('rakna'), g = $('r-gram'), u = $('r-gram-u'); if (!vikt || !g) return;
+  var kcal = Rakna.energi(vikt.kg, R.kastr !== 0, R.aktiv || 'vanlig'), gram = v ? Rakna.gram(kcal, v) : null, mal = Logik.matInst().tider.length || 2;
+  g.textContent = gram ? spann(gram) + '\u00a0g' : '?'; g.className = g.textContent.length > 6 ? 'lang' : ''; if (u) u.textContent = gramText(gram, mal);
+};
+Bytt['r-kcal'] = function (f) {
+  var t = f.value.trim(), v = Rakna.kcal100(lasDec(t));
+  if (t && !v) { toast('Skriv energin per 100 gram, till exempel 380'); return; }
+  if (v !== (Lager.bas('rakna').kcal100 || null)) Lager.sattBas('rakna', {kcal100: v});
+};
+SegKrok['r-kastr'] = function (v) { Lager.sattBas('rakna', {kastr: v === 'ja' ? 1 : 0}); };
+SegKrok['r-aktiv'] = function (v) { Lager.sattBas('rakna', {aktiv: v}); };
+MAL.rakna = ['mat', 'rakna'];
+/* Vikten: hur lång tid det tar till idealvikten, om hon ligger över den. */
+halsaVikt = (function (orig) {
+  return function () {
+    var d = orig(), v = Lager.senaste('vikt'), m = Lager.bas('mal'), h = '';
+    if (v && m.vmax && v.kg > m.vmax + .05) {
+      var snabb = Rakna.veckor(v.kg, m.vmax, .02), lugn = Rakna.veckor(v.kg, m.vmax, .01);
+      h = '<h2>Till idealvikten</h2><div class="ruta rakna"><div class="svarrad"><div class="svar"><b>' + tal(v.kg - m.vmax, 1) + ' kg</b><span>över ' + tal(m.vmax, 1) + ' kg</span></div><div class="svar"><b>' + snabb + '–' + lugn + '</b><span>veckor, ungefär</span></div></div>' +
+        '<p class="jmf">Om hon går ner 1 till 2 procent av vikten i veckan. Det är vad veterinärer räknar som lagom fort. Gör det med veterinären, så att hon får i sig det hon behöver.</p></div>';
+    } else if (v && m.vmin && v.kg < m.vmin - .05) h = '<div class="ruta gul"><p>Hon ligger under idealvikten. Går hon ner utan att ni försöker, hör med veterinären.</p></div>';
+    if (h) d.splice(1, 0, {k: 'vmal', c: 'avs', h: h});
+    return d;
+  };
+})(halsaVikt);
+/* Kortet: åldern i människoår, med en väg till räknarna. */
+kiraKort = (function (orig) {
+  return function () {
+    var d = orig(), ar = manniskoAr();
+    d.splice(1, 0, {k: 'manar', c: 'avs', h: '<div class="rader">' + rad({ik: 'kira', t: ar ? 'Ungefär ' + ar + ' år som människa' : 'Hur gammal är hon som människa?', u: ar ? 'Tryck för fler räknare: mat, godis och vatten' : 'Lägg in födelsedagen, så räknar appen ut det.', a: ar ? 'ga' : 'profil', data: ar ? {v: 'rakna'} : null, h: ik('pil')}) + '</div>'});
+    return d;
+  };
+})(kiraKort);
+
+/* ---------- Dagens ringar: maten, promenaderna och skötseln ---------- */
+var RingSist = [];
+function ringData() {
+  var mal = Logik.maltider(), mg = mal.filter(function (m) { return m.post; }).length, mt = mal.length;
+  var pm = Logik.promDag().min, pmal = Logik.promMal(), sk = Logik.dagsNu(), sg = sk.filter(function (x) { return x.l.idag; }).length, st = sk.length;
+  return [
+    {v: mt ? mg / mt : 1, f: 'var(--rod)', n: 'Mat', u: mg + ' av ' + mt, kvar: mal.filter(function (m) { return !m.post; }).map(function (m) { return m.namn.toLowerCase() + ' ' + m.tid; })},
+    {v: Math.min(1, pm / pmal), f: 'var(--gras)', n: 'Ute', u: pm + ' av ' + pmal + ' min', kvar: pm < pmal ? [(pmal - pm) + ' min promenad'] : []},
+    {v: st ? sg / st : 1, f: 'var(--gul)', n: 'Skötsel', u: st ? sg + ' av ' + st : 'Inget i dag', kvar: sk.filter(function (x) { return !x.l.idag; }).map(function (x) { return x.u.namn.toLowerCase(); })}];
+}
+function dagensRingar() {
+  var r = ringData(), allt = r.every(function (x) { return x.v >= 1; }), h = '<button type="button" class="ringar' + (allt ? ' klart' : '') + '" data-a="ringar"><svg viewBox="0 0 120 120" aria-hidden="true">';
+  r.forEach(function (x, i) {
+    var rad = 52 - i * 14, om = 2 * Math.PI * rad, kvar = om * (1 - Math.max(0, Math.min(1, x.v))), fra = RingSist[i] == null ? om : RingSist[i];
+    h += '<circle cx="60" cy="60" r="' + rad + '" class="spar" style="stroke:' + x.f + '"/>';
+    if (x.v > 0) h += '<circle cx="60" cy="60" r="' + rad + '" class="fyll" style="stroke:' + x.f + ';stroke-dasharray:' + om.toFixed(1) + ';stroke-dashoffset:' + kvar.toFixed(1) + ';--fra:' + Math.min(om, fra).toFixed(1) + '"/>';
+    RingSist[i] = kvar;
+  });
+  h += '</svg><span class="ringtext"><b>' + (allt ? 'Allt klart i dag!' : 'Dagens ringar') + '</b>' + r.map(function (x) { return '<span><i style="background:' + x.f + '"></i>' + x.n + '<em>' + x.u + '</em></span>'; }).join('') + '</span></button>';
+  if (allt && Jag.ringDag !== idag()) { Jag.ringDag = idag(); Jag.spara(); setTimeout(function () { Effekt.konfetti(); }, 450); }
+  return h;
+}
+Akt.ringar = function (el) {
+  var r = ringData(), kvar = [];
+  r.forEach(function (x) { kvar = kvar.concat(x.kvar); });
+  if (!kvar.length) { Effekt.konfetti(); toast('Allt klart i dag. Bra jobbat!'); return; }
+  toast('Kvar i dag: ' + kvar.slice(0, 3).join(', ') + (kvar.length > 3 ? ' och ' + (kvar.length - 3) + ' till' : ''));
+};
+Vyer.idag = (function (orig) {
+  return function () {
+    var d = orig(), i;
+    for (i = 0; i < d.length; i++) if (d[i].k === 'nu') break;
+    d.splice(Math.min(d.length, i + 1), 0, {k: 'ringar', c: 'avs', h: dagensRingar()});
+    var a = Logik.alder(), ar = idag().slice(0, 4);
+    if (a && a.fyller && Jag.fdFx !== ar) { Jag.fdFx = ar; Jag.spara(); setTimeout(function () { Effekt.konfetti(); }, 900); }
+    return d;
+  };
+})(Vyer.idag);
+
+/* ---------- Effekterna ---------- */
+var Effekt = (function () {
+  var lugn = false;
+  try { var mq = matchMedia('(prefers-reduced-motion: reduce)'); lugn = mq.matches; mq.addEventListener('change', function () { lugn = mq.matches; efter(); }); } catch (e) {}
+  function pa() { return !lugn && Jag.effekter !== 0; }
+  function bit(klass, x, y, s, css) {
+    var e = document.createElement('div'); e.className = klass;
+    e.style.cssText = 'left:' + Math.round(x - s / 2) + 'px;top:' + Math.round(y - s / 2) + 'px;width:' + Math.round(s) + 'px;height:' + Math.round(s) + 'px;' + (css || '');
+    document.body.appendChild(e); return e;
+  }
+  /* Hjärtan som flyger upp där man klappar. */
+  function hjartan(x, y, n) {
+    if (!pa()) return;
+    for (var i = 0; i < (n || 7); i++) {
+      var s = 14 + Math.random() * 18, e = bit('fx-hjarta', x, y, s, '--dx:' + Math.round((Math.random() - .5) * 150) + 'px;--dy:' + Math.round(-80 - Math.random() * 130) + 'px;--r:' + Math.round((Math.random() - .5) * 70) + 'deg;animation-delay:' + i * 45 + 'ms;color:' + (i % 3 ? '#fff' : '#FFC9CE'));
+      e.innerHTML = hjartaSvg('');
+      setTimeout(function (e) { e.remove(); }.bind(null, e), 1700);
+    }
+  }
+  /* En liten skur av bitar från en knapp: foderkulor när maten ges, gnistor när något är klart. */
+  function skur(x, y, farger, n, form) {
+    if (!pa()) return;
+    for (var i = 0; i < (n || 12); i++) {
+      var a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 50 + Math.random() * 70, s = form === 'gnista' ? 7 + Math.random() * 6 : 6 + Math.random() * 5;
+      var e = bit('fx-bit ' + (form || ''), x, y, s, 'background:' + farger[i % farger.length] + ';--dx:' + Math.round(Math.cos(a) * v) + 'px;--dy:' + Math.round(Math.sin(a) * v) + 'px;animation-delay:' + i * 12 + 'ms');
+      setTimeout(function (e) { e.remove(); }.bind(null, e), 1100);
+    }
+  }
+  /* Konfetti i tröjans färger, med några tassavtryck. */
+  function konfetti() {
+    if (!pa() || document.querySelector('.fx-duk')) return;
+    var c = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight, x, bitar = [], t0 = performance.now(), i;
+    c.className = 'fx-duk'; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); document.body.appendChild(c); x = c.getContext('2d'); if (!x) { c.remove(); return; } x.scale(dpr, dpr);
+    var farger = ['#D4202C', '#FFFFFF', '#F4B63F', '#B7C0CA', '#232932', '#F24B53', '#49B678'];
+    for (i = 0; i < 150; i++) {
+      var sida = i % 2 ? 1 : -1;
+      bitar.push({x: i < 100 ? W / 2 + (Math.random() - .5) * 80 : (sida > 0 ? W + 10 : -10), y: i < 100 ? H * .38 : H * .55, vx: i < 100 ? (Math.random() - .5) * 13 : -sida * (4 + Math.random() * 6), vy: -7 - Math.random() * 10,
+        r: Math.random() * 6.3, vr: (Math.random() - .5) * .35, s: 6 + Math.random() * 6, f: farger[i % farger.length], tass: i % 11 === 0, w: Math.random() * 6.3});
+    }
+    function tass(b) { x.beginPath(); x.ellipse(0, b.s * .25, b.s * .55, b.s * .45, 0, 0, 6.3); x.fill(); [[-.62, -.42], [-.22, -.82], [.22, -.82], [.62, -.42]].forEach(function (p) { x.beginPath(); x.arc(p[0] * b.s, p[1] * b.s, b.s * .21, 0, 6.3); x.fill(); }); }
+    (function steg(nu) {
+      var t = (nu - t0) / 1000; x.clearRect(0, 0, W, H);
+      bitar.forEach(function (b) {
+        b.vy = Math.min(b.vy + .34, 7); b.vx *= .985; b.x += b.vx + Math.sin(t * 3 + b.w) * .6; b.y += b.vy; b.r += b.vr;
+        x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.globalAlpha = Math.max(0, Math.min(1, 3.2 - t)); x.fillStyle = b.f;
+        if (b.tass) tass(b); else x.fillRect(-b.s / 2, -b.s / 4 * Math.abs(Math.cos(t * 6 + b.w)) - .5, b.s, b.s / 2 * Math.abs(Math.cos(t * 6 + b.w)) + 1);
+        x.restore();
+      });
+      if (t < 3.2) requestAnimationFrame(steg); else c.remove();
+    })(t0);
+  }
+  /* Tassavtryck som går över skärmen när promenaden är klar. */
+  var TASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M12 11.2c3 0 5.6 2.6 5.6 5.2 0 2-1.5 3.1-3.2 3.1-1 0-1.6-.5-2.4-.5s-1.4.5-2.4.5c-1.7 0-3.2-1.1-3.2-3.1 0-2.6 2.6-5.2 5.6-5.2Z"/><ellipse cx="5.2" cy="10.6" rx="2" ry="2.6" transform="rotate(-18 5.2 10.6)"/><ellipse cx="9.3" cy="6.3" rx="2.1" ry="2.8" transform="rotate(-6 9.3 6.3)"/><ellipse cx="14.7" cy="6.3" rx="2.1" ry="2.8" transform="rotate(6 14.7 6.3)"/><ellipse cx="18.8" cy="10.6" rx="2" ry="2.6" transform="rotate(18 18.8 10.6)"/></g></svg>';
+  function tassar() {
+    if (!pa()) return;
+    var W = innerWidth, H = innerHeight, n = 9, x0 = W * .12, y0 = H * .86, x1 = W * .9, y1 = H * .34, ang = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(ang), ny = Math.cos(ang);
+    for (var i = 0; i < n; i++) {
+      var t = i / (n - 1), sid = i % 2 ? 1 : -1, x = x0 + (x1 - x0) * t + nx * sid * 13, y = y0 + (y1 - y0) * t + ny * sid * 13;
+      var e = bit('fx-tass', x, y, 30, 'animation-delay:' + i * 150 + 'ms;--vrid:' + Math.round(ang * 57.3 + 90) + 'deg');
+      e.innerHTML = TASS; setTimeout(function (e) { e.remove(); }.bind(null, e), 1700 + n * 150);
+    }
+  }
+  /* Vädret på första sidan: snö, regn eller stjärnor, efter vädret där Kira är. */
+  var V = {duk: null, loop: 0, sort: '', syns: true, io: null};
+  function vadersort() {
+    if (Jag.vaderFx) return Jag.vaderFx === 'av' ? '' : Jag.vaderFx;
+    var v = Jag.vader; if (!v || !v.c || Date.now() - v.t > 3 * 3600e3) return '';
+    var k = v.c.weather_code;
+    if ((k >= 71 && k <= 77) || k === 85 || k === 86) return 'sno';
+    if ((k >= 51 && k <= 67) || (k >= 80 && k <= 82) || k >= 95) return 'regn';
+    if (k <= 1 && Vader.morkt()) return 'stjarnor';
+    return '';
+  }
+  function stoppa() { if (V.loop) cancelAnimationFrame(V.loop); V.loop = 0; if (V.duk) V.duk.remove(); V.duk = null; V.sort = ''; if (V.io) V.io.disconnect(); V.io = null; }
+  function starta(hero, sort) {
+    stoppa();
+    var c = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1), W = hero.clientWidth, H = hero.clientHeight, x, bitar = [], i;
+    if (!W || !H) return;
+    c.className = 'fx-vader ' + sort; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    hero.insertBefore(c, hero.children[1] || null); x = c.getContext('2d'); if (!x) { c.remove(); return; } x.scale(dpr, dpr);
+    V.duk = c; V.sort = sort; V.syns = true;
+    if (window.IntersectionObserver) { V.io = new IntersectionObserver(function (e) { V.syns = e[0].isIntersecting; }); V.io.observe(hero); }
+    var n = sort === 'sno' ? Math.round(W / 5.5) : sort === 'regn' ? Math.round(W / 7) : Math.round(W / 9);
+    for (i = 0; i < n; i++) bitar.push({x: Math.random() * W, y: sort === 'stjarnor' ? Math.random() * H * .5 : Math.random() * H, s: sort === 'sno' ? 1 + Math.random() * 2.8 : sort === 'regn' ? 10 + Math.random() * 9 : .5 + Math.random() * 1.4, v: sort === 'sno' ? 16 + Math.random() * 34 : 380 + Math.random() * 160, f: Math.random() * 6.3});
+    var sist = performance.now();
+    (function steg(nu) {
+      if (!c.isConnected) { if (V.duk === c) { V.duk = null; V.loop = 0; } return; }
+      if (document.hidden) { V.loop = 0; return; }
+      V.loop = requestAnimationFrame(steg);
+      var dt = (nu - sist) / 1000; if (dt < .03 || !V.syns || Blad.oppen()) { if (dt > .2) sist = nu; return; }
+      sist = nu; dt = Math.min(dt, .06); x.clearRect(0, 0, W, H);
+      bitar.forEach(function (b) {
+        if (sort === 'stjarnor') { var a = .25 + .55 * Math.abs(Math.sin(nu / 1100 + b.f)); x.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; x.beginPath(); x.arc(b.x, b.y, b.s, 0, 6.3); x.fill(); return; }
+        b.y += b.v * dt; if (sort === 'sno') b.x += Math.sin(nu / 1300 + b.f) * 14 * dt; else b.x -= b.v * .16 * dt;
+        if (b.y > H + 6) { b.y = -8; b.x = Math.random() * (W + 40); } if (b.x < -12) b.x = W + 8; if (b.x > W + 12) b.x = -8;
+        if (sort === 'sno') { x.fillStyle = 'rgba(255,255,255,' + (.5 + b.s / 7).toFixed(2) + ')'; x.beginPath(); x.arc(b.x, b.y, b.s, 0, 6.3); x.fill(); }
+        else { x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(b.x + b.s * .16, b.y - b.s); x.stroke(); }
+      });
+    })(sist);
+  }
+  var hamtad = 0;
+  function efter() {
+    var hero = App.flik === 'idag' ? document.querySelector('#vy .hero') : null;
+    if (!hero || !pa()) { stoppa(); return; }
+    var v = Jag.vader;
+    if ((!v || Date.now() - v.t > 30 * 60e3) && Date.now() - hamtad > 60e3) { hamtad = Date.now(); Vader.hamta(); setTimeout(efter, 5000); }
+    var sort = vadersort();
+    if (!sort) { stoppa(); return; }
+    if (V.duk && V.duk.isConnected && V.duk.parentNode === hero && V.sort === sort && V.loop) return;
+    starta(hero, sort);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) efter(); });
+  return {pa: pa, hjartan: hjartan, skur: skur, konfetti: konfetti, tassar: tassar, efter: efter, stoppa: stoppa, sort: vadersort};
+})();
+rita = (function (orig) { return function () { orig(); if (App.klar) try { Effekt.efter(); } catch (e) {} }; })(rita);
+function mittPa(el, ev) { if (ev && ev.clientX) return [ev.clientX, ev.clientY]; var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+/* Hjärtan när man klappar Kira, foder när maten ges, gnistor när något är klart och tassar efter promenaden. */
+Akt.klappa = (function (orig) { return function (el, ev) { var p = mittPa(el, ev); orig(el, ev); Effekt.hjartan(p[0], p[1] - 10, 8); }; })(Akt.klappa);
+Akt['klappa-kort'] = (function (orig) { return function (el, ev) { var p = mittPa(el, ev); orig(el, ev); Effekt.hjartan(p[0], p[1] - 10, 8); }; })(Akt['klappa-kort']);
+Akt['mat-ge'] = (function (orig) { return function (el, ev) { var m = Logik.maltider()[+el.getAttribute('data-n') - 1], fore = m && m.post, p = mittPa(el); orig(el, ev); if (!fore) Effekt.skur(p[0], p[1], ['#8A5A33', '#A87443', '#6E4526', '#C08A55'], 16); }; })(Akt['mat-ge']);
+Akt['uppg-klar'] = (function (orig) { return function (el, ev) { var p = mittPa(el); orig(el, ev); if (el.getAttribute('data-id') !== 'vag') Effekt.skur(p[0], p[1], ['#49B678', '#F4B63F', '#FFFFFF'], 14, 'gnista'); }; })(Akt['uppg-klar']);
+/* Effekterna går att stänga av under Mer. */
+kiraInst = (function (orig) {
+  return function () {
+    var d = orig(), i;
+    for (i = 0; i < d.length; i++) if (d[i].k === 'tema') { d[i].h += '<div style="margin-top:10px">' + seg('effekter', Jag.effekter === 0 ? 'av' : 'pa', [['pa', 'Effekter på'], ['av', 'Inga effekter']]) + '</div><p class="hjalp">Snö när det snöar, konfetti när allt är klart och hjärtan när ni klappar henne.</p>'; break; }
+    return d;
+  };
+})(kiraInst);
+SegKrok.effekter = function (v) { Jag.effekter = v === 'av' ? 0 : 1; Jag.spara(); if (v === 'av') Effekt.stoppa(); rita(); };
 
 /* ============================================================
    99. Uppstarten.
