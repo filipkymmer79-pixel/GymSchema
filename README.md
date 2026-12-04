@@ -769,7 +769,7 @@ Mappen är fristående: sidan, `sw.js`, `manifest.webmanifest`, ikonerna och typ
 - **Mat**: måltiderna (från start 17:00 och 22:00), fodret och hur länge påsen räcker, godiset, *Magen* med trettio dagar i färg, mönster i loggen (godis som ofta kom dygnet före en dålig magdag) och när man ska ringa veterinären, och *Får hon äta?* med 31 saker.
 - **Hälsa**: andningen i sömnen med en räknare (tryck vid varje andetag i en halv minut), skötseln (tänder, päls, ögon, tassar, öron, klor, bad, frisör och vägning, var och en med hur man gör), vikten med mål och diagram, och journalen med bokade tider, vaccinationer, kontakter, veterinärbesök och en rapport att visa veterinären.
 - **Ute**: vädret med råd om kyla, salt, mörker och värme, promenader med klocka och räknare för kiss och bajs, sju dagar i staplar mot målet, egna rundor (hur lång tid och om de är upplysta), tolv trick med steg och nivå, tre minuters träning och åtta lekar inne.
-- **Kira**: spelarkortet med ålder, vikt och dagar hos familjen, garderoben, året i siffror, *Minnen* (albumet och milstolparna), *Familjen* (vilka som är med, vad var och en har gjort i veckan och om delningen är igång) och *Mer* (notiserna, fodret, hemskärmen, väderorten, utseendet, säkerhetskopian och om appen).
+- **Kira**: spelarkortet med ålder, vikt (ett tryck loggar en ny) och dagar hos familjen, *Om Kira* (födelsedag, dagen hon kom hem, vikt, ras, chipnummer och försäkring), garderoben, året i siffror, *Minnen* (albumet och milstolparna), *Familjen* (vilka som är med, vad var och en har gjort i veckan och om delningen är igång) och *Mer* (notiserna, fodret, hemskärmen, väderorten, utseendet, säkerhetskopian och om appen).
 
 ### Albumet
 

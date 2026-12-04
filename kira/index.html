@@ -382,7 +382,8 @@ textarea.falt{min-height:92px;resize:vertical;line-height:1.4}
 .kort .kras{position:relative;font-weight:650;font-size:15px;opacity:.9;margin-top:6px}
 .kort .kira{position:relative;width:230px;margin:6px auto -14px}
 .kortfakta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
-.kortfakta div{background:var(--yta);border-radius:18px;padding:13px 10px;text-align:center}
+.kortfakta>*{background:var(--yta);border-radius:18px;padding:13px 10px;text-align:center;color:inherit}
+.kortfakta button{transition:transform .08s}.kortfakta button:active{transform:scale(.96)}
 .kortfakta b{display:block;font:800 21px/1 var(--disp);letter-spacing:-.02em}
 .kortfakta span{display:block;color:var(--dov);font-size:13px;margin-top:6px;line-height:1.2}
 .garderob{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -411,6 +412,7 @@ textarea.falt{min-height:92px;resize:vertical;line-height:1.4}
 .omkopplare::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .omkopplare[aria-pressed="true"]{background:var(--gras)}
 .omkopplare[aria-pressed="true"]::after{transform:translateX(20px)}
+.kgfalt{position:relative}.kgfalt .falt{padding-right:52px}.kgfalt span{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--dov);font-weight:650;pointer-events:none}
 .kodruta{height:132px;margin-top:14px;font:11.5px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;resize:none}
 #mo-lage:empty{display:none}
 .lanklada{background:var(--sida);border-radius:14px;padding:12px 14px;font-size:13.5px;overflow-wrap:anywhere;color:var(--dov);line-height:1.35}
@@ -484,6 +486,8 @@ function vila(fn, ms) { var t; return function () { clearTimeout(t); t = setTime
 function klona(o) { return JSON.parse(JSON.stringify(o)); }
 function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
 function medel(a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : 0; }
+/* En vikt som man har skrivit, till exempel "7,4" eller "7.4 kg". Svarar null om det inte är en rimlig hundvikt. */
+function lasKg(t) { var n = parseFloat(String(t || '').replace(',', '.').replace(/[^0-9.]/g, '')); return n >= .5 && n <= 60 ? Math.round(n * 10) / 10 : null; }
 function median(a) { if (!a.length) return 0; var b = a.slice().sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
 
 /* Det som bara gäller den här mobilen: nyckeln, vem man är, notiser och utseende. */
@@ -1761,6 +1765,7 @@ function nuRuta() {
 function komIgang() {
   var dolda = Jag.dolda || {}, h = '';
   if (!Lager.bas('id').fodd && !dolda.fodd) h += rad({ik: 'stjarna', t: 'När fyller Kira år?', u: 'Då räknar tröjan rätt nummer själv.', a: 'profil', h: ik('pil')});
+  if (!Lager.typ('vikt').length && !dolda.vikt) h += rad({ik: 'vag', t: 'Vad väger Kira?', u: 'Då syns det om vikten ändras.', a: 'vikt-ny', h: ik('pil')});
   if (!Jag.fristaende && !dolda.hem) h += rad({ik: 'hem', t: 'Lägg appen på hemskärmen', u: 'Då öppnas den som en vanlig app.', a: 'hemskarm', h: ik('pil')});
   if (Push.kan() && !Jag.pushPa && !dolda.push) h += rad({ik: 'klocka2', t: 'Slå på notiser', u: 'Till exempel när maten inte är loggad.', a: 'notiser', h: ik('pil')});
   if (Jag.k && !dolda.bjud && !Object.keys(Lager.D).some(function (del) { var a = Lager.D[del].andra; return Object.keys(a).some(function (s) { return (a[s] || []).length; }); }))
@@ -2334,7 +2339,7 @@ function kiraKort() {
   var plagg = Jag.plagg == null || Jag.plagg === 'auto' ? (plaggNu() || 'troja') : Jag.plagg;
   delar.push({k: 'kort', c: 'avs', h: '<div class="kort"><div class="knr" aria-hidden="true">' + esc(nr) + '</div><div class="knamn">KIRA K.</div><div class="kras">' + esc(id.ras || 'Cavapoo') + (al ? ', ' + al.ar + ' år' + (al.man ? ' och ' + al.man + ' mån' : '') : '') + '</div>' +
     '<button type="button" data-a="klappa-kort" aria-label="Klappa Kira" style="display:block;width:100%">' + Konst.sitter({paRod: 1, plagg: plagg, nummer: nr, mun: 'tunga', svans: 'vift', prop: plagg === 'troja' ? 'boll' : ''}) + '</button></div>' +
-    '<div class="kortfakta"><div><b>' + (al ? (al.fyller ? 'I dag!' : al.till) : '–') + '</b><span>' + (al ? (al.fyller ? 'fyller hon ' + al.ar : 'dagar till födelsedagen') : 'födelsedag saknas') + '</span></div><div><b>' + (vikt ? tal(vikt.kg, 1) : '–') + '</b><span>kilo</span></div><div><b>' + (id.hem ? dagarMellan(id.hem, idag()) : Lager.antal()) + '</b><span>' + (id.hem ? 'dagar hos er' : 'saker loggade') + '</span></div></div>' +
+    '<div class="kortfakta"><div><b>' + (al ? (al.fyller ? 'I dag!' : al.till) : '–') + '</b><span>' + (al ? (al.fyller ? 'fyller hon ' + al.ar : 'dagar till födelsedagen') : 'födelsedag saknas') + '</span></div><button type="button" data-a="vikt-ny" aria-label="Logga vikten"><b>' + (vikt ? tal(vikt.kg, 1) : '–') + '</b><span>' + (vikt ? 'kilo' : 'tryck och väg') + '</span></button><div><b>' + (id.hem ? dagarMellan(id.hem, idag()) : Lager.antal()) + '</b><span>' + (id.hem ? 'dagar hos er' : 'saker loggade') + '</span></div></div>' +
     '<div style="margin-top:12px">' + kn('Om Kira', 'profil', 'tyst', null, 'penna') + '</div>'});
   delar.push({k: 'gard', c: 'avs', h: '<h2>Garderoben</h2><div class="garderob" style="grid-template-columns:repeat(5,1fr)">' + PLAGG.map(function (p) {
     return '<button type="button" data-a="plagg" data-v="' + p[0] + '" aria-pressed="' + ((Jag.plagg == null ? 'auto' : Jag.plagg) === p[0]) + '">' + Konst.sitter({plagg: p[0] === 'auto' ? (plaggNu() || '') : p[0], nummer: Logik.nummer(), klass: 'liten'}) + '<span>' + p[1] + '</span></button>'; }).join('') + '</div><p class="hjalp">Själv betyder att hon klär sig efter dagen: luva i december och hatt på födelsedagen.</p>'});
@@ -2550,8 +2555,9 @@ function startSkarm() {
       '<div class="lada"><h2>Vem är du?</h2>' + val('vem', v, [['f', FOLK_STD.f], ['m', FOLK_STD.m], ['a', 'Någon annan']]) +
       '<input class="falt" id="st-namn" placeholder="Vad heter du?" maxlength="20" style="margin-top:10px" ' + (v === 'a' ? '' : 'hidden') + '>' + kn('Fortsätt', 'st-vem', 'stor') + '</div>';
   } else {
-    h += '<h1>Lite om Kira</h1><p class="ing">Två snabba saker, sedan är det klart. Allt går att ändra senare.</p>' + Konst.sitter({paRod: 1, ogon: 'glada', klass: 'in'}) +
+    h += '<h1>Lite om Kira</h1><p class="ing">Tre snabba saker, sedan är det klart. Allt går att ändra senare.</p>' + Konst.sitter({paRod: 1, ogon: 'glada', klass: 'in'}) +
       '<div class="lada"><h2>När fyller hon år?</h2><input class="falt" type="date" id="st-fodd" max="' + idag() + '" aria-label="Födelsedag"><p class="hjalp">Tröjans nummer är hennes ålder. Vet du inte? Hoppa över, så står det 5.</p>' +
+      '<h2 style="margin-top:18px">Vad väger hon?</h2><div class="kgfalt"><input class="falt" id="st-vikt" inputmode="decimal" autocomplete="off" maxlength="5" placeholder="Till exempel 7,4" aria-label="Vikt i kilo"><span>kg</span></div><p class="hjalp">Vet du inte? Hoppa över. Vikten går att lägga in under Hälsa.</p>' +
       '<h2 style="margin-top:18px">Var bor hon mest?</h2>' + val('hos', 'm', [['m', 'Hos ' + FOLK_STD.m], ['f', 'Hos ' + FOLK_STD.f]]) + kn('Klar', 'st-kira', 'stor') + '</div>';
   }
   return h + '</div>';
@@ -2580,9 +2586,11 @@ Akt['st-vem'] = function (el) {
   Moln.kor().then(vidare, vidare); setTimeout(vidare, 5000);
 };
 Akt['st-kira'] = function () {
-  var fodd = $('st-fodd').value, hos = varden($('start')).hos || 'm', id = {start: idag()};
+  var fodd = $('st-fodd').value, hos = varden($('start')).hos || 'm', id = {start: idag()}, vt = ($('st-vikt').value || '').trim(), kg = lasKg(vt);
+  if (vt && !kg) { toast('Skriv vikten i kilo, till exempel 7,4'); $('st-vikt').focus(); return; }
   if (fodd && fodd <= idag()) id.fodd = fodd;
   Lager.sattBas('id', id); Lager.sattBas('hos', {vem: hos});
+  if (kg) Lager.ny('vikt', {kg: kg}, {tyst: true});
   App.start = null; visa();
 };
 document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#start [data-val="vem"] button'); if (b) setTimeout(function () { $('st-namn').hidden = varden($('start')).vem !== 'a'; }, 0); });
@@ -2649,18 +2657,23 @@ Akt['moln-hjalp'] = function () {
 
 /* Profilen */
 Akt.profil = function () {
-  var p = Lager.bas('id');
+  var p = Lager.bas('id'), sist = Lager.senaste('vikt');
   var el = Blad.oppna(bladHuvud('Om Kira') +
     '<div class="del"><label for="p-fodd">Födelsedag</label><input class="falt" type="date" id="p-fodd" name="fodd" max="' + idag() + '" value="' + esc(p.fodd || '') + '"><p class="hjalp">Tröjans nummer är hennes ålder.</p></div>' +
     '<div class="del"><label for="p-hem">Dagen hon kom hem till er</label><input class="falt" type="date" id="p-hem" name="hem" max="' + idag() + '" value="' + esc(p.hem || '') + '"></div>' +
+    '<div class="del"><label for="p-kg">Vikt</label><div class="kgfalt"><input class="falt" id="p-kg" name="kg" inputmode="decimal" autocomplete="off" maxlength="5" value="' + (sist ? tal(sist.kg, 1) : '') + '" placeholder="Till exempel 7,4"><span>kg</span></div><p class="hjalp">' + (sist ? 'Senast vägd ' + forDagar(dagarMellan(sist.d, idag())) + '. Skriver du en ny vikt sparas den i viktkurvan med dagens datum.' : 'Sparas i viktkurvan under Hälsa, med dagens datum.') + ' <button type="button" class="lank" data-a="ga" data-v="vikt">Visa kurvan</button></p></div>' +
     '<div class="del"><label for="p-ras">Ras</label><input class="falt" id="p-ras" name="ras" maxlength="30" value="' + esc(p.ras || 'Cavapoo') + '"></div>' +
     '<div class="del"><label for="p-chip">Chipnummer</label><input class="falt" id="p-chip" name="chip" inputmode="numeric" maxlength="20" value="' + esc(p.chip || '') + '" placeholder="15 siffror, står i passet"></div>' +
     '<div class="del faltrad"><div><label for="p-fb" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Försäkring</label><input class="falt" id="p-fb" name="fbolag" maxlength="24" value="' + esc(p.fbolag || '') + '" placeholder="Bolag"></div><div><label for="p-fn" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Nummer</label><input class="falt" id="p-fn" name="fnr" maxlength="24" value="' + esc(p.fnr || '') + '"></div></div>' +
     '<div class="fot">' + kn('Spara', 'profil-spara', '') + '</div>', {namn: 'profil'});
   Akt['profil-spara'] = function () {
-    var v = varden(el), lapp = {start: p.start || idag()};
+    var v = varden(el), lapp = {start: p.start || idag()}, kg = lasKg(v.kg);
+    if (v.kg && !kg) { toast('Skriv vikten i kilo, till exempel 7,4'); $('p-kg').focus(); return; }
     ['fodd', 'hem', 'ras', 'chip', 'fbolag', 'fnr'].forEach(function (k) { lapp[k] = v[k] || null; });
-    Lager.sattBas('id', lapp); Blad.stang(); toast('Sparat');
+    Lager.sattBas('id', lapp);
+    var ny = kg && (!sist || kg !== sist.kg);
+    if (ny) { if (sist && sist.d === idag()) Lager.andra(sist.i, {kg: kg}); else Lager.ny('vikt', {kg: kg}); }
+    Blad.stang(); toast(ny ? 'Sparat, och ' + tal(kg, 1) + ' kg ligger i viktkurvan' : 'Sparat');
   };
 };
 
