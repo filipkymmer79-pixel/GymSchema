@@ -853,3 +853,23 @@ Klartexten är JSON:
 Stjärnornas platser räknas ut i appen från stjärnbildens `id` och antalet mål, så himlen ser likadan ut varje gång. Ett mål med samma `id` behåller sin bock när listan förseglas på nytt.
 
 Kontrollerat i Chromium på 320 och 390 px: alla flikar, bladen, att lägga till och ta bort egna mål, sökningen, nyckeln, med och utan nyckel och med minska rörelse. Inte provat på en riktig iPhone.
+
+## Redo
+
+Familjens krigs- och krisberedskap som app: https://filipkymmer79-pixel.github.io/GymSchema/redo/ – öppna länken i Safari och välj *Dela → Lägg till på hemskärmen*. Då får Redo en egen ikon och öppnas utan nät. Samma app finns som Filips privata Claude-artifact *Redo krigsberedskap*, där listan också delas direkt med familjen.
+
+- **Hem**: ett hus som fylls med orange i takt med hur redo familjen är (prio 1 väger tre gånger så mycket som prio 3), hur många dagar maten och vattnet räcker, värme utan el, el, första hjälpen och radio, vad som ska köpas härnäst, vad allt kostar mot budgeten och vad som har ändrats senast.
+- **Lista**: 154 saker i 17 kategorier, med pris, var de finns och tips. Mängderna räknas om efter antal personer, månader mat och dagar vatten under *Inställningar*. Listan kan sparas som fil (CSV).
+- **Nu!**: vad man gör när något händer – tolv lägen från VMA och flyglarm till strömavbrott, kraftig blödning och att lämna hemmet – med steg att bocka av, och de fyra larmsignalerna som går att spela upp.
+- **Plan**: familjens krisplan (personer, kontakter, mötesplatser, skyddsrum), som går att läsa i appen, skriva ut eller skicka som fil. Dessutom det som är gratis att göra, flyktväskan och *Bäst-före* med påminnelser till kalendern.
+- **Fakta**: det viktigaste att veta, med källor.
+
+Allt sparas bara på telefonen (`redo-krig-v1` i webbläsarens minne) och inget skickas någonstans. *Inställningar → Säkerhetskopia* sparar allt som en fil via delningsmenyn, och filen kan läsas in i en annan mobil – också en kopia från Claude-versionen, eftersom sakerna har samma id. *Skicka länken* delar appen med familjen; var och en får en egen lista.
+
+Repot är öppet för alla, så den här versionen är allmänt hållen och innehåller inget privat. Sidan är märkt `noindex`.
+
+Mappen är fristående: sidan, `sw.js` (hela appen sparas; nätet först, men dröjer nätet mer än fyra sekunder visas det sparade), `manifest.webmanifest`, ikonerna och typsnitten Barlow och Barlow Condensed (`redo/fonts/`, SIL OFL, licensen ligger bredvid). Ikonen är ett hus som fylls. Den är inte civilförsvarets blå triangel på orange botten, som är ett skyddat kännetecken (lag 2014:812). Sidan byggs av Claude från samma mall som Claude-versionen.
+
+Kontrollerat i Chromium som iPhone och Android, på 320, 390 och 1200 px, ljust och mörkt: alla flikar, rutan om hemskärmen (och att den försvinner när appen öppnas därifrån), huset som fylls, planen på skärmen och utskriven, säkerhetskopian ut via delningsmenyn och in i en annan mobil, nedladdning när delningsmeny saknas, start utan nät och att inga typsnitt eller annat hämtas utifrån.
+
+**Inte provat:** en riktig iPhone – särskilt utskrift och delningsmenyn när appen är öppnad från hemskärmen.

@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Redo krigsberedskap</title>
+<meta name="description" content="Familjens krisberedskap: vad ni behöver, hur länge ni klarar er och vad ni gör när larmet går.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Redo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1224" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE vardag men allvar: lugn och tydlig, som en myndighetsmanual i fickformat
+   IDEA hemmet som förråd och en fältmanual: orange och signalblått, numrerade steg
+   PICTURE ett hus som fylls med orange i takt med hur redo familjen är. Inte civilförsvarets
+           blå triangel på orange botten – den är ett skyddat kännetecken (lag 2014:812)
+   COLOUR vit (natt: djupblå), orange, signalblå, röd bara för fara
+   TYPE Barlow Condensed 700 för rubriker och siffror + Barlow för text
+   LAYOUT appskal med flikar längst ner; Hem: skylten och procenten först, sedan dagar ni klarar er */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1224);--ink:light-dark(#111a33,#edf0f8);--mut:light-dark(#566078,#a3acc4);--line:light-dark(#e1e5ee,#26324f);--card:light-dark(#f3f5fa,#141d38);--or:light-dark(#d96f00,#ff9d35);--orw:light-dark(#fff2e2,#2a1c0d);--bl:light-dark(#1c3fbe,#86a0ff);--blw:light-dark(#e8edff,#18244c);--red:light-dark(#c3301c,#ff8471);--redw:light-dark(#fde8e4,#3b1813);--warn:light-dark(#9a5700,#ffc274)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,8vw,44px)}h2{font-size:28px;margin:28px 0 10px}h3{font-size:22px}
+p{margin:6px 0}.mut{color:var(--mut)}.sm{font-size:14px}.nw{white-space:nowrap}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;font-weight:600;background:var(--bl);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:var(--card);color:var(--ink)}.btn.warnb{background:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.meter{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--bl);border-radius:9px;transition:width .6s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.inst{display:grid;gap:10px;background:var(--blw);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.inst[hidden]{display:none}.inst .row{margin:0}.inst p{margin-bottom:0}
+.inst h3{font-size:22px}.inst .ic{width:19px;height:19px;vertical-align:-3px;color:var(--bl)}
+.pdoc{font-size:16px;line-height:1.45;margin-top:14px}
+.pdoc h1{font-size:30px;margin:2px 0 4px}
+.pdoc h2{font-size:22px;margin:22px 0 6px;padding-bottom:3px;border-bottom:3px solid #f07c00}
+.pdoc h3{font-size:18px;margin:14px 0 4px}
+.pdoc table{border-collapse:collapse;width:100%}
+.pdoc th,.pdoc td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.pdoc th{width:42%;font-weight:600}
+.pdoc ol,.pdoc ul{margin:4px 0 0;padding-left:22px}
+#printout{display:none}
+@media print{
+  html,body{background:#fff!important;color:#111!important;padding:0!important;color-scheme:light}
+  body>*:not(#printout){display:none!important}
+  #printout{display:block!important;font-family:Barlow,Arial,sans-serif}
+  #printout .pdoc{margin:0;font-size:13pt}
+  #printout .pdoc th,#printout .pdoc td{border-bottom-color:#bbb}
+  #printout h2,#printout h3{break-after:avoid}#printout tr,#printout li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{width:32px;height:32px;flex:none}
+.brand{font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
+.chip{font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--card);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.live{background:var(--blw);color:var(--bl)}.chip.bad{background:var(--redw);color:var(--red)}
+.icbtn{margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;flex:none}
+.banner{display:none;margin:0;padding:10px max(16px,env(safe-area-inset-left,0px));background:var(--orw);color:var(--ink);font-size:14px}
+.banner.on{display:block}
+</style>
+<header class="top">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14245a"/><path d="M20 6.6 L26.6 12.3 V9.2 H29.8 V15 L33.6 18.4 V33.4 H6.4 V18.4 Z" fill="#f07c00"/></svg>
+  <span class="brand">Redo</span>
+  <span id="chip" class="chip">Startar…</span>
+  <button id="gear" class="icbtn" aria-label="Inställningar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+</header>
+<p id="banner" class="banner" role="status"></p>
+
+<style>
+.view{display:none;max-width:880px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(104px,150px) minmax(0,1fr);gap:12px 18px;align-items:center;background:var(--orw);border-radius:22px;padding:16px}
+.hfoot{grid-column:1 / -1}
+@media(min-width:700px){.hero{grid-template-columns:190px minmax(0,1fr);align-items:end}.emb{grid-row:1 / 3}.hfoot{grid-column:2}}
+.emb{width:100%;height:auto;display:block}
+#lvlr{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.pct{display:block;font:700 clamp(54px,15vw,92px)/.88 "Barlow Condensed",Barlow,sans-serif;color:var(--bl);white-space:nowrap}
+.lead{font-size:18px;font-weight:600;margin:4px 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);border-radius:16px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.tile .k{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mut);font-size:15px}
+.tile .k .ic{color:var(--or);width:20px;height:20px}
+.tile .v{font:700 32px/1 "Barlow Condensed",Barlow,sans-serif;white-space:nowrap}
+.tile .s{font-size:14px;color:var(--mut)}
+.tile.no .v{color:var(--red)}
+.nxt{list-style:none;margin:0;padding:0}
+.nxt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.nxt b{display:block;line-height:1.25}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.fig2{background:var(--card);border-radius:16px;padding:12px 14px}
+.fig2 .v{font:700 28px/1.05 "Barlow Condensed",Barlow,sans-serif;white-space:nowrap}
+.fig2 .k{font-size:14px;color:var(--mut)}
+.cbars{margin-top:14px;display:grid;gap:8px}
+.cbar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.cbar .tr{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.cbar .tr i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--or) 45%,transparent);border-radius:6px}
+.cbar .tr u{position:absolute;left:0;top:0;bottom:0;background:var(--bl);border-radius:6px}
+.cbar span:last-child{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--card);border-radius:16px;padding:14px}
+.box h3{margin-bottom:6px}
+.act{list-style:none;margin:6px 0 0;padding:0}.act li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.linkb{border:0;background:none;color:var(--bl);font-weight:600;padding:8px 0;min-height:44px}
+@media(max-width:400px){.hero{gap:12px;padding:12px}.cbar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;font-size:14px}}
+</style>
+<main>
+<section id="v-hem" class="view" aria-label="Hem">
+  <div class="inst" id="h-inst" hidden></div>
+  <div class="hero">
+    <svg class="emb" viewBox="0 0 200 200" role="img" aria-label="Ett hus som fylls i takt med hur redo ni är">
+      <defs><clipPath id="hus"><path d="M100 32 L134 61.1 V46 H150 V74.9 L170 92 V168 H30 V92 Z"/></clipPath></defs>
+      <rect width="200" height="200" rx="26" fill="#14245a"/>
+      <path d="M100 32 L134 61.1 V46 H150 V74.9 L170 92 V168 H30 V92 Z" fill="#ffffff" fill-opacity=".14"/>
+      <g clip-path="url(#hus)"><rect id="lvlr" x="0" y="32" width="200" height="140" fill="#f07c00" style="transform:translateY(136px)"/></g>
+      <g id="ticks" stroke="#ffffff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 5"></g>
+      <path d="M88 168 V136 a12 12 0 0 1 24 0 V168" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M100 32 L134 61.1 V46 H150 V74.9 L170 92 V168 H30 V92 Z" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+    <div class="hnum">
+      <span id="h-pct" class="pct">0 %</span>
+      <p class="lead">redo för kris och krig</p>
+    </div>
+    <div class="hfoot">
+      <div class="meter"><i id="h-p1bar"></i></div>
+      <p class="sm mut" id="h-p1">Prio 1: 0 av 0 klara</p>
+      <p class="sm mut" id="h-who"></p>
+    </div>
+  </div>
+
+  <h2>Så länge klarar ni er</h2>
+  <div class="tiles" id="h-tiles"></div>
+
+  <h2>Köp härnäst</h2>
+  <p class="sm mut">De viktigaste sakerna som inte är klara än. Tryck Klart när ni har köpt dem.</p>
+  <ul class="nxt" id="h-next"></ul>
+  <button class="linkb" data-go="lista">Hela inköpslistan →</button>
+
+  <h2>Pengarna</h2>
+  <div class="figs" id="h-figs"></div>
+  <div class="cbars" id="h-cbars" aria-label="Kostnad per kategori"></div>
+  <p class="sm mut">Blått = köpt. Priserna är ungefärliga från december 2026.</p>
+
+  <h2>Mer att hålla koll på</h2>
+  <div class="duo" id="h-more"></div>
+</section>
+
+<style>
+.lhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px}
+.lsum{font-size:15px;color:var(--mut);margin:4px 0 0}
+.lbar{position:sticky;top:var(--hh,61px);z-index:10;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.srch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
+.srch input{border:0;outline:0;background:transparent;color:var(--ink);font:16px Barlow,sans-serif;flex:1;height:44px;min-width:0}
+.srch .ic{color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.chips button .ic{width:18px;height:18px;color:var(--or)}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button.on .ic{color:var(--bg)}
+.cat{margin-top:14px}
+.cath{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);padding:10px 0 6px;text-align:left;min-height:44px}
+.cath .ic{color:var(--or);width:26px;height:26px}
+.cath h3{font-size:24px}
+.cath small{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap;text-align:right}
+.cath .chev{width:18px;height:18px;color:var(--mut);transition:transform .2s}
+.cat.shut .chev{transform:rotate(-90deg)}.cat.shut ul{display:none}
+.cmeter{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:4px}.cmeter i{display:block;height:100%;background:var(--bl)}
+.items{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.ck{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:transparent;padding:0}
+.ck .ic{width:22px;height:22px;stroke-width:3}
+.it.part .ck{border-color:var(--bl);color:var(--bl);font:700 13px Barlow,sans-serif}
+.it.done .ck{background:var(--bl);border-color:var(--bl);color:#fff}
+.itx{border:0;background:none;color:var(--ink);text-align:left;padding:2px 0;min-height:44px;width:100%}
+.nm{display:block;font-weight:600;line-height:1.3}
+.it.done .nm{color:var(--mut)}
+.mt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--mut);font-size:14px;margin-top:4px}
+.mt b{color:var(--ink);font-weight:600;white-space:nowrap}
+.pp{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pp.p1{background:var(--redw);color:var(--red)}.pp.p2{background:var(--orw);color:var(--warn)}.pp.p3{background:var(--card);color:var(--mut)}
+.det{grid-column:2;background:var(--card);border-radius:14px;padding:12px;margin-top:8px;display:grid;gap:10px}
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.stepper button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0}
+.stepper output{min-width:44px;text-align:center;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
+.stepper .of{color:var(--mut);margin-right:4px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.tip{font-size:15px;margin:0;padding:10px 12px;border-left:3px solid var(--or);background:var(--bg);border-radius:0 10px 10px 0}
+.empty{padding:28px 0;text-align:center;color:var(--mut)}
+</style>
+<section id="v-lista" class="view" aria-label="Inköpslista">
+  <div class="lhead">
+    <div><h1>Inköpslista</h1><p class="lsum" id="l-sum"></p></div>
+    <button class="btn ghost" id="l-csv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/></svg>Spara som fil</button>
+  </div>
+  <div class="lbar">
+    <label class="srch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="l-q" type="search" placeholder="Sök, t.ex. vatten eller tourniquet" autocomplete="off" aria-label="Sök i listan"></label>
+    <div class="chips" id="l-f1" role="group" aria-label="Filter"></div>
+    <div class="chips" id="l-f2" role="group" aria-label="Kategori"></div>
+  </div>
+  <div id="lst"></div>
+</section>
+
+<style>
+.nuhead{background:#f07c00;color:#fff;border-radius:22px;padding:18px 18px 16px;display:grid;gap:8px}
+.nuhead h1{color:#fff}.nuhead p{margin:0;font-size:17px}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.nums span{background:#fff;color:#111a33;border-radius:12px;padding:6px 12px;font-weight:600;white-space:nowrap}
+.nums b{font:700 22px/1 "Barlow Condensed",Barlow,sans-serif;margin-right:6px}
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.scen button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:112px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;font-weight:600;font-size:17px;line-height:1.2}
+.scen button .ic{color:var(--or);width:30px;height:30px}
+.scen button small{display:block;font-weight:500;font-size:14px;color:var(--mut);margin-top:2px}
+.scen button.hot{background:var(--orw);border-color:transparent}
+.sig{background:var(--card);border-radius:16px;padding:14px;margin-top:10px}
+.sig .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sig h3{flex:1}
+.track{position:relative;height:26px;background:var(--line);border-radius:7px;overflow:hidden;margin:10px 0 6px}
+.track i{position:absolute;top:0;bottom:0;background:#f07c00}
+.track b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);left:0;display:none}
+.track.on b{display:block}
+.tscale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.play{min-width:118px}
+.play.on{background:var(--red)}
+.qc{list-style:none;margin:8px 0 0;padding:0}.qc li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.qc span:last-child{font-weight:600;white-space:nowrap}
+</style>
+<section id="v-nu" class="view" aria-label="Nu händer det">
+  <div class="nuhead">
+    <h1>Nu händer det</h1>
+    <p>Välj vad som händer. Du får steg för steg vad ni ska göra.</p>
+    <div class="nums"><span><b>112</b>nöd – liv i fara</span><span><b>113 13</b>information vid kris</span><span><b>1177</b>sjukvårdsråd</span></div>
+  </div>
+  <div class="scen" id="n-scen"></div>
+
+  <h2>Lär dig larmsignalerna</h2>
+  <p class="sm mut">Ljudet är en efterlikning så att du lär dig rytmen. Utomhuslarmet testas kl 15.00 första helgfria måndagen i mars, juni, september och december.</p>
+  <div id="n-sig"></div>
+
+  <h2>Familjens nummer</h2>
+  <ul class="qc" id="n-cont"></ul>
+  <button class="linkb" data-go="plan" data-seg="fam">Ändra i Familjen →</button>
+</section>
+
+<style>
+.seg{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:14px;overflow-x:auto;scrollbar-width:none;margin-top:12px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;min-height:42px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-weight:600;font-size:15px;white-space:nowrap}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0 / .14)}
+.pane{display:none;padding-top:6px}.pane.on{display:block}
+.f{display:block;margin-top:14px;font-weight:600;font-size:15px}
+.f small{font-weight:400;color:var(--mut)}
+.inp,.f input,.f textarea{display:block;width:100%;margin-top:6px;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.f textarea{min-height:96px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:8px}
+.crow input{margin:0}
+.del{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);display:grid;place-items:center;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.tasks{list-style:none;margin:8px 0 0;padding:0}
+.tasks li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.tasks li.done .tt{color:var(--mut)}
+.tt{font-weight:600;line-height:1.3}.tw{font-size:14px;color:var(--mut);margin-top:2px}
+.people{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.people button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.people button.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.bf{list-style:none;margin:8px 0 0;padding:0}
+.bf li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dd{font-weight:700;font-size:14px;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--blw);color:var(--bl)}
+.dd.soon{background:var(--orw);color:var(--warn)}.dd.gone{background:var(--redw);color:var(--red)}
+.addf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1.4fr);gap:8px;margin-top:10px}
+.addf input{margin:0}
+@media(max-width:520px){.addf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addf .wide{grid-column:1 / -1}}
+</style>
+<section id="v-plan" class="view" aria-label="Plan">
+  <h1>Familjens plan</h1>
+  <div class="seg" role="tablist" id="p-seg">
+    <button data-seg="fam" class="on">Familjen</button>
+    <button data-seg="gratis">Gratis att göra</button>
+    <button data-seg="vaska">Flyktväska</button>
+    <button data-seg="bf">Bäst-före</button>
+  </div>
+
+  <div class="pane on" id="pl-fam">
+    <p class="sm mut">Fyll i det här tillsammans och spara en papperskopia – mobilen kan vara död när det behövs som mest.</p>
+    <h3 style="margin-top:14px">Vilka är ni?</h3>
+    <div class="grid2" id="pf-people"></div>
+    <h3 style="margin-top:22px">Mötesplatser om ni inte når varandra</h3>
+    <div class="grid2">
+      <label class="f">Nära hemmet<input id="pf-meet1" data-pf="meet1" placeholder="t.ex. utanför ICA på hörnet" autocomplete="off"></label>
+      <label class="f">Utanför området<input id="pf-meet2" data-pf="meet2" placeholder="t.ex. hos släkt i en annan stadsdel" autocomplete="off"></label>
+      <label class="f">Närmaste skyddsrum <small>(sök skyddsrum på mcf.se)</small><input id="pf-shelter" data-pf="shelter" placeholder="Adress" autocomplete="off"></label>
+      <label class="f">Kommunens trygghetspunkt <small>(kolla umea.se)</small><input id="pf-tp" data-pf="tp" placeholder="Adress" autocomplete="off"></label>
+    </div>
+    <h3 style="margin-top:22px">Kontakter</h3>
+    <p class="sm mut">Grannar, släkt, vårdcentral, veterinär, jobb, skola.</p>
+    <div id="pf-cont"></div>
+    <div class="row"><button class="btn ghost" id="pf-add"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till kontakt</button></div>
+    <label class="f">Övrigt <small>(var huvudkranen sitter, vem hämtar Kira, mediciner …)</small><textarea id="pf-notes" data-pf="notes"></textarea></label>
+    <div class="row">
+      <button class="btn" id="pf-print"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>Visa och skriv ut planen</button>
+      <span class="sm mut">Skriv ut den och sätt den på kylen.</span>
+    </div>
+  </div>
+
+  <div class="pane" id="pl-gratis">
+    <p class="sm mut">Det här kostar ingenting men gör stor skillnad.</p>
+    <div class="meter" style="margin-top:8px"><i id="pg-bar"></i></div>
+    <p class="sm mut" id="pg-sum"></p>
+    <ul class="tasks" id="pg-list"></ul>
+  </div>
+
+  <div class="pane" id="pl-vaska">
+    <p class="sm mut">En packad väska per person vid dörren, om ni måste lämna hemmet snabbt.</p>
+    <div class="people" id="pv-people" role="tablist"></div>
+    <div class="meter" style="margin-top:10px"><i id="pv-bar"></i></div>
+    <p class="sm mut" id="pv-sum"></p>
+    <ul class="tasks" id="pv-list"></ul>
+    <h3 style="margin-top:22px">En per familj</h3>
+    <ul class="tasks" id="pv-fam"></ul>
+  </div>
+
+  <div class="pane" id="pl-bf">
+    <p class="sm mut">Skriv in mat, vatten och mediciner med datum, så säger appen till i tid. Ät det äldsta först och fyll på.</p>
+    <form id="bf-form" class="addf" autocomplete="off">
+      <input class="inp wide" id="bf-what" list="bf-dl" placeholder="Vad? t.ex. Vattendunkar" required aria-label="Vad">
+      <input class="inp" id="bf-qty" placeholder="Antal" aria-label="Antal">
+      <input class="inp" id="bf-date" type="date" required aria-label="Bäst före">
+      <datalist id="bf-dl"></datalist>
+      <button class="btn wide" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lägg till</button>
+    </form>
+    <p class="sm mut" id="bf-sum"></p>
+    <ul class="bf" id="bf-list"></ul>
+    <div class="row"><button class="btn ghost" id="bf-ics"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Lägg påminnelser i kalendern</button></div>
+  </div>
+</section>
+
+<style>
+.fq{list-style:none;margin:12px 0 0;padding:0}
+.fq details{border-top:1px solid var(--line)}
+.fq summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 0;font-weight:600;font-size:17px;cursor:pointer;min-height:44px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary .ic{color:var(--or)}
+.fq summary .chev{margin-left:auto;color:var(--mut);width:18px;height:18px;transition:transform .2s}
+.fq details[open] .chev{transform:rotate(90deg)}
+.fq .body{padding:0 0 14px 32px;font-size:16px}
+.fq .src{font-size:14px;color:var(--mut);margin-top:6px}
+.fq .src a{color:var(--bl)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
+.feat .box{border-left:4px solid var(--bl)}
+.feat .box.or{border-left-color:#f07c00}
+</style>
+<section id="v-fakta" class="view" aria-label="Viktigt att veta">
+  <h1>Viktigt att veta</h1>
+  <div class="feat">
+    <div class="box or"><h3>Vapen</h3><p>Ni kan inte köpa vapen för att vara redo för krig. Polisen ger licens bara för vissa ändamål, som jakt och målskytte. Den som har licens får bara låna ut vapnet till någon som har tillstånd för samma typ och ändamål.</p></div>
+    <div class="box"><h3>Hemvärnet</h3><p>Det lagliga sättet att vara med och försvara Sverige med vapen. Svenska medborgare 18–70 kan söka. Utan värnplikt finns en kortare utbildning.</p><a class="linkb" href="https://www.forsvarsmakten.se/hemvarnet" target="_blank" rel="noopener">forsvarsmakten.se/hemvarnet →</a></div>
+  </div>
+  <label class="srch" style="margin-top:16px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="f-q" type="search" placeholder="Sök, t.ex. gasol eller jod" autocomplete="off" aria-label="Sök bland fakta"></label>
+  <ul class="fq" id="f-list"></ul>
+</section>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:8px 0 8px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;min-height:64px}
+.tabs a .ic{width:24px;height:24px}
+.tabs a.on{color:var(--bl)}
+.tabs a.nu .ic{background:#f07c00;color:#fff;border-radius:50%;width:46px;height:46px;padding:10px;margin-top:-18px;box-shadow:0 0 0 4px var(--bg)}
+.tabs a.nu.on{color:#d96f00}
+.sheet{position:fixed;inset:0;z-index:60;background:rgb(6 10 25 / .5);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.spane{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.shd{display:flex;align-items:center;gap:12px}
+.shd .ic.big{width:34px;height:34px;color:#f07c00}
+.shd h2{margin:0;flex:1}
+.close{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;flex:none}
+.steps{list-style:none;margin:14px 0 6px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.35;cursor:pointer}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:#f07c00;color:#fff;display:grid;place-items:center;font:700 21px/1 "Barlow Condensed",Barlow,sans-serif}
+.steps li.ok{color:var(--mut)}.steps li.ok::before{content:"✓";background:var(--bl)}
+.callout{background:var(--redw);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:600}
+.callout b{font:700 24px/1 "Barlow Condensed",Barlow,sans-serif;color:var(--red);margin-right:6px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.setrow .lbl{font-weight:600}.setrow .lbl small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<nav class="tabs" aria-label="Flikar">
+  <a href="#hem" data-v="hem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Hem</a>
+  <a href="#lista" data-v="lista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista</a>
+  <a href="#nu" data-v="nu" class="nu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>Nu!</a>
+  <a href="#plan" data-v="plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></svg>Plan</a>
+  <a href="#fakta" data-v="fakta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7.5h6"/></svg>Fakta</a>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="spane" id="spane" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+
+<script>
+{
+const up=x=>Math.ceil(x-1e-9);
+const ITEMS=[
+{id:"braskamin-med-kokyta-gjutjarn-58-kw-t-ex-c",c:"Värme",p:1,n:"Braskamin med kokyta, gjutjärn 5–8 kW (t.ex. Charnwood)",q:1,pr:25000,w:"Kaminbutik, Bauhaus, Hornbach",t:"Bästa värmen när elen går – och ni kan laga mat på den. Bara om ni äger huset eller ägaren säger ja.",tag:"heat_main"},
+{id:"stalskorsten-montering-bygganmalan-besiktn",c:"Värme",p:1,n:"Stålskorsten + montering + bygganmälan + besiktning",q:1,pr:50000,w:"Kaminfirma i Umeå",t:"Ny stålskorsten och montering brukar kosta 30 000–50 000 kr för jobbet. ROT-avdrag på arbetet. Kräver bygganmälan och besiktning innan första brasan.",tag:"heat_chim"},
+{id:"torr-bjorkved-kubikmeter",c:"Värme",p:1,n:"Torr björkved (kubikmeter)",q:10,pr:1000,w:"Vedförsäljare i Umeå",t:"Köp torr ved. Förvara under tak och luftigt."},
+{id:"vedkorg-eldgaffel-och-askhink-i-plat-med-l",c:"Värme",p:1,n:"Vedkorg, eldgaffel och askhink i plåt med lock",q:1,pr:1500,w:"Biltema, Jula",t:"Askan kan vara varm i flera dygn – töm i plåthink med lock."},
+{id:"tandblock-tandpasar-100-st",c:"Värme",p:1,n:"Tändblock/tändpåsar (100 st)",q:2,pr:150,w:"Biltema, ICA",t:""},
+{id:"tandstickor-stora-askar",c:"Värme",p:1,n:"Tändstickor, stora askar",q:20,pr:10,w:"ICA, Willys",t:"Förvara i en tät plastlåda."},
+{id:"stormtandare-langa-tandare",c:"Värme",p:1,n:"Stormtändare / långa tändare",q:4,pr:60,w:"Biltema, Clas Ohlson",t:""},
+{id:"fotogenkamin-3-5-kw-utan-skorsten-zibro-lc",c:"Värme",p:2,n:"Fotogenkamin 3,5 kW utan skorsten (Zibro LC-35)",q:2,pr:4899,w:"Harald Nyborg, Bygghemma",t:"Reserv om braskamin inte går. Bara med CO-larm i rummet och lite vädring. Tanka utomhus när den är kall.",tag:"heat_backup"},
+{id:"fotogen-for-kaminer-liter",c:"Värme",p:2,n:"Fotogen för kaminer (liter)",q:60,pr:40,w:"Biltema, Jula",t:"Bara rent kaminfotogen – aldrig lampolja eller bensin. Små dunkar, inte i vind- eller källarförråd."},
+{id:"kolmonoxidlarm-co-larm",c:"Värme",p:1,n:"Kolmonoxidlarm (CO-larm)",q:3,pr:400,w:"Clas Ohlson, Kjell",t:"Ett vid braskaminen, ett vid fotogenkaminen, ett i sovrummet.",tag:"co"},
+{id:"ullfilt",c:"Värme",p:1,n:"Ullfilt",q:(P,M,D)=>P,pr:700,w:"Jysk, Naturkompaniet",t:"Om värmen går: bo i ett enda rum och samla värmen där."},
+{id:"varmt-rum-kit-cellplastskivor-tejp-och-tjo",c:"Värme",p:2,n:"Varmt rum-kit: cellplastskivor, tejp och tjocka gardiner för fönster",q:1,pr:1500,w:"Byggmax, Bauhaus",t:"Täta och isolera ett litet rum som ni kan hålla varmt."},
+{id:"termometer-inne-ute",c:"Värme",p:3,n:"Termometer inne/ute",q:1,pr:200,w:"Clas Ohlson",t:""},
+{id:"vattendunk-20-l-med-kran-livsmedelsgodkand",c:"Vatten",p:1,n:"Vattendunk 20 L med kran (livsmedelsgodkänd)",q:(P,M,D)=>up((P*5+1)*D/20),pr:200,w:"Biltema, Clas Ohlson",t:"Räknat på 5 liter per person och dag + 1 liter till djuren, så många dagar som står i Översikt. Byt vattnet regelbundet.",tag:"water",L:20},
+{id:"hopfallbar-vattendunk-10-l-hamta-vatten",c:"Vatten",p:1,n:"Hopfällbar vattendunk 10 L (hämta vatten)",q:(P,M,D)=>P,pr:100,w:"Biltema, Jula",t:"Slutar kranen fungera ordnar kommunen tappställen – då måste ni kunna bära hem vatten."},
+{id:"hink-med-lock-1020-l",c:"Vatten",p:1,n:"Hink med lock 10–20 L",q:4,pr:120,w:"Biltema, Jula",t:""},
+{id:"vattenfilter-katadyn-pocket-keramiskt-ca-5",c:"Vatten",p:1,n:"Vattenfilter Katadyn Pocket (keramiskt, ca 50 000 liter)",q:1,pr:4200,w:"Naturkompaniet, Friluftsland",t:"Tar bort bakterier och parasiter men inte virus eller kemikalier. Koka vattnet eller använd tabletter också om du är osäker.",tag:"filter"},
+{id:"gravitationsfilter-6-l-katadyn-gravity-cam",c:"Vatten",p:2,n:"Gravitationsfilter 6 L (Katadyn Gravity Camp)",q:2,pr:1200,w:"Naturkompaniet, Friluftsland",t:"Filtrerar stora mängder medan ni gör annat.",tag:"filter"},
+{id:"vattenreningstabletter-katadyn-micropur-fo",c:"Vatten",p:1,n:"Vattenreningstabletter Katadyn Micropur Forte (100 st)",q:3,pr:300,w:"Apotek, friluftsbutik",t:"Reserv till filtret. Filtrera grumligt vatten först."},
+{id:"ris-kg",c:"Mat",p:1,n:"Ris (kg)",q:(P,M,D)=>up(3*P*M),pr:30,w:"Willys, Lidl, ICA",t:"Matlistan räknas om efter antal personer och månader i Översikt. Ca 2 400 kcal per person och dag.",k:3600},
+{id:"pasta-kg",c:"Mat",p:1,n:"Pasta (kg)",q:(P,M,D)=>up(2.5*P*M),pr:25,w:"Willys, Lidl, ICA",t:"",k:3600},
+{id:"havregryn-kg",c:"Mat",p:1,n:"Havregryn (kg)",q:(P,M,D)=>up(2.5*P*M),pr:20,w:"Willys, Lidl, ICA",t:"Varm gröt är billig och mättande.",k:3700},
+{id:"knackebrod-kg",c:"Mat",p:1,n:"Knäckebröd (kg)",q:(P,M,D)=>up(1.5*P*M),pr:60,w:"Willys, Lidl, ICA",t:"Kan ätas utan att laga något.",k:3500},
+{id:"vetemjol-kg",c:"Mat",p:2,n:"Vetemjöl (kg)",q:(P,M,D)=>up(1*P*M),pr:12,w:"Willys, Lidl, ICA",t:"Bröd och pannkakor på kaminen.",k:3400},
+{id:"potatismospulver-kg",c:"Mat",p:2,n:"Potatismospulver (kg)",q:(P,M,D)=>up(0.5*P*M),pr:100,w:"Willys, ICA",t:"",k:3500},
+{id:"torkade-bonor-linser-och-kikartor-kg",c:"Mat",p:1,n:"Torkade bönor, linser och kikärtor (kg)",q:(P,M,D)=>up(1.5*P*M),pr:40,w:"Willys, ICA, Lidl",t:"Röda linser kokar snabbast och sparar bränsle.",k:3400},
+{id:"konserver-kott-och-fisk-makrill-tonfisk-ko",c:"Mat",p:1,n:"Konserver kött och fisk: makrill, tonfisk, köttbullar, chili (burkar)",q:(P,M,D)=>up(15*P*M),pr:25,w:"Willys, Lidl, ICA",t:"Kan ätas direkt ur burken om ni inte kan laga mat.",k:400},
+{id:"konserver-gronsaker-tomat-majs-och-frukt-b",c:"Mat",p:1,n:"Konserver grönsaker, tomat, majs och frukt (burkar)",q:(P,M,D)=>up(15*P*M),pr:15,w:"Willys, Lidl, ICA",t:"",k:150},
+{id:"rapsolja-liter",c:"Mat",p:1,n:"Rapsolja (liter)",q:(P,M,D)=>up(1*P*M),pr:40,w:"Willys, ICA",t:"Mycket energi för pengarna.",k:8200},
+{id:"mjolkpulver-kg",c:"Mat",p:2,n:"Mjölkpulver (kg)",q:(P,M,D)=>up(1*P*M),pr:120,w:"ICA, Willys",t:"100 gram pulver blir en liter mjölk.",k:3600},
+{id:"socker-och-honung-kg",c:"Mat",p:2,n:"Socker och honung (kg)",q:(P,M,D)=>up(1*P*M),pr:50,w:"Willys, ICA",t:"",k:3500},
+{id:"mandlar-russin-och-torkad-frukt-kg",c:"Mat",p:2,n:"Mandlar, russin och torkad frukt (kg)",q:(P,M,D)=>up(0.5*P*M),pr:150,w:"Willys, Lidl",t:"",k:4000},
+{id:"choklad-kex-och-godis-for-humoret-kg",c:"Mat",p:3,n:"Choklad, kex och godis för humöret (kg)",q:(P,M,D)=>up(0.5*P*M),pr:100,w:"Willys, Lidl",t:"",k:5000},
+{id:"kaffe-och-te-kg",c:"Mat",p:3,n:"Kaffe och te (kg)",q:(P,M,D)=>up(0.4*P*M),pr:150,w:"Willys, ICA",t:""},
+{id:"salt-buljong-och-kryddor-paket-per-manad",c:"Mat",p:2,n:"Salt, buljong och kryddor (paket per månad)",q:(P,M,D)=>M,pr:80,w:"Willys, ICA",t:""},
+{id:"multivitamin-med-d-vitamin-burk-90-st",c:"Mat",p:2,n:"Multivitamin med D-vitamin (burk 90 st)",q:(P,M,D)=>up(P*M*30/90),pr:120,w:"Apotek, ICA",t:"Bra när det inte finns färska grönsaker."},
+{id:"frystorkad-krismat-burk-med-6-portioner-tr",c:"Mat",p:2,n:"Frystorkad krismat, burk med 6 portioner (Trek'n Eat Emergency Food)",q:(P,M,D)=>5*P,pr:400,w:"Friluftsbutiker, nätet",t:"Bara hett vatten behövs. För dagar när det inte går att laga mat.",k:3000},
+{id:"gasolkok-2-brannare-regulator-och-slang",c:"Matlagning",p:1,n:"Gasolkök 2 brännare + regulator och slang",q:1,pr:1300,w:"Biltema, Jula",t:"Använd helst utomhus, annars med vädring och CO-larm."},
+{id:"gasolflaska-p11-11-kg-med-gas",c:"Matlagning",p:1,n:"Gasolflaska P11 (11 kg, med gas)",q:2,pr:1000,w:"Bensinmack, Biltema",t:"Två P11 är max vad man får ha hemma utan tillstånd (60 liter gasol)."},
+{id:"stormkok-trangia-25-med-spritbrannare",c:"Matlagning",p:1,n:"Stormkök Trangia 25 med spritbrännare",q:2,pr:1000,w:"Naturkompaniet, XXL",t:"Ett hemma och ett i flyktväskan."},
+{id:"t-rod-rodsprit-till-stormkoket-liter",c:"Matlagning",p:1,n:"T-röd (rödsprit) till stormköket (liter)",q:10,pr:40,w:"ICA, Biltema",t:"Brandfarligt – små flaskor, förvara svalt och säkert."},
+{id:"stor-kastrull-510-l-koka-vatten",c:"Matlagning",p:1,n:"Stor kastrull 5–10 L (koka vatten)",q:2,pr:400,w:"Clas Ohlson, Ikea",t:""},
+{id:"gjutjarnsgryta-med-lock-till-kaminen",c:"Matlagning",p:2,n:"Gjutjärnsgryta med lock (till kaminen)",q:1,pr:900,w:"Clas Ohlson, Ikea",t:""},
+{id:"manuell-konservoppnare",c:"Matlagning",p:1,n:"Manuell konservöppnare",q:2,pr:100,w:"ICA, Clas Ohlson",t:"Utan den kommer ni inte åt konserverna."},
+{id:"termos-1-l",c:"Matlagning",p:2,n:"Termos 1 L",q:(P,M,D)=>P,pr:350,w:"Clas Ohlson, Naturkompaniet",t:"Koka vatten en gång och håll det varmt hela dagen."},
+{id:"powerstation-ecoflow-delta-pro-3-4-kwh-4-0",c:"El och ljus",p:1,n:"Powerstation EcoFlow Delta Pro 3 (4 kWh, 4 000 W)",q:1,pr:39999,w:"Inet, Kjell, Elgiganten",t:"Driver kyl/frys, router, laddare och lampor. Laddas med sol, elverk eller vägguttag.",tag:"power",kwh:4},
+{id:"extra-batteri-till-delta-pro-3-4-kwh",c:"El och ljus",p:2,n:"Extra batteri till Delta Pro 3 (4 kWh)",q:1,pr:25000,w:"Elgiganten, Ahlsell",t:"Dubblar till 8 kWh. Kan byggas ut till 12 kWh.",tag:"power",kwh:4},
+{id:"elverk-honda-eu22i-2-2-kw-tyst-inverter-be",c:"El och ljus",p:1,n:"Elverk Honda EU22i (2,2 kW, tyst inverter, bensin)",q:1,pr:17000,w:"Bygghemma, Honda-handlare",t:"Laddar batteriet när solen inte räcker, som på vintern i Umeå. Aldrig inomhus eller i garage – kolmonoxid dödar.",tag:"gen"},
+{id:"alkylatbensin-t-ex-aspen-liter",c:"El och ljus",p:1,n:"Alkylatbensin, t.ex. Aspen (liter)",q:40,pr:45,w:"Bensinmack, Biltema",t:"Håller mycket längre än vanlig bensin."},
+{id:"godkand-bensindunk-10-l",c:"El och ljus",p:1,n:"Godkänd bensindunk 10 L",q:4,pr:300,w:"Biltema, Jula",t:"Inne i bostaden bara dunkar på max 10 liter, och max 100 liter brandfarlig vätska totalt utan tillstånd. Inte i vind- eller källarförråd."},
+{id:"barbar-solpanel-400-w-ecoflow",c:"El och ljus",p:2,n:"Bärbar solpanel 400 W (EcoFlow)",q:2,pr:7000,w:"Kjell, Elgiganten",t:"Bra mars–oktober. I december ger den väldigt lite i Umeå."},
+{id:"inkoppling-av-elverk-batteri-i-huset-med-o",c:"El och ljus",p:3,n:"Inkoppling av elverk/batteri i huset med omkopplare",q:1,pr:12000,w:"Registrerad elfirma",t:"Bara om ni äger huset. Ska göras av behörig elfirma – fel inkoppling kan skada folk som jobbar på elnätet."},
+{id:"powerbank-20-000-mah-anker",c:"El och ljus",p:1,n:"Powerbank 20 000 mAh (Anker)",q:(P,M,D)=>P,pr:500,w:"Kjell, Elgiganten",t:"Håll dem laddade."},
+{id:"hopfallbar-solcellsladdare-for-mobil-usb",c:"El och ljus",p:2,n:"Hopfällbar solcellsladdare för mobil (USB)",q:2,pr:800,w:"Kjell, Naturkompaniet",t:""},
+{id:"litiumbatterier-aa-energizer-ultimate-lith",c:"El och ljus",p:1,n:"Litiumbatterier AA (Energizer Ultimate Lithium), st",q:48,pr:25,w:"Clas Ohlson, Kjell",t:"Håller länge i förråd och klarar kyla."},
+{id:"litiumbatterier-aaa-st",c:"El och ljus",p:1,n:"Litiumbatterier AAA, st",q:24,pr:25,w:"Clas Ohlson, Kjell",t:""},
+{id:"pannlampa-petzl-eller-ledlenser",c:"El och ljus",p:1,n:"Pannlampa (Petzl eller Ledlenser)",q:(P,M,D)=>P,pr:600,w:"Naturkompaniet, XXL",t:""},
+{id:"led-lykta-batteri-usb",c:"El och ljus",p:1,n:"LED-lykta (batteri/USB)",q:4,pr:400,w:"Clas Ohlson, Biltema",t:""},
+{id:"kraftig-ficklampa",c:"El och ljus",p:2,n:"Kraftig ficklampa",q:2,pr:500,w:"Clas Ohlson, Biltema",t:""},
+{id:"varmeljus-200-st-blockljus-20-st",c:"El och ljus",p:2,n:"Värmeljus 200 st + blockljus 20 st",q:1,pr:500,w:"Ikea, ICA",t:"Brandrisk – aldrig obevakat."},
+{id:"forlangningssladd-utomhus-25-m-grenuttag",c:"El och ljus",p:2,n:"Förlängningssladd utomhus 25 m + grenuttag",q:2,pr:400,w:"Biltema, Jula",t:""},
+{id:"vevradio-med-fm-solcell-och-batteri",c:"Kommunikation",p:1,n:"Vevradio med FM, solcell och batteri",q:2,pr:800,w:"Kjell, Clas Ohlson",t:"Myndigheterna går ut i Sveriges Radio P4 vid kris. Funkar när mobilnätet ligger nere.",tag:"radio"},
+{id:"walkie-talkies-pmr446-licensfria-4-pack",c:"Kommunikation",p:2,n:"Walkie-talkies PMR446, licensfria (4-pack)",q:1,pr:1500,w:"Kjell, Clas Ohlson",t:"Prata inom familjen utan mobilnät, på någon kilometers avstånd."},
+{id:"starlink-mini-internet-via-satellit",c:"Kommunikation",p:3,n:"Starlink Mini (internet via satellit)",q:1,pr:2499,w:"Kjell, Elgiganten",t:"Abonnemang kostar extra. Kan störas i krig – se den som en bonus."},
+{id:"kontantkortsmobil-sim-fran-en-annan-operat",c:"Kommunikation",p:2,n:"Kontantkortsmobil + SIM från en annan operatör",q:1,pr:800,w:"Elgiganten, Kjell",t:"Går ett mobilnät ner kan ett annat fungera."},
+{id:"papperskartor-umea-vasterbotten-och-kompas",c:"Kommunikation",p:2,n:"Papperskartor (Umeå + Västerbotten) och kompass",q:1,pr:600,w:"Lantmäteriet, Naturkompaniet",t:"GPS och kartappar kan sluta fungera."},
+{id:"anteckningsblock-pennor-och-vattentat-parm",c:"Kommunikation",p:2,n:"Anteckningsblock, pennor och vattentät pärm",q:1,pr:150,w:"Clas Ohlson",t:"Skriv viktiga nummer på papper."},
+{id:"receptbelagda-mediciner-en-manad-extra-hem",c:"Medicin",p:1,n:"Receptbelagda mediciner: en månad extra hemma",q:1,pr:0,w:"Apoteket",t:"Socialstyrelsen: hämta ut en månad innan de tar slut – men inte mer än en månads buffert."},
+{id:"paracetamol-500-mg-forpackning",c:"Medicin",p:1,n:"Paracetamol 500 mg (förpackning)",q:(P,M,D)=>P,pr:40,w:"Apotek",t:"Kolla med apoteket om någon i hushållet tar andra mediciner."},
+{id:"ibuprofen-200400-mg-forpackning",c:"Medicin",p:1,n:"Ibuprofen 200–400 mg (förpackning)",q:(P,M,D)=>P,pr:45,w:"Apotek",t:"Passar inte alla, t.ex. vid vissa hjärt-, njur- eller magproblem – fråga apoteket."},
+{id:"allergitabletter-antihistamin-forpackning",c:"Medicin",p:1,n:"Allergitabletter, antihistamin (förpackning)",q:(P,M,D)=>P,pr:70,w:"Apotek",t:""},
+{id:"hydrokortisonkram-1-tub",c:"Medicin",p:2,n:"Hydrokortisonkräm 1 % (tub)",q:2,pr:70,w:"Apotek",t:"Klåda och insektsbett."},
+{id:"vatskeersattning-t-ex-resorb-forpackning",c:"Medicin",p:1,n:"Vätskeersättning, t.ex. Resorb (förpackning)",q:4,pr:60,w:"Apotek",t:"Vid diarré och kräksjuka – vanligare när vatten och hygien krånglar."},
+{id:"stoppande-medel-mot-diarre-loperamid-forpa",c:"Medicin",p:2,n:"Stoppande medel mot diarré, loperamid (förpackning)",q:2,pr:70,w:"Apotek",t:""},
+{id:"medicinskt-kol-forpackning",c:"Medicin",p:2,n:"Medicinskt kol (förpackning)",q:2,pr:100,w:"Apotek",t:"Vid förgiftning – bara efter råd från 112 eller 1177."},
+{id:"halstabletter-och-hostmedicin-forpackning",c:"Medicin",p:3,n:"Halstabletter och hostmedicin (förpackning)",q:4,pr:70,w:"Apotek",t:""},
+{id:"jodtabletter-kaliumjodid-65-mg-10-st",c:"Medicin",p:2,n:"Jodtabletter, Kaliumjodid 65 mg (10 st)",q:2,pr:100,w:"Apotek",t:"Bara för de under 40. Ta dem ENDAST om Länsstyrelsen eller Strålsäkerhetsmyndigheten säger det i radio/tv."},
+{id:"febertermometer-digital",c:"Medicin",p:1,n:"Febertermometer (digital)",q:2,pr:100,w:"Apotek",t:""},
+{id:"pulsoximeter",c:"Medicin",p:3,n:"Pulsoximeter",q:1,pr:350,w:"Apotek",t:""},
+{id:"blodtrycksmatare-overarm-automatisk",c:"Medicin",p:3,n:"Blodtrycksmätare (överarm, automatisk)",q:1,pr:700,w:"Apotek",t:""},
+{id:"extra-glasogon-eller-linser-for-de-som-beh",c:"Medicin",p:2,n:"Extra glasögon eller linser (för de som behöver)",q:1,pr:1500,w:"Optiker",t:""},
+{id:"stor-forsta-hjalpen-vaska-till-hemmet",c:"Första hjälpen",p:1,n:"Stor första hjälpen-väska till hemmet",q:1,pr:1000,w:"Apotek, Biltema",t:""},
+{id:"pafyllning-plaster-kompresser-sartejp-kiru",c:"Första hjälpen",p:1,n:"Påfyllning: plåster, kompresser, sårtejp, kirurgtejp, elastiska bindor, sax, pincett, fästingborttagare",q:1,pr:1200,w:"Apotek",t:"1177:s lista för husapoteket."},
+{id:"sartvatt-flaska",c:"Första hjälpen",p:1,n:"Sårtvätt (flaska)",q:4,pr:60,w:"Apotek",t:""},
+{id:"brannskadeforband-gel",c:"Första hjälpen",p:2,n:"Brännskadeförband/gel",q:4,pr:150,w:"Apotek",t:""},
+{id:"nitrilhandskar-100-st",c:"Första hjälpen",p:1,n:"Nitrilhandskar (100 st)",q:2,pr:150,w:"Apotek, Biltema",t:""},
+{id:"tourniquet-cat-gen-7-akta",c:"Första hjälpen",p:1,n:"Tourniquet CAT Gen 7 (äkta)",q:(P,M,D)=>P,pr:499,w:"Apotea, apotek",t:"Köp från apotek eller seriös butik – det finns förfalskningar. Gå en kurs så ni kan använda den.",tag:"tq"},
+{id:"tryckforband-emergency-israeli-bandage",c:"Första hjälpen",p:1,n:"Tryckförband (Emergency/Israeli bandage)",q:(P,M,D)=>2*P,pr:120,w:"Apotek, friluftsbutik",t:""},
+{id:"blodstillande-forband-celox-eller-quikclot",c:"Första hjälpen",p:2,n:"Blodstillande förband (Celox eller QuikClot)",q:(P,M,D)=>P,pr:450,w:"Apotek, friluftsbutik",t:""},
+{id:"chest-seal-2-pack-hyfin-vent",c:"Första hjälpen",p:2,n:"Chest seal 2-pack (HyFin Vent)",q:(P,M,D)=>P,pr:250,w:"Friluftsbutik, nätet",t:"För skador i bröstkorgen."},
+{id:"sjukvardssax",c:"Första hjälpen",p:1,n:"Sjukvårdssax",q:(P,M,D)=>P,pr:100,w:"Apotek",t:""},
+{id:"raddningsfilt-folie",c:"Första hjälpen",p:1,n:"Räddningsfilt (folie)",q:(P,M,D)=>2*P,pr:30,w:"Apotek, Biltema",t:""},
+{id:"spjala-sam-splint",c:"Första hjälpen",p:2,n:"Spjäla SAM Splint",q:2,pr:250,w:"Apotek, friluftsbutik",t:""},
+{id:"andningsskydd-ffp3-st",c:"Första hjälpen",p:2,n:"Andningsskydd FFP3, st",q:50,pr:20,w:"Biltema, apotek",t:"Mot rök, damm och smitta."},
+{id:"ogonspolning-flaska",c:"Första hjälpen",p:3,n:"Ögonspolning (flaska)",q:2,pr:100,w:"Apotek",t:""},
+{id:"tillfallig-tandfyllning-t-ex-dentemp",c:"Första hjälpen",p:3,n:"Tillfällig tandfyllning (t.ex. Dentemp)",q:2,pr:100,w:"Apotek",t:""},
+{id:"torrtoalett-hinktoalett-t-ex-separett",c:"Hygien och toalett",p:1,n:"Torrtoalett/hinktoalett (t.ex. Separett)",q:1,pr:3500,w:"Biltema, Bauhaus, nätet",t:"Utan vatten går toaletten inte att spola."},
+{id:"kraftiga-toalettpasar-100-st",c:"Hygien och toalett",p:1,n:"Kraftiga toalettpåsar (100 st)",q:4,pr:250,w:"Biltema, nätet",t:""},
+{id:"torvstro-eller-kattsand-till-toaletten-sac",c:"Hygien och toalett",p:1,n:"Torvströ eller kattsand till toaletten (säck)",q:6,pr:150,w:"Granngården, Biltema",t:""},
+{id:"toalettpapper-rullar",c:"Hygien och toalett",p:1,n:"Toalettpapper (rullar)",q:(P,M,D)=>up(4*P*M),pr:5,w:"Willys, Lidl",t:""},
+{id:"hushallspapper-rullar",c:"Hygien och toalett",p:2,n:"Hushållspapper (rullar)",q:(P,M,D)=>P*M,pr:8,w:"Willys, Lidl",t:""},
+{id:"vatservetter-paket",c:"Hygien och toalett",p:1,n:"Våtservetter (paket)",q:(P,M,D)=>P*M,pr:25,w:"Willys, apotek",t:"Tvätta er när vattnet är slut."},
+{id:"handsprit-1-l",c:"Hygien och toalett",p:1,n:"Handsprit 1 L",q:4,pr:100,w:"Apotek, Biltema",t:""},
+{id:"tval-st",c:"Hygien och toalett",p:1,n:"Tvål, st",q:(P,M,D)=>P*M,pr:15,w:"Willys, ICA",t:""},
+{id:"tandkram-schampo-och-deo-per-person-och-ma",c:"Hygien och toalett",p:2,n:"Tandkräm, schampo och deo (per person och månad)",q:(P,M,D)=>P*M,pr:60,w:"Willys, apotek",t:""},
+{id:"tandborste",c:"Hygien och toalett",p:2,n:"Tandborste",q:(P,M,D)=>2*P,pr:25,w:"Willys, apotek",t:""},
+{id:"mensskydd-menskopp-eller-bindor-for-de-som",c:"Hygien och toalett",p:1,n:"Mensskydd: menskopp eller bindor (för de som behöver)",q:2,pr:300,w:"Apotek",t:""},
+{id:"kraftiga-sopsackar-100-st",c:"Hygien och toalett",p:1,n:"Kraftiga sopsäckar (100 st)",q:2,pr:300,w:"Biltema, Jula",t:""},
+{id:"diskmedel-klorin-och-diskbaljor",c:"Hygien och toalett",p:2,n:"Diskmedel, klorin och diskbaljor",q:1,pr:400,w:"Willys, ICA",t:""},
+{id:"tvattmedel-hink-och-tvattlina",c:"Hygien och toalett",p:3,n:"Tvättmedel, hink och tvättlina",q:1,pr:400,w:"Biltema, ICA",t:""},
+{id:"kiras-foder-royal-canin-gastrointestinal-s",c:"Husdjur",p:1,n:"Kiras foder: Royal Canin Gastrointestinal (säck 7,5 kg)",q:(P,M,D)=>up(3.6*M/7.5),pr:650,w:"Zooplus, djuraffär",t:"Samma foder som nu – byt inte foder mitt i en kris. Räknat på ca 120 g om dagen, ändra efter hur mycket hon äter. Rotera efter bäst-före."},
+{id:"kattens-vanliga-foder-kg",c:"Husdjur",p:1,n:"Kattens vanliga foder (kg)",q:(P,M,D)=>up(1.8*M),pr:80,w:"Zooplus, djuraffär",t:"Räknat på ca 60 g om dagen."},
+{id:"kattsand-sack-ca-10-kg",c:"Husdjur",p:1,n:"Kattsand (säck ca 10 kg)",q:(P,M,D)=>up(1.5*M),pr:150,w:"Zooplus, Granngården",t:""},
+{id:"djurens-mediciner-en-manad-extra-fraga-vet",c:"Husdjur",p:1,n:"Djurens mediciner: en månad extra (fråga veterinären)",q:1,pr:0,w:"Veterinären",t:""},
+{id:"transportbur-till-katten-extra-koppel-och",c:"Husdjur",p:2,n:"Transportbur till katten + extra koppel och sele till Kira",q:1,pr:800,w:"Djuraffär",t:"Om ni måste lämna hemmet."},
+{id:"brandslackare-pulver-6-kg",c:"Brand och skydd",p:1,n:"Brandsläckare pulver 6 kg",q:2,pr:700,w:"Biltema, Clas Ohlson",t:""},
+{id:"brandfilt",c:"Brand och skydd",p:1,n:"Brandfilt",q:2,pr:250,w:"Biltema, Clas Ohlson",t:""},
+{id:"brandvarnare-med-10-arsbatteri",c:"Brand och skydd",p:1,n:"Brandvarnare med 10-årsbatteri",q:4,pr:250,w:"Clas Ohlson, Kjell",t:"Fler eldkällor inne betyder högre brandrisk."},
+{id:"byggplast-silvertejp-for-att-tata-ett-rum",c:"Brand och skydd",p:2,n:"Byggplast + silvertejp för att täta ett rum",q:1,pr:600,w:"Byggmax, Biltema",t:"Vid VMA: gå in och stäng fönster, dörrar och ventilation."},
+{id:"splitterskyddsfilm-pa-fonster-begar-offert",c:"Brand och skydd",p:3,n:"Splitterskyddsfilm på fönster (begär offert)",q:1,pr:10000,w:"Glas- eller fönsterfirma",t:"Minskar glassplitter om rutor krossas av en tryckvåg."},
+{id:"brandsakert-dokumentskap-kontanter-papper",c:"Brand och skydd",p:2,n:"Brandsäkert dokumentskåp (kontanter, papper, USB)",q:1,pr:4000,w:"Clas Ohlson, Biltema",t:""},
+{id:"klyvyxa-gransfors-bruk",c:"Verktyg",p:2,n:"Klyvyxa (Gränsfors Bruk)",q:1,pr:1600,w:"Naturkompaniet, järnhandel",t:""},
+{id:"bagsag",c:"Verktyg",p:2,n:"Bågsåg",q:1,pr:300,w:"Biltema, Jula",t:""},
+{id:"batteridriven-motorsag-t-ex-husqvarna",c:"Verktyg",p:3,n:"Batteridriven motorsåg (t.ex. Husqvarna)",q:1,pr:5000,w:"Husqvarna-handlare",t:""},
+{id:"multiverktyg-leatherman-wave",c:"Verktyg",p:2,n:"Multiverktyg Leatherman Wave+",q:2,pr:1400,w:"Naturkompaniet, XXL",t:""},
+{id:"kniv-morakniv",c:"Verktyg",p:2,n:"Kniv Morakniv",q:(P,M,D)=>P,pr:200,w:"Naturkompaniet, Biltema",t:"Som verktyg hemma. Bär inte kniv på allmän plats utan godtagbart skäl."},
+{id:"verktygslada-hammare-skruvdragare-2-batter",c:"Verktyg",p:2,n:"Verktygslåda: hammare, skruvdragare + 2 batterier, skruvmejslar, tänger, skruv och spik",q:1,pr:3000,w:"Biltema, Jula",t:""},
+{id:"silvertejp-buntband-och-rep-paracord-30-m",c:"Verktyg",p:1,n:"Silvertejp, buntband och rep/paracord 30 m",q:1,pr:400,w:"Biltema, Clas Ohlson",t:""},
+{id:"presenning-45-m",c:"Verktyg",p:2,n:"Presenning 4×5 m",q:3,pr:200,w:"Biltema, Jula",t:"Täck trasiga fönster och tak, skydda veden."},
+{id:"arbetshandskar",c:"Verktyg",p:2,n:"Arbetshandskar",q:(P,M,D)=>P,pr:100,w:"Biltema, Jula",t:""},
+{id:"skyddsglasogon",c:"Verktyg",p:2,n:"Skyddsglasögon",q:2,pr:80,w:"Biltema, Jula",t:""},
+{id:"pulka-kalke-dra-vatten-och-ved-pa-snon",c:"Verktyg",p:2,n:"Pulka/kälke (dra vatten och ved på snön)",q:1,pr:800,w:"XXL, Biltema",t:""},
+{id:"broddar",c:"Verktyg",p:2,n:"Broddar",q:(P,M,D)=>P,pr:250,w:"XXL, Biltema",t:""},
+{id:"vintersovsack-komfort-ca-15-c",c:"Kläder och sömn",p:1,n:"Vintersovsäck (komfort ca −15 °C)",q:(P,M,D)=>P,pr:4000,w:"Naturkompaniet, Friluftsland",t:"Funkar inne i ett kallt hus och ute om ni måste ge er av."},
+{id:"liggunderlag-for-vinter",c:"Kläder och sömn",p:2,n:"Liggunderlag för vinter",q:(P,M,D)=>P,pr:1000,w:"Naturkompaniet, XXL",t:""},
+{id:"understall-i-merinoull-woolpower-set",c:"Kläder och sömn",p:1,n:"Underställ i merinoull (Woolpower), set",q:(P,M,D)=>2*P,pr:1500,w:"Naturkompaniet, XXL",t:""},
+{id:"ullsockor-par",c:"Kläder och sömn",p:1,n:"Ullsockor (par)",q:(P,M,D)=>4*P,pr:150,w:"Naturkompaniet, XXL",t:""},
+{id:"mossa-vantar-och-halsduk-i-ull-set",c:"Kläder och sömn",p:1,n:"Mössa, vantar och halsduk i ull (set)",q:(P,M,D)=>P,pr:600,w:"Naturkompaniet, XXL",t:""},
+{id:"regnstall",c:"Kläder och sömn",p:2,n:"Regnställ",q:(P,M,D)=>P,pr:800,w:"XXL, Biltema",t:""},
+{id:"vinterkangor-for-den-som-saknar",c:"Kläder och sömn",p:3,n:"Vinterkängor (för den som saknar)",q:(P,M,D)=>P,pr:2000,w:"XXL, Naturkompaniet",t:""},
+{id:"ryggsack-65-l-fjallraven-kajka-65",c:"Flyktväska",p:2,n:"Ryggsäck 65 L (Fjällräven Kajka 65)",q:(P,M,D)=>P,pr:3500,w:"Naturkompaniet, Fjällräven",t:"Packad och redo vid dörren."},
+{id:"vintertalt-4-personer-hilleberg-keron-4-gt",c:"Flyktväska",p:3,n:"Vintertält 4 personer (Hilleberg Keron 4 GT)",q:1,pr:19000,w:"Naturkompaniet, Friluftsland",t:"Svenskt toppmärke, klarar vinter."},
+{id:"vattenflaska-med-filter-katadyn-befree",c:"Flyktväska",p:2,n:"Vattenflaska med filter (Katadyn BeFree)",q:(P,M,D)=>P,pr:500,w:"Naturkompaniet, XXL",t:""},
+{id:"frystorkade-maltider-real-turmat-for-3-dag",c:"Flyktväska",p:2,n:"Frystorkade måltider (Real Turmat) för 3 dagar",q:(P,M,D)=>6*P,pr:120,w:"Naturkompaniet, XXL",t:"Tre dagars mat per person i väskan.",k:550},
+{id:"visselpipa-och-reflexvast",c:"Flyktväska",p:3,n:"Visselpipa och reflexväst",q:(P,M,D)=>P,pr:100,w:"Biltema, XXL",t:""},
+{id:"kontanter-i-sma-valorer-kr-per-person",c:"Pengar och papper",p:1,n:"Kontanter i små valörer (kr per person)",q:(P,M,D)=>P,pr:3000,w:"Banken, uttagsautomat",t:"Myndigheternas minimum är 1 000 kr per vuxen. Förvara i det brandsäkra skåpet.",tag:"cash"},
+{id:"kopior-pa-id-pass-forsakringar-och-recept",c:"Pengar och papper",p:1,n:"Kopior på ID, pass, försäkringar och recept i vattentät påse",q:1,pr:100,w:"Clas Ohlson",t:""},
+{id:"kurs-i-hlr-och-forsta-hjalpen",c:"Kunskap och försvar",p:1,n:"Kurs i HLR och första hjälpen",q:(P,M,D)=>P,pr:1200,w:"Röda Korset, Civilförsvarsförbundet",t:"Prylarna hjälper inte om ingen kan använda dem."},
+{id:"kurs-i-att-stoppa-stora-blodningar-tourniq",c:"Kunskap och försvar",p:2,n:"Kurs i att stoppa stora blödningar (tourniquet m.m.)",q:(P,M,D)=>P,pr:1000,w:"Kursföretag i Umeå",t:""},
+{id:"hemvarnet-for-dig-filip",c:"Kunskap och försvar",p:2,n:"Hemvärnet",q:1,pr:0,w:"forsvarsmakten.se/hemvarnet",t:"Svenska medborgare 18–70 kan söka. Utan värnplikt finns en kortare utbildning. Där får du utbildning och vapen och räknas som soldat."},
+{id:"jagarexamen-om-du-vill-jaga-och-ha-eget-ja",c:"Kunskap och försvar",p:3,n:"Jägarexamen (om du vill jaga och ha eget jaktvapen)",q:1,pr:4000,w:"Jägareförbundet, Jägarnas Riksförbund",t:"Licens ges för jakt, målskytte m.m. – inte för att vara redo för krig."},
+{id:"lagerhylla-i-metall",c:"Förvaring",p:1,n:"Lagerhylla i metall",q:6,pr:700,w:"Biltema, Jula",t:"Mat för sex månader väger flera hundra kilo."},
+{id:"livsmedelshink-med-lock-20-l",c:"Förvaring",p:2,n:"Livsmedelshink med lock 20 L",q:20,pr:100,w:"Biltema, Jula",t:"Skyddar mot fukt och möss."},
+{id:"friggebod-forrad-om-ni-har-plats-och-agare",c:"Förvaring",p:3,n:"Friggebod/förråd (om ni har plats och ägaren säger ja)",q:1,pr:50000,w:"Byggmax, Bauhaus",t:"Friggebod upp till 15 m² kräver oftast inte bygglov – kolla med kommunen."}
+];
+const TASKS=[{"id": "las-om-krisen-eller-kriget-kom", "t": "Läs 'Om krisen eller kriget kommer' tillsammans (finns på mcf.se)", "w": "Myndigheternas egen guide – kort och tydlig."}, {"id": "bestam-tva-motesplatser-en-nar", "t": "Bestäm två mötesplatser: en nära hemmet och en utanför området", "w": "Om mobilerna inte funkar vet alla vart de ska."}, {"id": "skriv-en-kontaktlista-pa-pappe", "t": "Skriv en kontaktlista på papper: familj, grannar, vårdcentral, veterinär, 112, 113 13 och 1177", "w": "Mobilen kan vara urladdad eller nätet nere."}, {"id": "kolla-var-narmaste-skyddsrum-a", "t": "Kolla var närmaste skyddsrum är (sök skyddsrum på mcf.se)", "w": "Vid flyglarm ska ni snabbt kunna ta er dit."}, {"id": "ta-reda-pa-umea-kommuns-tryggh", "t": "Ta reda på Umeå kommuns trygghetspunkter och samlingsplatser", "w": "Där får man hjälp och information i en stor kris."}, {"id": "lar-er-var-huvudkranen-for-vat", "t": "Lär er var huvudkranen för vatten och elcentralen sitter, och hur ventilationen stängs av", "w": "Vid VMA ska ventilationen stängas. Blir huset kallt länge kan vattenrören frysa."}, {"id": "hamta-ut-receptmediciner-en-ma", "t": "Hämta ut receptmediciner en månad innan de tar slut", "w": "Då har ni alltid en månad extra hemma."}, {"id": "fyll-pet-flaskor-med-vatten-in", "t": "Fyll PET-flaskor med vatten (inte ända upp) och lägg i frysen", "w": "Håller frysen kall vid strömavbrott och blir extra dricksvatten."}, {"id": "prata-med-grannarna-pa-nederva", "t": "Prata med grannarna om att hjälpas åt", "w": "Har någon eldstad kan ni värma er där. Ni kan också dela vatten och information."}, {"id": "ova-en-helg-utan-el-varmvatten", "t": "Öva en helg utan el, varmvatten och mobil", "w": "Ni märker direkt vad som saknas."}, {"id": "lar-er-larmsignalerna-fliken-v", "t": "Lär er larmsignalerna (fliken Viktigt att veta)", "w": "VMA, flyglarm och beredskapslarm betyder olika saker."}, {"id": "ladda-ner-krisinformation-appe", "t": "Ladda ner Krisinformation-appen", "w": "Snabb och säker information från myndigheterna."}, {"id": "packa-flyktvaskan-och-stall-de", "t": "Packa flyktväskan och ställ den vid dörren", "w": "Om ni måste lämna hemmet snabbt."}, {"id": "satt-en-paminnelse-var-6-e-man", "t": "Sätt en påminnelse var 6:e månad", "w": "Byt vatten, kolla bäst-före på mat och mediciner, ladda batterier och powerstation."}, {"id": "ha-konton-i-olika-banker-och-k", "t": "Ha konton i olika banker och kort från olika kortnätverk, plus Swish", "w": "Om ett betalsystem slutar fungera."}, {"id": "anvand-kontanter-ibland-i-vard", "t": "Använd kontanter ibland i vardagen", "w": "Då känns det naturligt om korten slutar fungera."}, {"id": "sok-till-hemvarnet-filip", "t": "Sök till Hemvärnet", "w": "Utbildning, gemenskap och en riktig uppgift om kriget kommer."}, {"id": "tanka-bilen-nar-halva-tanken-a", "t": "Tanka bilen när halva tanken är kvar (om ni har bil)", "w": "Mackarna kan inte tanka ut bensin när elen är borta."}];
+const FAKTA=[{"t": "Hur länge ska ni klara er?", "x": "Myndigheterna säger: planera för minst en vecka, längre om ni kan. Den här listan räknar med 6 månader mat – ändra i Översikt.", "s": "MCF – Sju dagar", "u": "https://karlsborg.se/globalassets/documents/forvaltningarna/kommunledningsforvaltningen/sakerhetsenheten/sju-dagar---folder.pdf", "i": "cal"}, {"t": "Vatten", "x": "Minst 3 liter per vuxen och dygn att dricka och laga mat med, 3–5 liter med hygien. Glöm inte djuren. Är du osäker på vattnet: koka det.", "s": "krisinformation.se – Hemberedskap", "u": "https://www.krisinformation.se/en/hazards-and-risks/home-preparedness/", "i": "drop"}, {"t": "Värme", "x": "Elementen kallnar snabbt vid strömavbrott. Bo på en mindre yta för att spara värme. Har ni kamin eller fotogenkamin: CO-larm och vädring.", "s": "MCF – Sju dagar", "u": "https://karlsborg.se/globalassets/documents/forvaltningarna/kommunledningsforvaltningen/sakerhetsenheten/sju-dagar---folder.pdf", "i": "flame"}, {"t": "Pengar", "x": "Riksbanken: ha 1 000 kr i kontanter per vuxen hemma, i olika valörer – det räcker till en veckas nödvändiga köp. Ha också kort från olika banker och kortnätverk, och Swish.", "s": "krisinformation.se – Hemberedskap", "u": "https://www.krisinformation.se/en/hazards-and-risks/home-preparedness/", "i": "cash"}, {"t": "Receptmediciner", "x": "Socialstyrelsen: ha en månads förbrukning hemma – inte mer, så att det räcker till alla. Tremånadersrecept kan hämtas igen efter 2 månader, enmånadsrecept efter 20 dagar. Ta äldsta först.", "s": "Socialstyrelsen – Medicin för en månad", "u": "https://socialstyrelsen.se/medicin-for-en-manad/fragor-och-svar/", "i": "pill"}, {"t": "Receptfria mediciner", "x": "Kolla bäst-före ett par gånger om året. Förvara torrt – inte i badrummet. Lämna gamla mediciner till apoteket.", "s": "Apotea – Checklista för husapoteket", "u": "https://www.apotea.se/husapoteket", "i": "pill"}, {"t": "Jodtabletter", "x": "Skyddar bara mot radioaktivt jod vid en kärnkraftsolycka. Ta dem bara när Länsstyrelsen eller Strålsäkerhetsmyndigheten säger det. Vuxna under 40 och barn över 12: 2 tabletter. Rekommenderas inte för personer över 40.", "s": "FASS – Kaliumjodid", "u": "https://fass.se/product/20111115000084/pl", "i": "pill"}, {"t": "Vapen: vad gäller?", "x": "Ny vapenlag sedan 1 juni 2026. Licens ges bara för vissa ändamål: jakt, målskytte, skydd, avlivning av fällfångade djur och udda skjutningsändamål – och bara om vapnet inte antas missbrukas. 'Vara redo för krig' är inget ändamål, så ni kan inte köpa vapen för det.", "s": "Polisen – Nyheter i vapenlagstiftningen 1 juni 2026", "u": "https://polisen.se/tjanster-tillstand/vapen-regler-och-tillstand/nyheter-i-vapenlagstiftningen-fran-1-juni-2026/", "i": "shield"}, {"t": "Låna vapen", "x": "Den som har licens får bara låna ut sitt vapen till någon över 18 som har lånetillstånd eller egen licens för samma typ av vapen och samma ändamål, och som klarar samma krav (t.ex. jägarexamen). Vapen ska förvaras inlåsta enligt polisens regler.", "s": "Polisen – Låna vapen", "u": "https://polisen.se/tjanster-tillstand/vapen-regler-och-tillstand/lana-vapen/", "i": "shield"}, {"t": "Vill du kunna försvara Sverige?", "x": "Gå med i Hemvärnet. Svenska medborgare 18–70 kan söka och alla säkerhetsprövas. Utan värnplikt finns Frivillig militär utbildning (några veckor). Man tjänstgör 4–15 dagar per år.", "s": "Försvarsmakten – Hemvärnet", "u": "https://www.forsvarsmakten.se/globalassets/02-om-forsvarsmakten/organisation/forsvarsgrenar-och-forband/hemvarnet/hemvarnet/soldatkort.pdf", "i": "star"}, {"t": "Totalförsvarsplikt", "x": "Alla som bor i Sverige och är 16–70 år har totalförsvarsplikt. I krig ska alla bidra, till exempel genom sitt jobb eller där man blir placerad.", "s": "Om krisen eller kriget kommer (MCF)", "u": "", "i": "users"}, {"t": "Om Sverige angrips", "x": "Sverige ger aldrig upp. Alla uppgifter om att motståndet ska upphöra är falska.", "s": "Om krisen eller kriget kommer (MCF)", "u": "", "i": "shield"}, {"t": "Larm: VMA (Hesa Fredrik)", "x": "7 sekunder ljud, 14 sekunder tyst, i minst 2 minuter: gå in, stäng fönster, dörrar och ventilation, lyssna på Sveriges Radio P4. Testas kl 15 första helgfria måndagen i mars, juni, september och december.", "s": "SVT / MSB – larmsignalerna", "u": "https://www.svt.se/nyheter/lokalt/vastmanland/flyglarm-vma-beredskap-eller-faran-over-har-du-koll-pa-de-olika-larmsignalerna", "i": "mega"}, {"t": "VMA i mobilen", "x": "Nu kan VMA också komma direkt i mobilen, med en hög signal, en varningstriangel och text. Följ instruktionerna på skärmen.", "s": "SVT – Sveriges nya krislarm i mobilen", "u": "https://www.svt.se/nyheter/lokalt/varmland/plotsligt-tjut-och-rod-triangel-i-mobilen-sa-fungerar-sveriges-nya-krislarm", "i": "mega"}, {"t": "Larm: flyglarm", "x": "Korta stötar i 1 minut: risk för anfall från luften. Ta dig genast till skyddsrum eller annan skyddad plats – välj det som är närmast.", "s": "SVT / MSB – larmsignalerna", "u": "https://www.svt.se/nyheter/lokalt/vastmanland/flyglarm-vma-beredskap-eller-faran-over-har-du-koll-pa-de-olika-larmsignalerna", "i": "plane"}, {"t": "Larm: beredskapslarm", "x": "30 sekunder ljud, 15 sekunder tyst, i 5 minuter: lyssna på P4. Värnpliktiga och civilpliktiga ska genast ta sig dit de fått besked om.", "s": "SVT / MSB – larmsignalerna", "u": "https://www.svt.se/nyheter/lokalt/vastmanland/flyglarm-vma-beredskap-eller-faran-over-har-du-koll-pa-de-olika-larmsignalerna", "i": "siren"}, {"t": "Larm: faran över", "x": "En lång signal på 30 sekunder.", "s": "SVT / MSB – larmsignalerna", "u": "https://www.svt.se/nyheter/lokalt/vastmanland/flyglarm-vma-beredskap-eller-faran-over-har-du-koll-pa-de-olika-larmsignalerna", "i": "siren"}, {"t": "Skyddsrum", "x": "Kolla var närmaste skyddsrum finns: sök på skyddsrum på mcf.se.", "s": "mcf.se", "u": "", "i": "shield"}, {"t": "Information vid kris", "x": "Lyssna på Sveriges Radio P4 och läs krisinformation.se. Ring 113 13 för information och 112 vid nöd. Lita inte på rykten.", "s": "krisinformation.se", "u": "https://www.krisinformation.se/en/hazards-and-risks/home-preparedness/", "i": "radio"}, {"t": "Trygghetspunkter", "x": "Kommuner planerar trygghetspunkter där man kan få hjälp och information i en allvarlig kris – men de ersätter inte er egen beredskap. Kolla vad Umeå kommun har.", "s": "SVT – MCF om trygghetspunkter", "u": "https://www.svt.se/nyheter/lokalt/uppsala/knivsta-kommun-i-framkant-infor-nasta-kris", "i": "users"}, {"t": "Gasol hemma", "x": "Utan tillstånd max 60 liter gasol (två P11-flaskor). I villa bara flaskor under 30 liter. Normalt: en flaska i bruk och en i reserv.", "s": "Energigas – Gasol för hem och fritid", "u": "https://www.energigas.se/media/1633/gasol-foer-hem-och-fritid.pdf", "i": "flame"}, {"t": "Bensin och annat brandfarligt", "x": "Max 100 liter brandfarlig vätska hemma utan tillstånd (bilens tank och reservdunk räknas inte). I bostaden bara behållare på max 10 liter. Inte i vind- eller källarförråd. Diesel och eldningsolja för värme och el får förvaras i större mängd, men inte i bostaden.", "s": "Räddningstjänsten Östra Götaland", "u": "https://rtog.se/wp-content/uploads/2018/05/R%C3%A5d-och-anvisningar-Brandfarlig-vara-i-hemmet.pdf", "i": "bolt"}, {"t": "Elverk", "x": "Aldrig inomhus, i garage eller nära fönster – kolmonoxid. Koppla aldrig in elverket i ett vägguttag. Inkoppling i huset bara via omkopplare som en behörig elfirma installerat.", "s": "", "u": "", "i": "bolt"}, {"t": "Braskamin", "x": "Kräver bygganmälan till kommunen och besiktning innan den används. Kamin med ny stålskorsten: ca 30 000–50 000 kr för installationen plus kaminen. ROT-avdrag på arbetet.", "s": "Offerta – Vad kostar installation av kamin", "u": "https://offerta.se/guider/bygg-och-renovering/vad-kostar-installation-av-kamin", "i": "flame"}, {"t": "Resten av pengarna", "x": "Allt på listan behöver inte köpas, och pengar som blir över är en bra buffert. Vill ni ändå använda dem: en reservstuga i inlandet med egen brunn och vedeldning. Villor i Västerbottens inland kostade i snitt drygt 860 000 kr år 2022.", "s": "SVT – villapriser i Västerbottens inland", "u": "https://www.svt.se/nyheter/lokalt/vasterbotten/billiga-villor-i-vasterbottens-inland-manga-unga-koper-hus", "i": "cash"}, {"t": "Rotera", "x": "Ät det äldsta först och fyll på. Påminnelse var 6:e månad: byt vatten, kolla bäst-före på mat och mediciner, ladda batterier och powerstation.", "s": "", "u": "", "i": "cal"}];
+
+
+const ICONS={
+flame:'<path d="M12 3c.5 3.5 5 5.5 5 10.5A5 5 0 0 1 7 13.5c0-2.5 1.5-4 2.5-5.5.5 2 1.5 3 2.5 3.5 0-3-.5-5.5 0-8.5z"/>',
+drop:'<path d="M12 3.5s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/>',
+bowl:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-1.5 1.5-1.5 1.5-3M12.5 8c0-1.5 1.5-1.5 1.5-3"/>',
+pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6.5h6"/>',
+bolt:'<path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/>',
+radio:'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9l9-5"/><circle cx="15.5" cy="14.5" r="2.5"/><path d="M6.5 13h3M6.5 16h3"/>',
+pill:'<path d="M10.6 4.2a4.9 4.9 0 0 1 6.9 6.9l-6.4 6.4a4.9 4.9 0 0 1-6.9-6.9z"/><path d="M7.4 10.6l6.9 6.9"/>',
+cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+soap:'<rect x="4" y="10" width="16" height="10" rx="3"/><path d="M9 10V7h6v3M12 7V4.5"/>',
+paw:'<circle cx="7" cy="9.5" r="1.8"/><circle cx="10.5" cy="5.8" r="1.8"/><circle cx="15" cy="6.3" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/><path d="M8 17c0-3 2.5-5.5 4.5-5.5S17 14 17 16.5c0 2-1.5 3-3 3-1.2 0-1.8-.6-3-.6s-1.5.6-2.5.6C8.7 19.5 8 18.5 8 17z"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/>',
+wrench:'<path d="M15 4a5 5 0 0 0-4.6 6.9L3.5 17.8l2.7 2.7 6.9-6.9A5 5 0 0 0 20 9l-3 3-3-1-1-3z"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+bag:'<path d="M6 9a6 6 0 0 1 12 0v11H6z"/><path d="M9 4.5h6M6 14h12M10 14v3h4v-3"/>',
+cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
+box:'<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',
+play:'<path d="M8 5l11 7-11 7z"/>',
+stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/>',
+dl:'<path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/>',
+upl:'<path d="M12 20V9M7 13.5l5-5 5 5M4.5 4h15"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/>',
+mega:'<path d="M3 10v4h4l7 5V5L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6M20 6.5a7.5 7.5 0 0 1 0 11"/>',
+plane:'<path d="M10.5 21l2-7.5H18a2 2 0 0 0 0-4h-5.5L10.5 2h-2l1 7.5H5L3.5 7.5H2l1 4.5-1 4.5h1.5L5 14.5h4.5l-1 6.5z"/>',
+siren:'<path d="M6 18v-6a6 6 0 0 1 12 0v6"/><path d="M4 18h16v3H4zM12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/>',
+snow:'<path d="M12 2v20M3.5 7l17 10M3.5 17l17-10"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>',
+heart:'<path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/><path d="M4 12.5h3.5l1.8-2.5 2.7 5 1.8-2.5H20"/>',
+cloud:'<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M9 14.5h.01M12 14.5h.01M15 14.5h.01"/>',
+door:'<path d="M14 3H5v18h9"/><path d="M10 12h11M17.5 8.5L21 12l-3.5 3.5"/>',
+nosig:'<path d="M4 20v-3M9 20v-6M14 20v-9M19 20V4"/><path d="M3 3l18 18"/>',
+blood:'<path d="M12 3.5s5.5 6.2 5.5 10a5.5 5.5 0 0 1-11 0c0-3.8 5.5-10 5.5-10z"/><path d="M12 11v6M9 14h6"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
+share:'<path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8.5 10.5H6v10h12v-10h-2.5"/>',
+print:'<path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/>'
+};
+const ic=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';
+const CATI={'Värme':'flame','Vatten':'drop','Mat':'bowl','Matlagning':'pot','El och ljus':'bolt','Kommunikation':'radio','Medicin':'pill','Första hjälpen':'cross','Hygien och toalett':'soap','Husdjur':'paw','Brand och skydd':'shield','Verktyg':'wrench','Kläder och sömn':'moon','Flyktväska':'bag','Pengar och papper':'cash','Kunskap och försvar':'star','Förvaring':'box'};
+const CATS=[...new Set(ITEMS.map(i=>i.c))];
+
+const BAG_P=[['ryggsack','Ryggsäck'],['vatten','Vatten 2 liter + flaska med filter'],['mat','Mat för 3 dagar (frystorkat, nötter, knäcke)'],['sovsack','Sovsäck och liggunderlag'],['ull','Underställ i ull + extra sockor'],['mossa','Mössa, vantar och regnställ'],['lampa','Pannlampa + extra batterier'],['powerbank','Powerbank och laddkabel'],['medicin','Egna mediciner för minst en vecka'],['trauma','Tourniquet, tryckförband och räddningsfilt'],['kontanter','Kontanter i små valörer'],['papper','Kopia på ID och viktiga papper i vattentät påse'],['mobil','Mobil + kontaktlista på papper'],['hygien','Tandborste, tvål, våtservetter och toapapper'],['reflex','Visselpipa och reflexväst']];
+const BAG_F=[['karta','Karta och kompass'],['kok','Stormkök, bränsle och tändstickor'],['radio','Vevradio'],['talt','Tält och presenning'],['verktyg','Multiverktyg och kniv'],['fhv','Första hjälpen-väska'],['tejp','Silvertejp och rep'],['djurmat','Mat och vatten till Kira och katten'],['djur','Koppel, sele och transportbur']];
+
+const SCEN=[
+{id:'vma',i:'mega',t:'VMA – Hesa Fredrik',s:'7 sekunder ljud, 14 tyst',hot:1,st:['Gå inomhus direkt, eller stanna inne där du är.','Stäng dörrar och fönster.','Stäng av ventilationen om det går.','Lyssna på Sveriges Radio P4 – vevradion funkar utan el.','Kolla krisinformation.se när nätet fungerar.','Stanna inne tills faran över (en lång signal på 30 sekunder) eller tills myndigheterna säger något annat.']},
+{id:'flyg',i:'plane',t:'Flyglarm',s:'Korta stötar i 1 minut',hot:1,st:['Ta er genast till närmaste skyddsrum eller annan skyddad plats – välj det som är närmast.','Har ni inget skyddsrum nära: gå ner i en källare eller ett inre rum utan fönster.','Ta flyktväskan om den står vid dörren – men stanna inte för att packa.','Håll er borta från fönster.','Lyssna på P4.','Stanna kvar tills faran över (en lång signal på 30 sekunder).']},
+{id:'bered',i:'siren',t:'Beredskapslarm',s:'30 sekunder ljud, 15 tyst',hot:1,st:['Lyssna på Sveriges Radio P4 direkt.','Har någon i familjen krigsplacering (värnplikt, civilplikt eller Hemvärnet): ta er genast dit ni fått besked om.','Ladda alla mobiler, powerbanks och powerstationen.','Fyll dunkar med vatten.','Gå igenom flyktväskorna och familjens plan.','Följ det myndigheterna säger.']},
+{id:'el',i:'bolt',t:'Strömavbrott',s:'Elen är borta',st:['Kolla om grannarna också är utan el. Är det bara ni: kolla elcentralen.','Lyssna på P4 med vevradion.','Håll kyl och frys stängda.','Starta powerstationen till kyl, frys, router och lampor.','Elverket bara utomhus, en bit från fönster och dörrar – aldrig i garaget.','Spara mobilbatteriet: flygläge när du inte behöver den.','Använd pannlampor och lyktor. Levande ljus bara under uppsikt.','Blir det kallt: se Kallt hemma.']},
+{id:'vatten',i:'drop',t:'Vattnet är borta',s:'Inget i kranen',st:['Spola inte toaletten – använd torrtoaletten eller påse och strö.','Ta vatten från dunkarna: dricka och mat först, minst 3 liter per vuxen och dag.','Glöm inte Kira och katten.','Kommunen ordnar tappställen – lyssna på P4 och kolla krisinformation.se.','Är du osäker på vattnet: koka det, eller filtrera och använd tabletter.','Tvätta händerna med handsprit och våtservetter.']},
+{id:'kallt',i:'snow',t:'Kallt hemma',s:'Värmen är borta',st:['Samla alla i ett litet rum. Stäng dörrarna och täck fönstren.','Elda i braskaminen om ni har en.','Fotogenkamin bara med CO-larm i rummet och lite vädring. Stäng av den innan ni somnar.','Värm ALDRIG inomhus med grill, gasolkök eller elverk – kolmonoxid dödar.','Lager på lager: ullunderställ, mössa och sovsäck.','Drick något varmt från termosen.','Blir huset kallt länge: stäng av vattnet och töm rören så de inte fryser sönder.']},
+{id:'blod',i:'blood',t:'Någon blöder kraftigt',s:'Stoppa blödningen',hot:1,st:['Ring 112.','Tryck hårt direkt på såret med kompress eller tyg – släpp inte.','Arm eller ben som blöder kraftigt: sätt tourniqueten 5–8 cm ovanför såret, inte på en led. Dra åt tills blödningen slutar.','Skriv upp klockslaget när tourniqueten sattes. Ta inte av den.','Lägg personen ner och håll hen varm med räddningsfilt.','Stanna hos personen tills hjälp kommer.']},
+{id:'hlr',i:'heart',t:'Någon andas inte',s:'Hjärt-lungräddning',hot:1,st:['Ring 112 och sätt på högtalaren.','Lägg personen på rygg på ett hårt underlag.','Tryck 30 gånger mitt på bröstet, 5–6 cm djupt, ungefär 100–120 tryck i minuten.','Blås in luft 2 gånger.','Fortsätt 30 tryck och 2 inblåsningar tills hjälp kommer eller personen börjar andas.']},
+{id:'co',i:'cloud',t:'CO-larmet tjuter',s:'Kolmonoxid',st:['Få ut alla i friska luften direkt – Kira och katten också.','Öppna fönster och dörrar på vägen ut.','Stäng av kaminen, fotogenkaminen eller elverket om det går snabbt.','Ring 112 om någon har huvudvärk, yrsel, illamående eller är förvirrad.','Gå inte in igen förrän det är ordentligt vädrat och larmet har tystnat.']},
+{id:'brand',i:'flame',t:'Brand',s:'Rädda, varna, larma, släck',hot:1,st:['Rädda den som är i fara.','Varna alla i huset – grannarna också.','Ring 112.','Släck bara om det går säkert, med brandsläckare eller brandfilt. Annars: stäng dörren till rummet och gå ut.','Är trapphuset fullt av rök: stanna inne, stäng dörren och ring 112.']},
+{id:'lamna',i:'door',t:'Ni måste lämna hemmet',s:'Evakuering',st:['Följ det myndigheterna säger i P4 om vart ni ska.','Ta flyktväskorna, mediciner, ID, kontanter och laddare.','Ta med Kira och katten, deras mat och mediciner.','Stäng fönster och lås dörren.','Är familjen inte samlad: gå till er mötesplats.','Ta med mat och vatten för minst tre dagar.']},
+{id:'nat',i:'nosig',t:'Mobil och internet nere',s:'Ingen täckning',st:['Lyssna på P4 med vevradion.','Prata med walkie-talkies inom familjen.','Går det inte att nå varandra: gå till er mötesplats.','Betala med kontanter om korten inte fungerar.','Prata med grannarna.','Kommunen kan öppna trygghetspunkter där man får information och hjälp.']}
+];
+const SIG=[
+{id:'vma',t:'Viktigt meddelande (VMA)',d:'7 sekunder ljud och 14 sekunder tyst, om och om igen i minst 2 minuter.',a:'Gå in, stäng fönster, dörrar och ventilation. Lyssna på P4.',on:7,off:14,n:6},
+{id:'flyg',t:'Flyglarm',d:'Korta stötar i 1 minut.',a:'Ta dig genast till närmaste skyddsrum eller annan skyddad plats.',on:.5,off:.5,n:60},
+{id:'bered',t:'Beredskapslarm',d:'30 sekunder ljud och 15 sekunder tyst, i 5 minuter.',a:'Lyssna på P4. Den som har krigsplacering ska genast ta sig dit.',on:30,off:15,n:7},
+{id:'over',t:'Faran över',d:'En lång signal i 30 sekunder.',a:'Faran är över. Lyssna på P4 för mer information.',on:30,off:0,n:1}
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NF=new Intl.NumberFormat('sv-SE');
+const kr=n=>NF.format(Math.round(n))+'\u00a0kr';
+const n1=n=>NF.format(Math.round(n));
+const W8={1:3,2:2,3:1},PRIO={1:'Måste',2:'Viktigt',3:'Extra'};
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const daysTo=s=>{const d=pDate(s);if(!d)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((d-t)/864e5)};
+const svDate=s=>{const d=pDate(s);return d?d.toLocaleDateString('sv-SE',{day:'numeric',month:'short',year:'numeric'}):''};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return'nyss';if(m<60)return m+' min sedan';const h=Math.round(m/60);if(h<24)return h+' tim sedan';const d=Math.round(h/24);return d===1?'i går':d+' dagar sedan'};
+let tT=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* ---------- data ---------- */
+const DEF={P:4,M:6,D:14,B:1000000};
+const S={set:{...DEF},have:{},tasks:{},bag:{},batches:{},plan:{},planExists:false};
+let MODE='connecting',DB=null,USER=null,MEID=null,CANW=true,DL=null,LIVE=false,liveT=0;
+const LS='redo-krig-v1';
+/* PWA: versionen på GitHub Pages (egen ikon, fungerar utan nät, sparar bara i mobilen). I Claude är den false. */
+const PWA=true;
+const clamp=(v,a,b,d)=>{v=Math.round(+v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
+const cleanSet=v=>({P:clamp(v&&v.P,1,20,DEF.P),M:clamp(v&&v.M,1,24,DEF.M),D:clamp(v&&v.D,1,90,DEF.D),B:clamp(v&&v.B,0,100000000,DEF.B)});
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&typeof j==='object'){S.set=cleanSet(j.set);for(const k of['have','tasks','bag','batches'])S[k]=j[k]&&typeof j[k]==='object'?j[k]:{};S.plan=j.plan&&typeof j.plan==='object'?j.plan:{}}}catch(e){}}
+let lsT=0;function saveLocal(){clearTimeout(lsT);lsT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify({set:S.set,have:S.have,tasks:S.tasks,bag:S.bag,batches:S.batches,plan:S.plan}))}catch(e){}},300)}
+const WQ={};
+function put(path,data){saveLocal();if(MODE!=='db'||!CANW)return;const w=WQ[path]||(WQ[path]={});w.data=data;clearTimeout(w.t);w.t=setTimeout(()=>{w.t=0;flush(path)},350)}
+async function flush(path){const w=WQ[path];if(!w)return;if(w.busy){w.again=true;return}
+  const d=w.data;w.busy=true;
+  try{await writeDoc(path,d)}catch(e){await writeErr(e,path,d)}
+  w.busy=false;
+  if(w.data!==d||w.again){w.again=false;if(w.data!==d&&!w.t){flush(path);return}}
+  if(!w.t&&!w.busy&&w.data===d)delete WQ[path]}
+function writeDoc(path,d){const r=DB.doc(path);return d===null?r.delete():r.set(d)}
+async function writeErr(e,path,d){const c=e&&e.code;
+  if(c==='unavailable'){await new Promise(r=>setTimeout(r,500+Math.random()*900));try{await writeDoc(path,d);return}catch(e2){toast('Kunde inte spara just nu');return}}
+  if(c==='invalid_argument'||c==='not_granted'||c==='capability_disabled'){CANW=false;toast('Du kan bara läsa den här listan');render();return}
+  if(c==='quota_exceeded'){toast('Lagringen är full – ta bort gamla rader i Bäst-före');return}
+  if(c==='revoked'){toast('Åtkomsten har ändrats');return}
+  toast('Kunde inte spara just nu')}
+function applyColl(name,snap){const o={};snap.docs.forEach(d=>{if(d.exists){const v=d.data();if(v)o[d.id]=v}});
+  for(const p in WQ){if(p.indexOf(name+'/')===0){const k=p.slice(name.length+1),d=WQ[p].data;if(d===null)delete o[k];else o[k]=d}}
+  S[name]=o}
+function gotLive(m){if(m&&!m.fromCache&&!LIVE){LIVE=true;clearTimeout(liveT);banner('')}}
+function banner(t){const b=$('#banner');b.textContent=t;b.classList.toggle('on',!!t)}
+function subErr(e){if(e&&e.code==='revoked'){banner('Åtkomsten till den delade listan har ändrats.')}else{banner('Den delade listan svarar inte. Det du ser kan vara gammalt.')}clearTimeout(liveT)}
+function subscribe(){
+  liveT=setTimeout(()=>{if(!LIVE)banner('Kan inte nå familjens delade lista just nu. Det du ser kan vara gammalt.')},10000);
+  for(const name of['have','tasks','bag','batches'])DB.collection(name).onSnapshot(s=>{gotLive(s.metadata);applyColl(name,s);saveLocal();render()},subErr);
+  DB.doc('app/settings').onSnapshot(s=>{gotLive(s.metadata);if(!WQ['app/settings']&&s.exists)S.set=cleanSet(s.data());saveLocal();render()},subErr);
+  DB.doc('plan/main').onSnapshot(s=>{gotLive(s.metadata);S.planExists=s.exists;if(!WQ['plan/main']&&s.exists){const v=s.data();S.plan=v&&typeof v==='object'?{...v}:{}}saveLocal();syncPlan(true);render()},subErr)}
+
+/* ---------- calc ---------- */
+const needOf=it=>{const s=S.set;const v=typeof it.q==='function'?it.q(s.P,s.M,s.D):it.q;return Math.max(0,Math.round(v))};
+const haveOf=it=>{const h=S.have[it.id];return h?Math.max(0,Math.round(+h.n)||0):0};
+const byTag=t=>ITEMS.filter(i=>i.tag===t);
+const sumHave=t=>byTag(t).reduce((a,i)=>a+haveOf(i),0);
+function calc(){const s=S.set;let tot=0,got=0,sw=0,sd=0,p1=0,p1d=0,kcal=0,wl=0,kwh=0,done=0;const cat={};
+  for(const it of ITEMS){const n=needOf(it),h=haveOf(it),fr=n>0?Math.min(1,h/n):1;
+    tot+=n*it.pr;got+=Math.min(h,n)*it.pr;sw+=W8[it.p];sd+=W8[it.p]*fr;if(fr>=1)done++;
+    if(it.p===1){p1++;if(fr>=1)p1d++}
+    if(it.k)kcal+=h*it.k;if(it.L)wl+=h*it.L;if(it.kwh)kwh+=h*it.kwh;
+    const c=cat[it.c]||(cat[it.c]={tot:0,got:0,n:0,d:0});c.tot+=n*it.pr;c.got+=Math.min(h,n)*it.pr;c.n++;if(fr>=1)c.d++}
+  return{tot,got,ready:sw?sd/sw:0,p1,p1d,done,cat,food:kcal/(s.P*2400),water:wl/(s.P*5+1),kwh}}
+
+/* ---------- routing ---------- */
+const VIEWS=['hem','lista','nu','plan','fakta'];let VIEW='hem',PSEG='fam';
+function route(){const h=(location.hash||'').slice(1);VIEW=VIEWS.indexOf(h)>=0?h:'hem';
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+VIEW));
+  $$('.tabs a').forEach(a=>{const on=a.dataset.v===VIEW;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  render();window.scrollTo(0,0)}
+function go(v,seg){if(seg)setSeg(seg);if(location.hash==='#'+v)route();else location.hash=v}
+let rq=0;function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;try{draw()}catch(e){console.error(e)}})}
+function draw(){chip();if(VIEW==='hem')drawHem();else if(VIEW==='lista')drawList();else if(VIEW==='nu')drawNu();else if(VIEW==='plan')drawPlan();else drawFakta()}
+function chip(){const c=$('#chip');let t,cl='';
+  if(MODE==='connecting'){t='Ansluter…'}
+  else if(MODE==='db'){if(!CANW){t='Du kan bara läsa'}else{t=LIVE?'Delas med familjen':'Hämtar…';cl=LIVE?'live':''}}
+  else{t='Sparas på mobilen'}
+  c.textContent=t;c.className='chip'+(cl?' '+cl:'')}
+
+/* ---------- hem ---------- */
+(function ticks(){let h='';const ln=(a,b,y)=>'<line x1="'+a.toFixed(1)+'" x2="'+b.toFixed(1)+'" y1="'+y+'" y2="'+y+'"/>';
+  [.25,.5,.75].forEach(f=>{const y=168-136*f,hw=(y>=92?70:70*(y-32)/60)-6;h+=y>=122?ln(100-hw,82,y)+ln(118,100+hw,y):ln(100-hw,100+hw,y)});$('#ticks').innerHTML=h})();
+function tile(icn,k,v,s,fr,no){return'<div class="tile'+(no?' no':'')+'"><div class="k">'+ic(icn)+esc(k)+'</div><div class="v">'+esc(v)+'</div>'+(fr!=null?'<div class="meter"><i style="width:'+Math.round(Math.min(1,fr)*100)+'%"></i></div>':'')+'<div class="s">'+esc(s)+'</div></div>'}
+function drawHem(){const c=calc(),s=S.set,pct=Math.round(c.ready*100);
+  $('#h-pct').textContent=pct+' %';
+  $('#lvlr').style.transform='translateY('+(136*(1-c.ready)).toFixed(1)+'px)';
+  $('#h-p1bar').style.width=(c.p1?Math.round(c.p1d/c.p1*100):0)+'%';
+  $('#h-p1').textContent='Prio 1: '+c.p1d+' av '+c.p1+' klara · allt: '+c.done+' av '+ITEMS.length;
+  $('#h-who').textContent='Räknat på '+s.P+' personer, Kira och katten, mat för '+s.M+' månader.';
+  const fGoal=s.M*30,wGoal=s.D;
+  const brask=sumHave('heat_main')>0&&sumHave('heat_chim')>0,fot=sumHave('heat_backup'),co=sumHave('co');
+  const heatV=brask?'Braskamin':fot?'Fotogen':'Saknas',heatS=(brask&&fot?'+ '+fot+' fotogenkaminer · ':'')+co+' CO-larm';
+  const filt=sumHave('filter')>0,gen=sumHave('gen')>0,radio=sumHave('radio')>0,tq=sumHave('tq');
+  const tqN=byTag('tq').reduce((a,i)=>a+needOf(i),0),cash=sumHave('cash')*(byTag('cash')[0]?byTag('cash')[0].pr:0);
+  $('#h-tiles').innerHTML=
+    tile('bowl','Mat',Math.floor(c.food)+' dagar','Mål: '+fGoal+' dagar',c.food/fGoal,c.food<7)+
+    tile('drop','Vatten',Math.floor(c.water)+' dagar',(filt?'Filter klart':'Inget filter än')+' · mål '+wGoal+' dagar',c.water/wGoal,c.water<3)+
+    tile('flame','Värme utan el',heatV,heatS,null,!brask&&!fot)+
+    tile('bolt','El',n1(c.kwh)+' kWh',gen?'Elverk klart':'Inget elverk än',null,!c.kwh&&!gen)+
+    tile('cross','Första hjälpen',tq+' av '+tqN,'tourniqueter',tqN?tq/tqN:0,tq===0)+
+    tile('radio','Vevradio',radio?'Klar':'Saknas',kr(cash)+' i kontanter',null,!radio);
+  const nx=ITEMS.filter(i=>i.p===1&&haveOf(i)<needOf(i)).slice(0,5);
+  $('#h-next').innerHTML=nx.length?nx.map(i=>{const n=needOf(i),h=haveOf(i);return'<li><div><b>'+esc(i.n)+'</b><span class="sm mut">'+(n-h)+' st kvar · '+kr((n-h)*i.pr)+'</span></div><button class="btn" data-done="'+esc(i.id)+'"'+(canEdit()?'':' disabled')+'>'+ic('check')+'Klart</button></li>'}).join(''):'<li><div><b>Allt i prio 1 är klart.</b><span class="sm mut">Fortsätt med prio 2 i listan.</span></div></li>';
+  $('#h-figs').innerHTML=[['Allt kostar',kr(c.tot)],['Köpt för',kr(c.got)],['Kvar att köpa',kr(c.tot-c.got)],['Kvar av budgeten',kr(s.B-c.tot)]].map(f=>'<div class="fig2"><div class="k">'+f[0]+'</div><div class="v">'+f[1]+'</div></div>').join('');
+  const mx=Math.max(1,...CATS.map(k=>c.cat[k]?c.cat[k].tot:0));
+  $('#h-cbars').innerHTML=CATS.map(k=>{const v=c.cat[k]||{tot:0,got:0};return'<div class="cbar"><span>'+esc(k)+'</span><div class="tr"><i style="width:'+(v.tot/mx*100).toFixed(1)+'%"></i><u style="width:'+(v.got/mx*100).toFixed(1)+'%"></u></div><span>'+kr(v.tot)+'</span></div>'}).join('');
+  const td=TASKS.filter(t=>S.tasks[t.id]&&S.tasks[t.id].done).length,nextT=TASKS.filter(t=>!(S.tasks[t.id]&&S.tasks[t.id].done)).slice(0,2);
+  const bl=Object.entries(S.batches).map(([id,b])=>({id,b,d:daysTo(b.date)})).filter(x=>x.d!=null).sort((a,b)=>a.d-b.d);
+  const soon=bl.filter(x=>x.d<=60).length;
+  let more='<div class="box"><h3>Gratis att göra</h3><div class="meter"><i style="width:'+Math.round(td/TASKS.length*100)+'%"></i></div><p class="sm mut">'+td+' av '+TASKS.length+' klara</p>'+nextT.map(t=>'<p>• '+esc(t.t)+'</p>').join('')+'<button class="linkb" data-go="plan" data-seg="gratis">Öppna listan →</button></div>';
+  more+='<div class="box"><h3>Bäst-före</h3>'+(bl.length?'<p>'+(soon?'<b>'+soon+' sak'+(soon>1?'er':'')+' går ut inom 2 månader.</b>':'Inget går ut inom 2 månader.')+'</p><p class="sm mut">Först: '+esc(bl[0].b.what)+' – '+esc(svDate(bl[0].b.date))+'</p>':'<p class="mut">Inget inlagt än. Lägg in mat, vatten och mediciner med datum.</p>')+'<button class="linkb" data-go="plan" data-seg="bf">Öppna Bäst-före →</button></div>';
+  more+='<div class="box"><h3>Senaste ändringar</h3><ul class="act" id="h-act"></ul></div>';
+  $('#h-more').innerHTML=more;drawAct()}
+async function drawAct(){const el=$('#h-act');if(!el)return;
+  const ev=[];
+  for(const[k,v]of Object.entries(S.have)){const it=ITEMS.find(i=>i.id===k);if(it&&v&&v.at){const n=needOf(it),h=+v.n||0;ev.push({at:v.at,by:v.by,t:h>=n?'bockade av '+it.n:h===0?'avmarkerade '+it.n:'har '+h+' av '+n+': '+it.n})}}
+  for(const[k,v]of Object.entries(S.tasks)){const t=TASKS.find(x=>x.id===k);if(t&&v&&v.at)ev.push({at:v.at,by:v.by,t:(v.done?'klarade: ':'ångrade: ')+t.t})}
+  for(const v of Object.values(S.batches)){if(v&&v.at)ev.push({at:v.at,by:v.by,t:'lade in '+(v.what||'')+' i Bäst-före'})}
+  ev.sort((a,b)=>b.at-a.at);const top=ev.slice(0,6);
+  if(!top.length){el.innerHTML='<li class="mut">Inget ändrat än.</li>';return}
+  el.innerHTML=top.map((e,i)=>'<li><b data-who="'+i+'">'+(MODE==='db'?'Någon':'Du')+'</b> <span></span> <span class="mut sm nw"></span></li>').join('');
+  $$('#h-act li').forEach((li,i)=>{li.children[1].textContent=top[i].t;li.children[2].textContent='· '+ago(top[i].at)});
+  if(MODE==='db'&&USER){const ids=[...new Set(top.map(e=>e.by).filter(Boolean))];if(!ids.length)return;
+    let ps={};try{ps=await USER.profiles(ids)}catch(e){return}
+    $$('#h-act b[data-who]').forEach(b=>{const e=top[+b.dataset.who];if(!e)return;const p=e.by&&ps[e.by];b.textContent=p&&p.isMe?'Du':(p&&p.name)||'Någon'})}}
+
+/* ---------- lista ---------- */
+const LF={q:'',f:'all',c:''},OPEN=new Set(),SHUT=new Set();
+function canEdit(){return MODE!=='db'||CANW}
+function setHave(id,n){const it=ITEMS.find(i=>i.id===id);if(!it||!canEdit())return;n=Math.max(0,Math.min(9999,Math.round(n)));
+  const v={n,by:MEID||null,at:Date.now()};S.have[id]=v;put('have/'+id,v);render()}
+function drawList(){const c=calc();
+  $('#l-sum').textContent='Köpt för '+kr(c.got)+' av '+kr(c.tot)+' · '+c.done+' av '+ITEMS.length+' klara';
+  $('#l-f1').innerHTML=[['all','Alla'],['todo','Kvar att köpa'],['p1','Prio 1'],['p2','Prio 2'],['p3','Prio 3'],['done','Klara']].map(f=>'<button data-f="'+f[0]+'" class="'+(LF.f===f[0]?'on':'')+'">'+f[1]+'</button>').join('');
+  $('#l-f2').innerHTML='<button data-c="" class="'+(LF.c===''?'on':'')+'">Alla kategorier</button>'+CATS.map(k=>'<button data-c="'+esc(k)+'" class="'+(LF.c===k?'on':'')+'">'+ic(CATI[k]||'box')+esc(k)+'</button>').join('');
+  const q=LF.q.trim().toLowerCase();
+  const pass=it=>{const n=needOf(it),h=haveOf(it);
+    if(LF.c&&it.c!==LF.c)return false;
+    if(LF.f==='todo'&&h>=n)return false;if(LF.f==='done'&&h<n)return false;
+    if(LF.f==='p1'&&it.p!==1)return false;if(LF.f==='p2'&&it.p!==2)return false;if(LF.f==='p3'&&it.p!==3)return false;
+    if(q&&(it.n+' '+it.c+' '+it.w+' '+it.t).toLowerCase().indexOf(q)<0)return false;return true};
+  let html='';const ro=!canEdit();
+  for(const k of CATS){const its=ITEMS.filter(i=>i.c===k&&pass(i));if(!its.length)continue;
+    const cc=c.cat[k]||{tot:0,got:0,n:0,d:0},shut=SHUT.has(k)&&!q;
+    html+='<div class="cat'+(shut?' shut':'')+'"><button class="cath" data-cat="'+esc(k)+'" aria-expanded="'+(!shut)+'">'+ic(CATI[k]||'box')+'<h3>'+esc(k)+'</h3><small>'+cc.d+'/'+cc.n+' · '+kr(cc.tot)+'</small>'+ic('chev','chev')+'</button><div class="cmeter"><i style="width:'+(cc.tot?Math.round(cc.got/cc.tot*100):Math.round(cc.d/Math.max(1,cc.n)*100))+'%"></i></div><ul class="items">';
+    for(const it of its){const n=needOf(it),h=haveOf(it),st=h>=n?'done':h>0?'part':'',op=OPEN.has(it.id);
+      html+='<li class="it '+st+'"><button class="ck" data-tog="'+esc(it.id)+'" aria-label="'+(st==='done'?'Ångra':'Markera som köpt')+': '+esc(it.n)+'"'+(ro?' disabled':'')+'>'+(st==='part'?(h+'/'+n):ic('check'))+'</button>'+
+        '<button class="itx" data-open="'+esc(it.id)+'" aria-expanded="'+op+'"><span class="nm">'+esc(it.n)+'</span><span class="mt"><span class="pp p'+it.p+'">'+PRIO[it.p]+'</span><span>'+n+' st</span><b>'+kr(n*it.pr)+'</b></span></button>';
+      if(op){html+='<div class="det"><div><span class="of sm">Har hemma</span><div class="stepper"><button data-dec="'+esc(it.id)+'" aria-label="En mindre"'+(ro?' disabled':'')+'>'+ic('minus')+'</button><output>'+h+'</output><button data-inc="'+esc(it.id)+'" aria-label="En till"'+(ro?' disabled':'')+'>'+ic('plus')+'</button><span class="of">av '+n+'</span><button class="btn ghost" data-all="'+esc(it.id)+'"'+(ro?' disabled':'')+'>Alla</button></div></div>'+
+        '<dl class="kv"><dt>Pris/st</dt><dd>ca '+kr(it.pr)+'</dd><dt>Var</dt><dd>'+esc(it.w)+'</dd><dt>Kategori</dt><dd>'+esc(it.c)+'</dd></dl>'+(it.t?'<p class="tip">'+esc(it.t)+'</p>':'')+'</div>'}
+      html+='</li>'}
+    html+='</ul></div>'}
+  $('#lst').innerHTML=html||'<p class="empty">Inget matchar. Testa ett annat filter.</p>'}
+
+/* ---------- nu ---------- */
+let nuBuilt=false;
+function drawNu(){if(!nuBuilt){nuBuilt=true;
+    $('#n-scen').innerHTML=SCEN.map(s=>'<button data-scen="'+s.id+'" class="'+(s.hot?'hot':'')+'">'+ic(s.i)+'<span>'+esc(s.t)+'<small>'+esc(s.s)+'</small></span></button>').join('');
+    $('#n-sig').innerHTML=SIG.map(g=>{const tot=g.n*(g.on+g.off)-g.off,win=Math.min(tot,60);let segs='';for(let k=0;k<g.n;k++){const a=k*(g.on+g.off);if(a>=win)break;segs+='<i style="left:'+(a/win*100).toFixed(2)+'%;width:'+(Math.min(g.on,win-a)/win*100).toFixed(2)+'%"></i>'}
+      return'<div class="sig" id="sig-'+g.id+'"><div class="row"><h3>'+esc(g.t)+'</h3><button class="btn play" data-sig="'+g.id+'">'+ic('play')+'Lyssna</button></div><p>'+esc(g.d)+'</p><div class="track">'+segs+'<b></b></div><div class="tscale"><span>0 s</span><span>'+Math.round(win/2)+' s</span><span>'+Math.round(win)+' s</span></div><p class="sm"><b>Gör så här:</b> '+esc(g.a)+'</p></div>'}).join('')}
+  const p=S.plan||{},cs=(Array.isArray(p.contacts)?p.contacts:[]).filter(x=>x&&(x.n||x.t));
+  const rows=[['Nöd – liv i fara','112'],['Information vid kris','113 13'],['Sjukvårdsråd','1177']];
+  $('#n-cont').innerHTML=rows.map(r=>'<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>').join('')+cs.map(x=>'<li><span>'+esc(x.n||'Kontakt')+'</span><span>'+esc(x.t||'')+'</span></li>').join('')+
+    (p.meet1?'<li><span>Mötesplats nära</span><span>'+esc(p.meet1)+'</span></li>':'')+(p.meet2?'<li><span>Mötesplats längre bort</span><span>'+esc(p.meet2)+'</span></li>':'')+(p.shelter?'<li><span>Skyddsrum</span><span>'+esc(p.shelter)+'</span></li>':'')}
+function openScen(id){const s=SCEN.find(x=>x.id===id);if(!s)return;
+  openSheet('<div class="shd">'+ic(s.i,'big')+'<h2>'+esc(s.t)+'</h2><button class="close" data-close aria-label="Stäng">'+ic('x')+'</button></div>'+
+    (s.id==='blod'||s.id==='hlr'||s.id==='brand'||s.id==='co'?'<p class="callout"><b>112</b>Ring direkt om någon är i fara.</p>':'')+
+    '<ol class="steps">'+s.st.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="sm mut">Tryck på ett steg när det är gjort.</p>')}
+/* larmsignaler */
+let AC=null,PLAY=null;
+function stopSig(){if(!PLAY)return;try{PLAY.ac.close()}catch(e){}cancelAnimationFrame(PLAY.raf);const el=$('#sig-'+PLAY.id);if(el){el.querySelector('.track').classList.remove('on');const b=el.querySelector('.play');b.classList.remove('on');b.innerHTML=ic('play')+'Lyssna'}PLAY=null}
+function playSig(id){const g=SIG.find(x=>x.id===id);if(!g)return;const was=PLAY&&PLAY.id===id;stopSig();if(was)return;
+  let ac;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){toast('Ljud går inte här');return}
+  const out=ac.createGain();out.gain.value=.6;out.connect(ac.destination);
+  const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1500;f.connect(out);
+  const t0=ac.currentTime+.08,tot=g.n*(g.on+g.off)-g.off;
+  for(let k=0;k<g.n;k++){const a=t0+k*(g.on+g.off),d=g.on,e=ac.createGain();e.gain.setValueAtTime(0,a);e.gain.linearRampToValueAtTime(.16,a+Math.min(.06,d/4));e.gain.setValueAtTime(.16,a+Math.max(d-.06,d*.75));e.gain.linearRampToValueAtTime(0,a+d);e.connect(f);
+    [[440,'sawtooth'],[436,'square'],[219,'sawtooth']].forEach(([hz,ty])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=hz;o.connect(e);o.start(a);o.stop(a+d+.02)})}
+  const el=$('#sig-'+id),tr=el.querySelector('.track'),pb=tr.querySelector('b'),btn=el.querySelector('.play'),win=Math.min(tot,60);
+  tr.classList.add('on');btn.classList.add('on');btn.innerHTML=ic('stop')+'Stoppa';
+  PLAY={id,ac,raf:0};const st=performance.now();
+  const tick=()=>{if(!PLAY||PLAY.ac!==ac)return;const el2=(performance.now()-st)/1000;if(el2>=tot+.2){stopSig();return}pb.style.left=((el2%win)/win*100).toFixed(2)+'%';PLAY.raf=requestAnimationFrame(tick)};
+  PLAY.raf=requestAnimationFrame(tick);if(ac.state==='suspended')ac.resume().catch(()=>{})}
+
+/* ---------- plan ---------- */
+function setSeg(seg){PSEG=seg;$$('#p-seg button').forEach(b=>{const on=b.dataset.seg===seg;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$$('#v-plan .pane').forEach(p=>p.classList.toggle('on',p.id==='pl-'+seg))}
+function planObj(){const p=S.plan||{};return{people:Array.isArray(p.people)?p.people.slice(0,20).map(x=>String(x||'')):[],meet1:String(p.meet1||''),meet2:String(p.meet2||''),shelter:String(p.shelter||''),tp:String(p.tp||''),notes:String(p.notes||''),contacts:(Array.isArray(p.contacts)?p.contacts:[]).slice(0,40).map(c=>({n:String(c&&c.n||''),t:String(c&&c.t||'')}))}}
+function savePlan(){S.plan=planObj();put('plan/main',S.plan)}
+function pName(i){const p=planObj().people[i];return p&&p.trim()?p.trim():'Person '+(i+1)}
+function buildPeople(){const n=S.set.P,p=planObj();let h='';for(let i=0;i<n;i++)h+='<label class="f">Person '+(i+1)+'<input data-person="'+i+'" value="'+esc(p.people[i]||'')+'" placeholder="Namn" autocomplete="off"></label>';$('#pf-people').innerHTML=h;$('#pf-people').dataset.n=n}
+function buildCont(){const cs=planObj().contacts;$('#pf-cont').innerHTML=cs.length?cs.map((c,i)=>'<div class="crow"><input class="inp" data-cn="'+i+'" value="'+esc(c.n)+'" placeholder="Namn" aria-label="Namn"><input class="inp" data-ct="'+i+'" value="'+esc(c.t)+'" placeholder="Telefon" inputmode="tel" aria-label="Telefon"><button class="del" data-cdel="'+i+'" aria-label="Ta bort kontakt">'+ic('trash')+'</button></div>').join(''):'<p class="sm mut">Inga kontakter än.</p>';$('#pf-cont').dataset.n=cs.length}
+function syncPlan(fromRemote){const p=planObj(),a=document.activeElement;
+  if(+$('#pf-people').dataset.n!==S.set.P&&!(a&&a.dataset&&a.dataset.person!=null))buildPeople();
+  $$('#pf-people input').forEach(el=>{if(el!==a)el.value=p.people[+el.dataset.person]||''});
+  for(const k of['meet1','meet2','shelter','tp','notes']){const el=$('#pf-'+k);if(el&&el!==a)el.value=p[k]}
+  const inCont=a&&a.closest&&a.closest('#pf-cont');
+  if(+$('#pf-cont').dataset.n!==p.contacts.length){if(!inCont)buildCont()}else if(fromRemote){$$('#pf-cont input').forEach(el=>{if(el===a)return;const i=+(el.dataset.cn||el.dataset.ct);const c=p.contacts[i];if(c)el.value=el.dataset.cn!=null?c.n:c.t})}
+  const ro=!canEdit();$$('#pl-fam input,#pl-fam textarea').forEach(el=>el.disabled=ro);$('#pf-add').disabled=ro}
+function drawPlan(){setSeg(PSEG);syncPlan(false);
+  const ro=!canEdit(),td=TASKS.filter(t=>S.tasks[t.id]&&S.tasks[t.id].done).length;
+  $('#pg-bar').style.width=Math.round(td/TASKS.length*100)+'%';$('#pg-sum').textContent=td+' av '+TASKS.length+' klara';
+  $('#pg-list').innerHTML=TASKS.map(t=>{const d=!!(S.tasks[t.id]&&S.tasks[t.id].done);return'<li class="'+(d?'done':'')+'"><button class="ck" data-task="'+t.id+'" aria-pressed="'+d+'" aria-label="'+esc(t.t)+'"'+(ro?' disabled':'')+'>'+ic('check')+'</button><div><div class="tt">'+esc(t.t)+'</div><div class="tw">'+esc(t.w)+'</div></div></li>'}).join('');
+  $$('#pg-list li').forEach(li=>{if(li.classList.contains('done'))li.querySelector('.ck').style.cssText='background:var(--bl);border-color:var(--bl);color:#fff'});
+  if(PV>=S.set.P)PV=0;
+  let ph='';for(let i=0;i<S.set.P;i++){const d=BAG_P.filter(b=>bagOn(i+'-'+b[0])).length;ph+='<button data-pv="'+i+'" class="'+(i===PV?'on':'')+'">'+esc(pName(i))+' · '+d+'/'+BAG_P.length+'</button>'}
+  $('#pv-people').innerHTML=ph;
+  const dn=BAG_P.filter(b=>bagOn(PV+'-'+b[0])).length;$('#pv-bar').style.width=Math.round(dn/BAG_P.length*100)+'%';$('#pv-sum').textContent=pName(PV)+': '+dn+' av '+BAG_P.length+' packat';
+  const li=(key,t)=>{const d=bagOn(key);return'<li class="'+(d?'done':'')+'"><button class="ck" data-bag="'+esc(key)+'" aria-pressed="'+d+'" aria-label="'+esc(t)+'"'+(ro?' disabled':'')+(d?' style="background:var(--bl);border-color:var(--bl);color:#fff"':'')+'>'+ic('check')+'</button><div class="tt" style="padding-top:9px">'+esc(t)+'</div></li>'};
+  $('#pv-list').innerHTML=BAG_P.map(b=>li(PV+'-'+b[0],b[1])).join('');
+  $('#pv-fam').innerHTML=BAG_F.map(b=>li('f-'+b[0],b[1])).join('');
+  const bl=Object.entries(S.batches).map(([id,b])=>({id,b,d:daysTo(b&&b.date)})).sort((a,b)=>(a.d==null?1e9:a.d)-(b.d==null?1e9:b.d));
+  const gone=bl.filter(x=>x.d!=null&&x.d<0).length,soon=bl.filter(x=>x.d!=null&&x.d>=0&&x.d<=60).length;
+  $('#bf-sum').textContent=bl.length?(gone?gone+' har gått ut. ':'')+(soon?soon+' går ut inom 2 månader.':(gone?'':'Inget går ut inom 2 månader.')):'';
+  $('#bf-list').innerHTML=bl.length?bl.map(x=>{const cl=x.d==null?'':x.d<0?'gone':x.d<=60?'soon':'';const lab=x.d==null?'Inget datum':x.d<0?'Gick ut '+svDate(x.b.date):x.d===0?'Går ut i dag':svDate(x.b.date);
+    return'<li><div><b>'+esc(x.b.what)+'</b>'+(x.b.qty?'<span class="sm mut"> · '+esc(x.b.qty)+'</span>':'')+'</div><span class="dd '+cl+'">'+esc(lab)+'</span><button class="del" data-bdel="'+esc(x.id)+'" aria-label="Ta bort"'+(ro?' disabled':'')+'>'+ic('trash')+'</button></li>'}).join(''):'<li class="mut" style="display:block">Inget inlagt än.</li>';
+  $('#bf-form button').disabled=ro}
+let PV=0;
+const bagOn=k=>!!(S.bag[k]&&S.bag[k].done);
+
+/* ---------- fakta ---------- */
+let fBuilt='';
+function drawFakta(){const q=($('#f-q').value||'').trim().toLowerCase();if(fBuilt===q&&$('#f-list').innerHTML)return;fBuilt=q;
+  const its=FAKTA.filter(f=>!q||(f.t+' '+f.x).toLowerCase().indexOf(q)>=0);
+  $('#f-list').innerHTML=its.length?its.map(f=>'<li><details><summary>'+ic(f.i||'star')+'<span>'+esc(f.t)+'</span>'+ic('chev','chev')+'</summary><div class="body"><p>'+esc(f.x)+'</p>'+(f.s?'<p class="src">Källa: '+(f.u?'<a href="'+esc(f.u)+'" target="_blank" rel="noopener">'+esc(f.s)+'</a>':esc(f.s))+'</p>':'')+'</div></details></li>').join(''):'<li class="empty">Inget matchar.</li>'}
+
+/* ---------- sheet & settings ---------- */
+let sheetOpener=null;
+function openSheet(html){sheetOpener=document.activeElement;$('#spane').innerHTML=html;$('#sheet').hidden=false;document.body.style.overflow='hidden';const c=$('#spane [data-close]');if(c)c.focus()}
+function closeSheet(){$('#sheet').hidden=true;document.body.style.overflow='';$('#spane').innerHTML='';if(sheetOpener&&sheetOpener.focus)sheetOpener.focus()}
+function confirmBox(text,ok){return new Promise(res=>{openSheet('<div class="shd"><h2>Är du säker?</h2></div><p style="font-size:18px">'+esc(text)+'</p><div class="row"><button class="btn warnb" data-yes>'+esc(ok)+'</button><button class="btn ghost" data-close>Avbryt</button></div>');
+  const sp=$('#spane');const h=e=>{if(e.target.closest('[data-yes]')){sp.removeEventListener('click',h,true);closeSheet();res(true)}else if(e.target.closest('[data-close]')){sp.removeEventListener('click',h,true);res(false)}};sp.addEventListener('click',h,true)})}
+function settingsHtml(){const s=S.set,ro=!canEdit();
+  const st=(k,lab,sub)=>'<div class="setrow"><div class="lbl">'+lab+'<small>'+sub+'</small></div><div class="stepper"><button data-sdec="'+k+'" aria-label="Minska"'+(ro?' disabled':'')+'>'+ic('minus')+'</button><output>'+s[k]+'</output><button data-sinc="'+k+'" aria-label="Öka"'+(ro?' disabled':'')+'>'+ic('plus')+'</button></div></div>';
+  const mode=MODE==='db'?(CANW?'Listan delas med alla som har länken och får redigera. Allt ni bockar av syns direkt hos de andra.':'Du kan läsa listan men inte ändra den.'):PWA?'Allt sparas bara i den här mobilen – inget skickas någonstans. Spara en säkerhetskopia ibland. Skicka kopian till familjen, så kan de läsa in den i Redo i sin mobil.':'Listan sparas bara på den här mobilen. Gör en säkerhetskopia ibland.';
+  return'<div class="shd"><h2>Inställningar</h2><button class="close" data-close aria-label="Stäng">'+ic('x')+'</button></div>'+
+  st('P','Antal personer','Ändrar mängder i hela listan')+st('M','Månader mat','Hur länge maten ska räcka')+st('D','Dagar vatten i dunkar','5 liter per person och dag')+
+  '<div class="setrow"><label class="lbl" for="s-b">Budget<small>Hur mycket ni har att lägga</small></label><input class="inp" id="s-b" inputmode="numeric" style="max-width:11em;margin:0" value="'+esc(String(s.B))+'"'+(ro?' disabled':'')+'></div>'+
+  '<h3 style="margin-top:18px">Sparas så här</h3><p>'+esc(mode)+'</p>'+
+  '<h3 style="margin-top:18px">Lägg appen på hemskärmen</h3>'+(PWA&&standalone()?'<p>Klart – du använder redan Redo från hemskärmen. Den fungerar även utan nät.</p>':'<p><b>iPhone:</b> öppna länken i Safari, tryck på Dela-knappen och välj Lägg till på hemskärmen.</p><p><b>Android:</b> öppna länken i Chrome, tryck på ⋮ och välj Lägg till på startskärmen.</p>'+(PWA?'<p class="sm mut">Öppna sedan Redo från hemskärmen. Det du har sparat här i webbläsaren följer inte med dit – men en säkerhetskopia gör det.</p>':'<p class="sm mut">Du behöver vara inloggad på claude.ai i webbläsaren.</p>'))+
+  (PWA?'<h3 style="margin-top:18px">Skicka appen till familjen</h3><div class="row"><button class="btn ghost" data-shareapp>'+ic('share')+'Skicka länken</button></div><p class="sm mut">Var och en får en egen lista i sin mobil.</p>':'')+
+  '<h3 style="margin-top:18px">Säkerhetskopia</h3><div class="row"><button class="btn ghost" data-exp>'+ic('dl')+'Spara säkerhetskopia</button><button class="btn ghost" data-imp'+(ro?' disabled':'')+'>'+ic('upl')+'Läs in kopia</button></div>'+
+  '<h3 style="margin-top:18px">Börja om</h3><div class="row"><button class="btn warnb" data-reset'+(ro?' disabled':'')+'>'+ic('trash')+'Nollställ allt</button></div>'+
+  '<p class="sm mut" style="margin-top:16px">Priserna är ungefärliga från december 2026. Källor finns under Fakta.</p>'}
+function openSettings(){openSheet(settingsHtml())}
+function setSet(k,v){if(!canEdit())return;const lim={P:[1,20],M:[1,24],D:[1,90],B:[0,100000000]}[k];v=Math.max(lim[0],Math.min(lim[1],Math.round(v)));if(!Number.isFinite(v)||S.set[k]===v)return;S.set={...S.set,[k]:v};put('app/settings',{...S.set});
+  if(!$('#sheet').hidden&&$('#spane .setrow'))$('#spane').innerHTML=settingsHtml();render()}
+
+/* ---------- files ---------- */
+async function save(fn,data){if(!DL&&window.claude&&claude.use){try{DL=await claude.use('downloads')}catch(e){DL=null}}
+  if(!DL)return webSave(fn,data);
+  try{await DL.save({filename:fn,data});toast('Klart');return true}catch(e){const c=e&&e.code;if(c==='declined')return false;if(c==='host_unavailable'){toast('Appen kan inte spara filer här – öppna länken i en webbläsare');return false}if(c==='rate_limited'){toast('Vänta lite och försök igen');return false}toast('Kunde inte spara filen');return false}}
+/* Utanför Claude: mobilens delningsmeny (Spara i Filer, Meddelanden, AirDrop …), annars en vanlig nedladdning */
+const mimeOf=fn=>/\.json$/.test(fn)?'application/json':/\.csv$/.test(fn)?'text/csv':/\.ics$/.test(fn)?'text/calendar':/\.html$/.test(fn)?'text/html':'text/plain';
+async function webSave(fn,data){const type=mimeOf(fn);
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&typeof File==='function'){
+    try{const f=new File([data],fn,{type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return true}}
+    catch(e){if(e&&e.name==='AbortError')return false}}
+  try{const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Filen är sparad');return true}
+  catch(e){toast('Kunde inte spara filen');return false}}
+function csv(){const rows=[['Kategori','Prio','Vad','Antal kvar','Pris per st (ca)','Summa (ca)','Var köpa','Tips']];
+  for(const it of ITEMS){const n=needOf(it),h=haveOf(it);if(h>=n)continue;rows.push([it.c,it.p+' '+PRIO[it.p],it.n,n-h,it.pr,(n-h)*it.pr,it.w,it.t])}
+  return'\ufeff'+rows.map(r=>r.map(v=>{const s=String(v);return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n')}
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function ics(){const now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');const ds=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const ev=[];const first=new Date(now.getFullYear(),now.getMonth()+1,1);
+  ev.push({uid:'redo-rotation',d:first,s:'Redo: byt vatten, kolla bäst-före och ladda batterier',r:'FREQ=MONTHLY;INTERVAL=6'});
+  for(const[id,b]of Object.entries(S.batches)){const d=pDate(b&&b.date);if(!d)continue;const r=new Date(d);r.setDate(r.getDate()-30);const t=new Date();t.setHours(0,0,0,0);if(r<t)continue;ev.push({uid:'redo-bf-'+id,d:r,s:'Redo: '+(b.what||'')+' går ut '+svDate(b.date)})}
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Redo//Krigsberedskap//SV','CALSCALE:GREGORIAN'];
+  for(const e of ev){const e2=new Date(e.d);e2.setDate(e2.getDate()+1);L.push('BEGIN:VEVENT','UID:'+e.uid+'@redo','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ds(e.d),'DTEND;VALUE=DATE:'+ds(e2),'SUMMARY:'+icsEsc(e.s));if(e.r)L.push('RRULE:'+e.r);L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.s),'TRIGGER:PT9H','END:VALARM','END:VEVENT')}
+  L.push('END:VCALENDAR');return{text:L.join('\r\n'),n:ev.length}}
+function planBody(){const p=planObj(),n=S.set.P;const ppl=[];for(let i=0;i<n;i++)ppl.push(pName(i));
+  const row=(a,b)=>'<tr><th>'+esc(a)+'</th><td>'+esc(b||'–')+'</td></tr>';
+  const sc=['vma','flyg','el','blod'].map(id=>SCEN.find(s=>s.id===id)).map(s=>'<h3>'+esc(s.t)+'</h3><ol>'+s.st.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>').join('');
+  return'<h1>Familjens krisplan</h1><p>'+esc(new Date().toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}))+'. Skriv ut planen, sätt den på kylen och lägg en kopia i varje flyktväska.</p>'+
+  '<h2>Viktiga nummer</h2><table>'+row('Nöd – liv i fara','112')+row('Information vid kris','113 13')+row('Sjukvårdsråd','1177')+p.contacts.filter(c=>c.n||c.t).map(c=>row(c.n||'Kontakt',c.t)).join('')+'</table>'+
+  '<h2>Vi är</h2><p>'+ppl.map(esc).join(', ')+' – och Kira och katten.</p>'+
+  '<h2>Platser</h2><table>'+row('Mötesplats nära hemmet',p.meet1)+row('Mötesplats utanför området',p.meet2)+row('Närmaste skyddsrum',p.shelter)+row('Kommunens trygghetspunkt',p.tp)+'</table>'+
+  (p.notes?'<h2>Övrigt</h2><p>'+esc(p.notes).replace(/\n/g,'<br>')+'</p>':'')+
+  '<h2>Larmsignaler</h2><table>'+SIG.map(g=>row(g.t,g.d+' '+g.a)).join('')+'</table>'+
+  '<h2>Gör så här</h2>'+sc+
+  '<h2>Packa flyktväskan (per person)</h2><ul>'+BAG_P.map(b=>'<li>'+esc(b[1])+'</li>').join('')+'</ul>'}
+const PLAN_CSS='body{font:15px/1.45 Arial,sans-serif;color:#111;max-width:760px;margin:24px auto;padding:0 16px}h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:22px 0 6px;border-bottom:3px solid #f07c00;padding-bottom:3px}h3{font-size:16px;margin:14px 0 4px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #ccc;vertical-align:top}th{width:40%}ol,ul{margin:4px 0 0;padding-left:22px}.big{font-size:22px;font-weight:bold}';
+function planDoc(){return'<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Familjens krisplan</title><style>'+PLAN_CSS+'</style></head><body>'+planBody()+'</body></html>'}
+/* I appen: planen går att läsa direkt, skriva ut eller spara som fil */
+function openPlanView(){openSheet('<div class="shd"><h2>Krisplanen</h2><button class="close" data-close aria-label="Stäng">'+ic('x')+'</button></div><div class="row"><button class="btn" data-pprint>'+ic('print')+'Skriv ut</button><button class="btn ghost" data-pfile>'+ic('share')+'Spara eller skicka</button></div><div class="pdoc">'+planBody()+'</div>')}
+function printPlan(){let po=$('#printout');if(!po){po=document.createElement('div');po.id='printout';document.body.appendChild(po)}po.innerHTML='<div class="pdoc">'+planBody()+'</div>';try{window.print()}catch(e){toast('Det går inte att skriva ut här – välj Spara eller skicka')}}
+function backup(){return JSON.stringify({app:'redo',v:1,at:Date.now(),set:S.set,have:S.have,tasks:S.tasks,bag:S.bag,batches:S.batches,plan:planObj()},null,1)}
+async function restore(txt){let j;try{j=JSON.parse(txt)}catch(e){toast('Filen gick inte att läsa');return}
+  if(!j||j.app!=='redo'){toast('Det här är ingen kopia från Redo');return}
+  if(!(await confirmBox('Kopian ersätter det som finns i listan nu.','Läs in')))return;
+  const ok=o=>o&&typeof o==='object'?o:{};
+  S.set=cleanSet(j.set);S.have=ok(j.have);S.tasks=ok(j.tasks);S.bag=ok(j.bag);S.batches=ok(j.batches);S.plan=ok(j.plan);saveLocal();render();syncPlan(true);
+  if(MODE==='db'&&CANW){toast('Sparar till familjens lista …');const w=[['app/settings',{...S.set}],['plan/main',planObj()]];
+    for(const[k,v]of Object.entries(S.have))if(ITEMS.some(i=>i.id===k))w.push(['have/'+k,{n:Math.max(0,+v.n||0),by:MEID||null,at:+v.at||Date.now()}]);
+    for(const[k,v]of Object.entries(S.tasks))w.push(['tasks/'+k,{done:!!v.done,by:MEID||null,at:+v.at||Date.now()}]);
+    for(const[k,v]of Object.entries(S.bag))w.push(['bag/'+k,{done:!!v.done}]);
+    for(const[k,v]of Object.entries(S.batches))if(/^[A-Za-z0-9_-]{1,60}$/.test(k))w.push(['batches/'+k,{what:String(v.what||''),qty:String(v.qty||''),date:String(v.date||''),by:MEID||null,at:+v.at||Date.now()}]);
+    for(const[p,d]of w){try{await writeDoc(p,d)}catch(e){await writeErr(e,p,d)}await new Promise(r=>setTimeout(r,80))}toast('Kopian är inläst')}else toast('Kopian är inläst')}
+async function resetAll(){if(!(await confirmBox(MODE==='db'?'Allt som är avbockat, planen och Bäst-före raderas – för hela familjen.':'Allt som är avbockat, planen och Bäst-före raderas.','Nollställ')))return;
+  const paths=[];for(const k in S.have)paths.push('have/'+k);for(const k in S.tasks)paths.push('tasks/'+k);for(const k in S.bag)paths.push('bag/'+k);for(const k in S.batches)paths.push('batches/'+k);paths.push('plan/main','app/settings');
+  S.set={...DEF};S.have={};S.tasks={};S.bag={};S.batches={};S.plan={};saveLocal();buildPeople();buildCont();syncPlan(true);render();
+  if(MODE==='db'&&CANW){toast('Raderar …');for(const p of paths){try{await DB.doc(p).delete()}catch(e){}await new Promise(r=>setTimeout(r,60))}}toast('Allt är nollställt')}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('button,[data-go],a');if(!t)return;const d=t.dataset;
+  if(d.go){e.preventDefault();go(d.go,d.seg);return}
+  if(d.done){const it=ITEMS.find(i=>i.id===d.done);if(it){setHave(it.id,needOf(it));toast('Bra! '+it.n.split(' (')[0]+' är klart')}return}
+  if(d.tog){const it=ITEMS.find(i=>i.id===d.tog);if(it)setHave(it.id,haveOf(it)>=needOf(it)?0:needOf(it));return}
+  if(d.open){OPEN.has(d.open)?OPEN.delete(d.open):OPEN.add(d.open);render();return}
+  if(d.inc){const it=ITEMS.find(i=>i.id===d.inc);if(it)setHave(it.id,haveOf(it)+1);return}
+  if(d.dec){const it=ITEMS.find(i=>i.id===d.dec);if(it)setHave(it.id,haveOf(it)-1);return}
+  if(d.all){const it=ITEMS.find(i=>i.id===d.all);if(it)setHave(it.id,needOf(it));return}
+  if(d.cat!=null&&t.classList.contains('cath')){SHUT.has(d.cat)?SHUT.delete(d.cat):SHUT.add(d.cat);render();return}
+  if(d.f){LF.f=d.f;render();return}
+  if(d.c!=null&&t.closest('#l-f2')){LF.c=d.c;render();return}
+  if(d.scen){openScen(d.scen);return}
+  if(d.sig){playSig(d.sig);return}
+  if(d.seg&&t.closest('#p-seg')){setSeg(d.seg);render();return}
+  if(d.task){if(!canEdit())return;const cur=!!(S.tasks[d.task]&&S.tasks[d.task].done);const v={done:!cur,by:MEID||null,at:Date.now()};S.tasks[d.task]=v;put('tasks/'+d.task,v);render();return}
+  if(d.bag){if(!canEdit())return;const v={done:!bagOn(d.bag)};S.bag[d.bag]=v;put('bag/'+d.bag,v);render();return}
+  if(d.pv!=null){PV=+d.pv;render();return}
+  if(d.bdel){if(!canEdit())return;const b=S.batches[d.bdel];if(!b)return;const nb={...S.batches};delete nb[d.bdel];S.batches=nb;put('batches/'+d.bdel,null);render();toast('Borttaget');return}
+  if(d.cdel!=null){if(!canEdit())return;const p=planObj();p.contacts.splice(+d.cdel,1);S.plan=p;savePlan();buildCont();return}
+  if(d.close!=null){if(t.closest('#spane')&&!$('#spane [data-yes]'))closeSheet();else if(t.closest('#spane'))closeSheet();return}
+  if(d.sinc){setSet(d.sinc,S.set[d.sinc]+(d.sinc==='B'?10000:1));return}
+  if(d.sdec){setSet(d.sdec,S.set[d.sdec]-(d.sdec==='B'?10000:1));return}
+  if(d.exp!=null){save('Redo-sakerhetskopia-'+todayStr()+'.json',backup());return}
+  if(d.imp!=null){$('#imp').click();return}
+  if(d.reset!=null){resetAll();return}
+  if(d.pprint!=null){printPlan();return}
+  if(d.pfile!=null){save('Familjens-krisplan.html',planDoc());return}
+  if(d.shareapp!=null){shareApp();return}
+  if(d.inst!=null){if(BIP){const p=BIP;BIP=null;p.prompt();p.userChoice.then(drawInst,drawInst)}return}
+  if(d.instx!=null){try{localStorage.setItem('redo-inst-x','1')}catch(err){}drawInst();return}
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!$('#spane [data-yes]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden){closeSheet()}});
+$('#spane').addEventListener('click',e=>{const li=e.target.closest('.steps li');if(li)li.classList.toggle('ok')});
+$('#spane').addEventListener('change',e=>{if(e.target.id==='s-b'){const v=+String(e.target.value).replace(/\D/g,'');if(Number.isFinite(v))setSet('B',v)}});
+$('#gear').addEventListener('click',openSettings);
+$('#l-q').addEventListener('input',e=>{LF.q=e.target.value;render()});
+$('#f-q').addEventListener('input',()=>render());
+$('#l-csv').addEventListener('click',()=>save('Redo-inkopslista-'+todayStr()+'.csv',csv()));
+$('#bf-ics').addEventListener('click',()=>{const r=ics();save('Redo-paminnelser.ics',r.text)});
+$('#pf-print').addEventListener('click',()=>{if(PWA)openPlanView();else save('Familjens-krisplan.html',planDoc())});
+$('#pf-add').addEventListener('click',()=>{if(!canEdit())return;const p=planObj();if(p.contacts.length>=40)return;p.contacts.push({n:'',t:''});S.plan=p;savePlan();buildCont();const ins=$$('#pf-cont input[data-cn]');if(ins.length)ins[ins.length-1].focus()});
+$('#v-plan').addEventListener('input',e=>{const el=e.target;if(!canEdit())return;const p=planObj();
+  if(el.dataset.person!=null){p.people[+el.dataset.person]=el.value.slice(0,60)}
+  else if(el.dataset.pf){p[el.dataset.pf]=el.value.slice(0,el.dataset.pf==='notes'?2000:200)}
+  else if(el.dataset.cn!=null){const c=p.contacts[+el.dataset.cn];if(c)c.n=el.value.slice(0,80)}
+  else if(el.dataset.ct!=null){const c=p.contacts[+el.dataset.ct];if(c)c.t=el.value.slice(0,40)}
+  else return;
+  S.plan=p;savePlan()});
+$('#v-plan').addEventListener('focusout',()=>{setTimeout(()=>{if(VIEW==='plan')render()},50)});
+$('#bf-form').addEventListener('submit',e=>{e.preventDefault();if(!canEdit())return;const what=$('#bf-what').value.trim().slice(0,80),date=$('#bf-date').value,qty=$('#bf-qty').value.trim().slice(0,30);
+  if(!what||!pDate(date)){toast('Skriv vad och välj ett datum');return}
+  let id;if(MODE==='db'){try{id=DB.collection('batches').doc().id}catch(err){id=null}}if(!id)id='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const v={what,qty,date,by:MEID||null,at:Date.now()};S.batches={...S.batches,[id]:v};put('batches/'+id,v);
+  $('#bf-what').value='';$('#bf-qty').value='';render();toast('Inlagt')});
+$('#imp').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{restore(String(r.result||''))};r.readAsText(f);e.target.value=''});
+addEventListener('hashchange',route);
+
+/* ---------- hemskärmen ---------- */
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let BIP=null;
+function drawInst(){const el=$('#h-inst');if(!el)return;let x=false;try{x=localStorage.getItem('redo-inst-x')==='1'}catch(e){}
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  if(!PWA||standalone()||x||!(ios||and||BIP)){el.hidden=true;el.innerHTML='';return}
+  el.innerHTML='<div><h3>Gör Redo till en app</h3><p style="margin-top:6px">'+
+    (ios?'Tryck på Dela '+ic('share')+' och välj <b>Lägg till på hemskärmen</b>. Öppna sedan Redo från hemskärmen – då fungerar den även utan nät. Det du sparar här i webbläsaren följer inte med dit.'
+      :BIP?'Då får Redo en egen ikon och fungerar även utan nät.'
+      :'Tryck på ⋮ i Chrome och välj <b>Lägg till på startskärmen</b>. Då får Redo en egen ikon och fungerar även utan nät.')+
+    '</p></div><div class="row">'+(BIP?'<button class="btn" data-inst>Installera</button>':'')+'<button class="btn ghost" data-instx>Inte nu</button></div>';
+  el.hidden=false}
+function shareApp(){const url=location.href.split('#')[0];
+  if(navigator.share){navigator.share({title:'Redo',text:'Redo – familjens krisberedskap',url}).catch(()=>{});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>toast('Länken är kopierad'),()=>toast(url));return}
+  toast(url)}
+
+/* ---------- start ---------- */
+const setHH=()=>{const h=$('.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};
+addEventListener('resize',setHH);setHH();
+loadLocal();
+$('#bf-dl').innerHTML=['Vattendunkar','Ris','Pasta','Havregryn','Knäckebröd','Konserver','Mjölkpulver','Frystorkad mat','Receptmediciner','Paracetamol','Ibuprofen','Batterier','Kira – foder','Kattfoder','Fotogen','Alkylatbensin'].map(x=>'<option value="'+x+'">').join('');
+buildPeople();buildCont();route();
+/* ---------- app i mobilen (bara GitHub-versionen) ---------- */
+if(PWA){
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;drawInst()});
+  addEventListener('appinstalled',()=>{BIP=null;drawInst()});
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  drawInst()}
+(async()=>{const cl=window.claude;if(!cl||typeof cl.use!=='function'){MODE='local';render();return}
+  cl.use('downloads').then(d=>{DL=d}).catch(()=>{});
+  let db=null;try{db=await cl.use('db')}catch(e){db=null}
+  if(!db){MODE='local';render();return}
+  DB=db;try{USER=await cl.use('user')}catch(e){USER=null}
+  if(USER){try{MEID=await USER.id()}catch(e){MEID=null}try{const c=await USER.can('data.write');if(c===false)CANW=false}catch(e){}}
+  MODE='db';render();subscribe()})();
+}
+</script>
+</body>
+</html>
