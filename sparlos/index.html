@@ -382,7 +382,8 @@ function progress(){
 /* förslag från genomsökningen av mejlen: de som varken är tillagda eller bortvalda */
 const openSug = () => (D.suggest || []).filter(x => !S.added[x[0]] && !(S.dismissed || {})[x[0]]);
 function addSug(x){
-  const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: x[0], g: x[1], e: (D.me.emails || [])[0] || "", u: "", to: "", t: Date.now(), f: x[2], d: x[3] || ""};
+  // femte fältet är kontots mejladress när den är känd ("" = okänd, till exempel en läcka)
+  const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: x[0], g: x[1], e: x.length > 4 ? x[4] : (D.me.emails || [])[0] || "", u: "", to: "", t: Date.now(), f: x[2], d: x[3] || ""};
   S.custom.push(c); S.added[x[0]] = Date.now(); logIt(x[0] + ": tillagt");
 }
 /* Spara allt först: konton där datan inte är begärd än, och filer som är på väg */
