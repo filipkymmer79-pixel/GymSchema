@@ -57,9 +57,10 @@ function handelseNotis(o) {
   if (s === 'kl') return {title: vem + ' bockade av ✓', body: o.ti || ''};
   if (s === 'ko') return {title: vem + ' kommenterade', body: (o.ti ? o.ti + ': ' : '') + (o.x || '')};
   if (s === 'kn') return {title: vem + ' påminner dig', body: [o.ti, nar].filter(Boolean).join(' · ')};
+  if (s === 'ch') return {title: vem, body: o.x || 'Skrev i chatten'};
   return {title: 'Kom ihåg', body: o.ti || ''};
 }
-const RESERV = {tid: 'Du har en påminnelse.', ny: 'En ny påminnelse har lagts till.', andrad: 'En påminnelse har ändrats.', klar: 'Något har bockats av.', komm: 'Någon har skrivit en kommentar.', knuff: 'Någon påminner dig.', test: 'Notiserna fungerar i den här mobilen.'};
+const RESERV = {tid: 'Du har en påminnelse.', ny: 'En ny påminnelse har lagts till.', andrad: 'En påminnelse har ändrats.', klar: 'Något har bockats av.', komm: 'Någon har skrivit till dig.', knuff: 'Någon påminner dig.', test: 'Notiserna fungerar i den här mobilen.'};
 async function komponera(d) {
   if (d.typ === 'test') return {title: 'Kom ihåg', body: RESERV.test};
   const k = await nyckel(), P = [];

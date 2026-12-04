@@ -64,7 +64,7 @@ svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;st
 .lampa{width:9px;height:9px;border-radius:50%;background:var(--svagare);transition:background .3s;flex:none;margin-bottom:16px}
 .lampa.ok{background:var(--ok)}.lampa.vantar{background:var(--varn);animation:blink 1s infinite}.lampa.fel{background:var(--rod)}
 @keyframes blink{50%{opacity:.3}}
-.jag{flex:none;width:44px;height:44px;border-radius:50%;background:var(--jagfarg,var(--yta3));color:var(--pa-jag,#111);font:900 18px/44px var(--font);text-align:center;box-shadow:0 4px 12px -4px var(--skuggfarg)}
+.jag{flex:none;width:44px;height:44px;border-radius:50%;background-color:var(--jagfarg,var(--yta3));color:var(--pa-jag,#111);font:900 18px/44px var(--font);text-align:center;box-shadow:0 4px 12px -4px var(--skuggfarg)}
 
 /* Nästa tid: det stora färgade kortet */
 .hero{display:block;width:100%;padding:18px 20px 20px;border-radius:30px;color:#fff;background:linear-gradient(155deg,var(--a1) 0%,var(--accent) 48%,var(--a2) 100%);position:relative;overflow:hidden;transition:transform .15s;box-shadow:0 18px 34px -20px var(--a2)}
@@ -227,7 +227,7 @@ select.in{background-image:linear-gradient(45deg,rgba(0,0,0,0) 50%,currentColor 
 /* ---------- Ark ---------- */
 .skugga{position:fixed;inset:0;z-index:40;background:rgba(17,17,19,.45);opacity:0;pointer-events:none;transition:opacity .25s}
 .skugga.pa{opacity:1;pointer-events:auto}
-.ark{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:93vh;max-height:93dvh;background:var(--bg);color:var(--text);border-radius:30px 30px 0 0;transform:translateY(106%);transition:transform .32s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.18);visibility:hidden}
+.ark{position:fixed;z-index:41;left:0;right:0;bottom:var(--tang,0px);max-height:93vh;max-height:calc(93dvh - var(--tang,0px));background:var(--bg);color:var(--text);border-radius:30px 30px 0 0;transform:translateY(106%);transition:transform .32s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.18);visibility:hidden}
 .ark.oppen{transform:none;visibility:visible}
 .ark .hatt{display:flex;align-items:center;gap:8px;padding:16px 14px 8px 20px;flex:none;position:relative}
 .ark .hatt::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#CFCDC6}
@@ -402,7 +402,8 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 .steg3 li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--svart);color:#fff;font:850 14px/32px var(--font);text-align:center;grid-row:1}
 .steg3 li small{grid-column:2;color:var(--svag);font-size:13px;line-height:1.35}
 .kodruta{width:100%;height:110px;margin-top:12px;font:12px/1.3 ui-monospace,Menlo,monospace;border-radius:14px;border:1.5px solid var(--linje);background:var(--yta);color:var(--text);padding:8px}
-.fot{text-align:center;padding:30px 10px 0;color:var(--svagare);font:600 12.5px/1.5 var(--font)}
+.fot{text-align:center;padding:26px 10px 0;color:var(--svagare);font:600 12.5px/1.5 var(--font)}
+.fot .lank{display:block;margin:0 auto 10px;color:var(--svag);font-size:14px;min-height:36px}
 
 /* ---------- Filter ---------- */
 .filter{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 0;padding:2px 16px 4px;scrollbar-width:none}
@@ -414,6 +415,82 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 #toast{position:fixed;z-index:60;left:50%;bottom:calc(env(safe-area-inset-bottom) + 128px);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.3,1.3,.5,1),opacity .22s;background:var(--svart);color:#fff;padding:12px 16px;border-radius:18px;font:700 14.5px/1.3 var(--font);box-shadow:0 12px 26px -8px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;max-width:calc(100% - 28px);width:max-content}
 #toast.pa{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 #toast button{color:var(--a1);font-weight:850;flex:none;min-height:30px}
+
+/* ---------- Profilbilderna ---------- */
+.ava{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background-color:var(--yta3);color:#111;font:900 13px/1 var(--font);background-size:cover;background-position:center;vertical-align:middle;overflow:hidden;user-select:none;-webkit-user-select:none}
+.ava[data-ava="f"]{background-color:var(--f);color:#111}
+.ava[data-ava="m"]{background-color:var(--m);color:#fff}
+.ava[data-ava="p"]{background-color:var(--p);color:#fff}
+.ava.bild{color:transparent!important}
+.ava.mini{width:17px;height:17px;font-size:8.5px;margin-right:1px}
+.ava.mini2{width:24px;height:24px;font-size:10.5px;box-shadow:0 0 0 2px var(--bg)}
+.ava.liten{width:30px;height:30px;font-size:12.5px}
+.ava.mellan{width:46px;height:46px;font-size:18px}
+.ava.stor{width:92px;height:92px;font-size:36px;box-shadow:0 10px 24px -10px var(--skuggfarg)}
+.jag.ava{width:44px;height:44px;font-size:18px}
+.marke .ava.mini{margin-left:-4px}
+.sedd .p .ava.mini{margin:0 1px 0 -3px}
+.bubbla small .ava.mini{width:15px;height:15px;font-size:7.5px;margin-right:4px;vertical-align:-3px}
+.trio{display:inline-flex;align-items:center}
+.trio .ava+.ava{margin-left:-8px}
+.trio.liten{margin:8px 4px 0 0}
+.trio.liten .ava{box-shadow:0 0 0 2.5px var(--bg)}
+.profil{display:flex;gap:16px;align-items:center;background:var(--yta);border-radius:24px;padding:16px;margin-top:6px}
+.profilbild{position:relative;flex:none;cursor:pointer;border-radius:50%}
+.profilbild .kamera{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--svart);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px var(--yta)}
+.profilbild .kamera svg{width:16px;height:16px}
+.profiltext{flex:1;min-width:0}
+.profiltext b{display:block;font:900 22px/1.1 var(--font);letter-spacing:-.01em}
+.profiltext small{display:block;font:550 13.5px/1.3 var(--font);color:var(--svag);margin-top:2px}
+.profilknappar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.profilknappar .knapp{min-height:36px;padding:0 13px;font-size:13px;cursor:pointer}
+.profilknappar .knapp svg{width:15px;height:15px}
+.familjrad{display:flex;align-items:center;gap:10px;margin:10px 6px 0;font:550 13px/1.35 var(--font);color:var(--svag)}
+.familjrad .ava+.ava{margin-left:-14px}
+.radknapp{display:flex;align-items:center;gap:13px;width:100%;margin-top:10px;padding:13px 16px;background:var(--yta);border-radius:20px;text-align:left}
+.radknapp>span:nth-child(2){flex:1;min-width:0}
+.radknapp b{display:block;font:750 15.5px/1.2 var(--font)}
+.radknapp small{display:block;font:550 13px/1.3 var(--font);color:var(--svag);margin-top:2px}
+.radknapp>svg{color:var(--svagare)}
+.rik{width:38px;height:38px;border-radius:12px;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.rik svg{width:19px;height:19px;stroke-width:2.6}
+
+/* ---------- Chatten ---------- */
+.ark[data-typ="chatt"]{height:calc(93dvh - var(--tang,0px))}
+.ark[data-typ="chatt"] .inne{flex:1;padding-bottom:12px}
+.trad{display:flex;flex-direction:column;gap:2px;min-height:100%;justify-content:flex-end;padding-top:4px}
+.chattdag{align-self:center;margin:14px 0 8px;padding:4px 12px;border-radius:20px;background:var(--yta3);font:700 12px/1.2 var(--font);color:var(--svag)}
+.msg{display:flex;align-items:flex-end;gap:8px;max-width:100%}
+.msg.forst{margin-top:6px}
+.msg.min{justify-content:flex-end}
+.avaplats{width:30px;flex:none}
+.msgk{display:flex;flex-direction:column;align-items:flex-start;max-width:78%;min-width:0}
+.msg.min .msgk{align-items:flex-end}
+.vem2{font:700 12px/1.2 var(--font);color:var(--svag);margin:0 0 3px 12px}
+.bub{padding:9px 14px;border-radius:20px;background:var(--yta);font:550 16px/1.35 var(--font);overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+.msg:not(.min):not(.sist) .bub{border-bottom-left-radius:7px}
+.msg:not(.min):not(.forst) .bub{border-top-left-radius:7px}
+.msg.min .bub{background:var(--accent);color:#fff}
+.msg.min:not(.sist) .bub{border-bottom-right-radius:7px}
+.msg.min:not(.forst) .bub{border-top-right-radius:7px}
+.bub a{color:inherit;font-weight:750}
+.bub.emoji{background:none!important;box-shadow:none;font-size:40px;line-height:1.1;padding:0 2px}
+.msgk .tid{font:600 11px/1 var(--font);color:var(--svagare);margin:5px 8px 4px}
+.sett{align-self:flex-end;display:flex;align-items:center;gap:5px;margin:2px 6px 0;font:650 11.5px/1.2 var(--font);color:var(--svag)}
+.chattnoll{margin:auto 0;padding:34px 18px;text-align:center;color:var(--svag);font-size:14.5px;line-height:1.45}
+.chattnoll b{display:block;font:900 24px/1.1 var(--font);color:var(--text);margin:14px 0 6px;letter-spacing:-.01em}
+.chattnoll .trio .ava+.ava{margin-left:-12px}
+.chattnoll .trio .ava{box-shadow:0 0 0 3px var(--bg)}
+.ark[data-typ="chatt"] .botten{display:block;padding-top:8px}
+.skriv{display:grid;gap:8px}
+.snabbval{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.snabbval::-webkit-scrollbar{display:none}
+.snabbval .val{flex:none;min-height:34px;padding:0 13px;font-size:13.5px;box-shadow:none}
+.skrivrad{display:flex;gap:8px;align-items:flex-end}
+.skrivrad .in{flex:1;min-height:46px;max-height:132px;padding:11px 16px;border-radius:23px;border:1.5px solid var(--linje);font:550 16px/1.35 var(--font);resize:none;overflow-y:auto}
+.skicka{flex:none;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transition:transform .1s}
+.skicka:active{transform:scale(.9)}
+.skicka svg{width:22px;height:22px;stroke-width:2.6}
 
 @media (min-width:760px){
   #app{max-width:720px;padding-left:24px;padding-right:24px}
@@ -477,13 +554,13 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
     </section>
     <section id="vyAlmanacka" aria-label="Kalendern" hidden></section>
     <section id="vyBurk" aria-label="Klart" hidden></section>
-    <footer class="fot">Gamla tider tas bort av sig själva.</footer>
+    <footer class="fot"><button type="button" class="lank" data-vy="burk" id="tillKlart">Se det du har bockat av</button><span>Gamla tider tas bort av sig själva.</span></footer>
   </main>
   <nav class="list" aria-label="Meny">
     <button type="button" data-vy="lappar" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Tider</span><span class="antal" id="navAntal" hidden></span></button>
     <button type="button" data-vy="almanacka"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Kalender</span></button>
     <button type="button" class="plus" data-gor="ny" aria-label="Ny påminnelse"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button type="button" data-vy="burk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg><span>Klart</span></button>
+    <button type="button" data-gor="chatt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.9-.8L3 20.5l1.5-4.3A8 8 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3a8.6 8.6 0 0 1 9 8.5z"/></svg><span>Chatt</span><span class="antal" id="chattAntal" hidden></span></button>
     <button type="button" data-gor="mer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Mer</span></button>
   </nav>
 </div>
@@ -779,9 +856,10 @@ let MOLN = las('moln', {slots: {}, rev: {}});
 let MITT = las('mitt', {}), SMUTS = new Set(las('smuts', [])), BORT = las('bort', []), NOTISKO = las('notisko', []);
 let SKEV = las('skev', 0);
 const KLART = new Map();
-let LAPPAR = [], LOGG = [], SUMMA = {};
+let LAPPAR = [], LOGG = [], SUMMA = {}, BILDER = {}, CHATT = {m: [], las: {}};
 const sparaMitt = () => { spara('mitt', MITT); spara('smuts', Array.from(SMUTS)); spara('bort', BORT); spara('notisko', NOTISKO); };
-const postTyp = i => i.indexOf('~') > 0 ? 'sido' : i.startsWith('s-') ? 'logg' : i.startsWith('z-') ? 'summa' : 'lapp';
+// b-f: Filips profilbild, c-f: det Filip har skrivit i chatten och när han senast läste den. Var och en skriver bara sina egna.
+const postTyp = i => i.indexOf('~') > 0 ? 'sido' : i.startsWith('s-') ? 'logg' : i.startsWith('z-') ? 'summa' : i.startsWith('b-') ? 'bild' : i.startsWith('c-') ? 'chatt' : 'lapp';
 const nyttId = () => 'l' + slump(9);
 const nuStampel = minst => Math.max(Date.now() + SKEV, (minst || 0) + 1);
 
@@ -827,17 +905,20 @@ function berakna(l) {
 async function bygg() {
   const alla = Array.from(vinnare().values()), nu = Date.now();
   await Promise.all(alla.map(innehall));
-  const lappar = [], logg = [], summa = {}, sido = {};
+  const lappar = [], logg = [], summa = {}, sido = {}, bilder = {}, chatt = {m: [], las: {}};
   for (const p of alla) {
     const o = p.x ? null : KLART.get(p.c), typ = postTyp(p.i);
     if (typ === 'sido') { if (o) { const a = p.i.split('~'); (sido[a[0]] || (sido[a[0]] = {}))[a[1]] = o; } }
+    else if (typ === 'bild') { const b = p.i.slice(2); if (o && FACK[b] && typeof o.b === 'string' && /^[A-Za-z0-9+/=]+$/.test(o.b)) bilder[b] = 'data:image/jpeg;base64,' + o.b; }
+    else if (typ === 'chatt') { const b = p.i.slice(2); if (o && FACK[b]) { chatt.las[b] = +o.l || 0; for (const q of (Array.isArray(o.m) ? o.m : [])) if (q && q.i && q.x) chatt.m.push({i: String(q.i), t: +q.t || 0, x: String(q.x).slice(0, 500), av: b}); } }
     else if (typ === 'logg') { if (o && !(p.e && p.e < nu)) logg.push(Object.assign({id: p.i}, o)); }
     else if (typ === 'summa') { if (o) summa[p.i.slice(-1)] = o; }
     else if (o && o.ti != null) lappar.push({id: p.i, post: p, x: o});
   }
   for (const l of lappar) { l.sido = sido[l.id] || {}; berakna(l); }
   lappar.sort((a, b) => (a.x.da || '9') < (b.x.da || '9') ? -1 : (a.x.da || '9') > (b.x.da || '9') ? 1 : (a.x.kl || '') < (b.x.kl || '') ? -1 : (a.x.kl || '') > (b.x.kl || '') ? 1 : (a.x.sk || 0) - (b.x.sk || 0));
-  LAPPAR = lappar; LOGG = logg.sort((a, b) => (b.kt || 0) - (a.kt || 0)); SUMMA = summa;
+  LAPPAR = lappar; LOGG = logg.sort((a, b) => (b.kt || 0) - (a.kt || 0)); SUMMA = summa; BILDER = bilder;
+  chatt.m.sort((a, b) => a.t - b.t); CHATT = chatt;
 }
 const synliga = () => { const nu = Date.now(); return LAPPAR.filter(l => !l.faller || l.faller > nu); };
 const hitta = id => LAPPAR.find(l => l.id === id);
@@ -1161,12 +1242,180 @@ async function aiTolka(text, bild) {
   j._s = r.status; return j;
 }
 
+/* ---------- Familjen: profilbilder och chatten ---------- */
+// Var och en har en egen bild (posten b-f, b-m, b-p) och skriver sina egna meddelanden (posten c-f, c-m, c-p).
+// Allt ligger låst med nyckeln i länken, precis som tiderna, och syns för alla tre när det har synkats.
+
+// En rund bild med personens färg och första bokstav, eller personens egen bild när det finns en.
+// Bilderna står en gång i en stilmall i stället för i varje ruta, så att listan inte blir tung.
+const ava = (b, klass) => '<span class="ava' + (klass ? ' ' + klass : '') + (BILDER[b] ? ' bild' : '') + '" data-ava="' + esc(b) + '" aria-hidden="true">' + esc((VILKA[b] || '?').charAt(0)) + '</span>';
+let bildStil = '';
+function ritaBildstil() {
+  const css = ['f', 'm', 'p'].filter(b => BILDER[b]).map(b => '.ava.bild[data-ava="' + b + '"]{background-image:url("' + BILDER[b] + '")}').join('\n');
+  if (css === bildStil) return false;
+  bildStil = css;
+  let el = $('#bildstil'); if (!el) { el = document.createElement('style'); el.id = 'bildstil'; document.head.appendChild(el); }
+  el.textContent = css; return true;
+}
+
+// Bilden krymps till en liten fyrkant mitt ur fotot. En post får vara högst 9000 tecken hos mellanhanden,
+// så kvaliteten och storleken sänks steg för steg tills den får plats.
+function bildTillProfil(fil) {
+  return new Promise((ok, fel) => {
+    const url = URL.createObjectURL(fil), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const w = img.naturalWidth, h = img.naturalHeight, sida = Math.min(w, h);
+      if (!sida) return fel(new Error('bild'));
+      for (const [px, q] of [[176, .84], [160, .78], [144, .72], [128, .66], [112, .6], [96, .55], [80, .5], [64, .45]]) {
+        const c = document.createElement('canvas'); c.width = c.height = px;
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, px, px); g.imageSmoothingQuality = 'high';
+        g.drawImage(img, (w - sida) / 2, (h - sida) / 2, sida, sida, 0, 0, px, px);
+        const d = c.toDataURL('image/jpeg', q), i = d.indexOf(',');
+        if (i > 0 && d.slice(0, i).indexOf('image/jpeg') >= 0 && d.length - i - 1 <= 6300) return ok(d.slice(i + 1));
+      }
+      fel(new Error('stor'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fel(new Error('bild')); };
+    img.src = url;
+  });
+}
+const sparaBild = b64 => gor(() => sparaEnkel('b-' + jag, {b: b64, t: Date.now()}));
+const taBortBild = () => gor(async () => taBortPost('b-' + jag));
+async function valjBild(fil) {
+  if (!fil || !jag) return;
+  if (!/^image\//.test(fil.type || 'image/')) { toast('Det där är ingen bild.'); return; }
+  let b; try { b = await bildTillProfil(fil); } catch (e) { toast('Bilden gick inte att läsa. Prova en annan.'); return; }
+  await sparaBild(b);
+  const andra = jag === 'f' ? 'Mamma och pappa' : jag === 'm' ? 'Filip och pappa' : 'Filip och mamma';
+  toast(LAGE === 'ok' ? 'Din bild är bytt. ' + andra + ' ser den också.' : 'Din bild är bytt. De andra ser den när delningen är igång.');
+}
+
+/* Chatten */
+const MITT_C = () => 'c-' + jag;
+async function minChatt() {
+  const p = vinnare().get(MITT_C());
+  let o = p && !p.x ? await innehall(p) : null;
+  o = o ? JSON.parse(JSON.stringify(o)) : {};
+  if (!Array.isArray(o.m)) o.m = [];
+  return o;
+}
+// Ett eget meddelande läggs sist. Blir posten för stor försvinner de äldsta av mina egna, så att den ryms hos mellanhanden.
+function trimmaChatt(o) { while (o.m.length > 1 && te.encode(JSON.stringify(o)).length > 6300) o.m.shift(); return o; }
+function skickaChatt(text) {
+  const t = String(text || '').replace(/\s+$/, '').replace(/^\s+/, '').slice(0, 500);
+  if (!t || !jag) return Promise.resolve(false);
+  return gor(async () => {
+    const o = await minChatt(), nu = Math.max(Date.now() + SKEV, (o.m.length ? o.m[o.m.length - 1].t : 0) + 1);
+    o.m.push({i: slump(6), t: nu, x: t}); o.l = Math.max(+o.l || 0, nu);
+    await sparaEnkel(MITT_C(), trimmaChatt(o));
+    await koaNotis('komm', {s: 'ch', x: t.slice(0, 160)}, {lapp: 'chatt'});
+  }).then(() => true);
+}
+const taBortChatt = mid => gor(async () => { const o = await minChatt(); const n = o.m.length; o.m = o.m.filter(q => q.i !== mid); if (o.m.length !== n) await sparaEnkel(MITT_C(), o); });
+const olastChatt = () => jag ? CHATT.m.filter(q => q.av !== jag && q.t > (CHATT.las[jag] || 0)).length : 0;
+let lasTimer = 0;
+function markeraChattLast() {
+  if (!jag) return;
+  const senast = CHATT.m.reduce((s, q) => q.av !== jag && q.t > s ? q.t : s, 0);
+  if (!senast || senast <= (CHATT.las[jag] || 0)) return;
+  clearTimeout(lasTimer);
+  lasTimer = setTimeout(() => { if (document.hidden || !(ARK.oppet && arkTopp() && arkTopp().typ === 'chatt')) return; gor(async () => { const o = await minChatt(); if ((+o.l || 0) >= senast) return; o.l = senast; await sparaEnkel(MITT_C(), o); }); }, 900);
+}
+// När någon annan skriver medan appen är öppen men chatten stängd: ett besked som går att trycka på
+let chattSett = -1;
+function vaktaChatt() {
+  const andras = CHATT.m.filter(q => q.av !== jag), sista = andras.length ? andras[andras.length - 1] : null, t = sista ? sista.t : 0;
+  if (chattSett < 0) { chattSett = t; return; }
+  if (t > chattSett) {
+    chattSett = t;
+    const oppen = ARK.oppet && arkTopp() && arkTopp().typ === 'chatt';
+    if (!oppen && sista.t > (CHATT.las[jag] || 0)) { toast(VILKA[sista.av] + ': ' + (sista.x.length > 60 ? sista.x.slice(0, 58) + '…' : sista.x), 'Svara', () => visaArk(chattArk())); ljud('klick'); if (navigator.vibrate) navigator.vibrate([12, 60, 12]); }
+  }
+}
+
+const namnI = b => b === 'f' ? 'Filip' : (VILKA[b] || '').toLowerCase();     // mitt i en mening: Filip, mamma, pappa
+const SNABB = ['👍', 'Okej!', 'Tack!', 'Ring mig', 'Jag är på väg', 'Klart ✓'];
+const ISKICKA = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+function dagEtikett(t) {
+  const da = dagStr(new Date(t)), n = dagarTill(da);
+  return n === 0 ? 'I dag' : n === -1 ? 'I går' : stor(datumKort(da));
+}
+function tradHtml() {
+  const M = CHATT.m;
+  if (!M.length) return '<div class="chattnoll"><div class="trio">' + ['f', 'm', 'p'].map(b => ava(b, 'mellan')).join('') + '</div><b>Säg hej!</b><span>Det ni skriver här ser alla tre. Det är låst med nyckeln i länken, som allt annat i appen.</span></div>';
+  const samma = (a, b) => a && b && a.av === b.av && b.t - a.t < 6 * 60e3 && dagStr(new Date(a.t)) === dagStr(new Date(b.t));
+  let h = '', dag = '';
+  M.forEach((q, i) => {
+    const da = dagStr(new Date(q.t)), forra = M[i - 1], nasta = M[i + 1];
+    if (da !== dag) { dag = da; h += '<div class="chattdag">' + esc(dagEtikett(q.t)) + '</div>'; }
+    const forst = !samma(forra, q) || dagStr(new Date(forra.t)) !== da, sist = !samma(q, nasta), min = q.av === jag;
+    h += '<div class="msg' + (min ? ' min' : '') + (forst ? ' forst' : '') + (sist ? ' sist' : '') + '" data-msg="' + esc(q.i) + '" data-av="' + esc(q.av) + '">' +
+      (min ? '' : sist ? ava(q.av, 'liten') : '<span class="avaplats"></span>') +
+      '<div class="msgk">' + (!min && forst ? '<small class="vem2">' + esc(VILKA[q.av]) + '</small>' : '') +
+      '<div class="bub' + (/^\p{Extended_Pictographic}{1,3}$/u.test(q.x) ? ' emoji' : '') + '">' + lanka(q.x) + '</div>' + (sist ? '<small class="tid tab">' + klStr(q.t) + '</small>' : '') + '</div></div>';
+  });
+  const sista = M[M.length - 1];
+  if (sista.av === jag) {
+    const sett = ['f', 'm', 'p'].filter(b => b !== jag && (CHATT.las[b] || 0) >= sista.t);
+    if (sett.length) h += '<div class="sett">' + sett.map(b => ava(b, 'mini')).join('') + 'Sett av ' + sett.map(namnI).join(' och ') + '</div>';
+  }
+  return h;
+}
+const andraTva = () => ['f', 'm', 'p'].filter(b => b !== jag).map(namnI).join(' och ');
+function chattArk() {
+  const nere = () => { const n = $('#arkInne'); return n.scrollHeight - n.scrollTop - n.clientHeight < 90; };
+  const tillBotten = () => { const n = $('#arkInne'); n.scrollTop = n.scrollHeight; };
+  const vax = t => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 132) + 'px'; };
+  const skicka = (text) => {
+    const t = $('#chattText'), x = text != null ? text : t ? t.value : '';
+    if (!String(x).trim()) { if (t) t.focus(); return; }
+    if (text == null && t) { t.value = ''; vax(t); }
+    skickaChatt(x).then(ok => { if (ok) { tillBotten(); ljud('klick'); } });
+    if (LAGE !== 'ok' && !las('chattTipsat', 0)) { spara('chattTipsat', 1); toast('Meddelandet skickas till de andra när delningen är igång.'); }
+  };
+  return {typ: 'chatt', levande: true,
+    bygg() {
+      return {titel: 'Chatten', knappar: '<span class="trio liten" aria-label="Filip, mamma och pappa">' + ['f', 'm', 'p'].map(b => ava(b, 'mini2')).join('') + '</span>',
+        html: '<div class="trad" id="trad">' + tradHtml() + '</div>',
+        botten: '<form class="skriv" autocomplete="off"><div class="snabbval" aria-label="Snabbsvar">' + SNABB.map(s => '<button class="val" type="button" data-snabb="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>' +
+          '<div class="skrivrad"><textarea class="in" id="chattText" rows="1" maxlength="500" enterkeyhint="send" placeholder="Skriv till ' + esc(andraTva()) + '" aria-label="Meddelande"></textarea><button class="skicka" type="submit" aria-label="Skicka">' + ISKICKA + '</button></div></form>'};
+    },
+    efter(nytt) { if (nytt) { tillBotten(); setTimeout(tillBotten, 60); markeraChattLast(); } },
+    uppdatera() {
+      const t = $('#trad'); if (!t) return;
+      const var2 = nere(), h = tradHtml();
+      if (t.dataset.h !== h) { t.dataset.h = h; t.innerHTML = h; if (var2) tillBotten(); }
+      markeraChattLast();
+    },
+    submit() { skicka(); },
+    keydown(e) { if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'chattText' && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); skicka(); } },
+    input(e) { if (e.target.id === 'chattText') vax(e.target); },
+    click(e) {
+      const s = e.target.closest('[data-snabb]'); if (s) { skicka(s.dataset.snabb); return; }
+      if (e.target.closest('a')) return;
+      const m = e.target.closest('.msg.min');
+      if (m) toast('Ta bort meddelandet för alla?', 'Ta bort', () => taBortChatt(m.dataset.msg).then(() => toast('Borttaget.')));
+    }
+  };
+}
+
+// Tangentbordet på iPhone: arket följer med uppåt så att skrivrutan syns ovanför tangenterna
+if (window.visualViewport) {
+  const vv = window.visualViewport, flytta = () => {
+    const tang = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty('--tang', tang > 60 ? tang + 'px' : '0px');
+  };
+  vv.addEventListener('resize', flytta); vv.addEventListener('scroll', flytta);
+}
+
 /* ---------- Rita ---------- */
 let VY = 'lappar', FILTER = 'alla', SOK = '', forstaRitning = true, synligaForr = null;
 const lugnt = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 function ritaJag() {
   const el = $('#jag'); if (!el) return;
   el.textContent = jag ? VILKA[jag].charAt(0) : '?';
+  el.className = 'jag ava' + (jag && BILDER[jag] ? ' bild' : ''); el.dataset.ava = jag || '';
   el.style.setProperty('--jagfarg', jag ? 'var(--' + jag + ')' : 'var(--yta3)');
   el.style.setProperty('--pa-jag', jag && jag !== 'f' ? '#fff' : '#111');
   el.setAttribute('aria-label', (jag ? 'Du är ' + VILKA[jag] + '. ' : '') + 'Öppna Mer');
@@ -1247,7 +1496,7 @@ function marken(l, kort) {
   if (l.forsenad) ut.push('<span class="marke rod">' + ik('varning') + 'Skulle varit ' + esc(datumKort(x.da)) + '</span>');
   if (x.vi) ut.push('<span class="marke vikt">VIKTIGT</span>');
   if (x.fo && x.fo !== 'f') ut.push('<span class="marke varm">' + (x.fo === 'a' ? 'Gäller alla' : 'Gäller ' + esc(VILKA[x.fo])) + '</span>');
-  if (jag && av !== jag) ut.push('<span class="marke"><i style="background:var(--' + esc(av) + ')"></i>' + esc(VILKA[av]) + '</span>');
+  if (jag && av !== jag) ut.push('<span class="marke">' + ava(av, 'mini') + esc(VILKA[av]) + '</span>');
   const st = x.st || [], fr = x.fr || [];
   if (st.length) ut.push('<span class="marke">' + ik('lista') + st.filter(s => l.steg[s.i] && l.steg[s.i].on).length + '/' + st.length + (kort ? '' : ' förberett') + '</span>');
   if (fr.length) ut.push('<span class="marke">' + ik('fraga') + fr.length + (kort ? '' : fr.length === 1 ? ' fråga' : ' frågor') + '</span>');
@@ -1394,18 +1643,21 @@ function ritaNav() {
   $$('.list [data-vy]').forEach(b => { if (b.dataset.vy === VY) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const nya = synliga().filter(l => l.ny).length, a = $('#navAntal');
   a.hidden = !nya; a.textContent = nya;
+  const c = olastChatt(), ca = $('#chattAntal');
+  if (ca) { ca.hidden = !c; ca.textContent = c > 9 ? '9+' : c; }
 }
 function bytVy(v) {
   VY = v;
   $('#vyLappar').hidden = v !== 'lappar'; $('#vyAlmanacka').hidden = v !== 'almanacka'; $('#vyBurk').hidden = v !== 'burk';
   $('#hero').hidden = v !== 'lappar'; $('#sedan').hidden = v !== 'lappar' || !$('#sedanLista').children.length;
   $('#namn').textContent = v === 'lappar' ? 'Kom ihåg' : v === 'almanacka' ? 'Kalender' : 'Klart';
+  $('#tillKlart').hidden = v === 'burk';
   ritaAllt(); window.scrollTo(0, 0);
 }
 let ritadDag = '';
 function ritaAllt() {
   ritadDag = idag();
-  ritaJag(); ritaKlocka(); ritaKort(); ritaNav();
+  ritaBildstil(); ritaJag(); ritaKlocka(); ritaKort(); ritaNav(); vaktaChatt();
   if (VY === 'lappar') { ritaFilter(); ritaLista(); } else if (VY === 'almanacka') ritaAlmanacka(); else ritaBurk();
   if (ARK.oppet && ARK.rita) ARK.rita();
   vaktaFall();
@@ -1443,11 +1695,12 @@ function ritaArk(nytt) {
   const b = $('#arkBotten'); b.hidden = !v.botten; b.innerHTML = v.botten || '';
   if (nytt) inne.scrollTop = 0;
   else { $$('[data-behall]', inne).forEach(n => { if (utkast[n.dataset.behall] != null) n.value = utkast[n.dataset.behall]; }); inne.scrollTop = topp; if (fokus) { const n = $('[data-behall="' + fokus + '"]', inne); if (n) n.focus({preventScroll: true}); } }
-  ARK.rita = d.levande ? () => ritaArk(false) : null;
+  ARK.rita = d.levande ? (d.uppdatera ? () => d.uppdatera() : () => ritaArk(false)) : null;
+  $('#ark').dataset.typ = d.typ || '';
   if (d.efter) d.efter(nytt);
 }
 function stangArk() {
-  ARK.stack = []; ARK.oppet = false; ARK.rita = null;
+  ARK.stack = []; ARK.oppet = false; ARK.rita = null; $('#ark').dataset.typ = '';
   $('#ark').classList.remove('oppen'); $('#skugga').classList.remove('pa');
   document.documentElement.style.overflow = '';
   serNya();
@@ -1498,12 +1751,12 @@ function lappVy(l, lage) {
   // Påminnelserna, i ord
   const pm = (x.pm || []).filter(p => PAMINN[p] && (x.kl || !/^\d+$/.test(p))).map(p => PAMINN[p]);
   if (x.da) h += '<h3>Påminner</h3><p class="stycke">' + (pm.length ? esc(pm.join(' · ')) : 'Inga notiser för den här.') + (las('notisPa', 0) ? '' : ' <button class="lank" type="button" data-gor="notiser">Notiserna är av i den här mobilen.</button>') + '</p>';
-  h += '<h3 id="pratRubrik">Kommentarer</h3><div class="prat">' + l.komm.map(c => '<div class="bubbla' + (c.av === jag ? ' jag' : '') + '" data-av="' + esc(c.av) + '"><small>' + esc(VILKA[c.av]) + ' · ' + esc(sedan(c.t)) + (c.av === jag && nu - c.t < 10 * 60e3 ? ' · <button class="lank" type="button" data-bortkomm="' + esc(c.i) + '">ta bort</button>' : '') + '</small>' + lanka(c.x) + '</div>').join('') +
+  h += '<h3 id="pratRubrik">Kommentarer</h3><div class="prat">' + l.komm.map(c => '<div class="bubbla' + (c.av === jag ? ' jag' : '') + '" data-av="' + esc(c.av) + '"><small>' + ava(c.av, 'mini') + esc(VILKA[c.av]) + ' · ' + esc(sedan(c.t)) + (c.av === jag && nu - c.t < 10 * 60e3 ? ' · <button class="lank" type="button" data-bortkomm="' + esc(c.i) + '">ta bort</button>' : '') + '</small>' + lanka(c.x) + '</div>').join('') +
     l.knuffar.slice(-3).map(k => '<div class="bubbla knuff' + (k.av === jag ? ' jag' : '') + '"><small>' + esc(sedan(k.t)) + '</small>' + esc(VILKA[k.av]) + ' påminde</div>').join('') + '</div>' +
     '<form class="laggtill" data-form="komm"><input class="in" data-behall="komm" type="text" maxlength="400" placeholder="Skriv en kommentar" aria-label="Skriv en kommentar" enterkeyhint="send"><button class="knapp" type="submit" aria-label="Skicka">' + ik('skicka') + '</button></form>' +
     '<div class="snabb">' + ['Jag har koll 👍', 'Jag skjutsar', 'Är på väg', 'Ring mig'].map(t => '<button class="val" type="button" data-svar="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>';
   const sedda = ['f', 'm', 'p'].filter(b => l.sedd[b]);
-  h += '<div class="sedd">' + (sedda.length ? ik('oga') + 'Sedd av ' + sedda.map(b => '<span class="p"><i style="background:var(--' + b + ')"></i>' + esc(VILKA[b]) + '</span>').join('') : '') + '</div>' +
+  h += '<div class="sedd">' + (sedda.length ? ik('oga') + 'Sedd av ' + sedda.map(b => '<span class="p">' + ava(b, 'mini') + esc(VILKA[b]) + '</span>').join('') : '') + '</div>' +
     '<p class="stycke" style="margin-top:12px;font-size:13px">Tillagd av ' + esc(VILKA[av]) + (x.sk ? ' ' + esc(sedan(x.sk)) : '') + (x.ae && x.au && x.au !== x.sk ? ' · ändrad av ' + esc(VILKA[x.ae]) + ' ' + esc(sedan(x.au)) : '') + '. ' +
     (x.up ? 'Flyttar sig själv till nästa gång.' : x.kv ? 'Ligger kvar tills den är klar.' : x.da ? 'Tas bort av sig själv när dagen är slut.' : 'Tas bort dagen efter att den bockats av.') + '</p>' +
     '<button class="farlig" type="button" data-gor="tanerfraga">' + ik('soptunna') + (lage.taner ? 'Tryck igen för att ta bort' : 'Ta bort') + '</button>';
@@ -1577,6 +1830,7 @@ function flytta(l, da) {
   andraLapp(l, x).then(() => toast(da ? 'Flyttad till ' + datumKort(da) + '.' : 'Datumet är borttaget.'));
 }
 function oppnaLapp(id) {
+  if (id === 'chatt') { if (!(ARK.oppet && arkTopp() && arkTopp().typ === 'chatt')) visaArk(chattArk()); return true; }
   const l = hitta(id); if (!l) return false;
   visaArk(lappArk(id)); snabbTill = Date.now() + 120e3; takt();
   if (l.ny) markeraSedda([l]);
@@ -1844,7 +2098,7 @@ function loggArk(id) {
 const notisGar = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const NOTISTYPER = [['over', 'Översikter', 'Kvällen innan, på morgonen och söndag inför veckan'], ['precis', 'Inför klockslaget', 'En timme före, när det är dags att åka och liknande'],
   ['ny', 'Nytt', 'När någon annan lägger till något'], ['andrad', 'Ändrat och borttaget', 'När något byter tid eller tas bort'], ['klar', 'Avbockat', 'När någon bockar av något'],
-  ['komm', 'Kommentarer', 'När någon skriver en kommentar'], ['knuff', 'Påminnelser från de andra', 'När någon påminner dig med ett tryck']];
+  ['komm', 'Chatten och kommentarer', 'När någon skriver i chatten eller på en påminnelse'], ['knuff', 'Påminnelser från de andra', 'När någon påminner dig med ett tryck']];
 const notisNej = () => las('notisNej', []), notisMina = () => las('notisMina', 0);
 async function notisAnmal(tyst) {
   if (!notisGar() || !jag || LAGE !== 'ok') return false;
@@ -1882,7 +2136,7 @@ async function notisVal() { if (las('notisPa', 0)) { try { await anropa('/komiha
 function vemArk(forsta) {
   return {typ: 'vem', last: forsta,
     bygg() { return {titel: 'Vem är du?', html: '<p class="stycke">Välj dig själv. Alla tre ser samma tider, och det syns vem som har lagt till vad.</p><div class="vilka">' +
-      ['f', 'm', 'p'].map(b => '<button class="vilken" type="button" data-vem="' + b + '" style="--farg:var(--' + b + ')"><span class="m">' + VILKA[b].charAt(0) + '</span><b>' + VILKA[b] + (jag === b ? '<small>Det är du nu</small>' : '') + '</b></button>').join('') + '</div>'}; },
+      ['f', 'm', 'p'].map(b => '<button class="vilken" type="button" data-vem="' + b + '">' + ava(b, 'mellan') + '<b>' + VILKA[b] + (jag === b ? '<small>Det är du nu</small>' : '') + '</b></button>').join('') + '</div>'}; },
     efter() { const k = $('#arkKnappar'); if (forsta) k.innerHTML = ''; },
     click(e) {
       const b = e.target.closest('[data-vem]'); if (!b) return;
@@ -1906,9 +2160,15 @@ function merArk(fokus) {
   let rensa = false;
   const brytare = (namn, pa, etikett) => '<button class="brytare" type="button" role="switch" data-brytare="' + namn + '" aria-checked="' + (pa ? 'true' : 'false') + '" aria-label="' + esc(etikett) + '"></button>';
   return {typ: 'mer',
+    change(e) { const f = e.target.closest('input[data-bild]'); if (f && f.files && f.files[0]) valjBild(f.files[0]).then(() => { if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); }); },
     bygg() {
       const pa = !!las('notisPa', 0), nej = notisNej(), accent = las('accent', ''), stil = las('stil', jag === 'f' ? 'md' : 'dm');
-      let h = '<div class="vilken" style="--farg:var(--' + jag + ');margin-top:6px"><span class="m">' + VILKA[jag].charAt(0) + '</span><b>' + VILKA[jag] + '<small>Det här är din mobil</small></b><button class="knapp lugn liten" type="button" data-gor="vem">Byt</button></div>';
+      const andra = ['f', 'm', 'p'].filter(b => b !== jag), fil = '<input type="file" accept="image/*" data-bild hidden>';
+      let h = '<div class="profil"><label class="profilbild" aria-label="' + (BILDER[jag] ? 'Byt bild' : 'Lägg till en bild') + '">' + ava(jag, 'stor') + '<span class="kamera">' + ik('kamera') + '</span>' + fil + '</label>' +
+        '<div class="profiltext"><b>' + VILKA[jag] + '</b><small>Det här är din mobil</small><div class="profilknappar"><label class="knapp liten">' + ik('kamera') + (BILDER[jag] ? 'Byt bild' : 'Lägg till bild') + fil + '</label>' +
+        (BILDER[jag] ? '<button class="knapp lugn liten" type="button" data-gor="bildBort">Ta bort</button>' : '') + '<button class="knapp lugn liten" type="button" data-gor="vem">Byt person</button></div></div></div>' +
+        '<p class="familjrad">' + andra.map(b => ava(b, 'mini2')).join('') + '<span>' + VILKA[andra[0]] + ' och ' + VILKA[andra[1]].toLowerCase() + ' ser din bild, och du ser deras.</span></p>' +
+        '<button class="radknapp" type="button" data-gor="klart"><span class="rik">' + ik('bock') + '</span><span><b>Klart</b><small>Det du har bockat av</small></span>' + ik('hoger') + '</button>';
       h += '<h3 id="merNotiser">Notiser</h3>';
       if (!notisGar()) h += '<p class="stycke">' + (arIos() && !fristaende() ? 'I en iPhone går notiser först när Kom ihåg ligger på hemskärmen och öppnas därifrån.' : 'Den här webbläsaren kan inte ta emot notiser.') + '</p>' + (arIos() ? '<button class="knapp lugn liten" type="button" data-gor="guide" style="margin-top:10px">Visa hur man lägger den på hemskärmen</button>' : '');
       else {
@@ -1944,6 +2204,8 @@ function merArk(fokus) {
       if (!(n = q('[data-gor]'))) return;
       const g = n.dataset.gor;
       if (g === 'vem') visaArk(vemArk(false));
+      else if (g === 'bildBort') taBortBild().then(() => { toast('Bilden är borttagen.'); if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); });
+      else if (g === 'klart') { stangArk(); bytVy('burk'); }
       else if (g === 'guide') visaArk(guideArk());
       else if (g === 'mellanhand') visaArk(mellanhandArk());
       else if (g === 'kolla') { n.textContent = 'Kollar …'; hamta().then(() => { if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); }); }
@@ -2174,6 +2436,7 @@ aktivera($('#app'), e => {
     const g = n.dataset.gor;
     if (g === 'ny') visaArk(formArk(null, VY === 'almanacka' && ALM && ALM.vald >= idag() ? {da: ALM.vald} : null));
     else if (g === 'mer') visaArk(merArk());
+    else if (g === 'chatt') visaArk(chattArk());
     else if (g === 'almanacka') bytVy('almanacka');
     else if (g === 'nasta') { if (NASTA) oppnaLapp(NASTA.l.id); else visaArk(formArk(null)); }
     else if (g === 'guide') visaArk(guideArk());
