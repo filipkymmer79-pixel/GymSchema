@@ -1,7 +1,7 @@
 // Kira: sidan sparas så att den öppnas utan nät. Bara den här appens egna cacher städas,
 // eftersom de andra apparna ligger på samma webbplats och har egna.
 const PREFIX = "kira-";
-const CACHE = PREFIX + "v202612041743";
+const CACHE = PREFIX + "v202612041935";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./fonts/unbounded.woff2", "./fonts/figtree.woff2", "./fonts/figtree-italic.woff2", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

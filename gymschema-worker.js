@@ -952,18 +952,35 @@ async function kiApi(request, env, ctx, url, json){
 //     som en enda fil, den lilla bilden först och den stora sedan (en skrivning per bild). Var den lilla slutar står
 //     i nyckelns metadata (tl). Alla med nyckeln kan hämta och ta bort bilder.
 //     Varje dels KV-nyckel har r i sin metadata, så att appen med en enda list kan se vilka delar som har ändrats.
+//     Filmer till veterinären ligger som bilderna: en liten bild först och filmen sedan, med typ och mime i metadata.
+//     Hundvakten: en egen nyckel som familjen skapar (bara dess SHA-256 i kira:vakt, med ett slutdatum). Den gäller bara
+//     synk och push, som person h, och får bara se och skriva det en hundvakt behöver (KR_VAKT_LAS och KR_VAKT_SKRIV).
 const KR_NYCKEL = "U8G4zEl4uc-cRoo2Itlycci1yFk4vYjq0nhZRrz8rw0";
-const KR_V = 2;
-const KR_VEM = ["f", "m", "a", "b"];
+const KR_V = 3;
+const KR_VEM = ["f", "m", "a", "b", "h"];
 const KR_TAK = 160;                                               // skrivningar per dygn och KV-nyckel
 const KR_MAX = {bas: 900, man: 1600, album: 3000}, KR_POST = 700, KR_ENHETER = 10, KR_FONSTER = 20;
 const KR_KAT = ["mat", "missad", "gav", "skotsel", "halsa", "andning", "lapp", "larm", "prom"];
 const KR_TZ = "Europe/Stockholm";
-const KR_BILD = {max: 6e6, tumme: 5e5};                         // största fil och största lilla bild, i byte
+const KR_BILD = {max: 6e6, tumme: 5e5, film: 24e6};             // största bild, största lilla bild och största film, i byte
+const KR_VAKT_LAS = new Set(["bas.mat", "bas.id", "bas.folk", "bas.vakt", "bas.mal", "bas.utseende", "bas.hos", "uppgift", "kontakt", "lop", "bokning", "runda",
+  "mat", "godis", "vatten", "prom", "kiss", "bajs", "krak", "dag", "andning", "hand", "skotsel", "tran", "lapp", "puls", "temp", "tandkott", "klapp", "vikt"]);
+const KR_VAKT_SKRIV = new Set(["mat", "godis", "vatten", "prom", "kiss", "bajs", "krak", "dag", "andning", "hand", "skotsel", "tran", "lapp", "puls", "temp", "tandkott", "klapp", "film", "vikt"]);
+const krVaktLas = x => !!x && typeof x.t === "string" && (KR_VAKT_LAS.has(x.t) || x.t.startsWith("bas.u.") || (x.t === "film" && (x.av === "h" || x.x === 1)));
+const krVaktOk = (V, nu) => !!V && typeof V.h === "string" && !(V.till && krDagar(V.till, krLokal(nu).dag) > 1);   // till och med dagen efter "till"
+// Vems nyckel det är: familjens, hundvaktens (så länge den gäller) eller ingens.
+async function krRoll(env, k){
+  if (typeof k !== "string" || k.length < 20) return "";
+  const hk = await sha(k);
+  if (hk === KR_NYCKEL) return "familj";
+  const V = await krLas(env, "kira:vakt");
+  return V.h === hk && krVaktOk(V, Date.now()) ? "vakt" : "";
+}
 const krDel = x => typeof x === "string" && /^(bas|album|20\d\d-(0[1-9]|1[0-2]))$/.test(x);
 const krHor = (id, del) => del === "bas" ? id[0] === "b" : del === "album" ? id[0] === "a" : id.slice(0, 5) === "m" + del.slice(2, 4) + del.slice(5, 7);
-const krBildId = x => typeof x === "string" && /^a[a-z0-9]{6,27}$/.test(x);
+const krBildId = x => typeof x === "string" && /^[am][a-z0-9]{6,27}$/.test(x);   // a = albumet, m = en film i månadens logg
 const krJpeg = (u, o) => u.length > o + 3 && u[o] === 0xFF && u[o + 1] === 0xD8;
+const krVideo = (u, o) => u.length > o + 12 && ((u[o + 4] === 0x66 && u[o + 5] === 0x74 && u[o + 6] === 0x79 && u[o + 7] === 0x70) || (u[o] === 0x1A && u[o + 1] === 0x45 && u[o + 2] === 0xDF && u[o + 3] === 0xA3));
 function krSumma(p){                                               // samma räkning som i appen
   const s = p.map(x => x.i + ":" + x.ts).sort().join(";"); let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
@@ -1000,7 +1017,8 @@ const krMsg = x => ({title: olText(x && x.title, 80), body: olText(x && x.body, 
   tag: "kira-" + (olText(x && x.tag, 40).replace(/[^a-z0-9.:-]/gi, "") || "x")});
 // Skickar till de mobiler som vill ha den sortens notis. vill: 1 = alltid, 2 = bara när Kira är hos mig.
 async function krSkicka(env, P, till, lista){
-  const enh = Object.keys(P.enh || {}).filter(id => till(id, P.enh[id])), hos = P.lage && P.lage.hos, dod = [];
+  const vakt = Object.keys(P.enh || {}).some(id => P.enh[id].vem === "h") && krVaktOk(await krLas(env, "kira:vakt"), Date.now());   // hundvakten bara så länge nyckeln gäller
+  const enh = Object.keys(P.enh || {}).filter(id => till(id, P.enh[id]) && (P.enh[id].vem !== "h" || vakt)), hos = P.lage && P.lage.hos, dod = [];
   await Promise.all(enh.map(async id => {
     const x = P.enh[id], vill = kat => { const v = x.vill && x.vill[kat]; return v === 1 || (v === 2 && hos === x.vem); };
     for (const m of lista.filter(m => vill(m.kat))){
@@ -1080,17 +1098,22 @@ async function krTick(env, nu){
   for (const e of nyaD) lista.push({kat: e.kat, msg: {title: e.title, body: e.body, url: e.url, tag: e.tag}});
   if (lista.length) await krSkicka(env, P, () => true, lista);
 }
-// En bild till albumet: formulär med nyckel, vem, id, tl (var den lilla bilden slutar) och fil (liten + stor).
+// En bild till albumet eller en film till veterinären: formulär med nyckel, vem, id, typ (bild/film), mime,
+// tl (var den lilla bilden slutar) och fil (liten bild + stor bild eller film). Hundvakten får bara spara filmer.
 async function krBildSpara(request, env, json){
   let fd; try { fd = await request.formData(); } catch(e){ return json({error: "form"}, 400); }
-  const k = fd.get("k"), vem = fd.get("vem"), id = fd.get("id"), tl = Number(fd.get("tl")), fil = fd.get("fil");
-  if (typeof k !== "string" || k.length < 20 || (await sha(k)) !== KR_NYCKEL) return json({error: "nyckel", ki: KR_V}, 403);
-  if (KR_VEM.indexOf(vem) < 0) return json({error: "vem"}, 400);
-  if (!krBildId(id) || !fil || typeof fil === "string" || typeof fil.arrayBuffer !== "function") return json({error: "bild"}, 400);
-  if (fil.size > KR_BILD.max) return json({error: "stor"}, 413);
+  const k = fd.get("k"), vem = fd.get("vem"), id = fd.get("id"), tl = Number(fd.get("tl")), fil = fd.get("fil"), film = fd.get("typ") === "film";
+  const mime = film ? String(fd.get("mime") || "").split(";")[0].trim() : "image/jpeg";
+  const roll = await krRoll(env, k), vakt = roll === "vakt";
+  if (!roll) return json({error: "nyckel", ki: KR_V}, 403);
+  if (!vakt && (KR_VEM.indexOf(vem) < 0 || vem === "h")) return json({error: "vem"}, 400);
+  if (vakt && (!film || String(id)[0] !== "m")) return json({error: "vakt", ki: KR_V}, 403);
+  if (!krBildId(id) || id[0] !== (film ? "m" : "a") || !fil || typeof fil === "string" || typeof fil.arrayBuffer !== "function") return json({error: "bild"}, 400);
+  if (film && !/^video\/(mp4|webm|quicktime)$/.test(mime)) return json({error: "bild"}, 400);
+  if (fil.size > (film ? KR_BILD.film : KR_BILD.max)) return json({error: "stor"}, 413);
   const u = new Uint8Array(await fil.arrayBuffer());
-  if (!(tl >= 200 && tl <= KR_BILD.tumme && tl <= u.length - 200) || !krJpeg(u, 0) || !krJpeg(u, tl)) return json({error: "bild"}, 400);
-  try { await env.GS.put("kira:bild:" + id, u, {metadata: {tl, vem, t: Date.now()}}); } catch(e){ return json({error: "snabbt"}, 429); }
+  if (!(tl >= 200 && tl <= KR_BILD.tumme && tl <= u.length - 200) || !krJpeg(u, 0) || !(film ? krVideo(u, tl) : krJpeg(u, tl))) return json({error: "bild"}, 400);
+  try { await env.GS.put("kira:bild:" + id, u, {metadata: film ? {tl, vem: vakt ? "h" : vem, t: Date.now(), typ: "film", mime} : {tl, vem, t: Date.now()}}); } catch(e){ return json({error: "snabbt"}, 429); }
   return json({ok: true, ki: KR_V});
 }
 async function kiraApi(request, env, ctx, url, json){
@@ -1101,36 +1124,52 @@ async function kiraApi(request, env, ctx, url, json){
   if (path === "/kira/bild/spara") return krBildSpara(request, env, json);
   let b = {};
   try { const t = await request.text(); if (t.length > 9e5) return json({error: "stor"}, 413); b = JSON.parse(t || "{}"); } catch(e){ return json({error: "json"}, 400); }
-  if (!b || typeof b.k !== "string" || b.k.length < 20 || (await sha(b.k)) !== KR_NYCKEL) return json({error: "nyckel", ki: KR_V}, 403);
-  const vem = KR_VEM.indexOf(b.vem) >= 0 ? b.vem : "";
+  const roll = b ? await krRoll(env, b.k) : "", vakt = roll === "vakt";
+  if (!roll) return json({error: "nyckel", ki: KR_V}, 403);
+  const vem = vakt ? "h" : KR_VEM.indexOf(b.vem) >= 0 && b.vem !== "h" ? b.vem : "";
   if (!vem) return json({error: "vem"}, 400);
+  if (vakt && ["/kira/synk", "/kira/push", "/kira/bild/hamta", "/kira/bild/bort"].indexOf(path) < 0) return json({error: "vakt", ki: KR_V}, 403);
   const enhet = typeof b.d === "string" && /^[a-z0-9]{16,40}$/.test(b.d) ? (await sha("kira-enhet:" + b.d)).slice(0, 16) : "";
   const nu = Date.now();
 
   if (path === "/kira/bild/hamta"){                                // s: "t" = den lilla bilden, annars den stora
     if (!krBildId(b.id)) return json({error: "bild"}, 400);
     let v = null; try { v = await env.GS.getWithMetadata("kira:bild:" + b.id, {type: "arrayBuffer", cacheTtl: 86400}); } catch(e){}
-    if (!v || !v.value) return json({error: "saknas"}, 404);
-    const u = new Uint8Array(v.value), tl = Number(v.metadata && v.metadata.tl) || 0, ok = tl > 0 && tl < u.length;
-    return new Response(b.s === "t" && ok ? u.subarray(0, tl) : u.subarray(ok ? tl : 0),
-      {headers: {"Access-Control-Allow-Origin": APP, "Vary": "Origin", "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable"}});
+    if (!v || !v.value || (vakt && !(v.metadata && v.metadata.vem === "h"))) return json({error: "saknas"}, 404);   // hundvakten ser bara sina egna filmer
+    const u = new Uint8Array(v.value), m = v.metadata || {}, tl = Number(m.tl) || 0, ok = tl > 0 && tl < u.length, liten = b.s === "t" && ok;
+    return new Response(liten ? u.subarray(0, tl) : u.subarray(ok ? tl : 0),
+      {headers: {"Access-Control-Allow-Origin": APP, "Vary": "Origin", "Content-Type": !liten && m.typ === "film" && m.mime ? m.mime : "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable"}});
   }
   if (path === "/kira/bild/bort"){
     if (!krBildId(b.id)) return json({error: "bild"}, 400);
+    if (vakt){                                                     // hundvakten får bara ta bort sina egna filmer
+      let egen = false;
+      try { const l = await env.GS.list({prefix: "kira:bild:" + b.id}); egen = l.keys.some(x => x.name === "kira:bild:" + b.id && x.metadata && x.metadata.vem === "h"); } catch(e){}
+      if (!egen) return json({error: "vakt", ki: KR_V}, 403);
+    }
     try { await env.GS.delete("kira:bild:" + b.id); } catch(e){}
+    return json({ok: true, ki: KR_V});
+  }
+  if (path === "/kira/vakt"){                                      // familjen skapar eller stänger hundvaktens nyckel
+    if (b.stopp){ try { await env.GS.delete("kira:vakt"); } catch(e){} return json({ok: true, ki: KR_V}); }
+    const n = b.ny && typeof b.ny === "object" ? b.ny : {};
+    if (typeof n.nyckel !== "string" || !/^[A-Za-z0-9_-]{20,64}$/.test(n.nyckel) || (n.till && !/^20\d\d-\d\d-\d\d$/.test(n.till))) return json({error: "vakt"}, 400);
+    try { await env.GS.put("kira:vakt", JSON.stringify({h: await sha(n.nyckel), namn: olText(n.namn, 30), till: n.till || "", av: vem, t: nu})); } catch(e){ return json({error: "snabbt"}, 429); }
     return json({ok: true, ki: KR_V});
   }
 
   if (path === "/kira/synk"){
     const ut = {ki: KR_V, t: nu, delar: {}};
     const slots = KR_VEM.filter(x => x === vem || (Array.isArray(b.slots) && b.slots.indexOf(x) >= 0));
-    const delar = b.delar && typeof b.delar === "object" ? Object.keys(b.delar).filter(krDel).slice(0, 8) : [];
+    const forra = (() => { const d = new Date(Date.parse(krLokal(nu).dag.slice(0, 7) + "-15T12:00:00Z")); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
+    const vaktDel = del => del === "bas" || (del !== "album" && del >= forra);   // hundvakten: basen, den här och förra månaden
+    const delar = b.delar && typeof b.delar === "object" ? Object.keys(b.delar).filter(krDel).filter(d => !vakt || vaktDel(d)).slice(0, 8) : [];
     let skrev = false;
     for (const del of delar){
       const q = b.delar[del] || {}, har = q.har && typeof q.har === "object" ? q.har : {}, max = KR_MAX[del] || KR_MAX.man;
       const docs = await Promise.all(slots.map(x => krLas(env, "kira:d:" + x + ":" + del)));
       const egen = docs[slots.indexOf(vem)], fore = Array.isArray(egen.p) ? egen.p : [];
-      const ren = l => (Array.isArray(l) ? l : []).map(x => krPost(x, del)).filter(Boolean);
+      const ren = l => (Array.isArray(l) ? l : []).map(x => krPost(x, del)).filter(x => x && (!vakt || (del !== "bas" && KR_VAKT_SKRIV.has(x.t))));
       const svar = {r: {}, docs: {}, ok: true};
       let S = fore, andrat = false;
       if (Array.isArray(q.hel)){
@@ -1150,14 +1189,14 @@ async function kiraApi(request, env, ctx, url, json){
       }
       slots.forEach((x, i) => {
         svar.r[x] = docs[i].r || 0;
-        if (x !== vem && docs[i].r && docs[i].r !== har[x]) svar.docs[x] = {r: docs[i].r, p: Array.isArray(docs[i].p) ? docs[i].p : []};
+        if (x !== vem && docs[i].r && docs[i].r !== har[x]) svar.docs[x] = {r: docs[i].r, p: (Array.isArray(docs[i].p) ? docs[i].p : []).filter(p => !vakt || krVaktLas(p))};
       });
       ut.delar[del] = svar;
     }
     if (b.lista){                                                  // alla delar, och hur nya de är per person (r)
       try {
         const l = await env.GS.list({prefix: "kira:d:"}), r = {};
-        for (const x of l.keys){ const [, , v, del] = x.name.split(":"); if (!krDel(del) || KR_VEM.indexOf(v) < 0) continue; (r[del] = r[del] || {})[v] = Number(x.metadata && x.metadata.r) || 0; }
+        for (const x of l.keys){ const [, , v, del] = x.name.split(":"); if (!krDel(del) || KR_VEM.indexOf(v) < 0 || (vakt && !vaktDel(del))) continue; (r[del] = r[del] || {})[v] = Number(x.metadata && x.metadata.r) || 0; }
         ut.lista = Object.keys(r); ut.rlista = r;
       } catch(e){ ut.lista = []; }
     }
@@ -1185,8 +1224,8 @@ async function kiraApi(request, env, ctx, url, json){
       andrat = true;
     } else if (b.av && enhet && P.enh[enhet]){ delete P.enh[enhet]; andrat = true; }
     else if (b.vill && enhet && P.enh[enhet]){ P.enh[enhet].vill = vill(b.vill); P.enh[enhet].vem = vem; andrat = true; }
-    if (b.lage && KR_VEM.indexOf(b.lage.hos) >= 0 && (!P.lage || P.lage.hos !== b.lage.hos)){ P.lage = {hos: b.lage.hos, t: nu}; andrat = true; }
-    if (b.plan && typeof b.plan === "object"){ const pl = krPlan(b.plan); if (pl.h && (!P.plan || P.plan.h !== pl.h)){ P.plan = pl; andrat = true; } }
+    if (!vakt && b.lage && KR_VEM.indexOf(b.lage.hos) >= 0 && (!P.lage || P.lage.hos !== b.lage.hos)){ P.lage = {hos: b.lage.hos, t: nu}; andrat = true; }
+    if (!vakt && b.plan && typeof b.plan === "object"){ const pl = krPlan(b.plan); if (pl.h && (!P.plan || P.plan.h !== pl.h)){ P.plan = pl; andrat = true; } }
     if (andrat){ const f = await krSpara(env, "kira:push", P); if (f) return json({error: f, ki: KR_V}, 429); }
     let test = null;
     if (b.test && enhet && P.enh[enhet]){

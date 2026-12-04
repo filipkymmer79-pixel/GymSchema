@@ -653,6 +653,142 @@ img.kira{display:block;height:auto}
 @media (max-width:350px){.lk-dag{font-size:36px}.lopkort{padding:16px 16px 14px}}
 @media (prefers-reduced-motion:reduce){.ls-prick{animation:none}}
 
+/* ---------- Akut: knappen på tröjan, raden under Hälsa och bladet ---------- */
+.hero-knappar{display:flex;align-items:center;gap:8px;flex:none}
+.akutknapp{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#B31622;border-radius:999px;padding:8px 14px 8px 10px;font:800 14px/1 var(--text);min-height:36px;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)}
+.akutknapp .ik{width:20px;height:20px;stroke-width:2.6}
+.hd-kort{display:none}
+@media (max-width:429px){.hero-topp.tva .akutknapp span{display:none}.hero-topp.tva .akutknapp{padding:8px}}   /* bredvid Hos får bara korset plats */
+@media (max-width:360px){.hero-topp.tva .hd-lang{display:none}.hero-topp.tva .hd-kort{display:inline}}       /* och på de minsta skärmarna ett kortare datum */
+.akutrad,.ak-vetknapp{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:20px;padding:14px 16px;color:var(--pals)}
+.akutrad{background:var(--rod-lj)}
+.akutrad>.ik:first-child{width:42px;height:42px;padding:9px;border-radius:50%;background:var(--rod);color:#fff;stroke-width:2.4}
+.ak-vetknapp{background:var(--yta2);margin-top:14px}
+.ak-vetknapp>.ik:first-child{width:42px;height:42px;padding:9px;border-radius:50%;background:var(--pals);color:var(--sida)}
+.akutrad>span,.ak-vetknapp>span{flex:1;min-width:0}
+.akutrad b,.ak-vetknapp b{display:block;font:700 16.5px/1.2 var(--text)}
+.akutrad span span,.ak-vetknapp span span{display:block;color:var(--dov);font-size:14.5px;line-height:1.35;margin-top:2px}
+.akutrad>.ik:last-child{color:var(--rod-text)}
+.ak-vetknapp>.ik:last-child{color:var(--svag)}
+
+.ak-ingress{font-size:15.5px;line-height:1.4;color:var(--dov);margin:-6px 0 14px}
+.ak-ring{display:flex;flex-direction:column;gap:8px}
+.ak-tel{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--yta2);border-radius:18px;padding:13px 16px;color:var(--pals)}
+.ak-tel>.ik{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--pals);color:var(--sida)}
+.ak-tel.forst{background:var(--rod);color:#fff;padding:17px 16px}
+.ak-tel.forst>.ik{background:#fff;color:var(--rod-djup)}
+.ak-tel>span{min-width:0}
+.ak-tel b{display:block;font:700 17px/1.2 var(--text)}
+.ak-tel span span{display:block;font-size:14.5px;opacity:.85;margin-top:2px}
+.ak-tel em{display:block;font-style:normal;font-size:13px;line-height:1.3;opacity:.78;margin-top:4px}
+.ak-rub{font:600 14.5px/1.2 var(--disp);letter-spacing:-.005em;margin:24px 0 10px}
+.ak-val{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ak-val button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;background:var(--yta2);border-radius:18px;padding:14px;min-height:98px;text-align:left;font:700 15.5px/1.2 var(--text);color:var(--pals)}
+.ak-val button:active,.ak-tel:active,.akutrad:active{transform:scale(.98)}
+.ak-val .ik{width:28px;height:28px;color:var(--rod-text)}
+.ak-not{margin-top:18px}
+.ak-bh h2{flex:1;text-align:center;font-size:17px}
+.ak-larm{display:flex;gap:12px;align-items:flex-start;background:var(--rod);color:#fff;border-radius:18px;padding:14px 16px;font-weight:650;line-height:1.42}
+.ak-larm .ik{margin-top:1px}
+.ak-verktyg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ak-verktyg button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 15px;border-radius:999px;background:var(--yta2);font:700 15px/1.1 var(--text);color:var(--pals)}
+.ak-verktyg .ik{width:20px;height:20px;color:var(--rod-text)}
+.ak-steg{display:flex;flex-direction:column;gap:12px}
+.ak-steg li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45}
+.ak-steg b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pals);color:var(--sida);display:grid;place-items:center;font:700 13.5px/1 var(--disp)}
+.ak-inte li{display:flex;gap:10px;align-items:flex-start;margin-top:10px;line-height:1.45}
+.ak-inte .ik{width:20px;height:20px;color:var(--rod-text);margin-top:2px;stroke-width:2.4}
+.ak-hlr{margin-top:20px;background:var(--yta2);border-radius:18px;padding:14px 16px}
+.ak-hlr summary{font-weight:750;cursor:pointer;line-height:1.35}
+.ak-hlr .ak-steg{margin-top:14px}
+.ak-fot{position:sticky;bottom:0;margin:14px -20px 0;padding:10px 20px 2px;background:var(--yta);box-shadow:0 -12px 18px -14px rgba(0,0,0,.35)}
+.ak-fot .kn{margin:0}
+
+.ak-klocka{margin-top:12px;border-radius:22px;padding:18px 16px 16px;background:var(--yta2);text-align:center;transition:background .3s,color .3s}
+.ak-klocka>b{display:block;font:900 66px/1 var(--disp);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.ak-klocka>span{display:block;margin:10px 0 2px;font-weight:650;line-height:1.35}
+.ak-klocka .kn{margin-top:12px}
+.ak-klocka.n1{background:var(--gul-lj);color:var(--gul-text)}
+.ak-klocka.n2{background:var(--rod);color:#fff}
+.ak-klocka.n2 .kn{background:#fff;color:var(--rod-djup)}
+.ak-klocka.gar>b{animation:puls-tid 1s ease-in-out infinite}
+@keyframes puls-tid{50%{opacity:.82}}
+
+.ak-rakna{margin-top:12px;background:var(--yta2);border-radius:22px;padding:16px}
+.ak-rakna h3{font:700 16px/1.2 var(--text);margin-bottom:10px}
+.ak-rakna .val button{background:var(--yta)}
+.ak-rakna .val button[aria-pressed="true"]{background:var(--pals);color:var(--sida)}
+.ak-ch{margin-top:14px;padding-top:14px;border-top:1px solid var(--linje)}
+.ak-falt2{margin-top:12px}
+.ak-falt2 label>span:first-child{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.ak-falt2 .kgfalt{display:block}
+.ak-falt2 .falt{background:var(--yta)}
+.ak-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ak-chips button{min-height:36px;padding:7px 12px;border-radius:999px;background:var(--yta);font-weight:650;font-size:14px;color:var(--pals)}
+.ak-svar{margin-top:12px;border-radius:18px;padding:14px 16px;background:var(--yta);line-height:1.45}
+.ak-svar p+p{margin-top:8px}
+.ak-svar.n1{background:var(--gul-lj);color:var(--gul-text)}
+.ak-svar.n2,.ak-svar.n3{background:var(--rod);color:#fff}
+.ak-dos{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ak-dos b{font:800 36px/1 var(--disp);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.ak-dos span{font-weight:650;font-size:14px;opacity:.88}
+.ak-fakta{margin-top:10px;border-top:1px solid var(--linje)}
+.ak-fakta div{display:grid;grid-template-columns:minmax(92px,32%) 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--linje)}
+.ak-fakta dt{color:var(--dov);font-size:14.5px;line-height:1.35}
+.ak-fakta dd{margin:0;font-weight:650;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+
+/* ---------- Filmerna ---------- */
+.fi-ruta{position:relative;background:#0E1116;border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:56dvh;width:100%;margin:0 auto}
+.fi-ruta video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0E1116}
+.fi-ruta #fi-spela,.fi-ruta.spelar video{object-fit:contain}
+.fi-stampel{position:absolute;left:10px;top:10px;color:#fff;font:650 12.5px/1 var(--text);font-variant-numeric:tabular-nums;background:rgba(0,0,0,.5);padding:6px 9px;border-radius:8px;white-space:pre;pointer-events:none}
+.fi-stampel:empty{display:none}
+.fi-rec{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:6px 11px;font:700 14px/1 var(--text);font-variant-numeric:tabular-nums}
+.fi-rec i{width:10px;height:10px;border-radius:50%;background:#FF453A;animation:blinka 1s steps(2) infinite}
+@keyframes blinka{50%{opacity:.2}}
+.fi-fram{position:absolute;left:0;right:0;bottom:0;height:4px;background:#FF453A;transform:scaleX(0);transform-origin:left;transition:transform .25s linear;pointer-events:none}
+.fi-besked{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.8);font-weight:600;text-align:center;padding:24px;pointer-events:none}
+.fi-knappar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:16px}
+.fi-knapp{width:80px;height:80px;border-radius:50%;box-shadow:inset 0 0 0 4px var(--pals);display:grid;place-items:center}
+.fi-knapp i{display:block;width:62px;height:62px;border-radius:50%;background:#FF453A;transition:width .2s,height .2s,border-radius .2s}
+.fi-knapp.pa i{width:30px;height:30px;border-radius:8px}
+.fi-sma{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:650;color:var(--dov);cursor:pointer;padding:8px;min-width:56px}
+.fi-tips{text-align:center;margin-top:12px}
+.fv-nar{margin:-6px 0 12px;line-height:1.4}
+.fv-txt{margin-top:12px;font-size:16px;line-height:1.45}
+.fi-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
+.fi-kort{display:flex;flex-direction:column;text-align:left;color:var(--pals)}
+.fi-bild{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--yta)}
+.fi-bild.laddar{background:linear-gradient(100deg,var(--yta) 30%,var(--yta2) 50%,var(--yta) 70%);background-size:300% 100%;animation:skimra 1.4s linear infinite}
+.fi-bild img{width:100%;height:100%;object-fit:cover}
+.fi-bild i{position:absolute;inset:0;display:grid;place-items:center}
+.fi-bild i .ik{width:38px;height:38px;padding:9px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff}
+.fi-bild i .ik path{fill:currentColor}
+.fi-bild em{position:absolute;right:8px;bottom:8px;font:700 12px/1 var(--text);font-style:normal;color:#fff;background:rgba(0,0,0,.6);padding:4px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
+.fi-t{font-weight:700;font-size:15px;margin-top:8px;line-height:1.2}
+.fi-u{color:var(--dov);font-size:13.5px;margin-top:2px}
+.fi-tom{display:flex;flex-direction:column;gap:10px;line-height:1.45}
+.fi-tom>.ik{width:30px;height:30px;color:var(--rod-text)}
+.fi-tom .kn{margin-top:4px}
+@keyframes skimra{to{background-position:-300% 0}}
+
+/* ---------- Hundvakten ---------- */
+.vk-hej{background:var(--yta);border-radius:22px;padding:16px 18px;margin-bottom:10px}
+.vk-hej b{font:700 19px/1.2 var(--disp);letter-spacing:-.01em}
+.vk-hej p{color:var(--dov);margin-top:6px;line-height:1.45}
+.vk-stor{font-weight:750;font-size:17px}
+.vk-veta p{line-height:1.5}
+.vk-veta p+p{margin-top:8px}
+.vk-nej{display:flex;flex-wrap:wrap;gap:6px}
+.vk-nej span{background:var(--rod-lj);color:var(--rod-text);border-radius:999px;padding:7px 12px;font-weight:650;font-size:14px}
+.vk-topp{display:flex;gap:12px;align-items:center}
+.vk-topp>span:last-child b{display:block;font-size:16.5px;line-height:1.25}
+.vk-topp>span:last-child span{display:block;color:var(--dov);font-size:14.5px;line-height:1.35;margin-top:2px}
+.vk-kort .hjalp{margin-top:10px}
+.vk-telrad{display:grid;grid-template-columns:minmax(80px,30%) 1fr;align-items:center;gap:10px;margin-top:8px}
+.vk-telrad span{font-weight:650}
+.vk-mal{font-family:var(--text);font-weight:650}
+
 </style>
 </head>
 <body>
@@ -717,7 +853,7 @@ var SLOTS = ['f', 'm', 'a', 'b'];
 /* Nyckeln kommer med länken (#k=...&v=m). Den sparas här och läggs tillbaka i adressen,
    så att den följer med när sidan läggs på hemskärmen. */
 function lasLank(text) {
-  var m = /[#&?]k=([A-Za-z0-9_-]{20,64})/.exec(text || ''), v = /[#&?]v=([fmab])\b/.exec(text || ''), g = /[#&?]g=([a-z0-9.-]{1,40})/.exec(text || '');
+  var m = /[#&?]k=([A-Za-z0-9_-]{20,64})/.exec(text || ''), v = /[#&?]v=([fmabh])\b/.exec(text || ''), g = /[#&?]g=([a-z0-9.-]{1,40})/.exec(text || '');
   return {k: m ? m[1] : '', v: v ? v[1] : '', g: g ? g[1] : ''};
 }
 function minLank(vem) { return location.origin + location.pathname.replace(/index\.html$/, '') + '#k=' + Jag.k + '&v=' + (vem || Jag.vem || 'f'); }
@@ -869,8 +1005,10 @@ function aktiva() { var f = Lager.bas('folk'); return SLOTS.filter(function (s) 
       mellanhandens lager svarar med ett gammalt värde eller om samma person har två mobilar.
       Utan nät fungerar allt som vanligt, och det som har loggats skickas när nätet är tillbaka.
    ============================================================ */
+/* Det hundvakten får logga (samma lista som KR_VAKT_SKRIV hos mellanhanden). Allt annat skickas inte från hundvaktens mobil. */
+var VAKT_SKRIV = {mat: 1, godis: 1, vatten: 1, prom: 1, kiss: 1, bajs: 1, krak: 1, dag: 1, andning: 1, hand: 1, skotsel: 1, tran: 1, lapp: 1, puls: 1, temp: 1, tandkott: 1, klapp: 1, film: 1, vikt: 1};
 var Moln = (function () {
-  var BAS = 'https://gymschema-switchbot.filipkymmer79.workers.dev';
+  var BAS = 'https://gymschema-switchbot.filipkymmer79.workers.dev', ALLA = SLOTS.concat('h');
   var L = {status: Jag.k ? 'vantar' : 'av', sist: 0}, igang = false, igen = false, lyss = [], notiser = [], tim = 0, poll = 0;
   function satt(s) { if (L.status !== s) { L.status = s; lyss.forEach(function (f) { try { f(L); } catch (e) {} }); } }
   function summaLista(l) { var a = l.map(function (x) { return x.i + ':' + x.ts; }).sort(); return a.length + ':' + fnv(a.join(';')); }
@@ -892,14 +1030,22 @@ var Moln = (function () {
     return {status: res.status, ok: res.ok, j: j || {}};
   }
   async function ettVarv() {
-    var nu = new Date(), man = dagStr(nu).slice(0, 7), delar = ['bas', man], D = Lager.D, ko = Jag.ko || [];
-    if ((Jag.ki || 0) >= 2) delar.push('album');
-    if (nu.getDate() <= 2) delar.push(plusDagar(dagStr(nu), -3).slice(0, 7));
-    Object.keys(D).forEach(function (del) { if (smutsig(D[del]) && delar.indexOf(del) < 0 && delar.length < 8) delar.push(del); });
-    while (ko.length && delar.length < 7) { var q = ko.shift(); if (delar.indexOf(q) < 0) delar.push(q); }
-    /* Alla som har något hos delningen följer med, även den som har kommit in utan att någon bjöd in med namn. */
-    var slots = aktiva(); (Jag.kanda || []).forEach(function (s) { if (SLOTS.indexOf(s) >= 0 && slots.indexOf(s) < 0) slots.push(s); });
-    var body = {k: Jag.k, vem: Jag.vem, d: Jag.enhet, slots: slots, delar: {}}, skickat = {}, skriver = false;
+    var nu = new Date(), man = dagStr(nu).slice(0, 7), delar = ['bas', man], D = Lager.D, ko = Jag.ko || [], vakt = Jag.vem === 'h';
+    var forra = plusDagar(man + '-01', -1).slice(0, 7), far = function (del) { return !vakt || del === 'bas' || del === man || del === forra; };   // hundvakten: basen, den här och förra månaden
+    if ((Jag.ki || 0) >= 2 && !vakt) delar.push('album');
+    if (vakt || nu.getDate() <= 2) delar.push(forra);
+    Object.keys(D).forEach(function (del) { if (far(del) && smutsig(D[del]) && delar.indexOf(del) < 0 && delar.length < 8) delar.push(del); });
+    while (ko.length && delar.length < 7) { var q = ko.shift(); if (far(q) && delar.indexOf(q) < 0) delar.push(q); }
+    /* Alla som har något hos delningen följer med, även den som har kommit in utan att någon bjöd in med namn, och hundvakten. */
+    var slots = aktiva(); (Jag.kanda || []).forEach(function (s) { if (ALLA.indexOf(s) >= 0 && s !== Jag.vem && slots.indexOf(s) < 0) slots.push(s); });
+    if (!vakt && Lager.bas('vakt').nyckel && slots.indexOf('h') < 0) slots.push('h');
+    var body = {k: Jag.k, vem: Jag.vem, d: Jag.enhet, slots: slots, delar: {}}, skickat = {}, skriver = false, rensat = false;
+    /* Hundvakten skickar bara sådant hen får logga. Något annat (en inställning, en ändring i basen) tas bort i den här mobilen. */
+    if (vakt) delar.forEach(function (del) {
+      var p = Lager.part(del);
+      Object.keys(p.mine).forEach(function (i) { if (del === 'bas' || !VAKT_SKRIV[p.mine[i].t]) { delete p.mine[i]; delete p.smuts[i]; rensat = true; } });
+    });
+    if (rensat) { Lager.bygg(); Lager.hojt({moln: 1}); }
     delar.forEach(function (del) {
       var p = Lager.part(del), q = {har: p.r}, ids = {};
       if (p.hel) { q.hel = Object.keys(p.mine).map(function (i) { ids[i] = p.mine[i].ts; return p.mine[i]; }); skriver = true; }
@@ -948,17 +1094,17 @@ var Moln = (function () {
     });
     if (j.ki && j.ki !== Jag.ki) Jag.ki = j.ki;
     if (Array.isArray(j.lista)) {
-      j.lista.forEach(function (del) { if (/^(bas|album|20\d\d-\d\d)$/.test(del) && !(D[del] && Object.keys(D[del].r).length) && ko.indexOf(del) < 0) ko.push(del); });
+      j.lista.forEach(function (del) { if (/^(bas|album|20\d\d-\d\d)$/.test(del) && far(del) && !(D[del] && Object.keys(D[del].r).length) && ko.indexOf(del) < 0) ko.push(del); });
       Jag.listad = 1; Jag.listaT = Date.now();
     }
     if (j.rlista && typeof j.rlista === 'object') {
       var kanda = Jag.kanda || [], fler = false;
-      Object.keys(j.rlista).forEach(function (del) { Object.keys(j.rlista[del] || {}).forEach(function (s) { if (SLOTS.indexOf(s) >= 0 && kanda.indexOf(s) < 0) { kanda.push(s); fler = true; } }); });
+      Object.keys(j.rlista).forEach(function (del) { Object.keys(j.rlista[del] || {}).forEach(function (s) { if (ALLA.indexOf(s) >= 0 && s !== Jag.vem && kanda.indexOf(s) < 0) { kanda.push(s); fler = true; } }); });
       Jag.kanda = kanda;
       if (fler) omigen = true;                                        // en ny person: hämta hens delar direkt
     }
     if (j.rlista && typeof j.rlista === 'object') Object.keys(j.rlista).forEach(function (del) {
-      if (!/^(bas|album|20\d\d-\d\d)$/.test(del) || delar.indexOf(del) >= 0 || ko.indexOf(del) >= 0) return;
+      if (!/^(bas|album|20\d\d-\d\d)$/.test(del) || !far(del) || delar.indexOf(del) >= 0 || ko.indexOf(del) >= 0) return;
       var r = j.rlista[del] || {}, p = D[del];
       if (Object.keys(r).some(function (s) { return r[s] > ((p && p.r[s]) || 0); })) ko.push(del);
     });
@@ -1528,6 +1674,16 @@ var Konst = (function () {
     foto: '<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><circle cx="9" cy="10" r="1.800"/><path d="M4 17l5-4.500 3.500 3 3-2.500 5 4.500"/>',
     info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.800h.1"/>',
     varning: '<path d="M12 4 21 19.500H3Z"/><path d="M12 10v4.500M12 17h.1"/>',
+    akut: '<path d="M9.500 3.500h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/>',
+    film: '<rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="m15.500 10.500 5.500-3.200v9.400l-5.500-3.200Z"/>',
+    spela: '<path d="M8 5.500v13l10.500-6.500Z"/>',
+    andas: '<path d="M12 4v7.500"/><path d="M12 10.500c-1.200 1.100-2.200 1.500-3.200 1.500M12 10.500c1.200 1.100 2.200 1.500 3.200 1.500"/><path d="M8.600 7.300C5.600 8 4 11.600 4 15.400c0 2.300 1.500 3.600 3.300 3.300 1.700-.3 2.300-1.700 2.300-3.900V9.300c0-1.300-.3-2-1-2Z"/><path d="M15.400 7.300c3 .7 4.600 4.300 4.600 8.100 0 2.300-1.500 3.600-3.300 3.300-1.700-.3-2.300-1.700-2.300-3.900V9.300c0-1.300.3-2 1-2Z"/>',
+    blixt: '<path d="M13.500 3 5.500 13.500h6L10.500 21l8-10.500h-6L13.500 3Z"/>',
+    droppe: '<path d="M12 3.500s6 6.600 6 11.100a6 6 0 0 1-12 0C6 10.100 12 3.500 12 3.500Z"/>',
+    orm: '<path d="M4 18.500c2.600 0 3.600-1.300 3.600-3.200S6 12.100 6 10a4 4 0 0 1 8 0c0 2.100-1.500 3.100-1.500 5.300s1 3.200 3.600 3.200 3.400-1.600 3.400-3"/><path d="M8.900 8.600h.01"/>',
+    puls: '<path d="M3 12.500h4l2.200-5.500 4.300 10.500 2.300-5H21"/>',
+    flaska: '<path d="M9.500 3h5M10.500 3v4.300L7.700 11.200v8.300A1.500 1.500 0 0 0 9.200 21h5.600a1.500 1.500 0 0 0 1.500-1.500v-8.300l-2.800-3.900V3"/><path d="M7.700 14.500h8.600"/>',
+    stopp: '<rect x="6.500" y="6.500" width="11" height="11" rx="2.200"/>',
     sok: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
     hem: '<path d="M4 11.500 12 4.500l8 7V20h-5.500v-5.500h-5V20H4Z"/>',
     mer: '<circle cx="6" cy="12" r="1.300" fill="currentColor"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/><circle cx="18" cy="12" r="1.300" fill="currentColor"/>',
@@ -1989,6 +2145,7 @@ var MAL = {idag: ['idag'], mat: ['mat', 'mat'], mage: ['mat', 'mage'], farata: [
 var ritaSnart = (function () { var v = 0; return function () { if (v) return; v = requestAnimationFrame(function () { v = 0; rita(); }); }; })();
 function rita() {
   if (!App.klar) return;
+  if (Jag.vem === 'h' && !VAKTFLIKAR.some(function (f) { return f[0] === App.flik; })) App.flik = 'idag';   // hundvakten har bara sina tre flikar
   var vy = $('vy'), delar = Vyer[App.flik]();
   if (vy.getAttribute('data-flik') !== App.flik) { vy.innerHTML = ''; vy.setAttribute('data-flik', App.flik); }
   var barn = Array.prototype.slice.call(vy.children);
@@ -2002,8 +2159,8 @@ function rita() {
   ritaFlikar();
 }
 function ritaFlikar() {
-  var prick = {mat: Logik.maltider().some(function (m) { return m.status === 'dags' || m.status === 'sen'; }), halsa: Logik.andLage().niva === 3};
-  $('flikar').innerHTML = '<div>' + FLIKAR.map(function (f) {
+  var prick = {mat: Logik.maltider().some(function (m) { return m.status === 'dags' || m.status === 'sen'; }), halsa: Logik.andLage().niva === 3}, lista = Jag.vem === 'h' ? VAKTFLIKAR : FLIKAR;
+  $('flikar').innerHTML = '<div' + (lista.length !== 5 ? ' style="grid-template-columns:repeat(' + lista.length + ',1fr)"' : '') + '>' + lista.map(function (f) {
     return '<button type="button" class="flik" data-a="flik" data-v="' + f[0] + '"' + (App.flik === f[0] ? ' aria-current="page"' : '') + '>' + ik(f[2]) + '<span>' + f[1] + '</span>' + (prick[f[0]] && App.flik !== f[0] ? '<i class="prick"></i>' : '') + '</button>';
   }).join('') + '</div>';
 }
@@ -2231,7 +2388,8 @@ Vyer.idag = function () {
   var lage = App.klappad ? 'klapp' : L.lage;
   /* --- tröjan --- */
   delar.push({k: 'hero', h: '<div class="hero"><div class="hero-nr" aria-hidden="true"><span' + (nr.length > 1 ? ' class="tva"' : '') + '>' + esc(nr) + '</span></div>' +
-    '<div class="hero-topp"><span class="hero-dag">' + storBokstav(langtDatum(d)) + '</span><button type="button" class="hos" data-a="hos">' + ik('hem') + 'Hos ' + esc(namnPa(hos)) + '</button></div>' +
+    '<div class="hero-topp' + (Jag.vem === 'h' ? '' : ' tva') + '"><span class="hero-dag"><span class="hd-lang">' + storBokstav(langtDatum(d)) + '</span><span class="hd-kort">' + storBokstav(VECKODAG[datum(d).getDay()].slice(0, 3) + ' ' + kortDatum(d)) + '</span></span><span class="hero-knappar"><button type="button" class="akutknapp" data-a="akut" aria-label="Akut">' + ik('akut') + '<span>Akut</span></button>' +
+    (Jag.vem === 'h' ? '' : '<button type="button" class="hos" data-a="hos">' + ik('hem') + 'Hos ' + esc(namnPa(hos)) + '</button>') + '</span></div>' +
     '<h1 class="hero-namn">KIRA K.</h1>' +
     '<button type="button" class="hero-kira' + (App.forsta ? ' in' : '') + '" data-a="klappa" aria-label="Klappa Kira">' + Konst.sitter(Object.assign({paRod: 1}, L.o)) + '</button>' +
     '<div class="bubbla" aria-live="polite">' + esc(replik(lage)) + '</div></div>'});
@@ -2271,12 +2429,12 @@ Vyer.idag = function () {
       return '<button type="button" data-a="snabb" data-v="' + s[0] + '">' + ik(s[2]) + '<span>' + s[1] + '</span><span class="antal">' + rakna(s[0]) + '</span></button>';
     }).join('') + '</div>'});
   /* --- kom igång --- */
-  var kom = komIgang(); if (kom) delar.push({k: 'kom', c: 'avs', h: '<h2>Kom igång</h2><div class="rader">' + kom + '</div>'});
+  var kom = Jag.vem === 'h' ? '' : komIgang(); if (kom) delar.push({k: 'kom', c: 'avs', h: '<h2>Kom igång</h2><div class="rader">' + kom + '</div>'});
   /* --- lappar --- */
   var lappar = Lager.typ('lapp').filter(function (l) { return !l.klar || dagarMellan(l.klarD || l.d, d) < 1; }).slice(-12).reverse();
   delar.push({k: 'lappar', c: 'avs', h: '<h2>Lappar<button type="button" class="lank" data-a="lapp-ny">Skriv en lapp</button></h2>' + (lappar.length ? '<ul class="lappar rader">' + lappar.map(function (l) {
     return '<li class="' + (l.klar ? 'klar' : '') + '"><button type="button" class="kryss" data-a="lapp-klar" data-id="' + l.i + '" aria-pressed="' + !!l.klar + '" aria-label="Klar">' + (l.klar ? ik('bock') : '') + '</button><span class="txt">' + esc(l.txt) + '<span class="liten dov" style="display:block">' + esc(namnPa(l.av)) + ', ' + narDag(l.d) + '</span></span><button type="button" class="dov" data-a="lapp-bort" data-id="' + l.i + '" aria-label="Ta bort lappen">' + ik('kryss') + '</button></li>';
-  }).join('') + '</ul>' : '<p class="tomt">Skriv något till ' + esc(Jag.vem === 'm' ? namnPa('f') : namnPa('m')) + ', till exempel att fodret snart är slut.</p>')});
+  }).join('') + '</ul>' : '<p class="tomt">' + (Jag.vem === 'h' ? 'Skriv något till familjen, till exempel hur promenaden gick.' : 'Skriv något till ' + esc(Jag.vem === 'm' ? namnPa('f') : namnPa('m')) + ', till exempel att fodret snart är slut.') + '</p>')});
   /* --- dagens logg --- */
   delar.push({k: 'logg', c: 'avs', h: '<h2>Dagens logg<button type="button" class="lank" data-a="logg-dagar">Tidigare dagar</button></h2>' + loggLista(d) + '<div style="height:10px"></div>'});
   return delar;
@@ -2337,7 +2495,7 @@ function snabbLogg(v) {
 }
 Akt.snabb = function (el) { snabbLogg(el.getAttribute('data-v')); };
 Akt.hos = function () {
-  var el = Blad.oppna(bladHuvud('Var är Kira?') + '<p class="dov">Den som har Kira får påminnelserna om mat och skötsel.</p><div class="del">' + val('hos', Logik.hos(), aktiva().map(function (s) { return [s, 'Hos ' + namnPa(s)]; })) + '</div><div class="fot">' + kn('Spara', 'hos-spara', '') + '</div>', {namn: 'hos'});
+  var el = Blad.oppna(bladHuvud('Var är Kira?') + '<p class="dov">Den som har Kira får påminnelserna om mat och skötsel.</p><div class="del">' + val('hos', Logik.hos(), aktiva().concat(Vakt.aktiv() ? ['h'] : []).map(function (s) { return [s, 'Hos ' + namnPa(s)]; })) + '</div><div class="fot">' + kn('Spara', 'hos-spara', '') + '</div>', {namn: 'hos'});
   Akt['hos-spara'] = function () {
     var v = varden(el).hos; Blad.stang(); if (!v || v === Logik.hos()) return;
     Lager.sattBas('hos', {vem: v}); Push.lage();
@@ -2959,7 +3117,7 @@ function kiraInst() {
     rad({ik: 'ute', t: 'Väder för', u: (Jag.plats || {namn: 'Umeå'}).namn, a: 'plats', h: ik('pil')}) + '</div>'});
   delar.push({k: 'tema', c: 'avs', h: '<h2>Utseende</h2>' + seg('tema', Jag.tema || 'auto', [['auto', 'Som mobilen'], ['ljus', 'Ljust'], ['mork', 'Mörkt']])});
   delar.push({k: 'kopia', c: 'avs', h: '<h2>Säkerhetskopia</h2><div class="ruta"><p class="dov">Allt ni loggar ligger i mobilen och hos delningen, bilderna också. En kopia är en fil med hela loggen, utan bilderna.</p><div class="knrad" style="margin-top:12px">' + kn('Spara en kopia', 'kopia-spara', 'tyst2') + '<label class="kn tyst2" style="cursor:pointer;flex:1">Läs in en kopia<input type="file" accept="application/json,.json" data-i="kopia-fil" class="visa-ej"></label></div></div>'});
-  delar.push({k: 'om', c: 'avs', h: '<h2>Om appen</h2><div class="ruta"><p>Kira, version ' + VERSION + '. Gjord för Kira K. och hennes familj.</p><p class="liten dov">Råden om andning bygger på veterinärers anvisningar för hemmamätning (bland annat VCA Animal Hospitals och veterinärhögskolan i Missouri): under 30 andetag i minuten i sömnen är det vanliga. Pulsen, tempen och tandköttet bygger på Animal Medical Center i New York, Amerikanska Röda korset, Preventive Vet, Vets Now, VCA, PetMD och PDSA. Räknarna bygger på MSD Veterinary Manual och AAHA (energi), UC Davis och WSAVA (godis), Cornell (vatten), AVMA och AKC (ålder) och Tufts (bantning). Löpet bygger på Cornell, Sveland, VCA, PetMD, AKC och Dogs Trust, och hur ofta hon ska duschas på AKC och Petstock. Råden om mage, mat och skötsel är allmänna. Appen ersätter aldrig veterinären. Ring hellre en gång för mycket.</p><p class="liten dov">Typsnitten Unbounded och Figtree används med licensen SIL OFL. Vädret kommer från Open-Meteo.</p></div>' +
+  delar.push({k: 'om', c: 'avs', h: '<h2>Om appen</h2><div class="ruta"><p>Kira, version ' + VERSION + '. Gjord för Kira K. och hennes familj.</p><p class="liten dov">Råden om andning bygger på veterinärers anvisningar för hemmamätning (bland annat VCA Animal Hospitals och veterinärhögskolan i Missouri): under 30 andetag i minuten i sömnen är det vanliga. Pulsen, tempen och tandköttet bygger på Animal Medical Center i New York, Amerikanska Röda korset, Preventive Vet, Vets Now, VCA, PetMD och PDSA. Räknarna bygger på MSD Veterinary Manual och AAHA (energi), UC Davis och WSAVA (godis), Cornell (vatten), AVMA och AKC (ålder) och Tufts (bantning). Löpet bygger på Cornell, Sveland, VCA, PetMD, AKC och Dogs Trust, och hur ofta hon ska duschas på AKC och Petstock. Akut bygger på Merck Veterinary Manual och FDA (choklad och xylitol), PDSA (kramper, kvävning, blödning och värme), Amerikanska Röda korset (kvävning), RECOVER (hjärt- och lungräddning) och Agria (huggorm). Råden om mage, mat och skötsel är allmänna. Appen ersätter aldrig veterinären. Ring hellre en gång för mycket.</p><p class="liten dov">Typsnitten Unbounded och Figtree används med licensen SIL OFL. Vädret kommer från Open-Meteo.</p></div>' +
     '<div style="margin-top:14px">' + kn('Töm den här mobilen', 'tom-allt', 'tyst') + '</div><div style="height:24px"></div>'});
   return delar;
 }
@@ -3019,7 +3177,7 @@ function visa() {
 Akt['st-lank'] = function () {
   var l = lasLank($('st-lank').value.trim());
   if (!l.k) { toast('Det där ser inte ut som länken till Kiras app'); return; }
-  Jag.k = l.k; if (l.v) Jag.vem0 = l.v; Jag.spara(); App.start = Jag.vem ? null : 'vem'; if (!App.start) { laggNyckelIAdressen(); Moln.borja(); } visa();
+  Jag.k = l.k; if (l.v === 'h') Jag.vem = 'h'; else if (l.v) Jag.vem0 = l.v; Jag.spara(); App.start = Jag.vem ? null : 'vem'; if (!App.start) { laggNyckelIAdressen(); Moln.borja(); } visa();
 };
 Akt['st-vem'] = function (el) {
   var v = varden($('start')).vem, namn = ($('st-namn').value || '').trim();
@@ -3086,8 +3244,8 @@ Akt['moln-hjalp'] = function () {
     return hamtar;
   }
   hamta().catch(function () {});
-  var uppd = Moln.L.status === 'ok' || (Jag.ki || 0) >= 1;       // delningen fungerar redan, men koden är äldre än albumet
-  Blad.oppna(bladHuvud(uppd ? 'Byt koden i Cloudflare' : 'Sätt igång delningen') + '<p class="dov">' + (uppd ? 'Delningen fungerar, men för att alla ska se bilderna i albumet behöver mellanhanden på Cloudflare den nya koden. Det görs en gång, helst på en dator. Bilderna skickas sedan av sig själva.' :
+  var uppd = Moln.L.status === 'ok' || (Jag.ki || 0) >= 1;       // delningen fungerar redan, men koden är äldre än albumet, filmerna och hundvakten
+  Blad.oppna(bladHuvud(uppd ? 'Byt koden i Cloudflare' : 'Sätt igång delningen') + '<p class="dov">' + (uppd ? 'Delningen fungerar, men för albumet, filmerna till veterinären och hundvakten behöver mellanhanden på Cloudflare den nya koden. Det görs en gång, helst på en dator. Bilderna och filmerna skickas sedan av sig själva.' :
     'Appen fungerar redan på den här mobilen. För att ni ska se samma sak på alla mobilerna behöver mellanhanden på Cloudflare den nya koden. Det gör Filip en gång, helst på en dator.') + ' Allt det gamla följer med i den nya koden, så de andra apparna fungerar som förut.</p>' +
     '<ol class="hemsteg"><li><b class="nr">1</b><span>Tryck på <b>Kopiera koden</b> här under. Det är hela filen gymschema-worker.js.</span></li><li><b class="nr">2</b><span>Öppna Cloudflare, tryck på <b>gymschema-switchbot</b> och sedan <b>Edit code</b>.</span></li><li><b class="nr">3</b><span>Markera allt som står där, klistra in den nya koden över det och tryck <b>Deploy</b>.</span></li></ol>' +
     '<textarea class="falt kodruta" id="mo-kod" readonly hidden aria-label="Koden till mellanhanden"></textarea><p class="hjalp" id="mo-lage" role="status"></p>' +
@@ -3107,7 +3265,7 @@ Akt['moln-hjalp'] = function () {
     Blad.stang(); Moln.L.sist = 0; Jag.listaT = 0;
     Moln.kor().then(function () {
       var ok = Moln.L.status === 'ok';
-      toast(ok && (Jag.ki || 0) >= 2 ? 'Klart. Nu ser alla bilderna.' : ok && uppd ? 'Koden är fortfarande den gamla. Kolla att den blev sparad med Deploy.' : ok ? 'Delningen är igång' : 'Inte igång än. Kolla att koden blev sparad med Deploy.');
+      toast(ok && (Jag.ki || 0) >= 3 ? 'Klart. Nu fungerar allt.' : ok && uppd ? 'Koden är fortfarande den gamla. Kolla att den blev sparad med Deploy.' : ok ? 'Delningen är igång' : 'Inte igång än. Kolla att koden blev sparad med Deploy.');
       if (ok) Album.skicka(); ritaSnart();
     });
   };
@@ -3122,12 +3280,13 @@ Akt.profil = function () {
     '<div class="del"><label for="p-kg">Vikt</label><div class="kgfalt"><input class="falt" id="p-kg" name="kg" inputmode="decimal" autocomplete="off" maxlength="5" value="' + (sist ? tal(sist.kg, 1) : '') + '" placeholder="Till exempel 7,4"><span>kg</span></div><p class="hjalp">' + (sist ? 'Senast vägd ' + forDagar(dagarMellan(sist.d, idag())) + '. Skriver du en ny vikt sparas den i viktkurvan med dagens datum.' : 'Sparas i viktkurvan under Hälsa, med dagens datum.') + ' <button type="button" class="lank" data-a="ga" data-v="vikt">Visa kurvan</button></p></div>' +
     '<div class="del"><label for="p-ras">Ras</label><input class="falt" id="p-ras" name="ras" maxlength="30" value="' + esc(p.ras || 'Cavapoo') + '"></div>' +
     '<div class="del"><label for="p-chip">Chipnummer</label><input class="falt" id="p-chip" name="chip" inputmode="numeric" maxlength="20" value="' + esc(p.chip || '') + '" placeholder="15 siffror, står i passet"></div>' +
+    '<div class="del"><label for="p-vi">Viktigt i en nödsituation</label><textarea class="falt" id="p-vi" name="viktigt" maxlength="200" style="min-height:64px" placeholder="Till exempel mediciner, allergier eller sjukdomar">' + esc(p.viktigt || '') + '</textarea><p class="hjalp">Syns under Akut, för veterinären och hundvakten.</p></div>' +
     '<div class="del faltrad"><div><label for="p-fb" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Försäkring</label><input class="falt" id="p-fb" name="fbolag" maxlength="24" value="' + esc(p.fbolag || '') + '" placeholder="Bolag"></div><div><label for="p-fn" style="display:block;font-weight:700;font-size:15px;margin-bottom:8px">Nummer</label><input class="falt" id="p-fn" name="fnr" maxlength="24" value="' + esc(p.fnr || '') + '"></div></div>' +
     '<div class="fot">' + kn('Spara', 'profil-spara', '') + '</div>', {namn: 'profil'});
   Akt['profil-spara'] = function () {
     var v = varden(el), lapp = {start: p.start || idag()}, kg = lasKg(v.kg);
     if (v.kg && !kg) { toast('Skriv vikten i kilo, till exempel 7,4'); $('p-kg').focus(); return; }
-    ['fodd', 'hem', 'ras', 'chip', 'fbolag', 'fnr'].forEach(function (k) { lapp[k] = v[k] || null; });
+    ['fodd', 'hem', 'ras', 'chip', 'fbolag', 'fnr', 'viktigt'].forEach(function (k) { lapp[k] = v[k] || null; });
     Lager.sattBas('id', lapp);
     var ny = kg && (!sist || kg !== sist.kg);
     if (ny) { if (sist && sist.d === idag()) Lager.andra(sist.i, {kg: kg}); else Lager.ny('vikt', {kg: kg}); }
@@ -3174,7 +3333,7 @@ var Push = (function () {
   function sattVill(k, v) { var w = vill(); w[k] = v; Jag.satt('vill', w); if (Jag.pushPa) Moln.push({vill: w}).catch(function () {}); }
   var tim = 0;
   async function planNu() {
-    if (!Jag.k || !Jag.vem || Moln.L.status !== 'ok' || Moln.osparat()) return;
+    if (!Jag.k || !Jag.vem || Jag.vem === 'h' || Moln.L.status !== 'ok' || Moln.osparat()) return;   // hundvakten lämnar ingen plan
     var p = Logik.plan(), hos = Logik.hos();
     if (p.h === Jag.planH && Jag.hosSant === hos) return;
     try { var s = await Moln.push({plan: p, lage: {hos: hos}}); if (s.ok) { Jag.planH = s.j.h; Jag.hosSant = s.j.hos; Jag.spara(); } } catch (e) {}
@@ -3193,11 +3352,13 @@ Akt.notiser = function () {
     h += '<div class="rad"><span class="bricka ' + (Jag.pushPa ? 'klar' : '') + '">' + ik('klocka2') + '</span><span class="mitt"><span class="t">Notiser på den här mobilen</span><span class="u" style="display:block">' + (Jag.pushPa ? 'På' : 'Av') + '</span></span><button type="button" class="omkopplare" data-a="notis-pa" aria-pressed="' + !!Jag.pushPa + '" aria-label="Notiser på eller av"></button></div>';
     if (Jag.pushPa) {
       h += '<p class="hjalp" style="margin:12px 0 4px">Välj för varje sort: alltid, bara när Kira är hos dig, eller aldrig.</p>';
-      Push.SORTER.forEach(function (s) {
+      var vakt = Jag.vem === 'h';                                    // hundvakten: bara det som gäller medan hen passar Kira
+      Push.SORTER.filter(function (s) { return !vakt || ['mat', 'missad', 'skotsel', 'andning', 'lapp'].indexOf(s[0]) >= 0; }).forEach(function (s) {
         h += '<div class="del"><span class="et">' + s[1] + '</span><p class="hjalp" style="margin:-4px 0 8px">' + s[2] + '</p><div data-vid="notis-val" data-val="n-' + s[0] + '" class="val">' +
           [[1, 'Alltid'], [2, 'När hon är hos mig'], [0, 'Aldrig']].map(function (x) { return '<button type="button" data-a="val" data-v="' + x[0] + '" aria-pressed="' + (v[s[0]] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
       });
       var n = Lager.bas('notis');
+      if (vakt) return h + '<div class="fot">' + kn('Skicka en testnotis', 'notis-test', 'tyst2') + kn('Klar', 'notis-klar', '') + '</div>';
       h += '<div class="del"><span class="et">Klockslag</span><div class="faltrad"><label class="liten dov">Skötsel<input class="falt" type="time" name="skTid" value="' + (n.skTid || '18:30') + '"></label><label class="liten dov">Andetagen<input class="falt" type="time" name="andTid" value="' + (n.andTid || '21:30') + '"></label></div></div>';
       h += '<div class="del"><span class="et">Hur ofta ska ni räkna andetagen?</span>' + val('andDagar', String(n.andDagar == null ? 7 : n.andDagar), [['1', 'Varje dag'], ['2', 'Varannan dag'], ['7', 'Varje vecka'], ['0', 'Ingen påminnelse']]) + '<p class="hjalp">Fråga veterinären vad som passar Kira.</p></div>';
       h += '<div class="fot">' + kn('Skicka en testnotis', 'notis-test', 'tyst2') + kn('Klar', 'notis-klar', '') + '</div>';
@@ -3719,6 +3880,7 @@ SegKrok.effekter = function (v) { Jag.effekter = v === 'av' ? 0 : 1; Jag.spara()
        favorit, text och om den finns hos mellanhanden (moln). Själva bilden skickas som en fil med
        den lilla bilden först och den stora sedan, så att det blir en enda skrivning per bild.
        Mobilen sparar de bilder den har sett, så albumet fungerar utan nät.
+       Filmerna till veterinären (21) skickas och hämtas på samma sätt: en liten bild först och filmen sedan.
    ============================================================ */
 var Album = (function () {
   var url = {}, har = {t: {}, f: {}}, klar = null, laddad = false, sandning = null, fel = {}, tfel = {}, tko = [], hamtar = {}, tigang = 0;
@@ -3726,6 +3888,7 @@ var Album = (function () {
   var DAGTAK = 120;                                                 // bilder per dygn och mobil, så att Cloudflares gräns räcker till allt annat
   function ki() { return (Jag.ki || 0) >= 2; }
   function poster() { return Lager.typ('bild').slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : (b.sk || b.ts) - (a.sk || a.ts); }); }
+  function media() { return Lager.typ('film').concat(poster()); }    // filmerna först: de kan behövas hos veterinären
   function anrop(vag, data) { return fetch(Moln.BAS + vag, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({k: Jag.k, vem: Jag.vem, d: Jag.enhet}, data))}); }
 
   /* ---- Start: vilka bilder har mobilen, och flytta över de gamla som bara låg i mobilen ---- */
@@ -3778,7 +3941,7 @@ var Album = (function () {
   }
 
   /* ---- Skicka det som bara finns i den här mobilen ---- */
-  function vantar() { return poster().filter(function (x) { return !x.moln && har.t[x.i] && har.f[x.i] && !fel[x.i]; }); }
+  function vantar() { return media().filter(function (x) { return !x.moln && !x.lokal && har.t[x.i] && har.f[x.i] && !fel[x.i] && (x.t !== 'film' || (Jag.ki || 0) >= 3); }); }
   function skicka() {
     if (sandning || !laddad || !Jag.k || !Jag.vem || !ki() || navigator.onLine === false) return;
     var l = vantar(); lage.vantar = l.length; if (!l.length) { lage.kvar = 0; return; }
@@ -3794,7 +3957,8 @@ var Album = (function () {
         if (!b[0] || !b[1]) continue;
         var fd = new FormData();
         fd.append('k', Jag.k); fd.append('vem', Jag.vem); fd.append('id', x.i); fd.append('tl', String(b[0].size));
-        fd.append('fil', new Blob([b[0], b[1]], {type: 'application/octet-stream'}), x.i + '.jpg');
+        if (x.t === 'film') { fd.append('typ', 'film'); fd.append('mime', x.mime || b[1].type || 'video/mp4'); }
+        fd.append('fil', new Blob([b[0], b[1]], {type: 'application/octet-stream'}), x.i + (x.t === 'film' ? '.film' : '.jpg'));
         var res;
         try { res = await fetch(Moln.BAS + '/kira/bild/spara', {method: 'POST', body: fd}); } catch (e) { omigen = true; break; }
         if (res.status === 403 || res.status === 404) break;          // fel nyckel, eller en mellanhand utan albumet
@@ -3830,11 +3994,12 @@ var Album = (function () {
   }
 
   /* ---- Hämta det som finns hos mellanhanden ---- */
-  function hamta(id, s) {
+  function hamta(id, s, mime) {
+    var typ = s === 't' ? 'image/jpeg' : mime || 'image/jpeg';
     return anrop('/kira/bild/hamta', {id: id, s: s}).then(function (r) {
       if (!r.ok) throw new Error(r.status === 404 ? 'saknas' : 'fel');
       return r.blob();
-    }).then(function (b) { if (!b || b.size < 100) throw new Error('tom'); return b.type === 'image/jpeg' ? b : new Blob([b], {type: 'image/jpeg'}); });
+    }).then(function (b) { if (!b || b.size < 100) throw new Error('tom'); return b.type === typ ? b : new Blob([b], {type: typ}); });
   }
   function satt(id) {
     document.querySelectorAll('img[data-tid="' + id + '"]').forEach(function (img) { img.src = url[id]; var p = img.parentNode; if (p && p.classList) p.classList.remove('laddar'); });
@@ -3861,7 +4026,11 @@ var Album = (function () {
   function stor(id) {
     if (har.f[id]) return Disk.las('foton', id).then(function (b) { return b || null; });
     var x = Lager.en(id); if (!x || !x.moln || !ki() || !Jag.k) return Promise.resolve(null);
-    return hamta(id, 'f').then(function (b) { har.f[id] = 1; Disk.skriv('foton', id, b); return b; }, function () { return null; });
+    return hamta(id, 'f', x.t === 'film' ? x.mime || 'video/mp4' : '').then(function (b) { har.f[id] = 1; Disk.skriv('foton', id, b); return b; }, function () { return null; });
+  }
+  /* En film som just har spelats in: den lilla bilden och filmen sparas i mobilen innan posten görs. */
+  function lagra(id, liten, stor) {
+    return Promise.all([Disk.skriv('tummar', id, liten), Disk.skriv('foton', id, stor)]).then(function () { har.t[id] = har.f[id] = 1; url[id] = URL.createObjectURL(liten); });
   }
 
   /* ---- Lägga till, ändra och ta bort ---- */
@@ -3925,7 +4094,7 @@ var Album = (function () {
   Lager.pa(function (vad) { if (vad.moln && laddad) { stada(); tfel = {}; pump(); } });
   (function vanta() { if (!App.klar) { setTimeout(vanta, 800); return; } if (Jag.k) setTimeout(ladda, 2500); })();
 
-  return {ladda: ladda, lista: poster, tumme: tumme, laggTill: laggTill, tabort: tabort, andra: andra, stor: stor, skicka: skicka,
+  return {ladda: ladda, lista: poster, tumme: tumme, laggTill: laggTill, tabort: tabort, andra: andra, stor: stor, skicka: skicka, lagra: lagra,
     lage: function () { return {skickat: lage.skickat, kvar: lage.kvar, vantar: vantar().length, tak: lage.tak, ki: ki(), igang: !!sandning}; }, lageText: lageText,
     lokal: function (id) { return !!har.t[id]; }, laddad: function () { return laddad; }};
 })();
@@ -4158,6 +4327,638 @@ Logik.plan = (function (orig) {
 })(Logik.plan);
 
 /* ============================================================
+   20. Akut. En röd knapp som alltid finns: numren att ringa, vad man gör nu om hon andas tungt, svimmar,
+       har ätit något farligt, får kramper, blöder med mera, och en sida med allt viktigt att visa veterinären.
+       Räknarna (choklad och xylitol) använder hennes senaste vikt. Kramperna har en klocka, eftersom tiden avgör.
+       Källor: Merck Veterinary Manual och FDA (choklad, xylitol), PDSA (kramper, kvävning, blödning, värme),
+       Amerikanska Röda korset (kvävning), RECOVER (hjärt- och lungräddning) och Agria (huggorm).
+   ============================================================ */
+HAND.kramp = 'Kramper';
+var AKUT = [
+  {id: 'andas', namn: 'Andas tungt', ik: 'andas',
+    larm: 'Åk in nu om hon andas med öppen mun när hon vilar, om magen jobbar vid varje andetag, om tandköttet är blekt, blått eller grått, eller om hon inte kan lägga sig till ro.',
+    gor: ['Håll dig lugn och låt henne vila. Ingen promenad och inga trappor. Bär henne om hon måste flyttas.', 'Räkna andetagen i en halv minut medan hon ligger still. Över 40 i minuten när hon vilar: ring direkt.',
+      'Titta på tandköttet. Det ska vara rosa.', 'Håll henne sval. Öppna ett fönster och ta bort filtar.', 'Filma när hon andas, så ser veterinären det. Ring och säg att ni kommer.'],
+    inte: ['Vänta inte till i morgon om hon kämpar för att få luft.', 'Ge inga mediciner som veterinären inte har skrivit ut.'],
+    verktyg: [['Räkna andetagen', 'and-borja', 'hjarta'], ['Kolla tandköttet', 'tand-borja', 'tand'], ['Filma', 'film-ny', 'film', 'tungt']]},
+  {id: 'svimmar', namn: 'Svimmar eller faller ihop', ik: 'puls',
+    larm: 'Ring jouren nu. Vaknar hon inte, andas hon inte eller är tandköttet blått eller grått: åk in direkt.',
+    gor: ['Lägg henne på sidan på golvet med huvudet och halsen raka, så att luften går fritt.', 'Titta om bröstkorgen rör sig. Känn efter hjärtat på vänster sida, precis bakom armbågen.',
+      'Titta på tandköttet. Tryck med ett finger och räkna hur länge det tar innan det blir rosa igen.', 'Håll henne varm med en filt och håll det lugnt omkring henne.', 'Titta på klockan. Hur länge var hon borta? Filma om det händer igen.'],
+    inte: ['Ge inget att äta eller dricka förrän hon är helt vaken.'],
+    hlr: true,
+    verktyg: [['Känn pulsen', 'puls-borja', 'hjarta'], ['Kolla tandköttet', 'tand-borja', 'tand'], ['Filma', 'film-ny', 'film', 'svimmade'], ['Logga det', 'tecken', 'lapp', 'svimmade']]},
+  {id: 'farligt', namn: 'Har ätit något farligt', ik: 'flaska',
+    larm: 'Ring veterinären nu, innan hon får symtom. Ta med förpackningen.',
+    gor: ['Ta bort det hon kan komma åt och se efter hur mycket som saknas.', 'Ring veterinären direkt. Säg vad hon har ätit, hur mycket, när och vad hon väger.', 'Ta med förpackningen, eller en bild på den, när ni åker.'],
+    inte: ['Försök inte få henne att kräkas själv. Det kan göra det värre. Gör det bara om veterinären säger hur.', 'Ge inte mjölk, olja eller salt.', 'Vänta inte på symtom. Många gifter verkar först efter flera timmar.']},
+  {id: 'kramp', namn: 'Kramper', ik: 'blixt',
+    larm: 'Ring nu om krampen håller på i mer än 2 minuter, om hon får fler kramper samma dygn eller om det är första gången. Över 5 minuter: åk in direkt.',
+    gor: ['Starta klockan här ovanför. Annars är det svårt att veta hur länge det håller på.', 'Flytta bort saker hon kan slå sig på. Lyft ner henne från soffan bara om det går lugnt.',
+      'Släck lampan, stäng av ljud och prata lugnt.', 'Filma om du kan. Det hjälper veterinären mycket.', 'Efteråt kan hon vara förvirrad, törstig eller vinglig en stund. Låt henne vila i ett lugnt rum och ring veterinären.'],
+    inte: ['Ta inte i munnen och stoppa inte in något. Hon kan bita utan att veta om det.', 'Håll inte fast henne.', 'Åk inte iväg medan hon krampar, om inte veterinären säger det.'],
+    verktyg: [['Filma', 'film-ny', 'film', 'kramp']]},
+  {id: 'mage', namn: 'Kräks eller har diarré', ik: 'krak',
+    larm: 'Ring nu om hon kräks mer än två gånger, om det är blod, om hon är slö, om magen är spänd och hon försöker kräkas utan att något kommer, eller om hon kan ha ätit något.',
+    gor: ['Vänta med maten några timmar, men låt henne dricka lite i taget.', 'Logga när det hände och hur det såg ut. Då har veterinären det framför sig.', 'När hon har varit utan kräkningar några timmar: ge en liten portion av vanliga maten.'],
+    inte: ['Ge inga mediciner för människor.'],
+    verktyg: [['Logga kräkning', 'snabb', 'krak', 'krak'], ['Logga bajs', 'snabb', 'bajs', 'bajs'], ['Mät tempen', 'temp-ny', 'termo']]},
+  {id: 'halsen', namn: 'Något i halsen', ik: 'varning',
+    larm: 'Kan hon inte andas, eller blir tungan blå: gör det här nu och åk direkt efteråt.',
+    gor: ['Hostar hon och får luft? Låt henne hosta, håll henne lugn och ring.', 'Öppna munnen och titta. Ta bara bort det om du lätt får tag i det. Tryck det inte längre ner.',
+      'Lyft henne i bakbenen så att huvudet hänger ner, och skaka försiktigt.', 'Ge fem fasta slag med handflatan mellan skulderbladen.',
+      'Lägg henne på sidan och tryck fem gånger snabbt inåt och uppåt, precis under revbenen. Titta i munnen igen och börja om.', 'Åk till veterinären även om det lossnar. Halsen kan ha skadats.']},
+  {id: 'blod', namn: 'Blöder', ik: 'droppe',
+    larm: 'Åk in om det sprutar blod, om det inte slutar efter tio minuter med tryck eller om såret är djupt eller stort.',
+    gor: ['Tryck en ren kompress eller handduk mot såret och håll trycket i minst fem minuter.', 'Lyft inte för att titta. Går blodet igenom: lägg mer ovanpå och fortsätt trycka.',
+      'Linda om med ett förband om du kan, fast inte för hårt.', 'Är det tassen? Is och glas ger djupa sår som blöder mycket. Linda in tassen och bär henne.'],
+    inte: ['Knyt inte snöre eller gummiband runt benet.']},
+  {id: 'orm', namn: 'Huggormsbett', ik: 'orm',
+    larm: 'Åk till veterinären direkt, även om hon verkar pigg. Ring på vägen så att de hinner förbereda.',
+    gor: ['Håll henne så stilla som möjligt och bär henne till bilen. Rörelse sprider giftet.', 'Ta av halsbandet om bettet är på huvudet eller halsen. Det kan svullna mycket.', 'Titta på klockan när det hände.'],
+    inte: ['Skär inte i bettet och sug inte ut giftet.', 'Ge inga egna tabletter.', 'Låt henne inte gå själv.']},
+  {id: 'varm', namn: 'För varm', ik: 'sol',
+    larm: 'Flämtar hon kraftigt, är slö, vinglar eller kräks: kyl ner henne nu och åk sedan in.',
+    gor: ['Flytta henne till skugga eller ett svalt rum.', 'Häll svalt vatten över henne och låt det fläkta. Fortsätt med nytt vatten så att det inte blir varmt.', 'Låt henne dricka lite om hon vill.', 'Kyl tills andningen lugnar sig. Ring och åk sedan in, även om hon verkar bättre.'],
+    inte: ['Lägg ingen blöt handduk över henne. Den håller kvar värmen.', 'Använd inte isvatten.'],
+    verktyg: [['Mät tempen', 'temp-ny', 'termo']]},
+  {id: 'kall', namn: 'Nedkyld', ik: 'sno',
+    larm: 'Darrar hon kraftigt, är slö eller känns kall om magen: värm henne och ring.',
+    gor: ['Ta in henne och torka henne med en handduk.', 'Svep in henne i en filt. Lägg en varmvattenflaska inlindad i en handduk intill henne, inte direkt mot huden.', 'Ta bort is och snö mellan trampdynorna och skölj bort vägsalt med ljummet vatten.'],
+    inte: ['Värm inte med het hårtork eller varmt bad.'],
+    verktyg: [['Mät tempen', 'temp-ny', 'termo']]}
+];
+/* Metylxantiner (mest teobromin) per gram, efter Merck: osötad choklad 15,5 mg/g, mörk = 15,5 × kakaohalten. */
+var CHOKLAD = [['mjolk', 'Mjölkchoklad', 2.4], ['mork50', 'Mörk 50 %', 7.8], ['mork70', 'Mörk 70 %', 10.9], ['mork85', 'Mörk 85 %', 13.2], ['bak', 'Bakchoklad', 15.5], ['kakao', 'Kakao', 24], ['vit', 'Vit choklad', .03]];
+var AKMAT = [['choklad', 'Choklad'], ['xylitol', 'Tuggummi eller xylitol'], ['druvor', 'Vindruvor eller russin'], ['medicin', 'Mediciner'], ['rattgift', 'Råttgift'], ['kylar', 'Kylarvätska'], ['lok', 'Lök eller vitlök'], ['annat', 'Något annat']];
+var AKMATTEXT = {
+  druvor: 'Vindruvor och russin kan ge njurskada, och ingen vet hur lite som räcker. Ring direkt, även om det bara var några stycken.',
+  medicin: 'Värktabletter som ibuprofen och paracetamol, och andra mediciner för människor, kan skada magen, njurarna och levern. Ring direkt och ha förpackningen framme.',
+  rattgift: 'Råttgift kan göra att blodet slutar levra sig, ibland först efter flera dagar. Åk in direkt och ta med förpackningen.',
+  kylar: 'Kylarvätska och spolarvätska smakar sött och är mycket farliga, även lite. Åk in direkt.',
+  lok: 'Lök, vitlök och purjolök skadar de röda blodkropparna. Ring och fråga, och säg hur mycket hon åt.',
+  annat: 'Ring och berätta vad, hur mycket och när. Ta med förpackningen eller en bit av det.'
+};
+var Akut = {vy: 'hem', mat: 'choklad', ch: {sort: 'mjolk', g: '', kg: ''}, kl: {st: 0, slut: 0}, tim: 0, el: null};
+function akutKg() { var v = Lager.senaste('vikt'); return v ? v.kg : null; }
+/* Numren: familjens egna kontakter först (jouren före veterinären), sedan klinikerna i Umeå. */
+function akutNummer() {
+  var kon = Lager.typ('kontakt').filter(function (k) { return k.tel && (k.sort === 'jour' || k.sort === 'vet'); }).sort(function (a, b) { return (a.sort === 'jour' ? 0 : 1) - (b.sort === 'jour' ? 0 : 1); });
+  var l = [], finns = function (k) { return l.some(function (x) { return x.namn === k.namn || telNr(x.tel) === telNr(k.tel); }); };
+  kon.forEach(function (k) { if (!finns(k)) l.push({namn: k.namn, tel: k.tel, sort: k.sort}); });
+  KLINIKER.forEach(function (k) { if (l.length < 3 && !finns(k)) l.push({namn: k.namn, tel: k.tel, sort: k.sort, txt: k.txt}); });
+  return l.slice(0, 4);
+}
+function telNr(t) { return String(t || '').replace(/[^0-9+]/g, ''); }
+function akutRingLista() {
+  return '<div class="ak-ring">' + akutNummer().map(function (k, i) {
+    return '<a class="ak-tel' + (i ? '' : ' forst') + '" href="tel:' + esc(telNr(k.tel)) + '">' + ik('telefon') + '<span><b>Ring ' + esc(k.namn) + '</b><span>' + esc((k.sort === 'jour' ? 'Jour, ' : '') + k.tel) + '</span>' + (k.txt ? '<em>' + esc(k.txt) + '</em>' : '') + '</span></a>';
+  }).join('') + '</div>';
+}
+function akutHuvud(titel) {
+  return '<div class="bh ak-bh"><button type="button" class="rund" data-a="ak-ga" data-v="hem" aria-label="Tillbaka">' + ik('bak') + '</button><h2>' + esc(titel) + '</h2><button type="button" class="rund" data-a="blad-stang" aria-label="Stäng">' + ik('kryss') + '</button></div>';
+}
+function akutFot() {
+  var k = akutNummer()[0]; if (!k) return '';
+  return '<div class="ak-fot"><a class="kn stor" href="tel:' + esc(telNr(k.tel)) + '">' + ik('telefon') + 'Ring ' + esc(k.namn) + '</a></div>';
+}
+function akutHem() {
+  var id = Lager.bas('id');
+  return bladHuvud('Akut') + '<p class="ak-ingress">Andas. Ring först, läs sedan. Ringer du redan kan du läsa här under tiden.</p>' + akutRingLista() +
+    '<p class="hjalp">Svarar ingen? Ring nästa. ' + (id.fbolag ? 'Kira är försäkrad hos ' + esc(id.fbolag) + '. ' : '') + 'Många försäkringsbolag har veterinärrådgivning dygnet runt i sin app, och vet vilken klinik som har jour just nu.</p>' +
+    '<h3 class="ak-rub">Vad har hänt?</h3><div class="ak-val">' + AKUT.map(function (p) { return '<button type="button" data-a="ak-ga" data-v="' + p.id + '">' + ik(p.ik) + '<span>' + esc(p.namn) + '</span></button>'; }).join('') + '</div>' +
+    '<button type="button" class="ak-vetknapp" data-a="ak-ga" data-v="vet">' + ik('lapp') + '<span><b>För veterinären</b><span>Vikt, mat, mediciner och de senaste mätningarna på en sida.</span></span>' + ik('pil') + '</button>' +
+    '<p class="liten dov ak-not">Råden är allmänna och ersätter inte veterinären. Är du osäker: ring hellre en gång för mycket.</p>';
+}
+function akutSida(p) {
+  var h = akutHuvud(p.namn) + '<div class="ak-larm">' + ik('varning') + '<p>' + esc(p.larm) + '</p></div>';
+  if (p.id === 'kramp') h += krampKlocka();
+  if (p.id === 'farligt') h += akutMat();
+  if (p.verktyg) h += '<div class="ak-verktyg">' + p.verktyg.map(function (v) { return '<button type="button" data-a="' + v[1] + '"' + (v[3] ? ' data-v="' + v[3] + '"' : '') + '>' + ik(v[2]) + '<span>' + esc(v[0]) + '</span></button>'; }).join('') + '</div>';
+  h += '<h3 class="ak-rub">Gör så här</h3><ol class="ak-steg">' + p.gor.map(function (s, i) { return '<li><b>' + (i + 1) + '</b><span>' + esc(s) + '</span></li>'; }).join('') + '</ol>';
+  if (p.inte && p.inte.length) h += '<h3 class="ak-rub">Gör inte så här</h3><ul class="ak-inte">' + p.inte.map(function (s) { return '<li>' + ik('kryss') + '<span>' + esc(s) + '</span></li>'; }).join('') + '</ul>';
+  if (p.hlr) h += '<details class="ak-hlr"><summary>Andas hon inte och känns inget hjärta?</summary><ol class="ak-steg"><li><b>1</b><span>Lägg henne på höger sida på golvet. Låt någon annan ringa och köra.</span></li>' +
+    '<li><b>2</b><span>Tryck snabbt och fast på bröstkorgen precis bakom armbågen, så att den trycks ihop en tredjedel. Ungefär två tryck i sekunden.</span></li>' +
+    '<li><b>3</b><span>Efter 30 tryck: håll munnen stängd och blås två gånger in i nosen, tills bröstet höjer sig.</span></li><li><b>4</b><span>Fortsätt tills hon andas själv eller ni är framme hos veterinären.</span></li></ol></details>';
+  return h + '<div style="height:12px"></div>' + akutFot();
+}
+/* ---- Kramperna: en klocka ---- */
+function tidLang(s) { var m = Math.floor(s / 60), r = s % 60; return (m ? m + ' min' + (r ? ' ' : '') : '') + (r || !m ? r + ' s' : ''); }
+function krampSek() { var k = Akut.kl; return k.st ? Math.floor(((k.slut || Date.now()) - k.st) / 1000) : 0; }
+function krampLage() {
+  var k = Akut.kl, s = krampSek(), niva = !k.st ? 0 : s >= 300 ? 2 : s >= 120 ? 1 : 0;
+  var text = !k.st ? 'Tryck när krampen börjar, eller nu om den redan är igång.' : k.slut ? 'Krampen höll på i ' + tidLang(s) + '. Ring veterinären och berätta.' :
+    niva === 2 ? 'Över 5 minuter. Åk in nu och ring på vägen.' : niva === 1 ? 'Över 2 minuter. Ring veterinären nu.' : 'Håll dig nära, men rör inte munnen.';
+  return {s: s, niva: niva, text: text};
+}
+function krampKlocka() {
+  var k = Akut.kl, L = krampLage();
+  return '<div class="ak-klocka n' + L.niva + (k.st && !k.slut ? ' gar' : '') + '" id="ak-klocka"><b id="ak-kl-tid">' + Math.floor(L.s / 60) + ':' + nolla(L.s % 60) + '</b><span id="ak-kl-text">' + esc(L.text) + '</span>' +
+    (!k.st ? kn('Krampen började nu', 'ak-kl-start', 'stor', null, 'klocka') : !k.slut ? kn('Krampen slutade', 'ak-kl-stopp', 'stor mork', null, 'stopp') :
+      '<div class="knrad">' + kn('Spara i loggen', 'ak-kl-spara', '', null, 'bock') + kn('Nollställ', 'ak-kl-noll', 'tyst2') + '</div>') + '</div>';
+}
+function krampTick() {
+  var el = $('ak-klocka'); if (!el) return;
+  var L = krampLage(), t = $('ak-kl-tid'), x = $('ak-kl-text');
+  t.textContent = Math.floor(L.s / 60) + ':' + nolla(L.s % 60); if (x.textContent !== L.text) x.textContent = L.text;
+  el.className = 'ak-klocka n' + L.niva + (Akut.kl.st && !Akut.kl.slut ? ' gar' : '');
+}
+Akt['ak-kl-start'] = function () { Akut.kl = {st: Date.now(), slut: 0}; akutOm(); };
+Akt['ak-kl-stopp'] = function () { Akut.kl.slut = Date.now(); akutOm(); };
+Akt['ak-kl-noll'] = function () { Akut.kl = {st: 0, slut: 0}; akutOm(); };
+Akt['ak-kl-spara'] = function () {
+  var k = Akut.kl, s = krampSek(), st = new Date(k.st);
+  logga('hand', {sort: 'kramp', d: dagStr(st), h: tidStr(st), txt: 'Höll på i ' + tidLang(s)}, 'Sparat i loggen');
+  Moln.notis({kat: 'larm', title: 'Kira hade kramper', body: namnPa(Jag.vem) + ' loggade det. Det höll på i ' + tidLang(s) + '.', tag: 'kramp', url: './#g=idag'});
+  Akut.kl = {st: 0, slut: 0}; akutOm();
+};
+/* ---- Har ätit något: choklad och xylitol räknas ut efter hennes vikt ---- */
+function akutMat() {
+  var v = Akut.mat, h = '<div class="ak-rakna"><h3>Vad har hon ätit?</h3>' + valV('ak-mat', v, AKMAT, 'ak-mat-val') + '<div id="ak-mat-svar">' + akutMatSvar() + '</div></div>';
+  return h;
+}
+function akutMatSvar() {
+  var v = Akut.mat, kg = akutKg();
+  if (v === 'choklad') {
+    if (!Akut.ch.kg && kg) Akut.ch.kg = tal(kg, 1);
+    return '<div class="ak-ch">' + valV('ak-ch-sort', Akut.ch.sort, CHOKLAD.map(function (c) { return [c[0], c[1]]; }), 'ak-ch') +
+      '<div class="faltrad ak-falt2"><label><span>Hur mycket?</span><span class="kgfalt"><input class="falt" id="ch-g" inputmode="decimal" autocomplete="off" maxlength="5" data-i="ak-ch" value="' + esc(Akut.ch.g) + '" placeholder="Till exempel 25"><span>g</span></span></label>' +
+      '<label><span>Hon väger</span><span class="kgfalt"><input class="falt" id="ch-kg" inputmode="decimal" autocomplete="off" maxlength="5" data-i="ak-ch" value="' + esc(Akut.ch.kg) + '"><span>kg</span></span></label></div>' +
+      '<div class="ak-chips">' + [[5, 'En bit'], [25, '25 g'], [50, '50 g'], [100, '100 g'], [200, 'Stor kaka']].map(function (c) { return '<button type="button" data-a="ak-gram" data-v="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+      '<div id="ak-ch-svar" aria-live="polite">' + chokladSvar() + '</div></div>';
+  }
+  if (v === 'xylitol') {
+    var k = kg || 7;
+    return '<div class="ak-svar n3"><p><b>Åk in direkt.</b> Xylitol (björksocker) finns i sockerfritt tuggummi, halstabletter, en del jordnötssmör och tandkräm. Redan 0,1 gram per kilo kan ge farligt lågt blodsocker inom en halvtimme.</p>' +
+      '<p>För Kira' + (kg ? ' (' + tal(kg, 1) + ' kg)' : '') + ' är det ' + tal(k * .1, 1) + ' gram, och en enda tuggummibit kan innehålla upp till ungefär 1 gram. Från ' + tal(k * .5, 1) + ' gram kan levern skadas.</p></div>';
+  }
+  return '<div class="ak-svar ' + (v === 'rattgift' || v === 'kylar' ? 'n3' : 'n2') + '"><p>' + esc(AKMATTEXT[v] || AKMATTEXT.annat) + '</p></div>';
+}
+function chokladSvar() {
+  var s = CHOKLAD.filter(function (c) { return c[0] === Akut.ch.sort; })[0] || CHOKLAD[0], g = lasDec(Akut.ch.g), kg = lasKg(Akut.ch.kg);
+  if (!g || !kg) return '<p class="hjalp">Skriv hur många gram hon har ätit. Står det inte på förpackningen: väg det som är kvar.</p>';
+  var dos = g * s[2] / kg, n = dos >= 60 ? 3 : dos >= 40 ? 2 : dos >= 20 ? 1 : 0;
+  var text = ['Under gränsen där förgiftning brukar börja (20 mg per kilo). Ring ändå veterinären och fråga, och håll koll på henne det närmaste dygnet.', 'Kan ge kräkningar, diarré, törst och oro. Ring veterinären nu.',
+    'Kan påverka hjärtat. Åk till veterinären nu och ring på vägen.', 'Kan ge kramper och är livsfarligt. Åk in akut nu.'][n];
+  return '<div class="ak-svar n' + n + '"><div class="ak-dos"><b>' + tal(dos, dos < 10 ? 1 : 0) + '</b><span>mg teobromin per kilo</span></div><p>' + text + '</p>' +
+    (s[0] === 'vit' ? '<p>Vit choklad har nästan inget teobromin, men fettet kan ge ont i magen.</p>' : '') + '</div>' +
+    '<p class="hjalp">Symtomen kommer ofta först efter 6 till 12 timmar, så vänta inte på dem. Räknaren är en uppskattning: hundar tål olika mycket, och har hon hjärtproblem ska du ringa även för lite.</p>';
+}
+Akt['ak-mat-val'] = function (b) { Akut.mat = b.getAttribute('data-v'); var s = $('ak-mat-svar'); if (s) s.innerHTML = akutMatSvar(); };
+Akt['ak-ch'] = function (b) { Akut.ch.sort = b.getAttribute('data-v'); var s = $('ak-ch-svar'); if (s) s.innerHTML = chokladSvar(); };
+Inm['ak-ch'] = function () { var g = $('ch-g'), k = $('ch-kg'); Akut.ch.g = g ? g.value : ''; Akut.ch.kg = k ? k.value : ''; var s = $('ak-ch-svar'); if (s) s.innerHTML = chokladSvar(); };
+Akt['ak-gram'] = function (b) { var g = $('ch-g'); if (!g) return; g.value = b.getAttribute('data-v'); Inm['ak-ch'](); };
+/* ---- För veterinären: allt viktigt på en sida ---- */
+function akutVet() {
+  var id = Lager.bas('id'), al = Logik.alder(), v = Lager.senaste('vikt'), a = Lager.senaste('andning'), p = Lager.senaste('puls'), t = Lager.senaste('temp'), inst = Logik.matInst();
+  var rader = [['Namn', 'Kira K.'], ['Ras', id.ras || 'Cavapoo'], ['Ålder', al ? al.ar + ' år' + (id.fodd ? ', född ' + id.fodd : '') : ''], ['Vikt', v ? tal(v.kg, 1) + ' kg, vägd ' + narDag(v.d) : ''],
+    ['Viktigt', id.viktigt || ''], ['Mat', inst.foder + ', ' + inst.tider.length + ' mål om dagen' + (inst.gram ? ', ' + inst.gram + ' g per mål' : '')],
+    ['Andning i sömn', a ? a.rpm + ' per minut, ' + narDag(a.d) + (a.h ? ' ' + a.h : '') : ''], ['Puls', p && p.bpm ? p.bpm + ' slag per minut, ' + narDag(p.d) : ''], ['Temp', t && t.c ? tal(t.c, 1) + ' grader, ' + narDag(t.d) : ''],
+    ['Chip', id.chip || ''], ['Försäkring', [id.fbolag, id.fnr].filter(Boolean).join(', ')]].filter(function (r) { return r[1]; });
+  var fran = plusDagar(idag(), -2), hant = [];
+  ['hand', 'krak', 'bajs', 'film'].forEach(function (typ) { Lager.mellan(typ, fran, idag()).forEach(function (x) { if (typ !== 'bajs' || x.bl || x.s >= 4) hant.push(x); }); });
+  hant.sort(function (x, y) { return (x.d + (x.h || '')) < (y.d + (y.h || '')) ? 1 : -1; });
+  return akutHuvud('För veterinären') + '<p class="dov">Visa den här sidan för veterinären, eller läs upp den i telefon.</p><dl class="ak-fakta">' + rader.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+    (id.viktigt ? '' : '<p class="hjalp">Mediciner, allergier och sjukdomar skriver familjen in under Kira, Om Kira.</p>') +
+    '<h3 class="ak-rub">Senaste dygnen</h3>' + (hant.length ? '<ul class="logg">' + hant.slice(0, 10).map(function (x) {
+      return '<li><span class="tid">' + esc(x.h || '') + '</span>' + ik(postIk(x)) + '<button type="button" data-a="post" data-id="' + x.i + '"><span>' + esc(mening(x)) + '</span><span class="vem" style="display:block">' + esc(storBokstav(narDag(x.d)) + (x.txt ? ', ' + x.txt : '')) + '</span></button></li>'; }).join('') + '</ul>' : '<p class="tomt">Inget särskilt loggat de senaste dygnen.</p>') +
+    '<div style="height:12px"></div>' + akutFot();
+}
+/* ---- Bladet ---- */
+function akutHtml() {
+  if (Akut.vy === 'vet') return akutVet();
+  var p = AKUT.filter(function (x) { return x.id === Akut.vy; })[0];
+  return p ? akutSida(p) : akutHem();
+}
+function akutOm(upp) { var el = Akut.el; if (!el || !el.isConnected) return; el.innerHTML = akutHtml(); if (upp) el.scrollTop = 0; }
+Akt.akut = function (el) {
+  var v = el && el.getAttribute && el.getAttribute('data-v');
+  Akut.vy = v || (Akut.kl.st && !Akut.kl.slut ? 'kramp' : 'hem'); Akut.ch.kg = '';
+  if (Blad.namn() === 'akut') { akutOm(true); return; }
+  Akut.el = Blad.oppna(akutHtml(), {hel: true, namn: 'akut', stangd: function () { clearInterval(Akut.tim); Akut.el = null; }});
+  clearInterval(Akut.tim); Akut.tim = setInterval(function () { if (Akut.vy === 'kramp' && Akut.kl.st && !Akut.kl.slut) krampTick(); }, 250);
+};
+Akt['ak-ga'] = function (el) { Akut.vy = el.getAttribute('data-v') || 'hem'; akutOm(true); };
+gaTill = (function (orig) { return function (mal) { if (mal === 'akut') { if (App.flik !== 'idag') ga('idag'); Akt.akut(); return; } orig(mal); }; })(gaTill);
+/* Under Hälsa, Mät: en rad överst som öppnar Akut. */
+halsaHjartat = (function (orig) {
+  return function () {
+    var d = orig();
+    d.unshift({k: 'akut', c: 'avs', h: '<button type="button" class="akutrad" data-a="akut">' + ik('akut') + '<span><b>Akut</b><span>Numren, första hjälpen och chokladräknaren</span></span>' + ik('pil') + '</button>'});
+    return d;
+  };
+})(halsaHjartat);
+
+/* ============================================================
+   21. Film till veterinären. Hostar hon, andas tungt eller svimmar: filma i appen, så får filmen dag och klockslag
+       och hamnar under Hälsa. Filmen spelas in med kameran direkt (MediaRecorder), eller väljs ur mobilen om man
+       redan har filmat. Varje film är en post i månadens logg (t: film) och skickas till mellanhanden som bilderna
+       i albumet: en liten bild först och filmen sedan (se 18). Därifrån kan den delas till veterinären.
+   ============================================================ */
+var FILMVAD = [['hosta', 'Hostar'], ['tungt', 'Andas tungt'], ['svimmade', 'Svimmade'], ['kramp', 'Kramper'], ['haltar', 'Haltar'], ['annat', 'Annat']];
+function filmVad(v) { var f = FILMVAD.filter(function (x) { return x[0] === v; })[0]; return f ? f[1] : 'Film'; }
+function sekTxt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + nolla(s % 60); }
+function stampel(ms) { var d = new Date(ms); return VECKODAG[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MAN_KORT[d.getMonth()] + ' ' + d.getFullYear() + '   ' + nolla(d.getHours()) + ':' + nolla(d.getMinutes()) + ':' + nolla(d.getSeconds()); }
+function filmStart(x) { return x.st || new Date(x.d + 'T' + (x.h || '12:00') + ':00').getTime(); }
+var Film = (function () {
+  var MAXSEK = 60, MAXB = 22e6;                                    // en minut, och under mellanhandens gräns för en film
+  function kan() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+  function mime() {
+    var l = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    for (var i = 0; i < l.length; i++) { try { if (MediaRecorder.isTypeSupported(l[i])) return l[i]; } catch (e) {} }
+    return '';
+  }
+  function lista() { return Lager.typ('film').slice().sort(function (a, b) { return filmStart(b) - filmStart(a); }); }
+  /* Den lilla bilden: en ruta ur filmen, högst 480 punkter bred. */
+  function bildFran(v) {
+    return new Promise(function (ok) {
+      var w = v && v.videoWidth, h = v && v.videoHeight; if (!w || !h) { ok(null); return; }
+      var k = Math.min(1, 480 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      try { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(function (b) { c.width = c.height = 0; ok(b && b.size >= 300 ? b : null); }, 'image/jpeg', .72); } catch (e) { ok(null); }
+    });
+  }
+  function reserv() {
+    return new Promise(function (ok) {
+      var c = document.createElement('canvas'), g; c.width = 480; c.height = 270; g = c.getContext('2d');
+      g.fillStyle = '#232932'; g.fillRect(0, 0, 480, 270); g.fillStyle = '#D4202C'; g.beginPath(); g.moveTo(212, 98); g.lineTo(278, 135); g.lineTo(212, 172); g.closePath(); g.fill();
+      c.toBlob(function (b) { ok(b); }, 'image/jpeg', .8);
+    });
+  }
+  function delbar(blob, typ) { return blob.size <= MAXB && /^video\/(mp4|webm|quicktime)$/.test(typ); }
+  function spara(o) {
+    var d = dagStr(new Date(o.st)), id = Lager.nyttId(d.slice(0, 7));
+    return Album.lagra(id, o.bild, o.blob).then(function () {
+      var x = Lager.ny('film', {d: d, h: tidStr(new Date(o.st)), st: o.st, sek: o.sek || undefined, vad: o.vad, txt: o.txt || undefined, mime: o.mime, kb: Math.round(o.blob.size / 1024), lokal: delbar(o.blob, o.mime) ? undefined : 1}, {id: id});
+      setTimeout(Album.skicka, 300);
+      return x;
+    });
+  }
+  return {MAXSEK: MAXSEK, MAXB: MAXB, kan: kan, mime: mime, lista: lista, bildFran: bildFran, reserv: reserv, spara: spara};
+})();
+function filmTips(vad) {
+  return {tungt: 'Filma bröstkorgen från sidan när hon ligger still, gärna en halv minut.', hosta: 'Filma hela Kira och ha ljudet på.', kramp: 'Filma hela kroppen. Ta inte i henne.', svimmade: 'Filma hela kroppen, och tandköttet om det går.', haltar: 'Filma när hon går mot dig och från dig.'}[vad] || 'Filma hela Kira, gärna med ljud.';
+}
+
+/* ---- Att filma ---- */
+Akt['film-ny'] = function (el) {
+  var vad = (el && el.getAttribute && el.getAttribute('data-v')) || '', strom = null, rec = null, bitar = [], st = 0, tim = 0, klocka = 0, res = null, bild = null, fil = false, borta = false, url = '';
+  var b = Blad.oppna('<div class="filma">' + bladHuvud('Filma Kira') +
+    '<div class="fi-ruta"><video id="fi-live" playsinline muted autoplay></video><video id="fi-spela" playsinline controls hidden></video>' +
+    '<span class="fi-stampel" id="fi-stampel"></span><span class="fi-rec" id="fi-rec" hidden><i></i><b id="fi-sek">0:00</b></span><i class="fi-fram" id="fi-fram"></i><p class="fi-besked" id="fi-besked">Startar kameran…</p></div>' +
+    '<div id="fi-kontroll"></div></div>', {hel: true, namn: 'film', stangd: stada});
+  var live = b.querySelector('#fi-live'), spela = b.querySelector('#fi-spela');
+  function besked(t) { var e = $('fi-besked'); if (e) { e.textContent = t; e.hidden = !t; } }
+  function stampla(ms) { var e = $('fi-stampel'); if (e) e.textContent = stampel(ms); }
+  function kontroll(lage) {
+    var k = $('fi-kontroll'); if (!k) return;
+    var valj = '<label class="fi-sma" aria-label="Välj en film i mobilen">' + ik('foto') + '<span>Välj</span><input type="file" accept="video/*" data-i="fi-fil" class="visa-ej"></label>';
+    if (lage === 'live') k.innerHTML = '<div class="fi-knappar">' + valj + '<button type="button" class="fi-knapp" data-a="fi-start" aria-label="Börja filma"><i></i></button><span class="fi-sma"></span></div><p class="hjalp fi-tips">' + filmTips(vad) + ' Filmen stannar efter en minut.</p>';
+    else if (lage === 'spelar') k.innerHTML = '<div class="fi-knappar"><span class="fi-sma"></span><button type="button" class="fi-knapp pa" data-a="fi-stopp" aria-label="Sluta filma"><i></i></button><span class="fi-sma"></span></div><p class="hjalp fi-tips">Håll mobilen stilla.</p>';
+    else if (lage === 'nej') k.innerHTML = '<div class="ruta gul" style="margin-top:14px"><p>' + (Film.kan() ? 'Appen fick inte använda kameran. Tillåt kameran i mobilens inställningar, eller filma med kameran och välj filmen här.' : 'Den här mobilen kan inte filma inne i appen. Filma med kameran och välj filmen här.') + '</p></div>' +
+      '<label class="kn stor" style="margin-top:14px;cursor:pointer">' + ik('film') + 'Välj eller ta en film<input type="file" accept="video/*" data-i="fi-fil" class="visa-ej"></label>';
+    else if (lage === 'klar') {
+      var d = new Date(res.st);
+      k.innerHTML = '<div class="del"><span class="et">Vad visar filmen?</span>' + val('vad', vad, FILMVAD) + '</div>' +
+        (fil ? '<div class="del faltrad"><div><label class="et" for="fi-d">Dag</label><input class="falt" type="date" id="fi-d" name="d" max="' + idag() + '" value="' + dagStr(d) + '"></div><div><label class="et" for="fi-h">Klockan</label><input class="falt" type="time" id="fi-h" name="h" value="' + tidStr(d) + '"></div></div>' : '') +
+        '<div class="del"><label for="fi-txt">Anteckning</label><textarea class="falt" id="fi-txt" name="txt" maxlength="280" style="min-height:64px" placeholder="Till exempel: hostade efter promenaden, tre gånger på en timme"></textarea></div>' +
+        (res.blob.size > Film.MAXB ? '<p class="hjalp">Filmen är stor, så den sparas bara i den här mobilen.</p>' : '') +
+        '<div class="fot">' + kn(fil ? 'Välj en annan' : 'Filma om', 'fi-om', 'tyst2') + kn('Spara filmen', 'fi-spara', '') + '</div>';
+    }
+  }
+  function stoppaKamera() { clearInterval(klocka); if (strom) { strom.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); strom = null; } try { live.srcObject = null; } catch (e) {} }
+  function stada() {
+    borta = true; clearInterval(tim);
+    if (rec && rec.state === 'recording') { rec.onstop = null; try { rec.stop(); } catch (e) {} }
+    stoppaKamera(); if (url) URL.revokeObjectURL(url);
+  }
+  function nej() { stoppaKamera(); live.hidden = true; besked(''); kontroll('nej'); }
+  async function kamera() {
+    res = null; bild = null; fil = false; spela.hidden = true; spela.removeAttribute('src'); live.hidden = false; stampla(Date.now()); besked('Startar kameran…');
+    if (!Film.kan()) { nej(); return; }
+    try { strom = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 960}, height: {ideal: 540}, frameRate: {ideal: 30, max: 30}}, audio: true}); }
+    catch (e) { try { strom = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}}}); } catch (e2) { if (!borta) nej(); return; } }
+    if (borta) { stoppaKamera(); return; }
+    live.srcObject = strom; try { await live.play(); } catch (e) {}
+    besked(''); kontroll('live');
+    clearInterval(klocka); klocka = setInterval(function () { if (!res) stampla(Date.now()); }, 500);
+  }
+  function visaRes() {
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(res.blob);
+    live.hidden = true; spela.hidden = false; spela.src = url; stampla(res.st); besked('');
+    spela.ontimeupdate = function () { if (res) stampla(res.st + spela.currentTime * 1000); };
+    kontroll('klar');
+  }
+  function klar() {
+    clearInterval(tim); var r = $('fi-rec'); if (r) r.hidden = true; var f = $('fi-fram'); if (f) f.style.transform = '';
+    var typ = ((rec && rec.mimeType) || Film.mime() || 'video/mp4').split(';')[0] || 'video/mp4', blob = new Blob(bitar, {type: typ}); bitar = [];
+    if (blob.size < 2000) { toast('Filmen blev tom. Försök igen.'); kontroll('live'); return; }
+    res = {blob: blob, mime: typ, st: st, sek: Math.max(1, Math.round((Date.now() - st) / 1000))};
+    stoppaKamera(); visaRes();
+  }
+  Akt['fi-start'] = function () {
+    if (!strom || (rec && rec.state === 'recording')) return;
+    var m = Film.mime(), o = {videoBitsPerSecond: 900000, audioBitsPerSecond: 48000}, storlek = 0;
+    if (m) o.mimeType = m;
+    try { rec = new MediaRecorder(strom, o); } catch (e) { try { rec = new MediaRecorder(strom); } catch (e2) { nej(); return; } }
+    bitar = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) { bitar.push(e.data); storlek += e.data.size; if (storlek > Film.MAXB * .95 && rec.state === 'recording') rec.stop(); } };
+    rec.onstop = function () { if (!borta) klar(); };
+    st = Date.now();
+    try { rec.start(1000); } catch (e) { nej(); return; }
+    setTimeout(function () { if (!bild) Film.bildFran(live).then(function (x) { if (x) bild = x; }); }, 400);
+    $('fi-rec').hidden = false; kontroll('spelar');
+    clearInterval(tim); tim = setInterval(function () {
+      var s = (Date.now() - st) / 1000, e = $('fi-sek'), f = $('fi-fram');
+      if (e) e.textContent = sekTxt(s); if (f) f.style.transform = 'scaleX(' + Math.min(1, s / Film.MAXSEK).toFixed(3) + ')';
+      if (s >= Film.MAXSEK && rec && rec.state === 'recording') rec.stop();
+    }, 250);
+  };
+  Akt['fi-stopp'] = function () { if (rec && rec.state === 'recording') rec.stop(); };
+  Akt['fi-om'] = function () { kamera(); };
+  Inm['fi-fil'] = function (inp) {
+    var f = inp.files && inp.files[0]; if (!f || inp._kor) return; inp._kor = 1;
+    if (f.type && !/^video\//.test(f.type)) { toast('Välj en film'); inp._kor = 0; return; }
+    stoppaKamera(); fil = true; bild = null;
+    res = {blob: f, mime: (f.type || 'video/mp4').split(';')[0], st: Math.min(Date.now(), f.lastModified || Date.now()), sek: 0};
+    visaRes();
+    spela.onloadedmetadata = function () { if (res && isFinite(spela.duration)) res.sek = Math.round(spela.duration); try { spela.currentTime = Math.min(.5, (spela.duration || 1) / 3); } catch (e) {} };
+    spela.onseeked = function () { if (!bild) Film.bildFran(spela).then(function (x) { if (x) bild = x; }); };
+  };
+  Akt['fi-spara'] = function (kn2) {
+    if (!res) return; var v = varden(b), st2 = res.st;
+    if (!v.vad) { toast('Välj vad filmen visar'); return; }
+    if (fil && v.d) { var t = (v.h || '12:00').split(':'), dd = datum(v.d); dd.setHours(+t[0] || 0, +t[1] || 0, 0, 0); st2 = Math.min(Date.now(), dd.getTime()); }
+    kn2.disabled = true; kn2.textContent = 'Sparar…';
+    (bild ? Promise.resolve(bild) : Film.bildFran(spela)).then(function (x) { return x || Film.reserv(); }).then(function (bb) {
+      return Film.spara({blob: res.blob, bild: bb, st: st2, sek: res.sek, vad: v.vad, txt: v.txt, mime: res.mime});
+    }).then(function (x) {
+      Blad.stang(); toast(Jag.vem === 'h' ? 'Filmen är sparad. Familjen ser den.' : 'Filmen är sparad under Hälsa');
+      Moln.notis({kat: 'larm', title: 'Ny film på Kira', body: namnPa(Jag.vem) + ' filmade: ' + filmVad(x.vad).toLowerCase() + '.', tag: 'film', url: './#g=filmer'});
+    }, function () { kn2.disabled = false; kn2.textContent = 'Spara filmen'; toast('Det gick inte att spara filmen'); });
+  };
+  kamera();
+};
+
+/* ---- Att titta på en film, dela den med veterinären, ändra eller ta bort ---- */
+function filmVisa(id) {
+  var x = Lager.en(id); if (!x) return;
+  var url = '', blob = null, t = Album.tumme(x.i), far = Jag.vem !== 'h' || x.av === 'h';
+  var b = Blad.oppna(bladHuvud(filmVad(x.vad)) +
+    '<p class="dov fv-nar">' + storBokstav(langtDatum(x.d)) + ' ' + x.d.slice(0, 4) + ' klockan ' + esc(x.h || '') + '. ' + (x.av === Jag.vem ? 'Du filmade.' : esc(namnPa(x.av)) + ' filmade.') + '</p>' +
+    '<div class="fi-ruta spelar"><video id="fv-video" playsinline controls preload="metadata"' + (t ? ' poster="' + t + '"' : '') + '></video><span class="fi-stampel" id="fv-stampel">' + stampel(filmStart(x)) + '</span><p class="fi-besked" id="fv-besked">Hämtar filmen…</p></div>' +
+    '<p class="fv-txt" id="fv-txt"' + (x.txt ? '' : ' hidden') + '>' + esc(x.txt || '') + '</p>' +
+    (x.lokal ? '<p class="hjalp">Filmen är för stor för att delas, så den finns bara i mobilen den filmades med.</p>' : !x.moln && x.av === Jag.vem ? '<p class="hjalp">Filmen skickas till de andra när det finns nät.</p>' : '') +
+    '<div class="fot" style="flex-direction:column">' + kn('Skicka till veterinären', 'fv-dela', 'stor', null, 'dela') +
+    (far ? '<div class="knrad">' + kn('Ändra', 'fv-andra', 'tyst2', null, 'penna') + kn('Ta bort', 'fv-bort', 'tyst2', null, 'soptunna') + '</div>' : '') + '</div>',
+    {hel: true, namn: 'filmvisa', stangd: function () { if (url) URL.revokeObjectURL(url); }});
+  Album.stor(x.i).then(function (bl) {
+    var v = $('fv-video'), e = $('fv-besked'); if (!v || !b.isConnected) return;
+    if (!bl) { if (e) e.textContent = x.moln ? 'Det gick inte att hämta filmen. Kolla nätet och försök igen.' : 'Filmen finns bara i mobilen den filmades med, tills den har skickats.'; return; }
+    blob = bl; url = URL.createObjectURL(bl); v.src = url; if (e) e.hidden = true;
+    v.ontimeupdate = function () { var s = $('fv-stampel'); if (s) s.textContent = stampel(filmStart(x) + v.currentTime * 1000); };
+  });
+  Akt['fv-dela'] = function () {
+    if (!blob) { toast('Filmen är inte hämtad än'); return; }
+    var typ = blob.type || x.mime || 'video/mp4', ext = /webm/.test(typ) ? '.webm' : /quicktime/.test(typ) ? '.mov' : '.mp4';
+    var namn = 'Kira ' + x.d + ' ' + String(x.h || '').replace(':', '.') + ' ' + filmVad(x.vad).toLowerCase() + ext;
+    var text = 'Kira, ' + filmVad(x.vad).toLowerCase() + ', ' + langtDatum(x.d) + ' ' + x.d.slice(0, 4) + ' klockan ' + x.h + (x.txt ? '. ' + x.txt : '');
+    try { var f = new File([blob], namn, {type: typ}); if (navigator.canShare && navigator.canShare({files: [f]})) { navigator.share({files: [f], text: text}).catch(function () {}); return; } } catch (e) {}
+    var a = document.createElement('a'); a.href = url; a.download = namn; document.body.appendChild(a); a.click(); a.remove(); toast('Filmen laddas ner');
+  };
+  Akt['fv-andra'] = function () {
+    var e = Blad.oppna(bladHuvud('Om filmen') + '<div class="del"><span class="et">Vad visar filmen?</span>' + val('vad', x.vad, FILMVAD) + '</div><div class="del"><label for="fv-t">Anteckning</label><textarea class="falt" id="fv-t" name="txt" maxlength="280" style="min-height:64px">' + esc(x.txt || '') + '</textarea></div><div class="fot">' + kn('Spara', 'fv-andra-spara', '') + '</div>', {namn: 'filmandra'});
+    Akt['fv-andra-spara'] = function () {
+      var v = varden(e), ny = Lager.andra(x.i, {vad: v.vad || x.vad, txt: v.txt || undefined}); Blad.stang(); if (!ny) return; x = ny;
+      var h = b.querySelector('.bh h2'), tx = $('fv-txt'); if (h) h.textContent = filmVad(x.vad); if (tx) { tx.textContent = x.txt || ''; tx.hidden = !x.txt; }
+      toast('Sparat');
+    };
+  };
+  Akt['fv-bort'] = function () {
+    fraga('Ta bort filmen?', 'Den försvinner ur appen för alla i familjen.', 'Ta bort', function () { Album.tabort(x.i); Blad.stang(); toast('Filmen är borttagen'); }, true);
+  };
+}
+Akt['film-visa'] = function (el) { filmVisa(el.getAttribute('data-id')); };
+MAL.filmer = ['halsa', 'hjartat'];
+
+/* ---- Under Hälsa, Mät: filmerna ---- */
+function filmRuta(x) {
+  var u = Album.tumme(x.i);
+  return '<button type="button" class="fi-kort" data-a="film-visa" data-id="' + x.i + '"><span class="fi-bild' + (u ? '' : ' laddar') + '"><img data-tid="' + x.i + '"' + (u ? ' src="' + u + '"' : '') + ' alt="">' +
+    '<i>' + ik('spela') + '</i>' + (x.sek ? '<em>' + sekTxt(x.sek) + '</em>' : '') + '</span><span class="fi-t">' + esc(filmVad(x.vad)) + '</span><span class="fi-u">' + esc(storBokstav(narDag(x.d)) + ' ' + (x.h || '')) + '</span></button>';
+}
+function filmDel() {
+  var l = Film.lista(), h = '<h2>Filmer till veterinären' + (l.length ? '<button type="button" class="lank" data-a="film-ny">Filma</button>' : '') + '</h2>';
+  if (!l.length) h += '<div class="ruta fi-tom">' + ik('film') + '<p>Hostar hon, andas konstigt eller svimmar? Filma det. Veterinären ser mer på en film än i en beskrivning, och filmen får dag och klockslag.</p>' + kn('Filma nu', 'film-ny', 'stor', null, 'film') + '</div>';
+  else h += '<div class="fi-lista">' + l.slice(0, 12).map(filmRuta).join('') + '</div>' + (l.length > 12 ? '<p class="hjalp">Visar de 12 senaste av ' + l.length + '.</p>' : '');
+  if (Jag.k && (Jag.ki || 0) < 3 && l.some(function (x) { return !x.moln && !x.lokal && x.av === Jag.vem; }))
+    h += '<div class="ruta gul" style="margin-top:12px"><p><b>De andra ser inte filmerna än.</b> Koden i Cloudflare behöver bytas en gång. Sedan skickas filmerna av sig själva.</p><div style="margin-top:12px">' + kn('Visa hur', 'moln-hjalp', 'mork') + '</div></div>';
+  return {k: 'filmer', c: 'avs', h: h};
+}
+halsaHjartat = (function (orig) {
+  return function () {
+    var d = orig(), i; Album.ladda();
+    for (i = 0; i < d.length; i++) if (d[i].k === 'tecken') break;
+    d.splice(Math.min(d.length, i + 1), 0, filmDel());
+    return d;
+  };
+})(halsaHjartat);
+
+/* ---- I loggen och i rapporten ---- */
+LOGGTYPER.push('film');
+mening = (function (orig) { return function (x) { return x.t === 'film' ? 'Film: ' + filmVad(x.vad).toLowerCase() + (x.sek ? ', ' + sekTxt(x.sek) : '') : orig(x); }; })(mening);
+postIk = (function (orig) { return function (x) { return x.t === 'film' ? 'film' : orig(x); }; })(postIk);
+Akt.post = (function (orig) { return function (el, e) { var x = Lager.en(el.getAttribute('data-id')); if (x && x.t === 'film') { filmVisa(x.i); return; } orig(el, e); }; })(Akt.post);
+RAPPRUBRIK = /^(Kira,.*|Kira|Andning i sömn|Magen|Aptit och ork \(.*|Det vi har sett|Vikt senaste året|Mat och motion|Vaccinationer|Filmer)$/;
+rapportText = (function (orig) {
+  return function (dagar) {
+    var t = orig(dagar), till = idag(), f = Lager.mellan('film', plusDagar(till, -dagar + 1), till);
+    if (!f.length) return t;
+    var r = t.split('\n'), sista = r.pop(); if (r[r.length - 1] === '') r.pop();
+    r.push('', 'Filmer', f.map(function (x) { return x.d + ' ' + (x.h || '') + ': ' + filmVad(x.vad).toLowerCase() + (x.sek ? ' (' + sekTxt(x.sek) + ')' : '') + (x.txt ? ', ' + x.txt : ''); }).join('; ') + '. Filmerna finns i appen och kan skickas.', '', sista);
+    return r.join('\n');
+  };
+})(rapportText);
+
+/* ============================================================
+   22. Hundvakten. Familjen ger en hundvakt en egen länk med ett slutdatum. Hundvakten får samma app men ser bara
+       det som behövs: I dag, promenaderna och Lappen (maten, rundorna, det som ska göras, numren och vad man gör
+       om något händer). Mellanhanden släpper bara igenom det (KR_VAKT_LAS), och hundvakten kan bara logga sådant
+       som mat, promenader, kiss, lappar och filmer (KR_VAKT_SKRIV), aldrig ändra familjens inställningar.
+       Hundvaktens nyckel är en annan än familjens. Den slutar gälla dagen efter sista dagen, eller direkt när
+       familjen trycker på Avsluta. Allt hundvakten loggar finns kvar hos familjen.
+   ============================================================ */
+FOLK_STD.h = 'Hundvakten';
+var VAKTFLIKAR = [['idag', 'I dag', 'idag'], ['ute', 'Ute', 'ute'], ['lappen', 'Lappen', 'lapp']];
+var Vakt = (function () {
+  function ar() { return Jag.vem === 'h'; }
+  function info() { return Lager.bas('vakt'); }
+  function aktiv() { var v = info(); return !!(v.nyckel && v.aktiv && (!v.till || dagarMellan(v.till, idag()) <= 1)); }
+  function lank(v) { v = v || info(); return location.origin + location.pathname.replace(/index\.html$/, '') + '#k=' + v.nyckel + '&v=h'; }
+  /* Får den här mobilen ändra posten? Familjen alltid. Hundvakten bara det hen själv har loggat (och lapparna), och bara sådant hen får logga. */
+  function far(x) { return !ar() || !x || ((x.av === 'h' || x.t === 'lapp') && !!VAKT_SKRIV[x.t]); }
+  return {ar: ar, info: info, aktiv: aktiv, lank: lank, far: far};
+})();
+function nekadText(x) { return x && x.av && x.av !== 'h' ? 'Det här loggade ' + namnPa(x.av) + '. Bara familjen kan ändra det.' : 'Det här kan bara familjen ändra'; }
+
+/* ---- Det hundvakten inte kommer åt ---- */
+['hos', 'profil', 'mat-inst', 'mat-nysack', 'runda-ny', 'runda-visa', 'prom-mal', 'bjud', 'moln-hjalp', 'kopia-spara', 'vikt-mal', 'uppg-visa', 'uppg-ny', 'uppg-pa', 'bok-ny', 'bok-visa',
+  'kon-ny', 'kon-visa', 'kon-forslag', 'vac-ny', 'vac-visa', 'vet-ny', 'minne-ny', 'minne-visa', 'plagg', 'foto', 'lop-start', 'lop-slut', 'lop-visa', 'lop-gammal', 'folk-namn', 'rapport'].forEach(function (n) {
+  var f = Akt[n]; if (!f) return;
+  Akt[n] = function (el, e) { if (Vakt.ar()) { toast('Det här kan bara familjen ändra'); return; } return f(el, e); };
+});
+Akt.ga = (function (orig) { return function (el, e) { var m = MAL[el.getAttribute('data-v')]; if (Vakt.ar() && m && !VAKTFLIKAR.some(function (f) { return f[0] === m[0]; })) { toast('Det där ser bara familjen'); return; } orig(el, e); }; })(Akt.ga);
+Akt.post = (function (orig) { return function (el, e) { var x = Lager.en(el.getAttribute('data-id')); if (x && x.t !== 'film' && !Vakt.far(x)) { toast(nekadText(x)); return; } orig(el, e); }; })(Akt.post);
+(function () {
+  var andra = Lager.andra, tabort = Lager.tabort, sattBas = Lager.sattBas;
+  Lager.andra = function (id, lapp, o) { var x = Lager.en(id); if (!Vakt.far(x)) { toast(nekadText(x)); return null; } return andra(id, lapp, o); };
+  Lager.tabort = function (id) { var x = Lager.en(id); if (x && !Vakt.far(x)) { toast(nekadText(x)); return; } return tabort(id); };
+  Lager.sattBas = function (namn, lapp) { return Vakt.ar() ? null : sattBas(namn, lapp); };
+})();
+
+/* ---- Hundvaktens app: Ute bara med promenaderna, och Lappen i stället för Mat, Hälsa och Kira ---- */
+Vyer.ute = (function (orig) {
+  return function () {
+    if (!Vakt.ar()) return orig();
+    return [{k: 'topp', h: topp('Ute', '', Konst.ansikte({mun: 'tunga', bild: 1}))}].concat(utePromenad().map(function (d) {
+      return {k: d.k, c: d.c, h: d.h.replace(/<button type="button" class="lank" data-a="(?:runda-ny|prom-mal)">([^<]*)<\/button>/g, function (m, t) { return /^Mål/.test(t) ? '<span class="liten dov vk-mal">' + t + '</span>' : ''; }).replace(/ data-a="runda-visa"/g, '')};
+    }));
+  };
+})(Vyer.ute);
+Vyer.lappen = function () {
+  var v = Vakt.info(), id = Lager.bas('id'), inst = Logik.matInst(), mal = Logik.maltider(), delar = [], till = v.till || plusDagar(idag(), 7);
+  delar.push({k: 'topp', h: topp('Lappen', v.till ? 'Du passar Kira till och med ' + langtDatum(v.till) : 'Allt om Kira på ett ställe', Konst.ansikte({ogon: 'glada', mun: 'tunga', bild: 1}))});
+  if (!v.nyckel) {
+    delar.push({k: 'laddar', c: 'avs', h: '<div class="ruta"><p>' + (Moln.L.status === 'utan' ? 'Inget nät just nu. Kiras uppgifter kommer när nätet är tillbaka.' : Moln.L.status === 'nyckel' ? 'Länken fungerar inte än. Appen försöker igen om en stund.' : 'Hämtar Kiras uppgifter…') + '</p></div>'});
+    return delar;
+  }
+  delar.push({k: 'hej', c: 'avs', h: '<div class="vk-hej"><b>Hej ' + esc(namnPa('h')) + '!</b><p>Här står allt du behöver för att ta hand om Kira. Logga maten och promenaderna på första sidan, så ser familjen hur det går.</p></div>' +
+    '<button type="button" class="akutrad" data-a="akut">' + ik('akut') + '<span><b>Om något händer</b><span>Numren, första hjälpen och vad du gör nu</span></span>' + ik('pil') + '</button>'});
+  delar.push({k: 'mat', c: 'avs', h: '<h2>Maten</h2><div class="ruta"><p class="vk-stor">' + esc(inst.foder) + '</p><div class="rader">' + inst.tider.map(function (t, i) {
+    var m = mal[i]; return rad({ik: m && m.post ? 'bock' : 'mat', bricka: m && m.post ? 'klar' : '', t: Logik.malNamn(t) + ' klockan ' + t, u: (inst.gram ? inst.gram + ' gram' : 'En vanlig portion') + (m && m.post ? '. Hon har fått den i dag.' : '')});
+  }).join('') + '</div><p class="hjalp">Ge inget annat än hennes mat och godis utan att fråga. Tryck Ge mat på första sidan när hon har ätit.</p></div>'});
+  var rundor = Lager.typ('runda'), lop = Lop.nu();
+  delar.push({k: 'prom', c: 'avs', h: '<h2>Promenaderna</h2><div class="ruta"><p>Ungefär ' + minTxt(Logik.promMal()) + ' om dagen, gärna uppdelat på flera promenader.' + (lop.aktiv ? ' <b>Hon löper just nu:</b> koppel hela tiden och inga hanhundar.' : '') + '</p>' +
+    (rundor.length ? '<div class="rader" style="margin-top:8px">' + rundor.slice().sort(function (a, b) { return (a.min || 0) - (b.min || 0); }).map(function (r) { return rad({ik: r.ljus ? 'lampa' : 'ute', t: r.namn, u: [r.min ? 'Ungefär ' + r.min + ' min' : '', r.ljus ? 'upplyst' : '', r.txt || ''].filter(Boolean).join(', ')}); }).join('') + '</div>' : '') + '</div>'});
+  var sysslor = Logik.uppgifter().filter(function (u) { return u.pa; }).map(function (u) {
+    var l = Logik.uppgLage(u); return {u: u, nar: l.idag ? plusDagar(idag(), u.dagar) : l.dags ? idag() : plusDagar(idag(), Math.max(0, l.kvar))};
+  }).filter(function (x) { return x.nar <= till; }).sort(function (a, b) { return a.nar < b.nar ? -1 : 1; });
+  if (sysslor.length) delar.push({k: 'sysslor', c: 'avs', h: '<h2>Det här ska göras</h2><div class="rader">' + sysslor.map(function (x) {
+    var om = dagarMellan(idag(), x.nar); return rad({ik: x.u.ik || 'borste', bricka: om <= 0 ? 'gul' : '', t: x.u.namn, u: om <= 0 ? 'I dag' : om === 1 ? 'I morgon' : storBokstav(langtDatum(x.nar))});
+  }).join('') + '</div><p class="hjalp">När det är dags syns det på första sidan. Tryck Klart när det är gjort.</p>'});
+  if (v.txt) delar.push({k: 'veta', c: 'avs', h: '<h2>Bra att veta</h2><div class="ruta vk-veta">' + v.txt.split(/\n+/).filter(Boolean).map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>'});
+  delar.push({k: 'farligt', c: 'avs', h: '<h2>Det här får hon inte äta</h2><div class="vk-nej">' + MAT.filter(function (m) { return m.d === 'nej'; }).slice(0, 10).map(function (m) { return '<span>' + esc(m.n) + '</span>'; }).join('') + '</div>' +
+    '<p class="hjalp">Har hon ätit något av det: tryck på Om något händer här ovanför.</p>'});
+  var tel = v.tel || {}, folk = Object.keys(tel).filter(function (s) { return tel[s]; });
+  delar.push({k: 'ring', c: 'avs', h: '<h2>Ring</h2><div class="rader">' + folk.map(function (s) {
+    return rad({ik: 'telefon', t: namnPa(s), u: tel[s], h: '<a class="kn liten" href="tel:' + esc(telNr(tel[s])) + '">Ring</a>'});
+  }).join('') + akutNummer().map(function (k) { return rad({ik: 'telefon', bricka: k.sort === 'jour' ? 'rod' : '', t: k.namn, u: (k.sort === 'jour' ? 'Jour, ' : 'Veterinär, ') + k.tel, h: '<a class="kn liten tyst2" href="tel:' + esc(telNr(k.tel)) + '">Ring</a>'}); }).join('') + '</div>'});
+  var fakta = [['Chipnummer', id.chip], ['Försäkring', [id.fbolag, id.fnr].filter(Boolean).join(', ')], ['Viktigt', id.viktigt]].filter(function (r) { return r[1]; });
+  if (fakta.length) delar.push({k: 'fakta', c: 'avs', h: '<h2>Om Kira</h2><dl class="ak-fakta">' + fakta.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>'});
+  delar.push({k: 'mer', c: 'avs', h: '<div class="rader">' + rad({ik: 'klocka2', t: 'Notiser', u: Jag.pushPa ? 'På' : 'Till exempel när det är dags för mat', a: 'notiser', h: ik('pil')}) +
+    rad({ik: 'hem', t: 'Lägg appen på hemskärmen', u: Jag.fristaende ? 'Klart' : 'Så öppnas den som en vanlig app', a: 'hemskarm', h: ik('pil')}) + '</div>' +
+    '<p class="liten dov" style="margin:14px 0 26px">Du ser det som behövs för att passa Kira. Det du loggar syns för familjen. Länken slutar fungera när du har passat klart.</p>'});
+  return delar;
+};
+
+/* ---- Familjen: bjuda in, visa länken, ändra och avsluta ---- */
+function vaktSenast() {
+  var l = Lager.allt().filter(function (x) { return x.av === 'h' && !x.x && x.d && LOGGTYPER.indexOf(x.t) >= 0; });
+  return l.sort(function (a, b) { return b.ts - a.ts; })[0] || null;
+}
+function vaktKort() {
+  var v = Vakt.info(), h = '<h2>Hundvakt</h2>';
+  if (Vakt.aktiv()) {
+    var s = vaktSenast();
+    return h + '<div class="ruta vk-kort"><div class="vk-topp"><span class="bricka rod"><span class="tal" style="font-size:15px">' + esc((v.namn || 'H').charAt(0).toUpperCase()) + '</span></span><span><b>' + esc(v.namn) + ' passar Kira</b><span>Till och med ' + langtDatum(v.till) + (Logik.hos() === 'h' ? '. Kira bor där.' : '.') + '</span></span></div>' +
+      '<p class="hjalp">' + (s ? 'Senast loggat: ' + esc(mening(s).toLowerCase()) + ', ' + narDag(s.d) + (s.h ? ' ' + s.h : '') + '.' : 'Inget loggat av ' + esc(v.namn) + ' än.') + '</p>' +
+      '<div class="knrad" style="margin-top:12px">' + kn('Visa länken', 'vakt-lank', 'tyst2', null, 'lank') + kn('Ändra', 'vakt-andra', 'tyst2', null, 'penna') + '</div>' + kn('Avsluta nu', 'vakt-slut', 'tyst2 stor') + '</div>';
+  }
+  return h + '<div class="ruta vk-kort"><p><b>Ska någon annan passa Kira?</b> Hundvakten får en egen länk till appen och ser bara det som behövs: maten, promenaderna, det som ska göras och vad man gör om något händer. Albumet, journalen och era inställningar ser hen inte.</p>' +
+    (v.namn && v.till ? '<p class="hjalp">Förra gången: ' + esc(v.namn) + ', till och med ' + kortDatum(v.till) + '.</p>' : '') +
+    (Jag.k && (Jag.ki || 0) < 3 ? '<p class="hjalp">Först behöver koden i Cloudflare bytas en gång. <button type="button" class="lank" data-a="moln-hjalp" style="padding:4px 0;margin:0">Visa hur</button></p>' : '') +
+    '<div style="margin-top:12px">' + kn('Bjud in en hundvakt', 'vakt-ny', 'stor', null, 'folk') + '</div></div>';
+}
+kiraFamiljen = (function (orig) {
+  return function () { var d = orig(), i = d.map(function (x) { return x.k; }).indexOf('slut'); d.splice(i < 0 ? d.length : i, 0, {k: 'vakt', c: 'avs', h: vaktKort()}); return d; };
+})(kiraFamiljen);
+function vaktBlad(gammal) {
+  var v = gammal || {}, folk = aktiva(), tel = v.tel || {}, hos = gammal ? (Logik.hos() === 'h' ? 'h' : 'nej') : 'h';
+  var b = Blad.oppna(bladHuvud(gammal ? 'Ändra' : 'Bjud in en hundvakt') +
+    (gammal ? '' : '<p class="dov">Hundvakten får en egen länk. Hen ser maten, promenaderna, det som ska göras, lapparna och vad man gör om något händer, men inte albumet, journalen eller resten. Länken slutar fungera dagen efter sista dagen.</p>') +
+    '<div class="del"><label for="vk-n">Vad heter hundvakten?</label><input class="falt" id="vk-n" name="namn" maxlength="20" autocomplete="off" value="' + esc(v.namn || '') + '" placeholder="Till exempel Mormor"' + (gammal ? '' : ' data-fokus') + '></div>' +
+    '<div class="del"><label for="vk-till">Sista dagen</label><input class="falt" type="date" id="vk-till" name="till" min="' + idag() + '" value="' + esc(v.till && v.till >= idag() ? v.till : plusDagar(idag(), 7)) + '"></div>' +
+    '<div class="del"><span class="et">Era nummer</span><p class="hjalp" style="margin:-4px 0 8px">Så att hundvakten kan ringa er.</p>' + folk.map(function (s) {
+      return '<label class="vk-telrad"><span>' + esc(namnPa(s)) + '</span><input class="falt" type="tel" name="tel-' + s + '" maxlength="20" autocomplete="off" value="' + esc(tel[s] || '') + '" placeholder="Telefonnummer"></label>'; }).join('') + '</div>' +
+    '<div class="del"><label for="vk-txt">Bra att veta</label><textarea class="falt" id="vk-txt" name="txt" maxlength="900" placeholder="Till exempel var kopplet hänger, att hon är rädd för smällare och att hon sover i sin korg">' + esc(v.txt || '') + '</textarea></div>' +
+    '<div class="del"><span class="et">Var bor Kira under tiden?</span>' + val('hos', hos, [['h', 'Hos hundvakten'], ['nej', 'Hemma hos oss']]) + '<p class="hjalp">Bor hon hos hundvakten får hen påminnelserna om mat och skötsel, om hen slår på notiser.</p></div>' +
+    '<div class="fot">' + kn(gammal ? 'Spara' : 'Skapa länken', 'vakt-spara', '') + '</div>', {namn: 'vakt'});
+  Akt['vakt-spara'] = function (knapp) {
+    var x = varden(b), nyckel = gammal && gammal.nyckel && Vakt.aktiv() ? gammal.nyckel : slumpId(24), t = {};
+    if (!x.namn) { toast('Skriv hundvaktens namn'); $('vk-n').focus(); return; }
+    if (!x.till || x.till < idag()) { toast('Välj sista dagen'); return; }
+    folk.forEach(function (s) { if (x['tel-' + s]) t[s] = x['tel-' + s]; });
+    knapp.disabled = true; knapp.textContent = gammal ? 'Sparar…' : 'Skapar länken…';
+    Moln.anropa('/kira/vakt', {k: Jag.k, vem: Jag.vem, d: Jag.enhet, ny: {nyckel: nyckel, namn: x.namn, till: x.till}}).then(function (s) {
+      if (!s.ok) throw s;
+      Lager.sattBas('vakt', {namn: x.namn, till: x.till, txt: x.txt || null, tel: t, nyckel: nyckel, aktiv: 1, fran: gammal && gammal.fran && Vakt.aktiv() ? gammal.fran : idag(), av: Jag.vem, slut: null});
+      Lager.sattBas('folk', {h: x.namn});
+      if (x.hos === 'h' && Logik.hos() !== 'h') { Lager.sattBas('hos', {vem: 'h'}); Push.lage(); }
+      else if (x.hos === 'nej' && Logik.hos() === 'h') { Lager.sattBas('hos', {vem: Jag.vem}); Push.lage(); }
+      Moln.snart(300); Blad.stang();
+      if (gammal) toast('Sparat'); else vaktLankBlad();
+    }).catch(function (s) {
+      knapp.disabled = false; knapp.textContent = gammal ? 'Spara' : 'Skapa länken';
+      if (s && (s.status === 404 || (s.j && (s.j.ki || 0) && s.j.ki < 3))) { Blad.stang(); toast('Koden i Cloudflare behöver bytas först'); Akt['moln-hjalp'](); }
+      else toast('Det gick inte. Kolla nätet och försök igen.');
+    });
+  };
+}
+function vaktLankBlad() {
+  var v = Vakt.info(), l = Vakt.lank(v);
+  Blad.oppna(bladHuvud('Länken till ' + v.namn) + '<p class="dov">Skicka den till ' + esc(v.namn) + '. Den fungerar till och med dagen efter ' + langtDatum(v.till) + ', sedan slutar den av sig själv.</p><div class="del lanklada">' + esc(l) + '</div>' +
+    '<p class="hjalp">Öppna den inte själv. Den är hundvaktens nyckel.</p><div class="fot">' + kn('Kopiera', 'vakt-kopiera', 'tyst2') + kn('Dela länken', 'vakt-dela', '', null, 'dela') + '</div>', {namn: 'vaktlank'});
+  Akt['vakt-kopiera'] = function () { kopiera(l); };
+  Akt['vakt-dela'] = function () { dela('Här är Kiras app. Där ser du maten, promenaderna och vad du gör om något händer. Öppna länken i Safari och lägg den på hemskärmen.', l); };
+}
+Akt['vakt-ny'] = function () { vaktBlad(); };
+Akt['vakt-andra'] = function () { vaktBlad(Vakt.info()); };
+Akt['vakt-lank'] = function () { vaktLankBlad(); };
+Akt['vakt-slut'] = function () {
+  var v = Vakt.info();
+  fraga('Avsluta för ' + v.namn + '?', 'Länken slutar fungera direkt. Det ' + v.namn + ' har loggat finns kvar.', 'Avsluta', function () {
+    Moln.anropa('/kira/vakt', {k: Jag.k, vem: Jag.vem, d: Jag.enhet, stopp: 1}).then(function (s) {
+      if (!s.ok) throw s;
+      Lager.sattBas('vakt', {aktiv: 0, slut: idag()});
+      if (Logik.hos() === 'h') { Lager.sattBas('hos', {vem: Jag.vem}); Push.lage(); }
+      toast('Klart. Länken fungerar inte längre.');
+    }).catch(function () { toast('Det gick inte. Kolla nätet och försök igen.'); });
+  }, true);
+};
+/* Var Kira hos hundvakten när tiden tog slut? Då är hon hemma igen hos den som bjöd in. */
+function vaktHemIgen() {
+  if (!App.klar || Vakt.ar() || !Jag.vem) return;
+  var v = Vakt.info();
+  if (Lager.bas('hos').vem === 'h' && !Vakt.aktiv() && v.nyckel) { Lager.sattBas('hos', {vem: v.av && v.av !== 'h' ? v.av : Jag.vem}); Push.lage(); }
+}
+Lager.pa(function (vad) { if (vad.moln || vad.lokal) setTimeout(vaktHemIgen, 50); });
+setInterval(vaktHemIgen, 60000);
+
+/* ---- Hundvaktens länk gäller inte längre ---- */
+Moln.pa(function (L) {
+  if (!Vakt.ar()) return;
+  if (L.status === 'ok' && !Jag.vaktOk) { Jag.vaktOk = 1; Jag.spara(); }
+  if (L.status === 'nyckel' && Jag.vaktOk && App.start !== 'vaktslut') { App.start = 'vaktslut'; Blad.stang(true); visa(); }
+});
+startSkarm = (function (orig) {
+  return function () {
+    if (App.start !== 'vaktslut') return orig();
+    return '<div class="valkommen"><div class="vnr" aria-hidden="true">' + esc(String(Logik.nummer())) + '</div><h1>Tack!</h1><p class="ing">Länken till Kiras app gäller inte längre. Tack för att du tog hand om henne.</p>' +
+      Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', klass: 'in'}) +
+      '<div class="lada"><p class="hjalp" style="margin-top:0">Ska du passa henne igen får du en ny länk av familjen.</p>' + kn('Ta bort Kira från den här mobilen', 'tom-allt', 'stor tyst2') + '</div></div>';
+  };
+})(startSkarm);
+
+/* ============================================================
    99. Uppstarten.
    ============================================================ */
 function tema() {
@@ -4175,9 +4976,13 @@ document.addEventListener('click', function (e) {
 (async function () {
   tema();
   if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { tema(); farg(); }); } catch (e) {} }
-  var l = lasLank(location.hash);
-  if (l.k && l.k !== Jag.k) { Jag.k = l.k; Jag.listad = 0; }
-  if (l.v && !Jag.vem) Jag.vem0 = l.v;
+  var l = lasLank(location.hash), vaktLank = false;
+  if (l.k && l.k !== Jag.k) {
+    if (l.v === 'h' && Jag.k && Jag.vem && Jag.vem !== 'h') vaktLank = true;     // hundvaktens länk på familjens mobil: familjens nyckel ligger kvar
+    else { Jag.k = l.k; Jag.listad = 0; Jag.ko = []; if (l.v === 'h') Jag.vem = 'h'; else if (Jag.vem === 'h') Jag.vem = ''; }
+  }
+  if (l.v === 'h' && l.k === Jag.k) Jag.vem = 'h';
+  if (l.v && l.v !== 'h' && !Jag.vem) Jag.vem0 = l.v;
   Jag.fristaende = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   Jag.spara();
   await Disk.oppna(); await Lager.ladda();
@@ -4190,13 +4995,17 @@ document.addEventListener('click', function (e) {
   if (!App.start) laggNyckelIAdressen();
   App.klar = true; App.forsta = 1;
   Lager.pa(function () { if (!App.start) ritaSnart(); Push.planSnart(); });
-  Moln.pa(function () { if (!App.start && App.flik === 'kira') ritaSnart(); Push.planSnart(); });
+  Moln.pa(function () { if (!App.start && (App.flik === 'kira' || App.flik === 'lappen')) ritaSnart(); Push.planSnart(); });
   visa();
   if (!App.start) { Moln.borja(); if (l.g) gaTill(l.g); }
+  if (vaktLank) setTimeout(function () { laggNyckelIAdressen(); toast('Det där är hundvaktens länk. Skicka den till hundvakten.'); }, 600);
   setTimeout(function () { App.forsta = 0; }, 1600);
   window.addEventListener('hashchange', function () {
     var n = lasLank(location.hash);
-    if (n.k && n.k !== Jag.k) { Jag.k = n.k; Jag.listad = 0; if (n.v && !Jag.vem) Jag.vem0 = n.v; Jag.spara(); location.reload(); return; }
+    if (n.k && n.k !== Jag.k) {
+      if (n.v === 'h' && Jag.vem && Jag.vem !== 'h') { laggNyckelIAdressen(); toast('Det där är hundvaktens länk. Skicka den till hundvakten.'); return; }
+      Jag.k = n.k; Jag.listad = 0; Jag.ko = []; if (n.v === 'h') Jag.vem = 'h'; else { if (Jag.vem === 'h') Jag.vem = ''; if (n.v && !Jag.vem) Jag.vem0 = n.v; } Jag.spara(); location.reload(); return;
+    }
     if (n.g && !App.start) { gaTill(n.g); laggNyckelIAdressen(); }
   });
   setInterval(function () { if (document.visibilityState === 'visible' && !App.start && !Blad.oppen()) ritaSnart(); }, 30000);
