@@ -763,7 +763,7 @@ Mappen är fristående: sidan, `sw.js`, `manifest.webmanifest`, ikonerna och typ
 
 ### Det man ser
 
-- **Tröjan**: överst på *I dag* står Kira i sin röda matchtröja med *KIRA K.* och ett nummer, som är hennes ålder och byts av sig självt på födelsedagen. Kira är ritad med kod efter Filips foton: grå och svart lockig päls, svarta öron, ljusbruna ögonbryn, kinder och ben och vitt bröst. Appens ikon är hennes ansikte på tröjans rött.
+- **Tröjan**: överst på *I dag* står Kira i sin röda matchtröja med *KIRA K.* och ett nummer, som är hennes ålder och byts av sig självt på födelsedagen. Kira är målad med kod efter Filips foton, så nära verklig som det går: tusentals korta strån och lockar i silvergrått och blågrått, svarta korkskruvslockar på öronen och svansen, ljusbruna ögonbryn, kinder och nos, krämvitt bröst och krämvita ben, bruna ögon med glans och en blank svart nos, med ljus snett uppifrån. Pälsen samlas i några få banor per färg, och varje teckning sparas efter första gången, så det går fort. De små stilla bilderna (rubrikerna och garderoben) blir färdiga bilder i stället för levande teckningar. Fotona finns inte i repot. Appens ikon är hennes ansikte på tröjans rött.
 - **Kira lever**: hon andas, blinkar, viftar på svansen och säger något som passar stunden, till exempel att middagen är om en halvtimme, att hon har ätit eller att hon sover. Ett tryck på henne är en klapp. Hon klär sig efter dagen, med luva i december och partyhatt på födelsedagen, och i *Garderoben* kan man välja själv.
 - Färgerna är tröjans röda, gräsets gröna för det som är gjort och gult för det som bör ses över. Mörkt läge följer mobilen eller väljs under *Mer*.
 

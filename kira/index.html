@@ -209,18 +209,20 @@ textarea.falt{min-height:92px;resize:vertical;line-height:1.4}
 /* ---------- Kira rör sig ---------- */
 .kira{overflow:visible}
 .kira text{-webkit-user-select:none;user-select:none}
-.k-huvud-i{transform-origin:0 62px;animation:k-nick 7s ease-in-out infinite}
-.k-ogon{transform-origin:0 3px;animation:k-blink 5.2s infinite}
-.k-svans{transform-origin:214px 312px;animation:k-svans 2.6s ease-in-out infinite}
+.k-huvud-i{transform-origin:0 66px;animation:k-nick 7s ease-in-out infinite}
+.k-ogon{transform-origin:0 .5px;animation:k-blink 5.2s infinite}
+.k-svans{transform-origin:212px 318px;animation:k-svans 2.6s ease-in-out infinite}
 .k-svans.vift{animation-duration:.42s}
-.k-ora-i{transform-origin:-56px -30px;animation:k-ora 7s ease-in-out infinite}
-.k-tunga{transform-origin:0 41px;animation:k-tunga 1.1s ease-in-out infinite}
+.k-ora-i{transform-origin:-40px -50px;animation:k-ora 7s ease-in-out infinite}
+.k-tunga{transform-origin:0 47px;animation:k-tunga 1.1s ease-in-out infinite}
 .k-andas{transform-origin:206px 200px;animation:k-andas 3.6s ease-in-out infinite}
 .k-zzz text{animation:k-z 3.6s ease-in-out infinite;opacity:0}
 .k-zzz text:nth-child(2){animation-delay:.5s}.k-zzz text:nth-child(3){animation-delay:1s}
 .kira.glad .k-huvud-i{animation:k-glad .5s ease-in-out 3}
 .kira.glad .k-svans{animation-duration:.3s}
-:root[data-tema="mork"] .kira:not(.pa-rod) .k-sv,.kira.pa-mork .k-sv{fill:#3F454E}
+.k-rand{opacity:0}
+:root[data-tema="mork"] .kira:not(.pa-rod) .k-rand,.kira.pa-mork .k-rand{opacity:.5}
+img.kira{display:block;height:auto}
 @keyframes k-nick{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
 @keyframes k-glad{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(5deg) translateY(-5px)}}
 @keyframes k-blink{0%,95.5%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
@@ -389,7 +391,7 @@ textarea.falt{min-height:92px;resize:vertical;line-height:1.4}
 .garderob{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .garderob button{background:var(--yta);border-radius:18px;padding:8px 4px 10px;font:650 13px/1.1 var(--text);display:flex;flex-direction:column;align-items:center;gap:4px}
 .garderob button[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px var(--pals)}
-.garderob .kira{width:58px;height:64px}
+.garderob .kira{width:58px;height:64px;object-fit:contain}
 .garderob .kira *,.topp .kira *{animation:none!important}
 .album{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 -20px}
 .album button{aspect-ratio:1;background:var(--yta);overflow:hidden;position:relative}
@@ -769,23 +771,137 @@ var Moln = (function () {
 })();
 
 /* ============================================================
-   4. Teckningarna. Kira ritas med kod, efter fotona: grå och svart päls med svarta lockiga öron,
-      bruna ögonbryn, kinder och ben och vitt bröst. Allt är platta färger utan övertoningar,
-      så samma teckning fungerar i ljust och mörkt och blir skarp i alla storlekar.
+   4. Teckningarna. Kira ritas med kod, efter fotona: silvergrå och blågrå lockig päls med mörka fläckar,
+      svarta korkskruvslockar på öronen och svansen, ljusbruna ögonbryn, kinder och nos, krämvitt bröst och
+      krämvita lockiga ben, bruna ögon med svart kant och en blank svart nos. Ljuset faller snett uppifrån vänster.
+      Pälsen är tusentals korta strån och lockar som samlas i några få banor per färg, så att det går fort att rita.
+      Samma inställningar ger alltid samma teckning, och varje teckning sparas efter första gången.
    ============================================================ */
 var Konst = (function () {
-  var F = {
-    gra: '#7C8792', graM: '#5C6570', graL: '#A9B1BA', silver: '#C9CFD6', silverL: '#E6E9ED',
-    svart: '#25272C', svartL: '#555C65', svartLL: '#868D96',
-    tan: '#D9B88F', tanM: '#C59B6C', tanL: '#EAD5B5', kram: '#F3EEE6',
-    nos: '#1B1C1F', oga: '#2A1C16', ogaL: '#6A4A36', mun: '#6B4B3A', tunga: '#F08D9C', tungaM: '#D96C80',
-    rod: '#D4202C', rodM: '#A8141F', vit: '#FFFFFF', guld: '#E9B949', guldM: '#C48F1E'
-  };
-  var R = {rod: F.rod, rodM: F.rodM, skal: F.rod, skalM: F.rodM, hj: '#fff'};
-  function farg(o) { R = o && o.paRod ? {rod: '#9C121C', rodM: '#7A0C15', skal: F.rod, skalM: F.rodM, hj: '#fff'} : {rod: F.rod, rodM: F.rodM, skal: F.rod, skalM: F.rodM, hj: '#fff'}; }
+  var F = {rod: '#D4202C', rodM: '#A8141F', vit: '#FFFFFF', guld: '#E9B949', guldM: '#C48F1E', svart: '#1C1E22', tunga: '#F08D9C'};
+  /* Pälsens toner, mörkast först. */
+  var SIL = ['#3F464F', '#68717C', '#8C96A0', '#ABB4BD', '#C9CFD6', '#E4E8EC'];
+  var BLA = ['#3A444F', '#55616D', '#717D8A', '#8E9AA6', '#ACB6C0', '#CCD3DA'];
+  var SV = ['#060708', '#141619', '#25282D', '#373B42', '#50565F', '#747C86'];
+  var TAN = ['#6B4526', '#946139', '#B97F4B', '#D29E68', '#E5BD8A', '#F3DDBB'];
+  var KRAM = ['#9B9286', '#BFB4A5', '#D9CFC1', '#EAE3D8', '#F6F2EC', '#FFFFFF'];
+  var R, U = 'k', DET = 1, CACHE = {};
+  function farg(o) { R = o && o.paRod ? {rod: '#B91520', rodM: '#7C0B14', rodL: '#E23A43'} : {rod: F.rod, rodM: F.rodM, rodL: '#F24B53'}; }
+  farg();
+
+  /* ---------- Verktyg ---------- */
   function slump(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function r1(x) { return Math.round(x * 10) / 10; }
-  /* Lockig kontur: en ellips med n mjuka bucklor. */
+  function f(x) { var v = Math.round(x * 2) / 2; return v === 0 ? '0' : String(v).replace(/^(-?)0\./, '$1.'); }
+  function ff() { var t = ''; for (var i = 0; i < arguments.length; i++) { var x = f(arguments[i]); t += (i && x[0] !== '-' ? ' ' : '') + x; } return t; }
+  function hel(x, y) { var a = Math.round(x), b = Math.round(y); return a + (b < 0 ? '' : ' ') + b; }
+  function hsh(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+  function url(n) { return 'url(#' + U + n + ')'; }
+  function p(d, fill, extra) { return '<path d="' + d + '" fill="' + fill + '"' + (extra || '') + '/>'; }
+  function s(d, col, w, extra) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>'; }
+  function el(cx, cy, rx, ry, fill, rot, extra) { return '<ellipse cx="' + r1(cx) + '" cy="' + r1(cy) + '" rx="' + r1(rx) + '" ry="' + r1(ry) + '" fill="' + fill + '"' + (rot ? ' transform="rotate(' + rot + ' ' + r1(cx) + ' ' + r1(cy) + ')"' : '') + (extra || '') + '/>'; }
+  function stopp(l) { return l.map(function (x) { return '<stop offset="' + x[0] + '" stop-color="' + x[1] + '"' + (x[2] != null ? ' stop-opacity="' + x[2] + '"' : '') + '/>'; }).join(''); }
+  function rg(n, l, a) { return '<radialGradient id="' + U + n + '"' + (a || '') + '>' + stopp(l) + '</radialGradient>'; }
+  function lg(n, l, a) { return '<linearGradient id="' + U + n + '"' + (a || '') + '>' + stopp(l) + '</linearGradient>'; }
+  /* Övertoningarna. Alla mäts mot formen de fyller, så samma övertoning passar varje fläck. */
+  function defs() {
+    var vol = ' cx=".43" cy=".38" r=".72" fx=".33" fy=".25"';
+    return '<defs>' +
+      rg('mTan', [[0, '#C68C52', .95], [.55, '#CF9A60', .7], [1, '#D6A46C', 0]]) +
+      rg('mTanL', [[0, '#F1D9B4', .95], [.6, '#EACB9E', .55], [1, '#E3BF8C', 0]]) +
+      rg('mKram', [[0, '#FAF6F0', 1], [.6, '#F2EBE0', .7], [1, '#ECE3D5', 0]]) +
+      rg('mMork', [[0, '#353C45', .9], [.6, '#434B55', .45], [1, '#525B66', 0]]) +
+      rg('mBla', [[0, '#4F5B68', .85], [.6, '#5F6B79', .4], [1, '#6E7A88', 0]]) +
+      rg('mSilver', [[0, '#EEF1F4', .9], [.6, '#DDE2E7', .45], [1, '#CCD3DA', 0]]) +
+      rg('skugga', [[0, '#000', .45], [.55, '#000', .2], [1, '#000', 0]]) +
+      rg('ljus', [[0, '#fff', .75], [.55, '#fff', .25], [1, '#fff', 0]]) +
+      rg('vSilver', [[0, '#DCE1E6'], [.5, '#A9B2BC'], [1, '#76808B']], vol) +
+      rg('vBla', [[0, '#A2AEBA'], [.55, '#76838F'], [1, '#4C5762']], vol) +
+      rg('vSvart', [[0, '#454A52'], [.45, '#24272C'], [1, '#0E0F11']], vol) +
+      rg('vSvartH', [[0, '#3E434B'], [.45, '#222529'], [1, '#0E0F11']], ' cx=".57" cy=".38" r=".72" fx=".67" fy=".25"') +
+      rg('vKram', [[0, '#FFFDF9'], [.55, '#EEE6D9'], [1, '#C7B9A4']], vol) +
+      rg('vRod', [[0, R.rodL], [.5, R.rod], [1, R.rodM]], vol) +
+      rg('vTroja', [[0, R.rodL], [.45, R.rod], [1, R.rodM]], ' gradientUnits="userSpaceOnUse" cx="146" cy="222" r="128" fx="128" fy="204"') +
+      rg('vVit', [[0, '#FFFFFF'], [.6, '#EEF0F3'], [1, '#C9CED5']], vol) +
+      rg('vGuld', [[0, '#FBE39A'], [.5, '#E9B949'], [1, '#A8761A']], vol) +
+      rg('iris', [[0, '#7A4527'], [.35, '#5E3017'], [.75, '#3A1A0B'], [1, '#160904']]) +
+      rg('nos', [[0, '#636A73'], [.35, '#2B2E33'], [1, '#0A0B0D']], ' cx=".46" cy=".36" r=".75" fx=".36" fy=".18"') +
+      lg('lock', [[0, '#000', .62], [1, '#000', 0]], ' x1="0" y1="0" x2="0" y2="1"') +
+      lg('tunga', [[0, '#C24E66'], [.3, '#E2788B'], [1, '#F69EAD']], ' x1="0" y1="0" x2="0" y2="1"') +
+      '</defs>';
+  }
+
+  /* En mjuk kontur genom punkterna, med små tofsar utåt. tat är ungefär hur tätt tofsarna sitter. */
+  function klump(pts, amp, seed, tat) {
+    var r = slump(seed), n = pts.length, sp = [], i, j, area = 0;
+    for (i = 0; i < n; i++) { var a = pts[i], b = pts[(i + 1) % n]; area += a[0] * b[1] - b[0] * a[1]; }
+    var sg = area > 0 ? 1 : -1;
+    for (i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      var m = Math.max(1, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / tat));
+      for (j = 0; j < m; j++) {
+        var t = j / m, t2 = t * t, t3 = t2 * t;
+        sp.push([.5 * (2 * p1[0] + (p2[0] - p0[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (3 * p1[0] - p0[0] - 3 * p2[0] + p3[0]) * t3),
+          .5 * (2 * p1[1] + (p2[1] - p0[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (3 * p1[1] - p0[1] - 3 * p2[1] + p3[1]) * t3)]);
+      }
+    }
+    var k = sp.length, d = 'M' + r1(sp[0][0]) + ' ' + r1(sp[0][1]);
+    for (i = 0; i < k; i++) {
+      var A = sp[i], B = sp[(i + 1) % k], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, h = amp * (.4 + r() * .95);
+      d += 'Q' + r1((A[0] + B[0]) / 2 + sg * dy / L * h) + ' ' + r1((A[1] + B[1]) / 2 - sg * dx / L * h) + ' ' + r1(B[0]) + ' ' + r1(B[1]);
+    }
+    return {d: d + 'Z', sp: sp, sg: sg};
+  }
+  /* Penseldragen samlas per ton och tjocklek. */
+  function lagg(hink, ton, w, seg) { var k = ton + '|' + w; (hink[k] || (hink[k] = [])).push(seg); }
+  function ut(hink, ton, op) {
+    var h = '<g fill="none" stroke-linecap="round"' + (op != null && op < 1 ? ' opacity="' + op + '"' : '') + '>';
+    Object.keys(hink).sort(function (a, b) { return parseFloat(a) - parseFloat(b); }).forEach(function (k) {
+      var x = k.split('|'); h += '<path d="' + hink[k].join('') + '" stroke="' + ton[+x[0]] + '" stroke-width="' + x[1] + '"/>';
+    });
+    return h + '</g>';
+  }
+  function bredd(c, r) { return c.w ? c.w[Math.floor(r() * c.w.length)] : 1.2; }
+  /* Tre sorters penseldrag. Var och en ger en funktion, så att samma drag kan ritas förskjutet som skugga. */
+  function stra(x, y, th, L, b) { var dx = Math.cos(th) * L, dy = Math.sin(th) * L; return function (ox, oy) { return 'M' + hel(x - dx / 2 + ox, y - dy / 2 + oy) + 'q' + ff(dx / 2 - dy * b, dy / 2 + dx * b, dx, dy); }; }
+  function vag(x, y, th, L, a) { var dx = Math.cos(th) * L, dy = Math.sin(th) * L, nx = -dy * a, ny = dx * a; return function (ox, oy) { return 'M' + hel(x - dx / 2 + ox, y - dy / 2 + oy) + 'c' + ff(dx / 3 + nx, dy / 3 + ny, dx * 2 / 3 - nx, dy * 2 / 3 - ny, dx, dy); }; }
+  function lock(x, y, rad, a0, sw) { var a1 = a0 + sw; return function (ox, oy) { return 'M' + hel(x + ox + Math.cos(a0) * rad, y + oy + Math.sin(a0) * rad) + 'a' + f(rad) + ' ' + f(rad) + ' 0 ' + (Math.abs(sw) > Math.PI ? 1 : 0) + ' ' + (sw > 0 ? 1 : 0) + ' ' + ff(Math.cos(a1) * rad - Math.cos(a0) * rad, Math.sin(a1) * rad - Math.sin(a0) * rad); }; }
+  /* Päls i ett område av ellipser [cx, cy, rx, ry, vridning]. val ger tonen (index i c.ton, -1 = hoppa över) och rikt riktningen.
+     form är vikterna för vågor, lockar och raka strån. Med skugga får varje drag en mörkare kopia snett under sig. */
+  function pals(c) {
+    var r = slump(c.seed), hink = {}, ytor = c.yta, tot = 0, cum = [], i, n = Math.round(c.n * DET), form = c.form || [0, 0, 1];
+    for (i = 0; i < ytor.length; i++) { tot += ytor[i][2] * ytor[i][3]; cum.push(tot); }
+    for (i = 0; i < n; i++) {
+      var t = r() * tot, k = 0; while (cum[k] < t) k++;
+      var e = ytor[k], a = r() * 6.2832, rr = Math.sqrt(r()), lx = Math.cos(a) * e[2] * rr, ly = Math.sin(a) * e[3] * rr;
+      var ro = (e[4] || 0) * .0174533, x = e[0] + lx * Math.cos(ro) - ly * Math.sin(ro), y = e[1] + lx * Math.sin(ro) + ly * Math.cos(ro);
+      var ton = c.val(x, y, r); if (ton < 0) continue;
+      var w = bredd(c, r), typ = vikt(r, form), th = c.rikt ? c.rikt(x, y, r) : r() * 6.2832, L = c.l[0] + r() * (c.l[1] - c.l[0]);
+      var g = typ === 1 ? lock(x, y, c.lr[0] + r() * (c.lr[1] - c.lr[0]), r() * 6.2832, (2.3 + r() * 1.6) * (r() < .5 ? 1 : -1)) :
+        typ === 0 ? vag(x, y, th, L, (.1 + r() * .16) * (r() < .5 ? 1 : -1)) : stra(x, y, th, L, (r() - .5) * (c.krok == null ? .5 : c.krok));
+      if (c.skugga && ton > 0) lagg(hink, ton - 1, w, g(.5, .7));
+      lagg(hink, ton, w, g(0, 0));
+    }
+    return ut(hink, c.ton, c.op);
+  }
+  /* Strån som sticker ut över konturen, så att kanten blir luddig. tyngd drar dem nedåt. */
+  function kant(k, c) {
+    var r = slump(c.seed), hink = {}, sp = k.sp, m = sp.length, n = Math.round(c.n * DET), i;
+    for (i = 0; i < n; i++) {
+      var j = Math.floor(r() * m), A = sp[j], B = sp[(j + 1) % m];
+      if (c.del && !c.del(A[0], A[1])) continue;
+      var dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, nx = k.sg * dy / L, ny = -k.sg * dx / L, t = r();
+      var x = A[0] + dx * t - nx * 2.5, y = A[1] + dy * t - ny * 2.5, vx = nx, vy = ny + (c.tyngd || 0), vl = Math.hypot(vx, vy) || 1;
+      var th = (c.rikt ? c.rikt(x, y, r) : Math.atan2(vy / vl, vx / vl)) + (r() - .5) * (c.sprid || 1), len = c.l[0] + r() * (c.l[1] - c.l[0]);
+      var ex = Math.cos(th) * len, ey = Math.sin(th) * len, b = (r() - .5) * .7;
+      var ton = c.val(x, y, r); if (ton < 0) continue;
+      lagg(hink, ton, bredd(c, r), 'M' + hel(x, y) + 'q' + ff(ex / 2 - ey * b, ey / 2 + ex * b, ex, ey));
+    }
+    return ut(hink, c.ton, c.op);
+  }
+  function vikt(r, w) { var t = r() * w.reduce(function (a, b) { return a + b; }, 0), i = 0; while (t > w[i]) { t -= w[i]; i++; } return i; }
+  var PI2 = Math.PI / 2;
+  /* Den gamla lockiga konturen, för ellipser (används av skålen och bollen). */
   function ludd(cx, cy, rx, ry, n, amp, seed, rot) {
     var r = slump(seed || 1), i, a, pts = [], off = r() * 6.283, d = '', co = Math.cos((rot || 0) * Math.PI / 180), si = Math.sin((rot || 0) * Math.PI / 180);
     function P(x, y) { return r1(cx + x * co - y * si) + ' ' + r1(cy + x * si + y * co); }
@@ -799,155 +915,340 @@ var Konst = (function () {
     }
     return d + 'Z';
   }
-  var SV = ' class="k-sv"';
-  function p(d, fill, extra) { return '<path d="' + d + '" fill="' + fill + '"' + (extra || '') + '/>'; }
-  function s(d, col, w, extra) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>'; }
-  function lockar(lista, col, w, op) { return '<g opacity="' + (op == null ? 1 : op) + '">' + lista.map(function (d) { return s(d, col, w); }).join('') + '</g>'; }
 
-  /* ---------- Huvudet. Origo mitt i ansiktet, ungefär 150 brett med öronen. ---------- */
+  /* ---------- Öronen: långa, svarta och fulla av vågiga lockar. Ritas för vänster öra och speglas. ---------- */
+  var ORA = [[-32, -60], [-50, -64], [-66, -54], [-76, -34], [-81, -8], [-83, 20], [-82, 46], [-77, 68], [-67, 84], [-54, 90], [-44, 82], [-41, 62], [-42, 38], [-41, 12], [-37, -14], [-31, -40]];
+  var RAND = ' class="k-rand" stroke="#8E98A3" stroke-width="2.4" stroke-linejoin="round"';
   function ora(spegla) {
-    var h = '<g class="k-ora ' + (spegla ? 'k-ora-h' : 'k-ora-v') + '"' + (spegla ? ' transform="scale(-1 1)"' : '') + '><g class="k-ora-i">';
-    h += p('M-56-34C-86-26-100 18-96 60C-94 88-78 104-62 99C-48 94-43 72-46 48C-49 20-44-8-48-30Z', F.svart, SV);
-    h += p(ludd(-90, 4, 11, 13, 6, .16, 11) + ludd(-97, 32, 11, 14, 6, .16, 12) + ludd(-96, 62, 12, 14, 6, .16, 13) + ludd(-84, 88, 13, 13, 6, .16, 14) + ludd(-64, 99, 13, 11, 6, .16, 15) + ludd(-49, 80, 10, 14, 6, .14, 16), F.svart, SV);
-    h += lockar(['M-68-14C-84 6-70 22-82 42C-92 60-76 70-80 90', 'M-58 2C-70 20-58 34-66 52C-72 68-60 76-62 90'], F.svartL, 3, .75);
-    h += lockar(['M-80 0C-92 16-82 30-90 46', 'M-52 30C-58 46-50 58-54 72'], F.svartLL, 2.2, .55);
+    var k = klump(ORA, 4.2, spegla ? 113 : 111, 7.5), h = '<g class="k-ora ' + (spegla ? 'k-ora-h' : 'k-ora-v') + '"' + (spegla ? ' transform="scale(-1 1)"' : '') + '><g class="k-ora-i">';
+    h += p(k.d, 'none', RAND) + p(k.d, url(spegla ? 'vSvartH' : 'vSvart'));
+    h += pals({seed: spegla ? 121 : 120, n: 300, yta: [[-56, -36, 17, 19], [-62, 2, 19, 22], [-62, 40, 19, 22], [-58, 74, 14, 12]], ton: SV, form: [5, 4, 1], lr: [3, 6], l: [8, 14], w: [1.5, 2.1], skugga: 1,
+      rikt: function (x, y, r) { return PI2 + (r() - .5) * 1.4; },
+      val: function (x, y, r) { var lys = Math.max(0, (spegla ? .25 : .6) - (y + 40) / 240); return vikt(r, [0, 2, 4, 3 + lys * 5, 1 + lys * 4, lys * 2.4]); }});
+    h += kant(k, {seed: spegla ? 131 : 130, n: 70, l: [3, 7], ton: SV, w: [1.4, 2], sprid: 1.1, tyngd: .6,
+      del: function (x) { return x < -46; }, val: function (x, y, r) { return vikt(r, [0, 2, 3, 2, 1]); }});
     return h + '</g></g>';
   }
+
+  /* ---------- Huvudet. Origo mellan ögonen. Ögonen sitter på ±25, nosen runt y 29 och hakan vid 70. ---------- */
+  var HUVUD = [[0, -76], [-24, -74], [-42, -66], [-52, -50], [-55, -30], [-56, -6], [-58, 18], [-56, 42], [-46, 60], [-27, 70], [0, 73], [27, 70], [46, 60], [56, 42], [58, 18], [56, -6], [55, -30], [52, -50], [42, -66], [24, -74]];
   function huvud(o) {
-    o = o || {};
-    var bx = (o.blick && o.blick[0]) || 0, by = (o.blick && o.blick[1]) || 0, h = '';
+    var bx = (o.blick && o.blick[0]) || 0, by = (o.blick && o.blick[1]) || 0, h = '', sov = o.ogon === 'sover';
     h += ora(false) + ora(true);
-    /* ansiktets grund och den grå luggen med mittbena */
-    h += p(ludd(0, 4, 71, 66, 15, .06, 21), F.tan);
-    h += p(ludd(-36, 26, 30, 28, 9, .1, 22) + ludd(36, 26, 30, 28, 9, .1, 23), F.tanM);
-    h += p('M-75 10C-84-42-46-79 0-79C46-79 84-42 75 10C64-2 52-12 45-25C37-38 20-36 11-25C6-18 3-8 0 0C-3-8-6-18-11-25C-20-36-37-38-45-25C-52-12-64-2-75 10Z', F.graL);
-    h += p(ludd(-40, -64, 17, 13, 6, .2, 24) + ludd(-12, -76, 17, 12, 6, .2, 25) + ludd(16, -76, 17, 12, 6, .2, 26) + ludd(42, -63, 17, 13, 6, .2, 27) + ludd(-63, -38, 14, 17, 6, .18, 28) + ludd(63, -38, 14, 17, 6, .18, 29), F.graL);
-    h += lockar(['M-5-72C-22-66-40-52-50-30', 'M-9-62C-30-56-52-36-63-8', 'M5-72C22-66 40-52 50-30', 'M9-62C30-56 52-36 63-8'], F.silver, 2.6, .85);
-    h += lockar(['M-3-66C-18-58-30-46-38-30', 'M-20-70C-40-60-58-42-67-18', 'M3-66C18-58 30-46 38-30', 'M20-70C40-60 58-42 67-18'], '#8F98A2', 2, .55);
-    h += s('M0-74C-1-56-1-38 0-22', F.graM, 2, ' opacity=".45"');
-    /* mörkt runt ögonen och mellan dem */
-    h += p(ludd(-27, 3, 19, 16, 8, .08, 31) + ludd(27, 3, 19, 16, 8, .08, 32) + 'M-12-6C-6-10 6-10 12-6L9 18C4 14-4 14-9 18Z', F.graM);
-    /* bruna ögonbryn */
-    h += '<g class="k-bryn">' + p(ludd(-27, -21, 15, 8.5, 7, .14, 33, -16) + ludd(27, -21, 15, 8.5, 7, .14, 34, 16), F.tanM) + '</g>';
-    /* nos och kinder */
-    h += p(ludd(-17, 35, 25, 20, 9, .1, 35) + ludd(17, 35, 25, 20, 9, .1, 36) + ludd(0, 48, 22, 15, 8, .1, 37), F.tanL);
-    h += lockar(['M-30 38C-28 48-22 54-14 56', 'M30 38C28 48 22 54 14 56', 'M-6 56C-4 60 4 60 6 56'], F.tan, 2.2, .9);
-    /* ögon */
-    var og = o.ogon || 'oppna';
-    if (og === 'glada') h += s('M-36 4C-32-5-22-5-18 4', F.oga, 4.2) + s('M18 4C22-5 32-5 36 4', F.oga, 4.2);
-    else if (og === 'sover') h += s('M-36 2C-32 9-22 9-18 2', F.oga, 3.6) + s('M18 2C22 9 32 9 36 2', F.oga, 3.6);
-    else {
-      h += '<g class="k-ogon">';
-      h += '<ellipse cx="-27" cy="3" rx="10" ry="10.5" fill="' + F.oga + '"/><ellipse cx="27" cy="3" rx="10" ry="10.5" fill="' + F.oga + '"/>';
-      h += s('M-35 7C-31 13-23 13-19 7', F.ogaL, 2, ' opacity=".8"') + s('M19 7C23 13 31 13 35 7', F.ogaL, 2, ' opacity=".8"');
-      h += '<circle cx="' + r1(-30 + bx) + '" cy="' + r1(-1 + by) + '" r="3.4" fill="#fff"/><circle cx="' + r1(24 + bx) + '" cy="' + r1(-1 + by) + '" r="3.4" fill="#fff"/>';
-      h += '<circle cx="' + r1(-24 + bx * .6) + '" cy="' + r1(6 + by * .6) + '" r="1.5" fill="#fff" opacity=".7"/><circle cx="' + r1(30 + bx * .6) + '" cy="' + r1(6 + by * .6) + '" r="1.5" fill="#fff" opacity=".7"/>';
-      h += '</g>';
+    var hk = klump(HUVUD, 2.2, 21, 6.5);
+    h += el(-44, 26, 12, 44, url('skugga')) + el(44, 26, 12, 44, url('skugga'));
+    h += p(hk.d, url('vSilver'));
+    /* teckningen: ljus hjässa, mörkt mellan ögonen, bruna bryn, kinder och nos, krämvitt runt munnen och på hakan */
+    h += el(-6, -52, 36, 18, url('mSilver'));
+    h += el(-31, 24, 20, 28, url('mTan'), -12) + el(31, 24, 20, 28, url('mTan'), 12);
+    h += el(-50, 14, 10, 30, url('mSilver'), -4) + el(50, 14, 10, 30, url('mSilver'), 4);
+    h += el(-18, 12, 14, 10, url('mTan')) + el(18, 12, 14, 10, url('mTan'));
+    h += el(0, 16, 12, 12, url('mTanL'));
+    h += el(0, 42, 34, 25, url('mKram'));
+    h += el(-17, 36, 15, 12, url('mTanL'), -10) + el(17, 36, 15, 12, url('mTanL'), 10);
+    h += el(0, -10, 9, 16, url('mMork'));
+    h += el(-25, 0, 14.5, 11.5, url('mMork')) + el(25, 0, 14.5, 11.5, url('mMork'));
+    h += el(-22, -17, 13, 8, url('mTan'), -14) + el(22, -17, 13, 8, url('mTan'), 14);
+    h += el(0, 64, 24, 9, url('mKram'));
+    h += el(-52, 12, 8, 30, url('skugga'), -6) + el(52, 12, 8, 30, url('skugga'), 6) + el(0, 20, 22, 14, url('ljus'));
+    h += el(0, -32, 44, 9, url('skugga'), 0, ' opacity=".55"') + el(0, 70, 30, 7, url('skugga'), 0, ' opacity=".6"');
+    /* pälsen i tre lager: breda mjuka tottar, fina hårstrån och några ljusa toppar */
+    var hjassa = [[0, -50, 48, 22], [-38, -24, 16, 20], [38, -24, 16, 20]], kind = [[-37, 20, 18, 28, -12], [37, 20, 18, 28, 12], [-28, 46, 13, 13], [28, 46, 13, 13]];
+    var nedut = function (x, y, r) { var sx = x < 0 ? -1 : 1; return Math.atan2(1, sx * (.22 + Math.abs(x) / 46)) + (r() - .5) * .45; };
+    var kindrikt = function (x, y, r) { return Math.atan2(1, (x < 0 ? -1 : 1) * .8) + (r() - .5) * .45; };
+    h += pals({seed: 30, n: 120, yta: hjassa, ton: SIL, form: [1, 0, 0], w: [2.6, 3.4], l: [10, 16], op: .32, rikt: nedut, val: function (x, y, r) { return vikt(r, [1, 2, 2, 1, 0, 0]); }});
+    h += pals({seed: 31, n: 520, yta: hjassa, ton: SIL, form: [3, 0, 2], w: [.6, .9], l: [6, 12], krok: .6, op: .85, rikt: nedut,
+      val: function (x, y, r) { return Math.abs(x) < 8 && y > -56 ? vikt(r, [1, 3, 3, 2, .6, 0]) : vikt(r, [.6, 1.4, 2.4, 3, 2.4, .9]); }});
+    h += pals({seed: 32, n: 70, yta: [[0, -12, 7, 12]], ton: SIL, w: [.6, .9], l: [4, 7], krok: .3, op: .85, rikt: function (x, y, r) { return PI2 + (r() - .5) * .3; },
+      val: function (x, y, r) { return vikt(r, [1.4, 3, 2, 1, 0, 0]); }});
+    h += pals({seed: 132, n: 110, yta: [[0, 14, 10, 9], [-15, 12, 8, 6], [15, 12, 8, 6]], ton: TAN, w: [.6, .9], l: [4, 7], krok: .3, op: .85, rikt: function (x, y, r) { return PI2 + x / 26 + (r() - .5) * .3; },
+      val: function (x, y, r) { return vikt(r, [.2, .6, 1.6, 3, 3, 1.4]); }});
+    h += pals({seed: 33, n: 110, yta: [[-22, -17, 12, 7, -14], [22, -17, 12, 7, 14]], ton: TAN, w: [.6, .9], l: [4, 8], krok: .5, op: .9,
+      rikt: function (x, y, r) { return Math.atan2(-.35, x < 0 ? -1 : 1) + (r() - .5) * .6; }, val: function (x, y, r) { return vikt(r, [.2, 1, 3, 4, 2, 1]); }});
+    h += pals({seed: 133, n: 90, yta: kind, ton: TAN, form: [1, 0, 0], w: [2.6, 3.4], l: [10, 16], op: .3, rikt: kindrikt, val: function (x, y, r) { return vikt(r, [1, 2, 2, 1, 0, 0]); }});
+    h += pals({seed: 34, n: 420, yta: kind, ton: TAN, form: [2, 0, 3], w: [.6, .95], l: [8, 14], krok: .5, op: .88, rikt: kindrikt,
+      val: function (x, y, r) { var ax = Math.abs(x); if (ax > 44 && r() < .55) return -1; return ax < 22 ? vikt(r, [0, .2, 1, 3, 4, 3]) : vikt(r, [.5, 1.4, 3, 4, 3, 1]); }});
+    h += pals({seed: 135, n: 150, yta: [[-50, 14, 9, 28], [50, 14, 9, 28]], ton: SIL, form: [2, 0, 3], w: [.6, .9], l: [8, 13], krok: .5, op: .85, rikt: kindrikt,
+      val: function (x, y, r) { return vikt(r, [.6, 1.4, 2.4, 2.4, 1.2, .4]); }});
+    h += pals({seed: 35, n: 200, yta: [[-16, 38, 13, 9], [16, 38, 13, 9], [0, 48, 11, 6]], ton: KRAM, w: [.55, .85], l: [5, 10], krok: .4, op: .9,
+      rikt: function (x, y, r) { return Math.atan2(y - 26, x) + (r() - .5) * .4; }, val: function (x, y, r) { return vikt(r, [.3, 1, 2, 4, 4, 2]); }});
+    h += pals({seed: 36, n: 120, yta: [[0, 60, 22, 9]], ton: KRAM, w: [.7, 1], l: [6, 10], krok: .4, op: .9, rikt: function (x, y, r) { return PI2 + x / 50 + (r() - .5) * .5; },
+      val: function (x, y, r) { return vikt(r, [.5, 1, 3, 4, 3, 1]); }});
+    h += pals({seed: 134, n: 90, yta: [[-20, -56, 26, 14], [-40, -20, 10, 14], [-32, 14, 12, 16]], ton: SIL, w: [.5, .7], l: [6, 11], krok: .5, op: .9, rikt: nedut,
+      val: function (x, y, r) { return y > 0 ? -1 : 5; }});
+    h += kant(hk, {seed: 37, n: 240, l: [3, 7], ton: SIL, w: [.6, .9], sprid: .8, tyngd: .5,
+      val: function (x, y, r) { return y > 44 ? vikt(r, [0, 0, 1, 2, 2, 1]) : vikt(r, [0, 1, 2, 3, 3, 1]); }});
+    h += kant(hk, {seed: 137, n: 90, l: [7, 13], ton: TAN, w: [.7, 1], sprid: .6, tyngd: 1.2, del: function (x, y) { return y > 0 && y < 56 && Math.abs(x) > 44; },
+      val: function (x, y, r) { return vikt(r, [.4, 1, 3, 3, 1, 0]); }});
+    /* ögonen */
+    h += ogon(o.ogon || 'oppna', bx, by);
+    /* hakan och munnen, tungan, nosen */
+    h += el(0, 50, 12, 4, url('skugga'));
+    if (o.mun === 'tunga') {
+      h += p('M-9.5 46C-5.6 48.8 5.6 48.8 9.5 46C8.6 48.9 4.6 50.4 0 50.4C-4.6 50.4-8.6 48.9-9.5 46Z', '#3A1F1F');
+      h += '<g class="k-tunga">' + p('M-8 47C-9.8 57-6.2 65 0 65C6.2 65 9.8 57 8 47C4.6 48.8-4.6 48.8-8 47Z', url('tunga')) +
+        s('M0 50.8V59.6', '#B5435C', 1, ' opacity=".7"') + el(-3.2, 55.5, 1.9, 3.8, '#fff', 0, ' opacity=".3"') + '</g>';
     }
-    /* tunga under munnen */
-    if (o.mun === 'tunga') h += '<g class="k-tunga">' + p('M-8 41C-9 58 9 58 8 41Z', F.tunga) + s('M0 44V53', F.tungaM, 1.6) + '</g>';
-    /* nos och mun */
-    h += p('M-13 15C-13 6 13 6 13 15C13 23 5 30 0 30C-5 30-13 23-13 15Z', F.nos);
-    h += '<ellipse cx="-4.5" cy="13" rx="4" ry="2" fill="#fff" opacity=".28"/>';
-    h += s('M0 30V37M-12 40C-8 45-2 43 0 37C2 43 8 45 12 40', F.mun, 2.3);
+    h += s('M-15 46.5C-9.5 49.6-3.8 49.4-.2 45.8C3.4 49.4 9.5 49.6 15 46.5', '#3A2E29', 1.5, ' opacity=".9"');
+    h += pals({seed: 38, n: 90, yta: [[-19, 45, 9, 6], [19, 45, 9, 6]], ton: KRAM, w: [.7, 1], l: [7, 12], krok: .5, op: .9,
+      rikt: function (x, y, r) { return Math.atan2(.95, (x < 0 ? -1 : 1) * .75) + (r() - .5) * .35; }, val: function (x, y, r) { return vikt(r, [0, .6, 2, 3, 3, 2]); }});
+    h += nos();
+    h += morrhar();
     if (o.i_mun === 'strumpa') h += strumpa();
-    /* luggen som faller ner mellan ögonen */
-    h += lockar(['M-2-22C-4-12-3-4-1 2', 'M3-24C5-14 4-6 2 0'], F.silver, 2.6, .9);
+    /* luggen som faller fram över pannan */
+    h += pals({seed: 39, n: 150, yta: [[0, -58, 38, 13], [-24, -42, 14, 9], [24, -42, 14, 9]], ton: SIL, form: [3, 0, 1], w: [.8, 1.3], l: [10, 18], krok: .6, op: .92,
+      rikt: function (x, y, r) { return Math.atan2(1, (x < 0 ? -1 : 1) * (.2 + Math.abs(x) / 44)) + (r() - .5) * .4; },
+      val: function (x, y, r) { return vikt(r, [.3, 1.6, 2.2, 2.6, 2.4, 1.2]); }});
+    if (sov) h += el(-25, -6, 12, 5, url('mTan'), -6) + el(25, -6, 12, 5, url('mTan'), 6);
     if (o.plagg === 'tomte') h += tomteluva();
     if (o.plagg === 'party') h += partyhatt();
     return h;
   }
+  /* Ögonen: svart kant, brun iris med mörk ring, pupill, skugga från ögonlocket och två ljusreflexer. */
+  function ogon(og, bx, by) {
+    var h = '';
+    if (og === 'glada') {
+      [-1, 1].forEach(function (sd) {
+        var x = sd * 25;
+        h += p('M' + (x - 10) + ' 2C' + (x - 5) + ' -5.6 ' + (x + 5) + ' -5.6 ' + (x + 10) + ' 2C' + (x + 5) + ' -.8 ' + (x - 5) + ' -.8 ' + (x - 10) + ' 2Z', '#140E0B');
+        h += p('M' + (x - 7) + ' .5C' + (x - 3.5) + ' -3.6 ' + (x + 3.5) + ' -3.6 ' + (x + 7) + ' .5C' + (x + 3.5) + ' -1 ' + (x - 3.5) + ' -1 ' + (x - 7) + ' .5Z', url('iris'), ' opacity=".8"');
+        h += el(x - 2.6, -2, 1.5, .9, '#fff', 0, ' opacity=".75"');
+        h += s('M' + (x - 8) + ' 5.6C' + (x - 3) + ' 8 ' + (x + 3) + ' 8 ' + (x + 8) + ' 5.6', '#B08356', 1.2, ' opacity=".5"');
+      });
+      return h;
+    }
+    if (og === 'sover') {
+      [-1, 1].forEach(function (sd) {
+        var x = sd * 25;
+        h += p('M' + (x - 9.5) + ' 0C' + (x - 4.5) + ' 5.4 ' + (x + 4.5) + ' 5.4 ' + (x + 9.5) + ' 0C' + (x + 4.5) + ' 2.6 ' + (x - 4.5) + ' 2.6 ' + (x - 9.5) + ' 0Z', '#140E0B');
+        h += s('M' + (x - 4.5) + ' 4.2L' + (x - 5.6) + ' 7M' + x + ' 4.9V7.8M' + (x + 4.5) + ' 4.2L' + (x + 5.6) + ' 7', '#140E0B', 1, ' opacity=".6"');
+      });
+      return h;
+    }
+    h += '<g class="k-ogon">';
+    [-1, 1].forEach(function (sd) {
+      var x = sd * 25, ix = x + bx * .5, iy = by * .5;
+      h += el(x, .5, 9.2, 8, '#120C09', sd * 8);
+      h += '<circle cx="' + r1(ix) + '" cy="' + r1(iy) + '" r="7.1" fill="' + url('iris') + '"/>';
+      h += s('M' + r1(ix - 5.2) + ' ' + r1(iy - 1.6) + 'L' + r1(ix - 2.6) + ' ' + r1(iy - .8) + 'M' + r1(ix + 5) + ' ' + r1(iy + 1.3) + 'L' + r1(ix + 2.6) + ' ' + r1(iy + .6) + 'M' + r1(ix - 1.6) + ' ' + r1(iy + 5.2) + 'L' + r1(ix - .8) + ' ' + r1(iy + 2.6) + 'M' + r1(ix + 1.3) + ' ' + r1(iy - 5.2) + 'L' + r1(ix + .6) + ' ' + r1(iy - 2.6), '#C98B55', .6, ' opacity=".3"');
+      h += '<circle cx="' + r1(ix) + '" cy="' + r1(iy) + '" r="7" fill="none" stroke="#170A04" stroke-width="1.3" opacity=".6"/>';
+      h += '<circle cx="' + r1(x + bx * .7) + '" cy="' + r1(by * .7) + '" r="3.5" fill="#050302"/>';
+      h += p('M' + (x - 9.2) + ' 0C' + (x - 6.8) + ' -9 ' + (x + 6.8) + ' -9 ' + (x + 9.2) + ' 0C' + (x + 5.6) + ' -2.4 ' + (x - 5.6) + ' -2.4 ' + (x - 9.2) + ' 0Z', url('lock'));
+      h += el(x - 2.8 + bx * .3, -3 + by * .3, 2.1, 1.6, '#fff', -24, ' opacity=".92"');
+      h += '<circle cx="' + r1(x + 2.9 + bx * .2) + '" cy="' + r1(3.2 + by * .2) + '" r="1" fill="#fff" opacity=".5"/>';
+      h += s('M' + (x - 7.4) + ' 7.6C' + (x - 2.6) + ' 9.8 ' + (x + 2.6) + ' 9.8 ' + (x + 7.4) + ' 7.6', '#8E7C70', .8, ' opacity=".5"');
+    });
+    return h + '</g>';
+  }
+  /* Nosen: blank och svart, med näsborrar, en fåra i mitten och lite skrovlig yta. */
+  function nos() {
+    var N = 'M-15.5 27C-15.5 19.6-8.4 18.4 0 19.6C8.4 18.4 15.5 19.6 15.5 27C15.5 34.2 9.6 39.2 4.2 40.8L0 39.6L-4.2 40.8C-9.6 39.2-15.5 34.2-15.5 27Z';
+    var h = el(0, 42, 18, 5, url('skugga')) + p(N, url('nos')), r = slump(41), prick = '';
+    for (var i = 0; i < 46; i++) { var a = r() * 6.2832, rr = Math.sqrt(r()), x = Math.cos(a) * 12 * rr, y = 27 + Math.sin(a) * 9 * rr; prick += 'M' + r1(x - .5) + ' ' + r1(y) + 'h1'; }
+    h += s(prick, '#4B5058', 1, ' opacity=".45"');
+    h += p('M-10.6 31.8C-13.6 29.2-10.4 25-5.6 27.8C-4 28.9-4.7 31.9-6.8 33.3C-8.2 34.2-9.6 33.2-10.6 31.8Z', '#030304');
+    h += p('M10.6 31.8C13.6 29.2 10.4 25 5.6 27.8C4 28.9 4.7 31.9 6.8 33.3C8.2 34.2 9.6 33.2 10.6 31.8Z', '#030304');
+    h += s('M0 33.4V40', '#060708', 1.3);
+    h += el(-5.2, 23.4, 6.4, 2.8, url('ljus'), -8) + el(6.4, 24.4, 3, 1.4, url('ljus'), 6);
+    return h;
+  }
+  function morrhar() {
+    var h = '', ljus = '', mork = '';
+    [-1, 1].forEach(function (sd) {
+      ljus += 'M' + sd * 16 + ' 38C' + sd * 30 + ' 33 ' + sd * 44 + ' 31 ' + sd * 58 + ' 31M' + sd * 17 + ' 41C' + sd * 32 + ' 40 ' + sd * 46 + ' 42 ' + sd * 60 + ' 45M' + sd * 16 + ' 44C' + sd * 28 + ' 46 ' + sd * 40 + ' 51 ' + sd * 52 + ' 57';
+      mork += 'M' + sd * 15 + ' 36C' + sd * 26 + ' 30 ' + sd * 38 + ' 26 ' + sd * 50 + ' 24M' + sd * 17 + ' 42.5C' + sd * 30 + ' 44 ' + sd * 42 + ' 48 ' + sd * 55 + ' 51';
+    });
+    return s(ljus, '#F2EADF', .6, ' opacity=".5"') + s(mork, '#2B3037', .55, ' opacity=".35"');
+  }
   function tomteluva() {
-    return '<g class="k-hatt">' + p('M-50-52C-40-104 12-118 40-96C62-80 66-56 78-40C68-34 58-40 54-50C36-62-20-60-50-52Z', R.rod) +
-      p('M40-96C62-80 66-56 78-40C68-34 58-40 54-50C52-66 48-84 40-96Z', R.rodM) +
-      p(ludd(0, -52, 54, 13, 12, .12, 61, -3), F.vit) + p(ludd(78, -36, 12, 12, 7, .14, 62), F.vit) + '</g>';
+    var h = '<g class="k-hatt"><g transform="translate(0 11)">';
+    h += p('M-56-60C-44-112 14-128 44-104C66-86 70-62 82-44C72-38 61-44 57-55C38-68-22-67-56-60Z', url('vRod'));
+    h += p('M44-104C66-86 70-62 82-44C72-38 61-44 57-55C55-72 52-90 44-104Z', R.rodM, ' opacity=".55"');
+    h += s('M-30-74C-10-92 18-100 38-96M-6-70C10-86 28-92 46-86', R.rodM, 1.4, ' opacity=".5"');
+    var tr = klump([[-60, -66], [-30, -72], [0, -74], [30, -72], [60, -64], [62, -52], [30, -56], [0, -58], [-30, -56], [-62, -52]], 3, 64, 6);
+    h += p(tr.d, url('vVit')) + pals({seed: 65, n: 110, yta: [[-30, -64, 28, 6], [30, -62, 28, 6]], ton: KRAM, w: [1.2, 1.7], l: [3, 6], lock: .7, lr: [1.6, 3],
+      rikt: function () { return 0; }, val: function (x, y, r) { return vikt(r, [0, .4, 1.4, 2, 3, 3]); }});
+    var pom = klump([[72, -50], [82, -54], [92, -48], [94, -38], [88, -30], [78, -28], [70, -34], [68, -44]], 3, 66, 5);
+    h += p(pom.d, url('vVit')) + pals({seed: 67, n: 50, yta: [[81, -40, 10, 9]], ton: KRAM, w: [1.2, 1.6], l: [3, 5], lock: .8, lr: [1.5, 2.6],
+      rikt: function () { return 0; }, val: function (x, y, r) { return vikt(r, [0, .5, 1.4, 2, 3, 3]); }});
+    return h + '</g></g>';
   }
   function partyhatt() {
-    return '<g class="k-hatt">' + p('M-26-66L4-142L36-70C16-78-8-76-26-66Z', F.guld) +
-      p('M-14-96L-2-128L10-100C2-102-6-100-14-96Z', F.guldM, ' opacity=".55"') + p('M4-142L36-70C30-73 24-75 18-76Z', F.guldM, ' opacity=".5"') +
-      p(ludd(4, -144, 8, 8, 6, .2, 63), F.rod) + '</g>';
+    var h = '<g class="k-hatt"><g transform="translate(0 9)">';
+    h += p('M-28-70L6-150L40-74C18-82-8-80-28-70Z', url('vGuld'));
+    h += p('M6-150L40-74C32-78 24-80 16-80Z', '#A8761A', ' opacity=".45"');
+    h += s('M-17-96L24-87M-8-118L18-112M1-138L11-136', '#FFFFFF', 3, ' opacity=".55"') + s('M-21-84L31-77', '#D4202C', 2.6, ' opacity=".75"');
+    h += s('M-26-72C-40-40-44-8-40 30', '#E8E8E8', .9, ' opacity=".5"');
+    var pom = klump([[6, -162], [14, -158], [16, -150], [12, -143], [3, -142], [-3, -148], [-2, -157]], 2.4, 68, 4);
+    h += p(pom.d, R.rod) + pals({seed: 69, n: 40, yta: [[6, -152, 8, 8]], ton: ['#5A060C', '#8A0E17', '#B5141F', '#D4202C', '#EB4D55', '#FF8A90'], w: [1.1, 1.5], l: [3, 5], lock: .6, lr: [1.4, 2.4],
+      rikt: function () { return 0; }, val: function (x, y, r) { return vikt(r, [0, 1, 2, 2, 2, 1]); }});
+    return h + '</g></g>';
   }
   function strumpa() {
-    return '<g class="k-strumpa">' + p('M-10 38C-14 60-16 80-12 96C-6 108 10 106 14 96C16 84 8 78 8 66C8 56 10 46 10 38Z', '#F4F5F7') +
-      p('M-13 58C-6 62 4 62 9 58L9 66C4 70-7 70-14 66Z', F.rod) + s('M-12 88C-6 94 6 94 12 90', '#D5D9DE', 2) + '</g>';
+    var h = '<g class="k-strumpa">';
+    h += p('M-11 44C-15 66-17 86-13 102C-7 114 10 112 14 102C16 90 8 84 8 72C8 62 10 52 10 44Z', url('vVit'));
+    h += p('M-14 63C-7 67 3 67 9 63L9 72C3 76-8 76-15 72Z', url('vRod'));
+    h += s('M-12 94C-6 100 6 100 12 96M-9 82C-4 84 2 84 6 83', '#C5CBD2', 1.4, ' opacity=".8"');
+    h += pals({seed: 71, n: 40, yta: [[-1, 88, 10, 18]], ton: KRAM, w: [.8, 1], l: [3, 6], lock: .5, lr: [1, 2], rikt: function () { return PI2; }, val: function (x, y, r) { return vikt(r, [0, 1, 2, 1, 0, 0]); }});
+    return h + '</g>';
+  }
+
+  /* ---------- Sakerna ---------- */
+  function boll(x, y, rad) {
+    var k = rad / 20, h = '<g transform="translate(' + x + ' ' + y + ') scale(' + r1(k * 100) / 100 + ')">';
+    h += '<circle r="20" fill="' + url('vVit') + '"/>';
+    h += '<path d="M0-8L7.6-2.5L4.7 6.5H-4.7L-7.6-2.5Z" fill="#1F2226"/><path d="M0-20C4-20 8-19 11-17L7.6-10.5H-7.6L-11-17C-8-19-4-20 0-20ZM19 6C18 10 15.5 14 12 16.5L5 12L8-1L15.5-1C17.5 1 19 3.5 19 6ZM-19 6C-19 3.5-17.5 1-15.5-1L-8-1L-5 12L-12 16.5C-15.5 14-18 10-19 6Z" fill="#1F2226" opacity=".92"/>';
+    h += s('M0-8V-10.5M7.6-2.5L8-1M4.7 6.5L5 12M-4.7 6.5L-5 12M-7.6-2.5L-8-1', '#8D949C', .8);
+    h += el(6, 8, 15, 13, url('skugga'), 0, ' opacity=".8"') + el(-7, -9, 7, 5, url('ljus'), -30);
+    return h + '<circle r="20" fill="none" stroke="#1F2226" stroke-width="1" opacity=".3"/></g>';
+  }
+  function skal(x, y, full) {
+    var h = '<g class="k-skal" transform="translate(' + x + ' ' + y + ')">';
+    if (full) {
+      h += p(ludd(0, -9, 24, 8, 9, .2, 71), '#7E5230');
+      var r = slump(72);
+      for (var i = 0; i < 14; i++) { var bx = (r() - .5) * 42, by = -10 + (r() - .5) * 9; h += el(bx, by, 3.4 + r(), 2.8, ['#B07A4C', '#8E5E36', '#C48C58'][i % 3], r() * 180) + el(bx - 1, by - 1, 1.3, .8, '#E6B989', 0, ' opacity=".6"'); }
+    }
+    h += p('M-32-8H32L25 13C24 16 21 18 18 18H-18C-21 18-24 16-25 13Z', url('vRod'));
+    h += p('M-32-8H32L30-2H-30Z', R.rodM) + s('M-31-7.6H31', '#FFFFFF', 1.2, ' opacity=".4"');
+    h += '<path d="M-7 4C-7 1-4 0-2 2C-1 0 2 0 3 2C5 0 8 1 8 4C8 8 2 10 .5 12C-1 10-7 8-7 4Z" fill="#fff" opacity=".9"/>';
+    return h + el(-14, 2, 8, 4, url('ljus'), -10) + '</g>';
   }
 
   /* ---------- Sittande Kira, sedd framifrån. ---------- */
-  function boll(x, y, r) {
-    var k = r / 20;
-    return '<g transform="translate(' + x + ' ' + y + ') scale(' + r1(k) + ')"><circle r="20" fill="#F6F7F9"/><path d="M0-8L7.6-2.5L4.7 6.5H-4.7L-7.6-2.5Z" fill="#25272C"/><path d="M0-20C4-20 8-19 11-17L7.6-10.5H-7.6L-11-17C-8-19-4-20 0-20ZM19 6C18 10 15.5 14 12 16.5L5 12L8-1L15.5-1C17.5 1 19 3.5 19 6ZM-19 6C-19 3.5-17.5 1-15.5-1L-8-1L-5 12L-12 16.5C-15.5 14-18 10-19 6Z" fill="#25272C" opacity=".92"/><circle r="20" fill="none" stroke="#25272C" stroke-width="1.4" opacity=".35"/></g>';
+  var KROPP = [[118, 186], [202, 186], [226, 204], [238, 236], [242, 272], [238, 306], [222, 326], [196, 334], [160, 336], [124, 334], [98, 326], [82, 306], [78, 272], [82, 236], [94, 204]];
+  var SVANS = [[204, 318], [218, 300], [236, 282], [254, 266], [272, 254], [290, 252], [300, 264], [294, 282], [278, 296], [258, 308], [236, 320], [214, 330]];
+  function svans(o) {
+    var k = klump(SVANS, 4, 45, 7), h = '<g class="k-svans' + (o.svans === 'vift' ? ' vift' : '') + '">';
+    h += p(k.d, 'none', RAND) + p(k.d, url('vSvart'));
+    h += pals({seed: 46, n: 200, yta: [[232, 300, 22, 14, -40], [264, 278, 22, 14, -30], [286, 266, 12, 10]], ton: SV, form: [5, 2, 2], w: [1.3, 1.8], l: [12, 22], lr: [3, 5.5], skugga: 1,
+      rikt: function (x, y, r) { return -.75 + (r() - .5) * .5; }, val: function (x, y, r) { return vikt(r, [0, 2, 4, 3, 1.6, .7]); }});
+    h += kant(k, {seed: 47, n: 80, l: [6, 12], ton: SV, w: [1.2, 1.7], sprid: .7, rikt: function (x, y, r) { return -.6 + (r() - .5) * 1.2; },
+      val: function (x, y, r) { return vikt(r, [0, 2, 3, 2, 1]); }});
+    return h + '</g>';
   }
-  function skal(x, y, full) {
-    return '<g class="k-skal" transform="translate(' + x + ' ' + y + ')">' +
-      (full ? p(ludd(0, -9, 24, 8, 9, .2, 71), '#9B6B43') + '<circle cx="-9" cy="-13" r="3.4" fill="#B17E52"/><circle cx="6" cy="-14" r="3.6" fill="#8A5B37"/><circle cx="14" cy="-10" r="3" fill="#B17E52"/>' : '') +
-      p('M-32-8H32L25 13C24 16 21 18 18 18H-18C-21 18-24 16-25 13Z', R.skal) + p('M-32-8H32L30-2H-30Z', R.skalM) +
-      '<path d="M-7 4C-7 1-4 0-2 2C-1 0 2 0 3 2C5 0 8 1 8 4C8 8 2 10 0.5 12C-1 10-7 8-7 4Z" fill="' + R.hj + '" opacity=".9"/></g>';
+  function ben(x, sd) {
+    var d = 'M' + (x - 17) + ' 248C' + (x - 18) + ' 236 ' + (x + 17) + ' 236 ' + (x + 17) + ' 248L' + (x + 19) + ' 320C' + (x + 19) + ' 330 ' + (x - 19) + ' 330 ' + (x - 19) + ' 320Z';
+    var h = p(d, url('vKram'));
+    h += el(x + sd * 10, 262, 8, 18, url('mTan')) + el(x - sd * 6, 300, 9, 14, url('mTanL'));
+    h += pals({seed: 150 + x, n: 40, yta: [[x, 262, 15, 18], [x, 300, 16, 18]], ton: KRAM, form: [1, 0, 0], w: [3, 4], l: [10, 14], op: .3, rikt: function () { return PI2; }, val: function (xx, y, r) { return vikt(r, [0, 1, 2, 1, 0, 0]); }});
+    h += pals({seed: 50 + x, n: 120, yta: [[x, 262, 15, 18], [x, 300, 16, 18]], ton: KRAM, form: [4, 4, 1], w: [1.2, 1.6], lr: [3, 5.2], l: [7, 11], skugga: 1, op: .9,
+      rikt: function (xx, y, r) { return PI2 + (r() - .5) * 1.2; }, val: function (xx, y, r) { return vikt(r, [0, .4, 1.4, 3, 3, 1.6]); }});
+    var t = klump([[x - 22, 322], [x, 318], [x + 22, 322], [x + 24, 330], [x + 12, 336], [x - 12, 336], [x - 24, 330]], 2.4, 52 + x, 6);
+    h += p(t.d, url('vKram')) + s('M' + (x - 9) + ' 327V335M' + (x) + ' 326.5V335.5M' + (x + 9) + ' 327V335', '#A9997F', 1.3, ' opacity=".75"');
+    h += pals({seed: 54 + x, n: 50, yta: [[x, 329, 20, 6]], ton: KRAM, form: [2, 4, 1], w: [1.1, 1.5], lr: [2, 3.4], l: [4, 7], skugga: 1, rikt: function () { return 0; }, val: function (xx, y, r) { return vikt(r, [0, .5, 1.5, 3, 3, 1]); }});
+    return h;
   }
   function sitter(o) {
-    o = o || {}; farg(o);
     var nr = o.nummer == null ? '' : String(o.nummer), h = '';
-    h += '<ellipse cx="160" cy="340" rx="96" ry="9" fill="#000" opacity=".13"/>';
-    /* svans */
-    h += '<g class="k-svans' + (o.svans === 'vift' ? ' vift' : '') + '">' + p(ludd(238, 296, 46, 22, 10, .16, 41, -32), F.svart, SV) + lockar(['M214 312C232 300 250 290 268 272', 'M222 318C240 310 256 300 272 286'], F.svartL, 3, .7) + '</g>';
+    h += el(162, 340, 110, 11, url('skugga'));
+    h += svans(o);
     h += '<g class="k-kropp">';
-    /* bakfötter, kropp och bröst */
-    h += p(ludd(104, 326, 25, 13, 8, .12, 42) + ludd(216, 326, 25, 13, 8, .12, 43), F.tan);
-    h += p(ludd(160, 254, 78, 80, 16, .07, 44), F.gra);
-    h += p(ludd(106, 284, 30, 38, 9, .1, 45) + ludd(214, 284, 30, 38, 9, .1, 46), F.graM);
-    h += p(ludd(160, 238, 45, 54, 12, .1, 47), F.kram);
-    h += p(ludd(160, 276, 34, 24, 9, .12, 48), F.tanL);
-    if (o.plagg === 'troja') {
-      h += p('M100 208C120 188 200 188 220 208L232 290C204 310 116 310 88 290Z', R.rod);
-      h += p('M100 208C106 202 114 198 124 195L112 232L92 262Z', F.vit) + p('M220 208C214 202 206 198 196 195L208 232L228 262Z', F.vit);
-      h += '<text x="160" y="226" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="13.5" letter-spacing=".6" fill="#fff">KIRA K.</text>';
-    }
-    /* framben och tassar */
-    h += p('M112 252C112 240 146 240 146 252L148 322H110Z' + ludd(112, 270, 8, 12, 5, .2, 49) + ludd(111, 296, 8, 12, 5, .2, 50) + ludd(148, 282, 7, 12, 5, .2, 51), F.tan);
-    h += p('M174 252C174 240 208 240 208 252L210 322H172Z' + ludd(208, 270, 8, 12, 5, .2, 52) + ludd(209, 296, 8, 12, 5, .2, 53) + ludd(172, 282, 7, 12, 5, .2, 54), F.tan);
-    h += lockar(['M120 262C126 266 126 274 120 278', 'M136 284C130 288 130 296 136 300', 'M198 262C192 266 192 274 198 278', 'M184 284C190 288 190 296 184 300'], F.tanM, 2.2, .7);
-    if (o.plagg === 'troja') {
-      h += p('M108 250C108 238 150 238 150 250L150 272H108Z', R.rod) + p('M170 250C170 238 212 238 212 250L212 272H170Z', R.rod);
-      h += p('M108 266H150V276H108Z', R.rodM) + p('M170 266H212V276H170Z', R.rodM);
-      h += s('M112 271H146M174 271H208', '#fff', 1.6, ' stroke-dasharray="3 3" opacity=".8"');
-      if (nr) h += '<text x="160" y="268" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="' + (nr.length > 1 ? 21 : 30) + '" fill="#fff">' + nr + '</text>';
-    }
-    if (o.plagg === 'tomte') h += '<g>' + p('M160 208L134 196V222Z', R.rod) + p('M160 208L186 196V222Z', R.rod) + '<circle cx="160" cy="208" r="7" fill="' + R.rodM + '"/></g>';
-    h += p(ludd(129, 327, 23, 14, 8, .12, 55) + ludd(191, 327, 23, 14, 8, .12, 56), F.tanL);
-    h += s('M122 324V333M136 324V333M184 324V333M198 324V333', F.tanM, 2);
+    /* bakbenen och baktassarna */
+    h += el(94, 304, 30, 34, url('vBla'), 12) + el(226, 304, 30, 34, url('vBla'), -12);
+    h += pals({seed: 42, n: 150, yta: [[94, 302, 26, 30, 12], [226, 302, 26, 30, -12]], ton: BLA, form: [3, 5, 1], w: [1.3, 1.8], lr: [3, 5.4], l: [8, 12], skugga: 1, rikt: function (x, y, r) { return PI2 + (r() - .5); },
+      val: function (x, y, r) { return vikt(r, [.4, 1.4, 2.4, 2.4, 1.4, .5]); }});
+    h += el(96, 330, 25, 11, url('vKram')) + el(224, 330, 25, 11, url('vKram'));
+    /* kroppen: blågrå med mörka fläckar, krämvitt bröst */
+    var kk = klump(KROPP, 3.4, 44, 8);
+    h += p(kk.d, url('vBla'));
+    h += el(102, 232, 22, 30, url('mMork'), 10) + el(222, 248, 20, 32, url('mMork'), -8) + el(140, 300, 16, 12, url('mBla'));
+    h += el(160, 238, 48, 64, url('mKram'));
+    h += el(160, 206, 40, 16, url('skugga'));
+    h += pals({seed: 43, n: 460, yta: [[160, 262, 74, 70]], ton: BLA, form: [3, 5, 1], w: [1.3, 1.9], lr: [3, 5.6], l: [8, 13], skugga: 1, rikt: function (x, y, r) { return PI2 + (x - 160) / 140 + (r() - .5) * .8; },
+      val: function (x, y, r) { var c = Math.hypot((x - 160) / 46, (y - 238) / 62); return c < 1 ? -1 : vikt(r, [.4, 1.4, 2.6, 2.6, 1.4, .6]); }});
+    h += pals({seed: 148, n: 90, yta: [[160, 236, 44, 60]], ton: KRAM, form: [1, 0, 0], w: [3, 4], l: [10, 16], op: .3, rikt: function (x, y, r) { return PI2 + (r() - .5) * .8; }, val: function (x, y, r) { return vikt(r, [0, 1, 2, 1, 0, 0]); }});
+    h += pals({seed: 48, n: 250, yta: [[160, 236, 44, 60]], ton: KRAM, form: [4, 4, 1], w: [1.2, 1.7], lr: [3.4, 6], l: [8, 13], skugga: 1, op: .9, rikt: function (x, y, r) { return PI2 + (r() - .5) * 1.2; },
+      val: function (x, y, r) { return vikt(r, [.3, .8, 1.8, 3, 3, 1.4]); }});
+    h += kant(kk, {seed: 49, n: 120, l: [3, 6], ton: BLA, w: [1.1, 1.5], sprid: .8, tyngd: .8, del: function (x, y) { return y > 196; },
+      val: function (x, y, r) { return vikt(r, [0, 1, 2, 2.4, 1.4, .4]); }});
+    if (o.plagg === 'troja') h += troja(nr);
+    /* frambenen */
+    h += ben(128, -1) + ben(192, 1);
+    if (o.plagg === 'troja') h += armar();
+    if (o.plagg === 'tomte') h += fluga();
     h += '</g>';
-    if (o.prop === 'boll') h += boll(214, 322, 20);
+    if (o.prop === 'boll') h += boll(216, 320, 21);
     if (o.prop === 'skal' || o.prop === 'skalfull') h += skal(70, 338, o.prop === 'skalfull');
-    /* huvudet */
     h += '<g class="k-huvud" transform="translate(160 132)"><g class="k-huvud-i">' + huvud(o) + '</g></g>';
-    if (o.prop === 'boll') h += '<g class="k-tass-boll">' + p(ludd(205, 303, 20, 12, 8, .14, 57, -12), F.tanL) + '</g>';
-    return '<svg class="kira ' + (o.paRod ? 'pa-rod ' : '') + (o.klass || '') + '" viewBox="' + (o.plagg === 'party' ? '0 -26 320 378' : '0 0 320 352') + '" role="img" aria-label="' + (o.alt || 'Kira') + '">' + h + '</svg>';
+    if (o.prop === 'boll') h += '<g class="k-tass-boll">' + el(207, 301, 19, 11, url('vKram'), -12) + pals({seed: 58, n: 30, yta: [[207, 301, 17, 9, -12]], ton: KRAM, w: [1.2, 1.6], lock: .8, lr: [1.8, 3.2], l: [4, 7], rikt: function () { return 0; }, val: function (x, y, r) { return vikt(r, [0, .5, 1.5, 3, 3, 1]); }}) + '</g>';
+    return h;
+  }
+  /* Matchtröjan: röd med vita axlar, KIRA K. och numret, och mudd med mönster längst ned på ärmarna. */
+  function troja(nr) {
+    var h = p('M104 204C124 188 196 188 216 204L234 294C204 316 116 316 86 294Z', url('vTroja'));
+    h += p('M104 204C110 198 118 194 128 192L114 232L94 262Z', url('vVit')) + p('M216 204C210 198 202 194 192 192L206 232L226 262Z', url('vVit'));
+    h += s('M112 200L100 244M208 200L220 244', R.rod, 1.6, ' opacity=".85"');
+    h += p('M136 190C146 196 174 196 184 190L182 198C172 204 148 204 138 198Z', R.rodM);
+    h += s('M108 280C130 290 190 290 212 280M122 236C126 250 124 266 118 280M198 236C194 250 196 266 202 280', R.rodM, 2.2, ' opacity=".45"');
+    h += el(160, 210, 44, 14, url('skugga'));
+    h += '<text x="160" y="227" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="13.5" letter-spacing=".6" fill="#fff">KIRA K.</text>';
+    if (nr) h += '<text x="160" y="' + (nr.length > 1 ? 270 : 276) + '" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="900" font-size="' + (nr.length > 1 ? 30 : 42) + '" fill="#fff" opacity=".96">' + nr + '</text>';
+    return h;
+  }
+  function armar() {
+    var h = '';
+    [128, 192].forEach(function (x) {
+      h += p('M' + (x - 20) + ' 244L' + (x + 20) + ' 244L' + (x + 21) + ' 272H' + (x - 21) + 'Z', url('vTroja'));
+      h += p('M' + (x - 21) + ' 264H' + (x + 21) + 'V276H' + (x - 21) + 'Z', '#2A2C31') + s('M' + (x - 18) + ' 270H' + (x + 18), '#fff', 1.6, ' stroke-dasharray="3 3" opacity=".85"');
+    });
+    return h;
+  }
+  function fluga() {
+    var h = '<g>' + p('M160 206L130 192C126 200 126 214 130 222Z', url('vRod')) + p('M160 206L190 192C194 200 194 214 190 222Z', url('vRod'));
+    var r = slump(59), d = '';
+    for (var i = 0; i < 12; i++) { var x = 132 + r() * 56, y = 196 + r() * 22; if (Math.abs(x - 160) > 7) d += 'M' + r1(x) + ' ' + r1(y) + 'h.1'; }
+    h += s(d, '#fff', 3.2, ' opacity=".9"') + el(160, 206, 8, 9, R.rodM) + el(158, 203, 3, 2, url('ljus'));
+    return h + '</g>';
   }
 
-  /* ---------- Bara huvudet (ikoner, tomma lägen). ---------- */
-  function ansikte(o) {
-    o = o || {}; farg(o);
-    return '<svg class="kira kira-h ' + (o.klass || '') + '" viewBox="-110 -' + (o.plagg ? 150 : 92) + ' 220 ' + (o.plagg ? 262 : 204) + '" role="img" aria-label="' + (o.alt || 'Kira') + '"><g class="k-huvud-i">' + huvud(o) + '</g></svg>';
-  }
-
-  /* ---------- Sovande Kira, ihoprullad. ---------- */
+  /* ---------- Sovande Kira, ihoprullad med huvudet på tassarna. ---------- */
+  var SOVKROPP = [[110, 102], [160, 78], [222, 72], [280, 86], [318, 120], [324, 160], [304, 190], [256, 200], [196, 200], [140, 196], [104, 178], [94, 140]];
   function sover(o) {
-    o = o || {}; farg(o);
-    var h = '<ellipse cx="176" cy="213" rx="150" ry="9" fill="#000" opacity=".13"/>';
+    var h = el(186, 212, 158, 10, url('skugga'));
     h += '<g class="k-andas">';
-    h += p(ludd(206, 138, 112, 62, 18, .07, 81), F.gra);
-    h += p(ludd(266, 156, 48, 42, 10, .1, 82) + ludd(156, 112, 44, 28, 9, .1, 83), F.graM);
-    h += lockar(['M150 92C186 76 240 76 280 98', 'M236 126C252 118 276 122 292 138'], F.graL, 3, .35);
+    var kk = klump(SOVKROPP, 3.4, 81, 8);
+    h += p(kk.d, url('vBla'));
+    h += el(250, 116, 40, 26, url('mMork'), -10) + el(176, 98, 30, 16, url('mBla')) + el(160, 176, 40, 20, url('mKram'));
+    h += pals({seed: 182, n: 110, yta: [[210, 138, 104, 54]], ton: BLA, form: [1, 0, 0], w: [3, 4], l: [12, 18], op: .3, rikt: function (x, y, r) { return Math.atan2(y - 150, x - 205) + PI2 + (r() - .5) * .4; }, val: function (x, y, r) { return vikt(r, [1, 2, 2, 1, 0, 0]); }});
+    h += pals({seed: 82, n: 460, yta: [[210, 138, 104, 54]], ton: BLA, form: [3, 4, 2], w: [1.2, 1.7], lr: [3, 5.4], l: [8, 13], skugga: 1, rikt: function (x, y, r) { return Math.atan2(y - 150, x - 205) + PI2 + (r() - .5) * .6; },
+      val: function (x, y, r) { return y > 165 && x < 220 && r() < .6 ? vikt(r, [0, 0, 0, 0, 1, 1]) : vikt(r, [.4, 1.4, 2.6, 2.6, 1.4, .6]); }});
+    h += kant(kk, {seed: 83, n: 120, l: [3, 6], ton: BLA, w: [1.1, 1.5], sprid: .7, tyngd: .3, del: function (x, y) { return y < 170; }, val: function (x, y, r) { return vikt(r, [0, 1, 2, 2.4, 1.4, .4]); }});
     h += '</g>';
-    /* svansen ligger runt framsidan, och en baktass sticker fram */
-    h += p(ludd(228, 205, 20, 9, 7, .12, 88), F.tan);
-    h += p(ludd(276, 198, 50, 14, 11, .16, 84, 5), F.svart, SV) + lockar(['M236 196C258 190 286 192 312 202', 'M246 204C266 200 288 202 306 208'], F.svartL, 3, .7);
+    /* baktassen och svansen runt framsidan */
+    h += el(234, 202, 22, 10, url('vKram')) + pals({seed: 84, n: 30, yta: [[234, 202, 20, 8]], ton: KRAM, w: [1.2, 1.6], lock: .8, lr: [1.8, 3.2], l: [4, 7], rikt: function () { return 0; }, val: function (x, y, r) { return vikt(r, [0, .5, 1.5, 3, 3, 1]); }});
+    var sv = klump([[236, 198], [262, 188], [292, 186], [318, 192], [330, 202], [318, 212], [290, 214], [262, 212], [240, 208]], 4, 85, 7);
+    h += p(sv.d, 'none', RAND) + p(sv.d, url('vSvart')) + pals({seed: 86, n: 120, yta: [[282, 200, 44, 10, 3]], ton: SV, form: [5, 2, 2], w: [1.3, 1.8], l: [12, 20], lr: [3, 5], skugga: 1,
+      rikt: function (x, y, r) { return (r() - .5) * .4; }, val: function (x, y, r) { return vikt(r, [0, 2, 4, 3, 1.6, .7]); }});
+    h += kant(sv, {seed: 87, n: 40, l: [4, 9], ton: SV, w: [1.2, 1.6], sprid: .7, rikt: function (x, y, r) { return .1 + (r() - .5) * 1.2; }, val: function (x, y, r) { return vikt(r, [0, 2, 3, 2, 1]); }});
     /* framtassarna under hakan */
-    h += p(ludd(84, 203, 26, 10, 8, .12, 85) + ludd(130, 204, 26, 10, 8, .12, 86), F.tanL);
-    h += s('M74 200V208M88 200V208M122 201V209M136 201V209', F.tanM, 2);
-    h += '<g transform="translate(100 130) rotate(-10) scale(.8)"><g class="k-huvud-i">' + huvud({ogon: 'sover', plagg: o.plagg === 'tomte' ? 'tomte' : ''}) + '</g></g>';
-    if (o.z !== false) h += '<g class="k-zzz" font-family="Unbounded,sans-serif" font-weight="800" fill="currentColor"><text x="176" y="58" font-size="20">z</text><text x="198" y="38" font-size="15">z</text><text x="214" y="22" font-size="11">z</text></g>';
-    return '<svg class="kira kira-s ' + (o.klass || '') + '" viewBox="0 0 340 226" role="img" aria-label="' + (o.alt || 'Kira sover') + '">' + h + '</svg>';
+    [[86, 204], [134, 206]].forEach(function (t, i) {
+      var k = klump([[t[0] - 28, t[1] - 4], [t[0], t[1] - 9], [t[0] + 28, t[1] - 4], [t[0] + 29, t[1] + 4], [t[0], t[1] + 8], [t[0] - 29, t[1] + 4]], 2.4, 88 + i, 6);
+      h += p(k.d, url('vKram')) + pals({seed: 90 + i, n: 45, yta: [[t[0], t[1], 26, 6]], ton: KRAM, w: [1.2, 1.6], lock: .75, lr: [1.8, 3.2], l: [4, 7], rikt: function () { return 0; }, val: function (x, y, r) { return vikt(r, [0, .5, 1.5, 3, 3, 1]); }});
+      h += s('M' + (t[0] - 26) + ' ' + (t[1] - 1) + 'v7M' + (t[0] - 18) + ' ' + (t[1]) + 'v7', '#A9997F', 1.2, ' opacity=".7"');
+    });
+    h += '<g transform="translate(104 128) rotate(-8) scale(.8)"><g class="k-huvud-i">' + huvud({ogon: 'sover', plagg: o.plagg === 'tomte' ? 'tomte' : ''}) + '</g></g>';
+    if (o.z !== false) h += '<g class="k-zzz" font-family="Unbounded,sans-serif" font-weight="800" fill="currentColor"><text x="182" y="54" font-size="20">z</text><text x="204" y="34" font-size="15">z</text><text x="220" y="18" font-size="11">z</text></g>';
+    return h;
   }
+
+  /* ---------- Hela teckningar. Varje teckning får egna namn på sina övertoningar, och sparas efter första gången. ---------- */
+  function rita(typ, o, vb, alt, klass, fn) {
+    o = o || {};
+    var nyckel = typ + JSON.stringify(o);
+    if (CACHE[nyckel]) return CACHE[nyckel];
+    farg(o); U = 'k' + hsh(nyckel);
+    DET = o.detalj || (String(o.klass || '').indexOf('liten') >= 0 ? .2 : o.bild ? .35 : typ === 'a' ? .75 : 1);
+    var inne = fn(o);
+    var kl = 'kira ' + klass + (o.paRod ? ' pa-rod' : '') + (o.klass ? ' ' + o.klass : ''), svg;
+    if (o.bild) svg = '<img class="' + kl + ' k-bild" alt="' + (o.alt || alt) + '" src="data:image/svg+xml;charset=utf-8,' + ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '">' + defs() + inne.replace(/<path[^>]*class="k-rand"[^>]*\/>/g, '') + '</svg>').replace(/"/g, "'").replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E') + '">';
+    else svg = '<svg class="' + kl + '" viewBox="' + vb + '" role="img" aria-label="' + (o.alt || alt) + '">' + defs() + inne + '</svg>';
+    DET = 1;
+    return CACHE[nyckel] = svg;
+  }
+  function sitterS(o) { return rita('s', o, o && o.plagg === 'party' ? '0 -34 320 386' : '0 0 320 352', 'Kira', '', sitter); }
+  function ansikte(o) { return rita('a', o, o && o.plagg ? '-112 -170 224 280' : '-112 -98 224 208', 'Kira', 'kira-h', function (x) { return '<g class="k-huvud-i">' + huvud(x) + '</g>'; }); }
+  function soverS(o) { return rita('z', o, '0 0 344 226', 'Kira sover', 'kira-s', sover); }
 
   /* ---------- Små ikoner, 24 px rutnät, linjer med runda ändar. ---------- */
   var IK = {
@@ -1016,7 +1317,7 @@ var Konst = (function () {
   function ikon(namn, klass) {
     return '<svg class="ik ' + (klass || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IK[namn] || IK.info) + '</svg>';
   }
-  return {F: F, ludd: ludd, sitter: sitter, ansikte: ansikte, sover: sover, ikon: ikon, boll: boll, skal: skal, IK: IK};
+  return {F: F, ludd: ludd, sitter: sitterS, ansikte: ansikte, sover: soverS, ikon: ikon, IK: IK};
 })();
 
 /* ============================================================
@@ -1845,7 +2146,7 @@ Akt['logg-dagar'] = function () {
 var Inm = {};
 document.addEventListener('input', function (e) { var n = e.target.getAttribute && e.target.getAttribute('data-i'); if (n && Inm[n]) Inm[n](e.target); });
 Vyer.mat = function () {
-  var u = App.under.mat, delar = [{k: 'topp', h: topp('Mat och mage', '', Konst.ansikte({mun: 'tunga', ogon: 'glada'}))}, underflikar('mat', [['mat', 'Mat'], ['mage', 'Magen'], ['farata', 'Får hon äta?']])];
+  var u = App.under.mat, delar = [{k: 'topp', h: topp('Mat och mage', '', Konst.ansikte({mun: 'tunga', ogon: 'glada', bild: 1}))}, underflikar('mat', [['mat', 'Mat'], ['mage', 'Magen'], ['farata', 'Får hon äta?']])];
   return delar.concat(u === 'mage' ? matMage() : u === 'farata' ? matFarAta() : matMat());
 };
 function matMat() {
@@ -1959,7 +2260,7 @@ Inm.matsok = function (el) {
    12. Hälsa: hjärtat (andningen i sömnen), skötseln, vikten och journalen.
    ============================================================ */
 Vyer.halsa = function () {
-  var u = App.under.halsa, delar = [{k: 'topp', h: topp('Hälsa', '', Konst.ansikte({blick: [1, -2]}))}, underflikar('halsa', [['hjartat', 'Hjärtat'], ['skotsel', 'Skötsel'], ['vikt', 'Vikt'], ['journal', 'Journal']])];
+  var u = App.under.halsa, delar = [{k: 'topp', h: topp('Hälsa', '', Konst.ansikte({blick: [1, -2], bild: 1}))}, underflikar('halsa', [['hjartat', 'Hjärtat'], ['skotsel', 'Skötsel'], ['vikt', 'Vikt'], ['journal', 'Journal']])];
   return delar.concat(u === 'skotsel' ? halsaSkotsel() : u === 'vikt' ? halsaVikt() : u === 'journal' ? halsaJournal() : halsaHjartat());
 };
 
@@ -2228,7 +2529,7 @@ var Vader = (function () {
 })();
 
 Vyer.ute = function () {
-  var u = App.under.ute, delar = [{k: 'topp', h: topp('Ute och lek', '', Konst.ansikte({mun: 'tunga'}))}, underflikar('ute', [['prom', 'Promenad'], ['trick', 'Trick'], ['lek', 'Lek inne']])];
+  var u = App.under.ute, delar = [{k: 'topp', h: topp('Ute och lek', '', Konst.ansikte({mun: 'tunga', bild: 1}))}, underflikar('ute', [['prom', 'Promenad'], ['trick', 'Trick'], ['lek', 'Lek inne']])];
   return delar.concat(u === 'trick' ? uteTrick() : u === 'lek' ? uteLek() : utePromenad());
 };
 function utePromenad() {
@@ -2342,7 +2643,7 @@ function kiraKort() {
     '<div class="kortfakta"><div><b>' + (al ? (al.fyller ? 'I dag!' : al.till) : '–') + '</b><span>' + (al ? (al.fyller ? 'fyller hon ' + al.ar : 'dagar till födelsedagen') : 'födelsedag saknas') + '</span></div><button type="button" data-a="vikt-ny" aria-label="Logga vikten"><b>' + (vikt ? tal(vikt.kg, 1) : '–') + '</b><span>' + (vikt ? 'kilo' : 'tryck och väg') + '</span></button><div><b>' + (id.hem ? dagarMellan(id.hem, idag()) : Lager.antal()) + '</b><span>' + (id.hem ? 'dagar hos er' : 'saker loggade') + '</span></div></div>' +
     '<div style="margin-top:12px">' + kn('Om Kira', 'profil', 'tyst', null, 'penna') + '</div>'});
   delar.push({k: 'gard', c: 'avs', h: '<h2>Garderoben</h2><div class="garderob" style="grid-template-columns:repeat(5,1fr)">' + PLAGG.map(function (p) {
-    return '<button type="button" data-a="plagg" data-v="' + p[0] + '" aria-pressed="' + ((Jag.plagg == null ? 'auto' : Jag.plagg) === p[0]) + '">' + Konst.sitter({plagg: p[0] === 'auto' ? (plaggNu() || '') : p[0], nummer: Logik.nummer(), klass: 'liten'}) + '<span>' + p[1] + '</span></button>'; }).join('') + '</div><p class="hjalp">Själv betyder att hon klär sig efter dagen: luva i december och hatt på födelsedagen.</p>'});
+    return '<button type="button" data-a="plagg" data-v="' + p[0] + '" aria-pressed="' + ((Jag.plagg == null ? 'auto' : Jag.plagg) === p[0]) + '">' + Konst.sitter({plagg: p[0] === 'auto' ? (plaggNu() || '') : p[0], nummer: Logik.nummer(), klass: 'liten', bild: 1}) + '<span>' + p[1] + '</span></button>'; }).join('') + '</div><p class="hjalp">Själv betyder att hon klär sig efter dagen: luva i december och hatt på födelsedagen.</p>'});
   var prom = Lager.typ('prom').filter(function (x) { return x.d.slice(0, 4) === ar && !x.pa; }), pmin = prom.reduce(function (s, x) { return s + (x.min || 0); }, 0);
   var kan = TRICK.filter(function (t) { return trickNiva(t.id) === 3; }).length, mat = Lager.typ('mat').filter(function (x) { return x.d.slice(0, 4) === ar; }).length;
   delar.push({k: 'sasong', c: 'avs', h: '<h2>Säsongen ' + ar + '</h2><div class="rader">' +
@@ -2427,7 +2728,7 @@ function kiraMinnen() {
     var h = '', man = '';
     l.forEach(function (m) { var mm = m.d.slice(0, 7); if (mm !== man) { if (man) h += '</div>'; man = mm; h += '<h2 class="albumman">' + storBokstav(MANAD[+mm.slice(5) - 1]) + ' ' + mm.slice(0, 4) + '</h2><div class="album">'; } h += albumRuta(m); });
     delar.push({k: 'alla', c: 'avs', h: h + '</div>'});
-  } else delar.push({k: 'tom', c: 'avs', h: '<div class="ruta" style="text-align:center;padding:26px 18px">' + Konst.ansikte({ogon: 'glada', mun: 'tunga'}).replace('class="kira', 'style="width:120px;margin:0 auto 10px" class="kira') + '<h3>Albumet är tomt</h3><p class="dov">Välj alla bilder på Kira på en gång. Appen sorterar dem efter dagen de togs.</p></div>'});
+  } else delar.push({k: 'tom', c: 'avs', h: '<div class="ruta" style="text-align:center;padding:26px 18px">' + Konst.ansikte({ogon: 'glada', mun: 'tunga', bild: 1}).replace('class="kira', 'style="width:120px;margin:0 auto 10px" class="kira') + '<h3>Albumet är tomt</h3><p class="dov">Välj alla bilder på Kira på en gång. Appen sorterar dem efter dagen de togs.</p></div>'});
   var ms = Lager.typ('minne').slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; });
   delar.push({k: 'mil', c: 'avs', h: '<h2>Milstolpar<button type="button" class="lank" data-a="minne-ny">Lägg till</button></h2>' + (ms.length ? '<div class="rader">' + ms.map(function (m) { return rad({ik: 'stjarna', t: m.titel, u: storBokstav(langtDatum(m.d)) + ' ' + m.d.slice(0, 4) + (m.txt ? '. ' + m.txt : ''), a: 'minne-visa', data: {id: m.i}, h: ik('pil')}); }).join('') + '</div>' : '<p class="tomt">Första dagen hemma, första badet, första snön. Milstolparna delas med familjen.</p>') + '<div style="height:20px"></div>'});
   return delar;
