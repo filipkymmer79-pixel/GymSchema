@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#EFEEEA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prime">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>Prime</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/archivo.woff2">
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* Prime – syskon till GymSchema och Kom ihåg: ljus varmgrå botten, vita kort, ett stort grönt kort för dagen och en flikrad längst ner.
+   Varje del har sin färg: kroppen grön, hemmet orange, lära blå, mål guld. */
+:root{
+  --bg:#EFEEEA;--yta:#FFFFFF;--yta2:#F5F4F0;--yta3:#E6E4DE;--linje:#E3E1DB;--text:#121214;--svag:#6B6B72;--svagare:#A3A2A8;--seg:#FFFFFF;
+  --a:#12A150;--a2:#0A7A3B;--tint:#DCF4E5;--guld:#E9A800;--guldtint:#FFF1C7;--rod:#E5372B;--rodtint:#FDE3E1;
+  --hem:#FF6B2C;--lara:#3D6FF2;--mal:#E9A800;--lila:#7B5CF2;
+  --skugga:0 1px 2px rgba(20,20,25,.05),0 8px 22px rgba(20,20,25,.07);
+  --r:22px;--font:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B0B0D;--yta:#17171A;--yta2:#1F1F23;--yta3:#2C2C31;--linje:#2B2B30;--text:#F4F4F5;--svag:#A1A1AA;--svagare:#6E6E77;--seg:#3A3A41;
+  --tint:#11331F;--guldtint:#3A2E07;--rodtint:#3B1513;--skugga:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:disabled{cursor:default}
+a{color:inherit}
+input{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:6px 16px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 6px;max-width:560px;margin:0 auto}
+.top h1{margin:0;font-size:30px;font-weight:850;letter-spacing:-.02em;font-stretch:105%}
+.top .datum{color:var(--svag);font-size:14px;font-weight:600}
+.top-h{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--yta);border-radius:999px;padding:8px 12px;font-weight:800;font-size:14px;box-shadow:var(--skugga);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill .niv{color:var(--guld)}
+@media (max-width:350px){.pill .niv{display:none}}
+.mer-b{width:38px;height:38px;border-radius:50%;background:var(--yta);display:grid;place-items:center;box-shadow:var(--skugga);font-size:20px;font-weight:900}
+.kort{background:var(--yta);border-radius:var(--r);padding:16px;box-shadow:var(--skugga);margin:12px 0}
+.kort h2{margin:0 0 4px;font-size:20px;font-weight:850;letter-spacing:-.01em}
+.kort h3{margin:14px 0 6px;font-size:15px;font-weight:800}
+.lead{color:var(--svag);font-size:14.5px;margin:2px 0 10px}
+.small{font-size:13px;color:var(--svag)}
+.etikett{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--svag);margin:22px 4px 6px}
+.hero{background:linear-gradient(140deg,#19B960 0%,#0D8C45 55%,#0A6E37 100%);color:#fff;border-radius:26px;padding:18px;box-shadow:0 10px 28px rgba(10,110,55,.28);margin:8px 0 12px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.hero-row{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:96px;height:96px;flex:0 0 auto}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.hero h2{margin:0;font-size:22px;font-weight:900;letter-spacing:-.01em}
+.hero p{margin:4px 0 0;font-size:14.5px;opacity:.92}
+.nasta{margin-top:14px;background:rgba(255,255,255,.16);border-radius:18px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.nasta .ic{font-size:26px}
+.nasta .tx{flex:1;min-width:0}
+.nasta .tx small{display:block;font-size:12.5px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.05em}
+.nasta .tx b{display:block;font-size:17px;font-weight:850}
+.nasta .go{background:#fff;color:#0A6E37;border-radius:999px;padding:9px 14px;font-weight:850;font-size:14px;white-space:nowrap}
+@media (max-width:360px){.nasta .ic{display:none}.nasta .tx b{font-size:15.5px}.nasta .go{padding:9px 12px}}
+.vk{padding:10px 10px 12px}
+.vk-h{display:flex;align-items:center;justify-content:space-between;margin:0 2px 8px}
+.vk-h b{font-size:14px;font-weight:850}
+.pil{width:32px;height:32px;border-radius:50%;background:var(--yta2);font-size:20px;font-weight:800;display:grid;place-items:center;line-height:1}
+.pil:disabled{opacity:.3}
+.vecka{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.vd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--svag);padding:2px 0}
+.vd .c{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--yta2);font-size:12px;color:var(--text);font-weight:800}
+.vd .c svg{position:absolute;inset:0;width:34px;height:34px;transform:rotate(-90deg)}
+.vd.idag{color:var(--a)}
+.vd.full .c{background:var(--a);color:#fff}
+.vd.vald .c{box-shadow:0 0 0 2.5px var(--text)}
+.vd:disabled{opacity:.4}
+.dagbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--guldtint);border-radius:16px;padding:10px 10px 10px 14px;font-weight:750;font-size:14px;margin:8px 0}
+.strak{display:flex;gap:10px}
+.strak>*{flex:1;background:var(--yta);border-radius:18px;padding:12px 14px;box-shadow:var(--skugga);text-align:left;min-width:0}
+.strak b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strak small{display:block;color:var(--svag);font-weight:600;font-size:12.5px}
+.lista{background:var(--yta);border-radius:var(--r);box-shadow:var(--skugga);overflow:hidden}
+.rad{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;border-top:1px solid var(--linje);min-height:62px}
+.rad:first-child{border-top:0}
+.rad .ic{width:42px;height:42px;border-radius:14px;background:var(--yta2);display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+.rad .tx{flex:1;min-width:0}
+.rad .tx b{display:block;font-weight:800;font-size:15.5px;line-height:1.25}
+.rad .tx small{display:block;color:var(--svag);font-size:13px;line-height:1.3;margin-top:2px}
+.rad .tid{font-size:12.5px;font-weight:800;color:var(--svag);font-variant-numeric:tabular-nums;margin-right:2px}
+.rad.klar .tx b{color:var(--svag);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--a)}
+.rad.klar .ic{background:var(--tint)}
+.bock{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--yta3);display:grid;place-items:center;flex:0 0 auto;color:transparent;font-weight:900;font-size:16px;transition:transform .15s}
+.bock[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}
+.bock:active{transform:scale(.88)}
+.rk{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.rk button{width:32px;height:32px;border-radius:50%;background:var(--yta2);font-weight:900;font-size:18px}
+.rk .n{min-width:32px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.minb{background:var(--yta2);border-radius:999px;padding:8px 11px;font-weight:850;font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums;text-decoration:none;flex:0 0 auto}
+.minb.ok{background:var(--a);color:#fff}
+.minb.kor{background:var(--text);color:var(--bg)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--yta3);border-radius:14px;padding:3px;margin:6px 0 10px}
+.seg button{border-radius:11px;padding:9px 4px;font-weight:800;font-size:14px;color:var(--svag);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.seg button[aria-pressed="true"]{background:var(--seg);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:350px){.seg button{font-size:12.5px;padding:8px 2px;font-stretch:88%}}
+.stort{display:flex;gap:10px;margin:6px 0 4px}
+.stort>div{flex:1;background:var(--yta2);border-radius:18px;padding:12px;min-width:0}
+.stort b{display:block;font-size:26px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stort small{color:var(--svag);font-weight:700;font-size:12.5px}
+@media (max-width:350px){.stort b{font-size:22px}}
+ul.punkter{margin:6px 0 2px;padding-left:20px}
+ul.punkter li{margin:5px 0}
+ol.steg{margin:6px 0;padding:0;list-style:none;counter-reset:s}
+ol.steg li{counter-increment:s;display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+ol.steg li:before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.chk{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--linje)}
+.chk:first-of-type{border-top:0}
+.chk .tx{flex:1;min-width:0;font-weight:650}
+.chk.klar .tx{color:var(--svag);text-decoration:line-through}
+.bar{display:block;height:8px;border-radius:5px;background:var(--yta3);overflow:hidden;margin:8px 0 2px}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--a);transition:width .4s}
+.knapp{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--text);color:var(--bg);border-radius:999px;padding:12px 18px;font-weight:850;font-size:15px;text-decoration:none}
+.knapp.full{width:100%}
+.knapp.ljus{background:var(--yta2);color:var(--text)}
+.knapp.gron{background:var(--a);color:#fff}
+.knapp.rod{background:var(--rod);color:#fff}
+.rad2{display:flex;gap:8px;margin-top:10px}
+.rad2>*{flex:1}
+.lank{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--lara);text-decoration:none;margin:4px 12px 4px 0}
+.prod{display:flex;gap:12px;align-items:flex-start;background:var(--yta2);border-radius:16px;padding:12px;margin:8px 0}
+.prod .ic{font-size:24px;width:42px;height:42px;border-radius:13px;background:var(--yta);display:grid;place-items:center;flex:0 0 auto}
+.prod b{display:block;font-weight:850}
+.prod small{display:block;color:var(--svag);font-size:13px;margin-top:2px}
+.hrad{padding:12px 0;border-top:1px solid var(--linje)}
+.hrad:first-of-type{border-top:0}
+.hrad .hh{display:flex;gap:10px;align-items:flex-start}
+.hrad .hh .tx{flex:1;min-width:0}
+.hrad .hh b{display:block;font-weight:850;font-size:15.5px}
+.hrad .hh small{display:block;color:var(--svag);font-size:13px;margin-top:2px}
+.hrad .val{margin-top:6px;font-size:13.5px}
+.hrad .val strong{font-weight:850}
+.status{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.status button{background:var(--yta2);border-radius:999px;padding:7px 12px;font-weight:800;font-size:13px;color:var(--svag)}
+.status button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.status button[aria-pressed="true"][data-v=""]{background:var(--yta3);color:var(--text)}
+.status button[aria-pressed="true"][data-v="klart"],.status button[aria-pressed="true"][data-v="klar"]{background:var(--a);color:#fff}
+.status button[aria-pressed="true"][data-v="kopa"]{background:var(--hem);color:#fff}
+.status button[aria-pressed="true"][data-v="las"],.status button[aria-pressed="true"][data-v="pagar"]{background:var(--lara);color:#fff}
+.tagg{display:inline-block;font-size:11.5px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--yta2);color:var(--svag);white-space:nowrap}
+.tagg.ok{background:var(--tint);color:var(--a2)}
+.tagg.varn{background:var(--guldtint);color:#8A6400}
+@media (prefers-color-scheme:dark){.tagg.ok{color:#5BE39A}.tagg.varn{color:#FFD25C}}
+.not{background:var(--guldtint);border-radius:16px;padding:12px 14px;font-size:14px;margin:10px 0}
+.not b{font-weight:850}
+.ackord{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:8px 0}
+.ack{background:var(--yta2);border-radius:16px;padding:8px 4px 10px;text-align:center}
+.ack svg{width:100%;height:auto;display:block;max-width:124px;margin:0 auto}
+.ack b{display:block;font-size:18px;font-weight:900}
+.ack .kn{display:flex;gap:5px;justify-content:center;margin-top:6px}
+.ack .kn button{background:var(--yta);border-radius:999px;padding:6px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}
+.ack .kn .lyssna{background:var(--a);color:#fff;padding:6px 11px}
+.ack .kn button[aria-pressed="true"]{background:var(--a);color:#fff}
+.metro{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--yta2);border-radius:18px;padding:12px}
+.metro .mitt{text-align:center;flex:1}
+.bpm{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.rund{width:48px;height:48px;border-radius:50%;background:var(--yta);font-size:24px;font-weight:900;flex:0 0 auto;box-shadow:var(--skugga)}
+.rund:disabled{opacity:.35}
+.graf{width:100%;height:auto;display:block;margin:6px 0}
+.staplar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px;margin:8px 0 2px}
+.staplar div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.staplar i{display:block;width:100%;max-width:30px;border-radius:7px 7px 3px 3px;background:var(--lara);min-height:3px}
+.staplar span{font-size:11.5px;color:var(--svag);font-weight:700}
+.korg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.korg button{display:flex;align-items:center;gap:9px;background:var(--yta2);border-radius:14px;padding:10px 11px;font-weight:750;font-size:14.5px;text-align:left;min-height:46px;line-height:1.2;min-width:0;overflow-wrap:break-word;hyphens:manual}
+.korg button:before{content:"";flex:0 0 20px;height:20px;border-radius:50%;border:2px solid var(--yta3);background:var(--yta);display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;box-sizing:border-box}
+.korg button[aria-pressed="true"]{background:var(--tint);color:var(--svag);text-decoration:line-through}
+.korg button[aria-pressed="true"]:before{content:"✓";background:var(--a);border-color:var(--a)}
+.stegl{margin:10px 0 4px}
+.stegl button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--linje)}
+.stegl button:first-child{border-top:0}
+.stegl .p{flex:0 0 30px;height:30px;border-radius:50%;border:2.5px solid var(--yta3);display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--svag)}
+.stegl .t{flex:1;min-width:0}
+.stegl .t b{display:block;font-weight:800;font-size:15px}
+.stegl .t small{display:block;font-weight:600;color:var(--svag);font-size:12.5px;margin-top:1px}
+.stegl button.nu .p{border-color:var(--text);color:var(--text)}
+.stegl button[aria-pressed="true"] .p{background:var(--a);border-color:var(--a);color:#fff}
+.stegl button[aria-pressed="true"] .t b{color:var(--svag);text-decoration:line-through}
+.prad{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--linje)}
+.prad:first-of-type{border-top:0}
+.prad .tx{flex:1;min-width:0}
+.prad .tx b{display:block;font-weight:850;font-size:15px}
+.prad .tx small{display:block;color:var(--svag);font-size:12.5px;margin-top:1px}
+.prad .bar{height:6px;margin:6px 0 0}
+.marken{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.marke{background:var(--yta2);border-radius:16px;padding:10px 6px;text-align:center;font-size:12px;font-weight:800;line-height:1.25}
+.marke i{display:block;font-style:normal;font-size:28px;margin-bottom:4px}
+.marke.last{opacity:.45}
+.marke.last i{filter:grayscale(1)}
+.prow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--linje)}
+.prow:first-of-type{border-top:0}
+.prow small{display:block;color:var(--svag);font-size:12.5px}
+.prow>b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--linje);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11.5px;font-weight:750;color:var(--svag)}
+.tabs button svg{width:25px;height:25px}
+.tabs button[aria-current="page"]{color:var(--text)}
+.tabs button[aria-current="page"] .tb{background:var(--tint);color:var(--a2)}
+@media (prefers-color-scheme:dark){.tabs button[aria-current="page"] .tb{color:#5BE39A}}
+.tb{display:grid;place-items:center;width:52px;height:30px;border-radius:999px}
+.ark{position:fixed;inset:0;z-index:40;background:rgba(10,10,12,.45);display:flex;align-items:flex-end;justify-content:center}
+.ark[hidden]{display:none}
+.ark .in{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:14px 16px calc(20px + env(safe-area-inset-bottom));animation:upp .22s ease-out;-webkit-overflow-scrolling:touch}
+@keyframes upp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.ark .topp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ark .topp b{font-size:20px;font-weight:900}
+.ark .x{width:36px;height:36px;border-radius:50%;background:var(--yta);font-size:22px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{background:var(--yta);border-radius:999px;padding:11px 16px;font-weight:850;box-shadow:var(--skugga)}
+.falt{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.falt span{font-weight:800;font-size:14px}
+.falt input{background:var(--yta);border:1.5px solid var(--linje);border-radius:14px;padding:12px 14px;font-size:17px;width:100%}
+.vlist{margin-top:8px}
+.vrow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--linje);font-variant-numeric:tabular-nums}
+.vrow:first-child{border-top:0}
+.vrow small{color:var(--svag)}
+.vrow button{color:var(--svag);font-size:13px;font-weight:800;padding:4px 8px}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:11px 16px;border-radius:999px;font-weight:800;font-size:14.5px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center;animation:ner .2s ease-out}
+@keyframes ner{from{transform:translate(-50%,-12px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.toast[hidden]{display:none}
+.tpill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:6px;background:var(--text);color:var(--bg);border-radius:999px;padding:5px 5px 5px 6px;font-weight:850;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-variant-numeric:tabular-nums;white-space:nowrap;max-width:calc(100% - 24px)}
+.tpill[hidden]{display:none}
+.tpill .tp-tx{padding:6px 8px;color:inherit;font-weight:850}
+.tpill .tp-st{background:var(--a);color:#fff;border-radius:999px;padding:8px 14px;font-weight:850;font-size:13.5px}
+.tid-stor{font-size:56px;font-weight:900;text-align:center;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0}
+.konf{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.konf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+.omr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--linje)}
+.omr:first-of-type{border-top:0}
+.omr .tx{flex:1;min-width:0}
+.omr .tx b{display:block;font-weight:850}
+.omr .tx small{display:block;color:var(--svag);font-size:13px}
+.gaj{background:var(--yta2);border-radius:999px;padding:7px 11px;font-weight:850;font-size:13px;white-space:nowrap;flex:0 0 auto}
+.sms{background:var(--yta2);border-radius:16px;padding:12px 14px;font-size:14.5px;white-space:pre-wrap;margin:8px 0}
+.dold{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Prime</h1><div class="datum" id="datum"></div></div>
+  <div class="top-h"><button type="button" class="pill" id="poang" data-a="poang" aria-label="Poäng och märken"></button><button type="button" class="mer-b" data-a="mer" aria-label="Mer">⋯</button></div>
+</header>
+<main class="wrap" id="vy"></main>
+<div class="tpill" id="tpill" hidden></div>
+<nav class="tabs" aria-label="Flikar"><div class="in" id="tabs"></div></nav>
+<div class="ark" id="ark" hidden role="dialog" aria-modal="true"><div class="in" id="arkIn"></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+(function(){
+"use strict";
+/* ============ Grunder ============ */
+// Allt som Filip fyller i sparas bara i telefonen (prime.v1 i webbläsarens minne). Planen står här i koden.
+const KEY = "prime.v1", DAY_START = 4;   // dagen byter kl 04, som i GymSchema: det som bockas efter midnatt hör till kvällen
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const p2 = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+const parse = ds => { const a = String(ds).split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+const addD = (ds, n) => { const d = parse(ds); d.setDate(d.getDate() + n); return iso(d); };
+const idag = () => iso(new Date(Date.now() - DAY_START * 3600e3));
+const veckaStart = ds => { const d = parse(ds); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
+const VD = ["sön", "mån", "tis", "ons", "tors", "fre", "lör"], VDL = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
+const MAN = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+const fmt = n => String(Math.round(n * 10) / 10).replace(".", ",").replace("-", "−");
+const clamp = x => Math.max(0, Math.min(1, x || 0));
+const stor = s => s.charAt(0).toUpperCase() + s.slice(1);
+const forstaLiten = s => s.charAt(0).toLowerCase() + s.slice(1);
+const g = q => "https://www.google.com/search?q=" + encodeURIComponent(q);
+const pj = q => "https://www.prisjakt.nu/search?search=" + encodeURIComponent(q);
+const dagNamn = ds => { const d = parse(ds); return VDL[d.getDay()] + " " + d.getDate() + " " + MAN[d.getMonth()]; };
+const datumKort = ds => { const d = parse(ds); return d.getDate() + " " + MAN[d.getMonth()].slice(0, 3) + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : ""); };
+const manAr = ds => { const d = parse(ds); return MAN[d.getMonth()] + " " + d.getFullYear(); };
+function minNu(){ const d = new Date(); let m = d.getHours() * 60 + d.getMinutes(); if (d.getHours() < DAY_START) m += 1440; return m; }
+const tidMin = t => { const a = t.split(":").map(Number); let m = a[0] * 60 + a[1]; if (a[0] < DAY_START) m += 1440; return m; };
+function veckoNr(ds){ const d = parse(ds); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const w1 = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); }
+const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + p2(m) : m) + ":" + p2(x); };
+
+/* ============ Planen ============ */
+// Dagens lista: morgon, dagen och kvällen. tid = när den ska göras (för "Nästa"), n = räknare, min = minuter att öva, lank = öppna en annan app.
+const DAG = [
+  {id: "vakna", t: "Vakna 08.30", k: "m", tid: "08:30", ic: "☀️", h: "Samma tid varje dag – även helger."},
+  {id: "ljus", t: "Dagsljuslampan 30 min", k: "m", tid: "08:45", ic: "💡", h: "Vid frukosten, ungefär 30 cm bort."},
+  {id: "shake1", t: "Halva shaken", k: "m", tid: "09:00", ic: "🥤", h: "Andra halvan efter träningen."},
+  {id: "tillskott", t: "Tillskotten", k: "m", tid: "09:05", ic: "💊", h: "Magnesium, omega-3, D-vitamin och selen."},
+  {id: "tand1", t: "Tänderna 2 min", k: "m", tid: "09:15", ic: "🪥", h: "Fluortandkräm. Spotta – skölj inte."},
+  {id: "lugn", t: "Lugn stund 10 min", k: "m", tid: "09:20", ic: "🧘", h: "Meditera och läs dina mål."},
+  {id: "lunch", t: "Matlådan till lunch", k: "d", tid: "12:30", ic: "🍱", h: "Protein, ris eller potatis, grönt och olivolja."},
+  {id: "trana", t: "Dagens pass", k: "d", ic: "🏋️", h: "Kör passet i GymSchema.", lank: "../"},
+  {id: "shake2", t: "Andra halvan av shaken", k: "d", ic: "🥤", h: "Direkt efter träningen."},
+  {id: "mellis", t: "Mellanmål med protein", k: "d", tid: "15:30", ic: "🥣", h: "Kvarg eller grekisk yoghurt med havre, bär och honung."},
+  {id: "vatten", t: "Vatten", k: "d", ic: "💧", n: 8, h: "Åtta glas."},
+  {id: "fr", t: "Franska", k: "d", ic: "🇫🇷", min: 30, h: "Lyssna och prata – lektion eller serie med svensk text."},
+  {id: "gi", t: "Gitarr", k: "d", ic: "🎸", min: 15, h: "Ackordbyten och en låt."},
+  {id: "sa", t: "Sång", k: "d", ic: "🎤", min: 15, h: "Andning, uppvärmning, skalor och en låt."},
+  {id: "middag", t: "Middag med protein och grönt", k: "k", tid: "18:00", ic: "🍽️", h: "Fisk två–tre gånger i veckan."},
+  {id: "ren", t: "Inget socker eller skräp", k: "k", tid: "20:00", ic: "🥦", h: "Ingen snabbmat, ingen alkohol och inget kaffe efter 14."},
+  {id: "telefon", t: "Telefonen bort", k: "k", tid: "21:30", ic: "📵", h: "Lås den med Brick."},
+  {id: "tand2", t: "Tänderna och mellan tänderna", k: "k", tid: "22:10", ic: "🪥", h: "Tandtråd eller Waterpik."},
+  {id: "somna", t: "Somna 22.30", k: "k", tid: "22:30", ic: "🌙", h: "Mörkt och svalt – 16 till 19 grader."}
+];
+const DELAR = [["m", "Morgon"], ["d", "Dagen"], ["k", "Kvällen"]];
+const OVA = {fr: {t: "Franska", ic: "🇫🇷", mal: 30}, gi: {t: "Gitarr", ic: "🎸", mal: 15}, sa: {t: "Sång", ic: "🎤", mal: 15}};
+
+const MAT_DAG = [
+  ["Frukost", "Halva shaken."], ["Lunch", "Matlådan från söndagen – protein, ris eller potatis, grönsaker och olivolja."],
+  ["Mellanmål", "Kvarg eller grekisk yoghurt med havre, bär och honung."], ["Efter träningen", "Andra halvan av shaken."],
+  ["Middag", "Fisk två–tre gånger i veckan (lax, makrill, sill). Annars kyckling, nötfärs eller ägg – med potatis, ris eller fullkornspasta och mycket grönt."],
+  ["Kväll", "Surdegsmacka med ost och ett glas mjölk eller fil."]
+];
+const HANDLA = [
+  ["Protein", ["Ägg", "Lax", "Makrill", "Sill", "Kyckling\u00ADfilé", "Nötfärs", "Kvarg", "Grekisk yoghurt", "Keso", "Ost"]],
+  ["Kolhydrater", ["Havregryn", "Potatis", "Ris", "Fullkorns\u00ADpasta", "Surdegs\u00ADbröd", "Bananer", "Frysta bär"]],
+  ["Fett", ["Olivolja", "Smör"]],
+  ["För magen", ["Fil eller kefir", "Yoghurt med levande kulturer", "Grönsaker i tre färger"]],
+  ["Sött", ["Honung", "Frukt"]]
+];
+const PREPP = [["handla", "Handla efter listan"], ["ris", "Koka ris eller potatis"], ["gront", "Ugnsrosta grönsaker"], ["kott", "Stek kyckling eller färs"], ["ladr", "Packa fem matlådor i två sorter"]];
+
+const SOMN = [
+  ["⏰", "Vakna 08.30 varje dag", "Även helger. Uppvakningen styr kroppens klocka mer än när du lägger dig."],
+  ["💡", "Ljus direkt på morgonen", "Dagsljuslampan en halvtimme vid frukosten – 10 000 lux."],
+  ["🌡️", "Mörkt och svalt", "16–19 grader i sovrummet. Låt gardinerna stänga 21.30 och öppna 08.30, så vaknar du av ljus."],
+  ["📵", "Telefonen bort 21.30", "Lås den med Brick."],
+  ["☕", "Inget kaffe efter 14", "Och ingen nikotin de sista timmarna före sängen."],
+  ["🏋️", "Träna senast 2–3 timmar före", "En kvarg på kvällen går bra, ingen stor måltid sent."]
+];
+
+// Hemmet – i den ordning det gör mest nytta. v = varför, b = bästa valet, l = länk, kop:false = inget att köpa.
+const HEM = [
+  {id: "vatten", t: "Vattnet", ic: "🚰", items: [
+    {id: "kran", t: "Kranvattnet är redan rent", v: "Umeås vatten har PFAS långt under gränsvärdet. Inget filter behövs.", b: "Drick ur kranen i glas.", klar: true, kop: false}]},
+  {id: "kok", t: "Köket", ic: "🍳", items: [
+    {id: "glas", t: "Glaslådor med glaslock", v: "Värm aldrig mat i plast – värme släpper ut mest.", b: "Glaslådor till matlådorna.", l: pj("glaslådor matlåda")},
+    {id: "gjut", t: "Gjutjärnspanna", v: "Ingen beläggning som kan släppa PFAS.", b: "En svensk gjutjärnspanna, till exempel Skeppshult.", l: pj("Skeppshult stekpanna gjutjärn")},
+    {id: "redsk", t: "Redskap i trä eller stål", v: "Stekspade och tång i plast slits ner i maten.", b: "Trä eller rostfritt stål."}]},
+  {id: "luft", t: "Luften", ic: "🌬️", items: [
+    {id: "co", t: "Kolmonoxidlarm", v: "Grannarna under eldar i öppen spis.", b: "Housegard CA108.", l: pj("Housegard CA108")},
+    {id: "radon", t: "Mät radon", v: "Mät under eldningssäsongen, oktober–april, i minst två månader.", b: "Mätdosor från ett ackrediterat labb.", l: g("radonmätning mätdosa beställa")},
+    {id: "vadra", t: "Vädra", v: "Korsdrag tio minuter morgon och kväll.", b: "Ingen kostnad.", kop: false},
+    {id: "renare", t: "Luftrenaren fritt på golvet", v: "Den behöver luft runt sig för att dra.", b: "Kärcher AF 100 – minst en halvmeter från väggen.", kop: false}]},
+  {id: "damm", t: "Dammet", ic: "🧹", items: [
+    {id: "hepa", t: "Dammsugare med HEPA-filter", v: "Mikroplast och kemikalier samlas i dammet. Ett HEPA-filter fångar det du annars andas in.", b: "Dyson Gen5 Detect Absolute.", l: pj("Dyson Gen5 Detect Absolute")},
+    {id: "mopp", t: "Fuktig mopp en gång i veckan", v: "En dammvippa rör bara upp dammet i luften igen.", b: "En mopp eller trasa i bomull – mikrofiber släpper själv plastfibrer."}]},
+  {id: "tvatt", t: "Tvätten", ic: "🧺", items: [
+    {id: "filter", t: "Filter på tvättmaskinen", v: "Syntetkläder släpper mikrofibrer i varje tvätt.", b: "PlanetCare 2.0 – sätts på slangen ut från maskinen.", l: "https://planetcare.org"}]},
+  {id: "sang", t: "Sängen", ic: "🛏️", items: [
+    {id: "lakan", t: "Lakan i ekologisk bomull eller linne", v: "Du ligger med ansiktet mot dem en tredjedel av livet.", b: "Himla Dreamtime – GOTS-certifierad ekologisk bomull.", l: g("Himla Dreamtime lakan")},
+    {id: "kudde", t: "Kudde och täcke i naturmaterial", v: "Ull, dun eller tagel i stället för polyesterfyllning.", b: "Från Hästens, eller ull eller dun med bomullsvar.", l: "https://www.hastens.com"},
+    {id: "hastens", t: "Säng utan skumgummi", v: "Tagel, ull, bomull och lin – inget polyuretan eller latex.", b: "Hästens. Den är dyr – köp den när din nuvarande säng är slut.", l: "https://www.hastens.com"}]},
+  {id: "bad", t: "Badrummet", ic: "🛁", items: [
+    {id: "drap", t: "Duschdraperi utan plast", v: "Plastdraperier är ofta PEVA, PVC eller polyester.", b: "Linne eller bomull – eller en duschvägg i glas."},
+    {id: "hand", t: "Handdukar i GOTS-bomull", v: "Ekologisk bomull utan onödig kemi.", b: "GOTS-märkta handdukar."},
+    {id: "parfym", t: "Parfymfri tvål och schampo", v: "Parfym är en vanlig källa till ftalater.", b: "Parfymfritt, gärna Svanen- eller Astma- och Allergiförbundets märkning."}]},
+  {id: "klader", t: "Kläderna", ic: "👕", items: [
+    {id: "natur", t: "Naturmaterial närmast kroppen", v: "Särskilt när du sover.", b: "Bomull, ull eller linne. Träningskläder får vara syntet – filtret tar hand om tvätten."}]}
+];
+const HEM_ALLA = HEM.flatMap(gr => gr.items.map(x => Object.assign({gr: gr.id}, x)));
+
+const BOCKER = [
+  {gr: "Psykologi", items: [
+    {id: "hjarnstark", t: "Hjärnstark", a: "Anders Hansen", d: "Hur träning bygger hjärnan."},
+    {id: "tanka", t: "Tänka, snabbt och långsamt", a: "Daniel Kahneman", d: "Varför hjärnan tänker fel – och hur du märker det."},
+    {id: "mening", t: "Livet måste ha mening", a: "Viktor Frankl", d: "Kort, och en av de viktigaste böckerna om att stå ut och hitta mening."}]},
+  {gr: "En bättre person", items: [
+    {id: "procent", t: "1 %-metoden", a: "James Clear", d: "Atomic Habits på svenska – små vanor som blir stora resultat."},
+    {id: "vanner", t: "Konsten att vinna vänner", a: "Dale Carnegie", d: "Hur man får folk att gilla en – på riktigt."},
+    {id: "nvc", t: "Nonviolent Communication – ett språk för livet", a: "Marshall Rosenberg", d: "Säga det svåra utan att det blir bråk."},
+    {id: "marcus", t: "Självbetraktelser", a: "Marcus Aurelius", d: "En kejsares anteckningar till sig själv. Lite i taget."}]},
+  {gr: "Relationer och sex", items: [
+    {id: "lust", t: "Lust: håll glöden levande i långa relationer", a: "Esther Perel", d: "Om lust och närhet i långa förhållanden."},
+    {id: "umo", t: "UMO.se", a: "Gratis, på svenska, för dig upp till 25", d: "Kropp, sex och relationer – rakt och utan pinsamheter.", l: "https://www.umo.se"}]}
+];
+const BOK_ALLA = BOCKER.flatMap(gr => gr.items);
+
+const NIVAER = [["A1", 90, "Klara det allra enklaste"], ["A2", 200, "Enkla samtal om vardagen"], ["B1", 400, "Klara dig i Frankrike"], ["B2", 650, "Prata fritt om det mesta"]];
+
+// Ackorden: strängarna från tjocka E till tunna E. x = spelas inte, 0 = öppen, siffra = band. f = finger.
+const ACKORD = [
+  {id: "Em", s: [0, 2, 2, 0, 0, 0], f: [0, 2, 3, 0, 0, 0]},
+  {id: "G", s: [3, 2, 0, 0, 0, 3], f: [2, 1, 0, 0, 0, 3]},
+  {id: "C", s: ["x", 3, 2, 0, 1, 0], f: [0, 3, 2, 0, 1, 0]},
+  {id: "D", s: ["x", "x", 0, 2, 3, 2], f: [0, 0, 0, 1, 3, 2]},
+  {id: "Am", s: ["x", 0, 2, 2, 1, 0], f: [0, 0, 2, 3, 1, 0]}
+];
+const STRANG = [82.41, 110.00, 146.83, 196.00, 246.94, 329.63];   // standardstämning, Hz
+const NOTER = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+const notNamn = o => NOTER[((o % 12) + 12) % 12] + (3 + Math.floor(o / 12));
+
+const BACKFLIP_STEG = [
+  ["Hör av dig till Umeå Gymnastikförening", "Skicka sms:et nedan eller ring."],
+  ["Första passet med tränare", "Trampolin och mattor – tränaren visar grunderna."],
+  ["Backflip med tränaren som håller i dig", "Tränaren tar emot dig tills rörelsen sitter."],
+  ["Backflip själv på mattan", "När tränaren säger att du är redo."]
+];
+const KLUBB_STEG = [
+  ["Hör av dig till Renyi Fight Camp", "Sms:et nedan funkar här också."],
+  ["Provträna", "Gå på ett nybörjarpass."],
+  ["Bli medlem", "Välj den klubb som kändes bäst."],
+  ["Lägg in dagarna i GymSchema", "Under Kampsport på klubb – då byts hemmapassen ut de dagarna."]
+];
+const SMS = "Hej! Jag är vuxen nybörjare och vill börja träna hos er. Har ni någon nybörjargrupp eller prova-på för vuxna, och när startar den? Tack! /Filip";
+
+// Nivåerna – en bergsbestigning, som ikonen. Nivå n kräver 125·n·(n−1) poäng: 250, 750, 1 500 …
+const NIVA_NAMN = ["Foten", "Stigen", "Skogsgränsen", "Kalfjället", "Första lägret", "Andra lägret", "Tredje lägret", "Ryggen", "Toppstöten", "Toppen"];
+const nivaGrans = n => 125 * n * (n - 1);
+const niva = p => { let n = 1; while (nivaGrans(n + 1) <= p) n++; return n; };
+const nivaNamn = n => n <= NIVA_NAMN.length ? NIVA_NAMN[n - 1] : "Toppen ★" + (n - NIVA_NAMN.length + 1);
+
+/* ============ Minnet ============ */
+function norm(o){
+  o = o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  o.v = 1;
+  ["dag", "hem", "bok", "ackord", "mal", "vecka", "lista", "plan", "todo"].forEach(k => { if (!o[k] || typeof o[k] !== "object" || Array.isArray(o[k])) o[k] = {}; });
+  ["vikt", "egna", "egnaDag"].forEach(k => { if (!Array.isArray(o[k])) o[k] = []; });
+  if (!o.timer || typeof o.timer !== "object" || typeof o.timer.id !== "string" || typeof o.timer.t !== "number") o.timer = null;
+  return o;
+}
+let S = (() => { try { return norm(JSON.parse(localStorage.getItem(KEY) || "null")); } catch(e){ return norm(null); } })();
+let sparFel = false;
+function spara(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ if (!sparFel){ sparFel = true; toast("Det gick inte att spara i telefonen"); } } }
+function dagen(ds, skapa){
+  if (!S.dag[ds] && skapa) S.dag[ds] = {c: {}, n: {}, min: {}, it: 0};
+  const d = S.dag[ds] || {c: {}, n: {}, min: {}, it: 0};
+  d.c = d.c || {}; d.n = d.n || {}; d.min = d.min || {}; return d;
+}
+const veckan = (ds, skapa) => { const k = veckaStart(ds); if (!S.vecka[k] && skapa) S.vecka[k] = {}; return S.vecka[k] || {}; };
+
+// GymSchema i samma telefon (samma webbadress = samma minne): det du redan bockat där räknas här också
+let GS = {h: {}, s: []};
+function gsLas(){
+  try {
+    const h = JSON.parse(localStorage.getItem("lyftloggen.habits.v1") || "null"), s = JSON.parse(localStorage.getItem("lyftloggen.sessions.v1") || "null");
+    GS = {h: h && typeof h === "object" && !Array.isArray(h) ? h : {}, s: Array.isArray(s) ? s : []};
+  } catch(e){ GS = {h: {}, s: []}; }
+}
+const GS_VANA = {shake1: "shake", shake2: "shake", tillskott: "tillskott", vatten: "vatten"};
+function gsKlar(ds, id){
+  if (id === "trana") return !!(GS.h[ds] && GS.h[ds].pass) || GS.s.some(x => x && x.date === ds);
+  const k = GS_VANA[id]; return !!(k && GS.h[ds] && GS.h[ds][k]);
+}
+function gsVikter(){
+  try { const o = JSON.parse(localStorage.getItem("lyftloggen.weights.v1") || "null"); if (!o || typeof o !== "object") return [];
+    return Object.keys(o).map(k => o[k]).filter(w => w && /^\d{4}-\d{2}-\d{2}$/.test(w.date) && typeof w.kg === "number").map(w => ({d: w.date, kg: w.kg, gs: true})); } catch(e){ return []; }
+}
+function GS_KLUBB(){
+  try { const o = JSON.parse(localStorage.getItem("gymschema.klubb.v1") || "null"); if (!o || !Array.isArray(o.p)) return null; const t = iso(new Date()); let r = null;
+    o.p.forEach(x => { if (x && x.from <= t) r = x; }); return r && Array.isArray(r.d) && r.d.length ? r : null; } catch(e){ return null; }
+}
+
+/* ============ Räkna ============ */
+const egnaPunkter = ds => S.egnaDag.filter(x => x && x.id && x.t && (!x.fran || x.fran <= ds) && (!x.bort || ds < x.bort)).map(x => ({id: x.id, t: x.t, k: x.k || "d", ic: "⭐", h: "Din egen punkt.", egen: true}));
+const punkter = ds => DAG.concat(egnaPunkter(ds));
+const egetKlar = (x, d) => x.n ? (d.n[x.id] || 0) >= x.n : x.min ? (d.min[x.id] || 0) >= x.min : !!d.c[x.id];
+const klar = (x, d, ds) => egetKlar(x, d) || gsKlar(ds, x.id);
+function dagPct(ds){ const d = dagen(ds), l = punkter(ds); return l.filter(x => klar(x, d, ds)).length / l.length; }
+function dagPoang(ds){ const d = dagen(ds), l = punkter(ds), n = l.filter(x => klar(x, d, ds)).length; return n * 10 + (n === l.length ? 50 : 0); }
+function strak(){
+  let ds = idag(), n = 0;
+  if (dagPct(ds) < 0.8) ds = addD(ds, -1);   // dagen är inte slut än
+  while (dagPct(ds) >= 0.8 && n < 3650){ n++; ds = addD(ds, -1); }
+  return n;
+}
+function basta(){
+  let b = 0, cur = 0, prev = null;
+  Object.keys(S.dag).sort().forEach(ds => { if (dagPct(ds) >= 0.8){ cur = prev && addD(prev, 1) === ds ? cur + 1 : 1; prev = ds; b = Math.max(b, cur); } else { cur = 0; prev = null; } });
+  return Math.max(b, strak());
+}
+function minuter(id, fran, till){ let m = 0; Object.keys(S.dag).forEach(ds => { if ((!fran || ds >= fran) && (!till || ds <= till)) m += (dagen(ds).min[id] || 0); }); return m; }
+function lektioner(fran, till){ let n = 0; Object.keys(S.dag).forEach(ds => { if ((!fran || ds >= fran) && (!till || ds <= till)) n += (dagen(ds).it || 0); }); return n; }
+const antalLasta = () => Object.keys(S.bok).filter(k => S.bok[k] === "klar").length;
+const hemStatus = x => { const v = S.hem[x.id]; return v === "inte" ? "" : v ? v : x.klar ? "klart" : ""; };
+function poang(){
+  const dag = Object.keys(S.dag).reduce((a, ds) => a + dagPoang(ds), 0);
+  const mal = 100 * (Math.min(4, +S.mal.backflip || 0) + Math.min(4, +S.mal.klubb || 0));
+  const bok = 100 * antalLasta();
+  const ack = 50 * ACKORD.filter(a => S.ackord[a.id]).length;
+  const hem = 50 * HEM_ALLA.filter(x => !x.klar && hemStatus(x) === "klart").length;
+  const vag = 20 * S.vikt.length;
+  const vecka = Object.keys(S.vecka).reduce((a, k) => { const v = S.vecka[k] || {}; return a + (v.prepp && PREPP.every(p => v.prepp[p[0]]) ? 50 : 0) + (v.sang ? 30 : 0); }, 0);
+  return {dag, mal, bok, ack, hem, vag, vecka, tot: dag + mal + bok + ack + hem + vag + vecka};
+}
+
+// Vikten: egna vägningar, och GymSchemas om de finns i samma telefon
+function vikter(){
+  const m = {}; gsVikter().forEach(w => { m[w.d] = w; }); S.vikt.forEach(w => { if (w && w.d && w.kg > 0) m[w.d] = {d: w.d, kg: +w.kg}; });
+  return Object.keys(m).sort().map(k => m[k]);
+}
+const MAL_KG = () => +(S.plan.malKg || 80);
+function takt(ws){                                       // kg i veckan, linjär trend över de senaste fem veckorna
+  const t = idag(), f = ws.filter(w => w.d >= addD(t, -35)); if (f.length < 2) return null;
+  const x0 = parse(f[0].d).getTime(), xs = f.map(w => (parse(w.d).getTime() - x0) / 864e5), ys = f.map(w => w.kg);
+  if (xs[xs.length - 1] - xs[0] < 10) return null;
+  const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
+  let nu = 0, de = 0; xs.forEach((x, i) => { nu += (x - mx) * (ys[i] - my); de += (x - mx) * (x - mx); });
+  return de ? nu / de * 7 : null;
+}
+
+// Märkena – räknas fram ur det du gjort, så de kan aldrig bli fel
+const MARKEN = [
+  ["dag100", "🌟", "Första 100 %-dagen", () => Object.keys(S.dag).some(ds => dagPct(ds) >= 1)],
+  ["rad7", "🔥", "7 dagar i rad", () => basta() >= 7],
+  ["rad30", "☄️", "30 dagar i rad", () => basta() >= 30],
+  ["bok1", "📗", "Första boken", () => antalLasta() >= 1],
+  ["bok5", "📚", "Fem böcker", () => antalLasta() >= 5],
+  ["ackord", "🎸", "Alla fem ackorden", () => ACKORD.every(a => S.ackord[a.id])],
+  ["fr10", "🇫🇷", "10 timmar franska", () => minuter("fr") >= 600],
+  ["a1", "🥐", "A1-timmarna i franska", () => minuter("fr") >= 90 * 60],
+  ["prepp", "🍱", "Veckans matlådor", () => Object.keys(S.vecka).some(k => { const v = S.vecka[k] || {}; return v.prepp && PREPP.every(p => v.prepp[p[0]]); })],
+  ["hem", "🏡", "Hela hemmet klart", () => HEM_ALLA.every(x => hemStatus(x) === "klart")],
+  ["vikt", "💪", "Halvvägs till målvikten", () => { const ws = vikter(); if (ws.length < 2) return false; const st = ws[0].kg, cur = ws[ws.length - 1].kg; return MAL_KG() > st && cur - st >= (MAL_KG() - st) / 2; }],
+  ["klubb", "🥊", "Medlem i en klubb", () => +(S.mal.klubb || 0) >= 3],
+  ["flip", "🤸", "Backflip", () => +(S.mal.backflip || 0) >= 4],
+  ["topp", "🏔️", "Toppen", () => niva(poang().tot) >= NIVA_NAMN.length]
+];
+
+/* ============ Rita ============ */
+let flik = "idag", under = {kropp: "mat", lara: "sprak"}, valdDag = null, veckaOff = 0, hemFilter = "alla";
+const aktiv = () => valdDag && valdDag < idag() ? valdDag : idag();
+const FLIKAR = [
+  ["idag", "Idag", '<path d="M12 3v2M12 19v2M4.6 4.6 6 6M18 18l1.4 1.4M3 12h2M19 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2"/>'],
+  ["kropp", "Kroppen", '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke-linejoin="round"/>'],
+  ["hem", "Hemmet", '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z" stroke-linejoin="round"/>'],
+  ["lara", "Lära", '<path d="M4 6.5C6.5 5 9.5 5 12 6.5 14.5 5 17.5 5 20 6.5V18c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0V6.5Z" stroke-linejoin="round"/><path d="M12 6.5V18"/>'],
+  ["mal", "Mål", '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/>']
+];
+function ritaFlikar(){
+  $("tabs").innerHTML = FLIKAR.map(f => '<button type="button" data-a="flik" data-v="' + f[0] + '"' + (flik === f[0] ? ' aria-current="page"' : '') + '><span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">' + f[2] + '</svg></span>' + f[1] + '</button>').join("");
+}
+function ritaTopp(P){
+  const d = new Date(Date.now() - DAY_START * 3600e3), lv = niva(P.tot);
+  $("datum").textContent = stor(VDL[d.getDay()]) + " " + d.getDate() + " " + MAN[d.getMonth()];
+  $("poang").innerHTML = '⛰️ ' + P.tot.toLocaleString("sv-SE") + ' p <span class="niv">· Nivå ' + lv + '</span>';
+}
+function ritaTimer(){
+  const e = $("tpill");
+  if (!S.timer || !OVA[S.timer.id]){ e.hidden = true; e.innerHTML = ""; return; }
+  const o = OVA[S.timer.id];
+  e.innerHTML = '<button type="button" class="tp-tx" data-a="ova" data-id="' + S.timer.id + '">' + o.ic + ' ' + o.t + ' · <span data-tick>' + mmss(timerSek()) + '</span></button><button type="button" class="tp-st" data-a="timerStopp">Stopp</button>';
+  e.hidden = false;
+}
+function rita(){
+  gsLas();
+  const P = poang();
+  ritaTopp(P); ritaFlikar(); ritaTimer();
+  $("vy").innerHTML = flik === "idag" ? vyIdag(P) : flik === "kropp" ? vyKropp() : flik === "hem" ? vyHem() : flik === "lara" ? vyLara() : vyMal();
+  try { history.replaceState(null, "", "#" + flik + (under[flik] ? "/" + under[flik] : "")); } catch(e){}
+  kollaNytt(P);
+}
+const ringSvg = (pct, r, w, farg, bak) => { const c = 2 * Math.PI * r, m = r + w / 2; return '<svg viewBox="0 0 ' + (2 * m) + ' ' + (2 * m) + '" aria-hidden="true"><circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="' + bak + '" stroke-width="' + w + '"/>' + (pct > 0 ? '<circle cx="' + m + '" cy="' + m + '" r="' + r + '" fill="none" stroke="' + farg + '" stroke-width="' + w + '" stroke-linecap="round" stroke-dasharray="' + (c * clamp(pct)).toFixed(1) + ' ' + c.toFixed(1) + '"/>' : '') + '</svg>'; };
+const segHTML = (namn, lista, valt) => '<div class="seg" role="group" aria-label="Del">' + lista.map(x => '<button type="button" data-a="under" data-f="' + namn + '" data-v="' + x[0] + '" aria-pressed="' + ((valt || under[namn]) === x[0]) + '">' + x[1] + '</button>').join("") + '</div>';
+
+/* ----- Idag ----- */
+function nasta(ds){
+  const d = dagen(ds), nu = minNu(), kvar = punkter(ds).filter(x => !klar(x, d, ds));
+  if (!kvar.length) return null;
+  const tidade = kvar.filter(x => x.tid).map(x => [x, tidMin(x.tid)]).sort((a, b) => a[1] - b[1]);
+  const nara = tidade.filter(([, m]) => m >= nu - 120 && m <= nu + 30);   // det som är dags nu, i tur och ordning
+  if (nara.length) return nara[0][0];
+  const otid = kvar.filter(x => !x.tid);
+  if (otid.length && nu >= tidMin("10:00") && nu < tidMin("21:00")) return otid[0];
+  const kom = tidade.filter(([, m]) => m > nu);
+  return kom.length ? kom[0][0] : null;
+}
+function narText(x){
+  if (!x.tid) return x.min ? "När det passar i dag" : "Under dagen";
+  const diff = tidMin(x.tid) - minNu(), kl = x.tid.replace(":", ".");
+  if (diff > 0 && diff < 60) return "Om " + diff + " min";
+  if (diff >= 60) return "Kl " + kl;
+  return diff > -120 ? "Nu" : "Var kl " + kl;
+}
+function radHTML(x, ds){
+  const d = dagen(ds), ok = klar(x, d, ds), viaGs = !egetKlar(x, d) && gsKlar(ds, x.id), dd = ' data-d="' + ds + '"';
+  let hoger = '';
+  if (viaGs) hoger = '<span class="tagg ok">GymSchema</span><button type="button" class="bock" data-a="gsInfo" aria-pressed="true" aria-label="' + esc(x.t) + ' – bockat i GymSchema">✓</button>';
+  else {
+    if (x.lank && !ok) hoger += '<a class="minb" href="' + esc(x.lank) + '">Öppna</a>';
+    if (x.n) hoger += '<div class="rk"><button type="button" data-a="nminus" data-id="' + x.id + '"' + dd + ' aria-label="Ett glas mindre">−</button><span class="n">' + (d.n[x.id] || 0) + '/' + x.n + '</span><button type="button" data-a="nplus" data-id="' + x.id + '"' + dd + ' aria-label="Ett glas till">+</button></div>';
+    else if (x.min){
+      const kor = S.timer && S.timer.id === x.id && ds === idag();
+      hoger += '<button type="button" class="minb' + (kor ? ' kor' : ok ? ' ok' : '') + '" data-a="ova" data-id="' + x.id + '"' + dd + '>' + (kor ? '⏱ <span data-tick>' + mmss(timerSek()) + '</span>' : (d.min[x.id] || 0) + '/' + x.min + ' min') + '</button>';
+    }
+    else hoger += '<button type="button" class="bock" data-a="bock" data-id="' + esc(x.id) + '"' + dd + ' aria-pressed="' + ok + '" aria-label="' + esc(x.t) + '">✓</button>';
+  }
+  return '<div class="rad' + (ok ? ' klar' : '') + '"><span class="ic" aria-hidden="true">' + x.ic + '</span><span class="tx"><b>' + esc(x.t) + '</b><small>' + (x.tid ? '<span class="tid">' + x.tid.replace(":", ".") + '</span> ' : '') + esc(x.h) + '</small></span>' + hoger + '</div>';
+}
+function vyIdag(P){
+  const t = idag(), ds = aktiv(), lista = punkter(ds), d = dagen(ds), n = lista.filter(x => klar(x, d, ds)).length, pct = n / lista.length;
+  const arIdag = ds === t, nx = arIdag ? nasta(ds) : null, lv = niva(P.tot), st = strak();
+  const sent = arIdag && minNu() >= tidMin("23:00") && pct < 1;
+  const rubrik = !arIdag ? stor(dagNamn(ds)) : pct >= 1 ? "Allt klart i dag 🎉" : sent ? "Dags att sova 🌙" : pct >= 0.8 ? "Nästan där!" : pct >= 0.4 ? "Bra jobbat – fortsätt" : "Din dag";
+  let h = '';
+  if (!arIdag) h += '<div class="dagbanner"><span>Du fyller i en tidigare dag</span><button type="button" class="knapp ljus" style="padding:8px 14px;font-size:14px" data-a="dag" data-v="">Till i dag</button></div>';
+  h += '<section class="hero" aria-label="Dagen"><div class="hero-row"><div class="ring">' + ringSvg(pct, 40, 10, "#fff", "rgba(255,255,255,.22)") + '<b>' + Math.round(pct * 100) + '%</b></div><div><h2>' + esc(rubrik) + '</h2><p>' + n + ' av ' + lista.length + ' klara · ' + dagPoang(ds) + ' p</p></div></div>';
+  if (nx) h += '<div class="nasta"><span class="ic" aria-hidden="true">' + nx.ic + '</span><span class="tx"><small>Nästa · ' + esc(narText(nx)) + '</small><b>' + esc(nx.t) + '</b></span><button type="button" class="go" data-a="' + (nx.min ? "ova" : nx.n ? "nplus" : "bock") + '" data-id="' + esc(nx.id) + '" data-d="' + t + '">' + (nx.min ? "Starta" : nx.n ? "+1 glas" : "Klart ✓") + '</button></div>';
+  h += '</section>';
+  const ws = addD(veckaStart(t), 7 * veckaOff);
+  h += '<div class="kort vk"><div class="vk-h"><button type="button" class="pil" data-a="veckaBak" aria-label="Förra veckan">‹</button><b>' + (veckaOff === 0 ? "Den här veckan" : veckaOff === -1 ? "Förra veckan" : "Vecka " + veckoNr(ws)) + '</b><button type="button" class="pil" data-a="veckaFram" aria-label="Nästa vecka"' + (veckaOff >= 0 ? ' disabled' : '') + '>›</button></div><div class="vecka">' +
+    [0, 1, 2, 3, 4, 5, 6].map(i => { const d2 = addD(ws, i), pc = dagPct(d2), dd = parse(d2), fram = d2 > t;
+      return '<button type="button" class="vd' + (d2 === ds ? ' vald' : '') + (d2 === t ? ' idag' : '') + (pc >= 1 ? ' full' : '') + '" data-a="dag" data-v="' + (d2 === t ? "" : d2) + '"' + (fram ? ' disabled' : '') + ' aria-label="' + esc(stor(dagNamn(d2))) + ', ' + Math.round(pc * 100) + ' procent"><span>' + VD[dd.getDay()] + '</span><span class="c">' + (pc > 0 && pc < 1 ? ringSvg(pc, 15, 4, "var(--a)", "transparent") : '') + dd.getDate() + '</span></button>'; }).join("") + '</div></div>';
+  h += '<div class="strak"><div><b>🔥 ' + st + '</b><small>' + (st === 1 ? "dag" : "dagar") + ' i rad, minst 80 %</small></div><button type="button" data-a="poang"><b>⛰️ ' + esc(nivaNamn(lv)) + '</b><small>Nivå ' + lv + ' · ' + (nivaGrans(lv + 1) - P.tot).toLocaleString("sv-SE") + ' p kvar</small></button></div>';
+  DELAR.forEach(([k, namn]) => { const l = lista.filter(x => x.k === k); if (l.length) h += '<div class="etikett">' + namn + '</div><div class="lista">' + l.map(x => radHTML(x, ds)).join("") + '</div>'; });
+  h += '<p style="margin:12px 0 0"><button type="button" class="knapp ljus full" data-a="egenNy">+ Egen punkt</button></p>';
+  if (!S.plan.installDold && !(window.matchMedia && matchMedia("(display-mode: standalone)").matches) && !navigator.standalone)
+    h += '<div class="not"><b>Lägg Prime på hemskärmen:</b> öppna sidan i Safari, tryck Dela och välj Lägg till på hemskärmen. <button type="button" class="lank" data-a="dolj">Dölj</button></div>';
+  h += '<div class="kort"><h2>📅 Påminnelserna i kalendern</h2><p class="lead">Vakna, telefonen bort, tänderna och somna varje dag, matlådorna på söndagar och vägningen på måndagar – med larm i telefonens kalender.</p><button type="button" class="knapp full" data-a="ics">Lägg in i kalendern</button></div>';
+  return h;
+}
+
+/* ----- Kroppen ----- */
+function vyKropp(){
+  const u = under.kropp;
+  let h = segHTML("kropp", [["mat", "Maten"], ["vikt", "Vikten"], ["somn", "Sömnen"], ["mun", "Munnen"], ["hud", "Huden"]]);
+  return h + (u === "vikt" ? vyVikt() : u === "somn" ? vySomn() : u === "mun" ? vyMun() : u === "hud" ? vyHud() : vyMat());
+}
+function vyMat(){
+  const t = idag(), wk = veckaStart(t), lst = S.lista[wk] || {}, vk = veckan(t), prepp = vk.prepp || {};
+  const antal = HANDLA.reduce((a, gr) => a + gr[1].length, 0), iKorgen = Object.keys(lst).filter(k => lst[k]).length, pn = PREPP.filter(x => prepp[x[0]]).length;
+  let h = '<div class="kort"><h2>Målet varje dag</h2><div class="stort"><div><b>3 000</b><small>kcal</small></div><div><b>120–130</b><small>gram protein</small></div></div>' +
+    '<p class="small">1,6 g protein per kilo är gränsen där mer inte hjälper – räknat på 80 kg. Ingen rapsolja, och sött bara honung och frukt.</p></div>';
+  h += '<div class="kort"><h2>Dagen</h2>' + MAT_DAG.map(r => '<div class="chk"><span class="tx"><b>' + esc(r[0]) + '</b><br><span class="small">' + esc(r[1]) + '</span></span></div>').join("") + '</div>';
+  h += '<div class="kort"><h2>Trick när du inte är hungrig</h2><ul class="punkter"><li>En matsked olivolja över maten är 120 kcal.</li><li>Drick mjölk till maten i stället för vatten.</li><li>Ät var tredje–fjärde timme – vänta inte på hungern.</li></ul></div>';
+  h += '<div class="kort"><h2>🛒 Handla</h2><p class="lead">' + iKorgen + ' av ' + antal + ' i korgen. Listan börjar om varje måndag.</p>' +
+    HANDLA.map(gr => '<h3>' + esc(gr[0]) + '</h3><div class="korg">' + gr[1].map(v => { const k = gr[0] + "|" + v; return '<button type="button" data-a="handla" data-k="' + esc(k) + '" aria-pressed="' + !!lst[k] + '">' + esc(v) + '</button>'; }).join("") + '</div>').join("") +
+    (iKorgen ? '<p style="margin:12px 0 0"><button type="button" class="knapp ljus" data-a="handlaNoll">Töm listan</button></p>' : '') + '</div>';
+  h += '<div class="kort"><h2>🍱 Söndagspreppen</h2><p class="lead">' + pn + ' av ' + PREPP.length + ' klara den här veckan. Allt klart ger 50 p.</p>' + PREPP.map(x => { const on = !!prepp[x[0]]; return '<div class="chk' + (on ? ' klar' : '') + '"><span class="tx">' + esc(x[1]) + '</span><button type="button" class="bock" data-a="prepp" data-id="' + x[0] + '" aria-pressed="' + on + '" aria-label="' + esc(x[1]) + '">✓</button></div>'; }).join("") + '</div>';
+  return h;
+}
+function viktGraf(ws){
+  const W = 320, H = 170, m = 28, sel = ws.slice(-26); if (sel.length < 2) return "";
+  const mal = MAL_KG(), kgs = sel.map(w => w.kg), lo = Math.min(...kgs) - 1, hi = Math.max(Math.max(...kgs) + 1, Math.min(mal, Math.max(...kgs) + 4));
+  const t0 = parse(sel[0].d).getTime(), t1 = Math.max(t0 + 864e5, parse(sel[sel.length - 1].d).getTime());
+  const X = t => m + (W - m - 8) * ((t - t0) / (t1 - t0)), Y = kg => 10 + (H - 40) * (1 - (kg - lo) / Math.max(0.1, hi - lo));
+  const plan = [sel[0], {d: sel[sel.length - 1].d, kg: sel[0].kg + (t1 - t0) / (864e5 * 30.4)}];   // +1 kg i månaden från första vägningen
+  let s = '<svg class="graf" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Vikten över tid"><line x1="' + m + '" x2="' + (W - 8) + '" y1="' + (H - 30) + '" y2="' + (H - 30) + '" stroke="var(--linje)"/>';
+  [lo, (lo + hi) / 2, hi].forEach(v => { s += '<text x="' + (m - 5) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="10" fill="var(--svag)">' + Math.round(v) + '</text>'; });
+  s += '<text x="' + m + '" y="' + (H - 12) + '" font-size="10" fill="var(--svag)">' + esc(datumKort(sel[0].d)) + '</text><text x="' + (W - 8) + '" y="' + (H - 12) + '" text-anchor="end" font-size="10" fill="var(--svag)">' + esc(datumKort(sel[sel.length - 1].d)) + '</text>';
+  s += '<polyline points="' + plan.map(w => X(parse(w.d).getTime()).toFixed(1) + "," + Y(w.kg).toFixed(1)).join(" ") + '" fill="none" stroke="var(--guld)" stroke-width="2" stroke-dasharray="5 5"/>';
+  s += '<polyline points="' + sel.map(w => X(parse(w.d).getTime()).toFixed(1) + "," + Y(w.kg).toFixed(1)).join(" ") + '" fill="none" stroke="var(--a)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  sel.forEach(w => { s += '<circle cx="' + X(parse(w.d).getTime()).toFixed(1) + '" cy="' + Y(w.kg).toFixed(1) + '" r="3.5" fill="var(--a)"/>'; });
+  return s + '</svg><p class="small">Grön linje: din vikt. Gul streckad: planen, +1 kg i månaden.</p>';
+}
+function vyVikt(){
+  const ws = vikter(), mal = MAL_KG(), cur = ws.length ? ws[ws.length - 1] : null, k = takt(ws);
+  let h = '<div class="kort"><h2>Vikten mot ' + fmt(mal) + ' kg</h2>';
+  if (!cur) h += '<p class="lead">Väg dig en gång i veckan, samma morgon. Efter två vägningar med minst tio dagar emellan räknar appen ut takten.</p>';
+  else {
+    const st = ws[0].kg, kvar = Math.max(0, mal - cur.kg), pct = mal > st ? clamp((cur.kg - st) / (mal - st)) : 1;
+    h += '<div class="stort"><div><b>' + fmt(cur.kg) + '</b><small>kg nu</small></div><div><b>' + fmt(kvar) + '</b><small>kg kvar</small></div></div><div class="bar"><i style="width:' + Math.round(pct * 100) + '%"></i></div>';
+    let eta = "Du är på målet! 🎉";
+    if (kvar > 0){ const egen = k != null && k >= 0.1, perV = egen ? k : 12 / 52; eta = (egen ? "I din takt" : "Med +1 kg i månaden") + " är du på " + fmt(mal) + " kg runt " + manAr(addD(idag(), Math.round(kvar / perV * 7))) + "."; }
+    h += '<p class="small">' + esc(eta) + '</p>';
+    let tx, tg;
+    if (k == null){ tg = "tagg"; tx = "Väg dig igen om en vecka, så räknas takten ut."; }
+    else if (k < 0.1){ tg = "tagg varn"; tx = "Står still (" + (k >= 0 ? "+" : "") + fmt(k) + " kg i veckan). Lägg till 200 kcal om dagen – en deciliter havre och ett glas mjölk."; }
+    else if (k <= 0.45){ tg = "tagg ok"; tx = "Rätt takt: +" + fmt(k) + " kg i veckan. Fortsätt som nu."; }
+    else { tg = "tagg varn"; tx = "Snabbare än planen (+" + fmt(k) + " kg i veckan). Dra ner 200 kcal om dagen, annars blir det mest fett."; }
+    h += '<p><span class="' + tg + '">Takten</span> ' + esc(tx) + '</p>' + viktGraf(ws);
+  }
+  h += '<button type="button" class="knapp gron full" data-a="vagIn">+ Väg in</button></div>';
+  if (ws.length) h += '<div class="kort"><h2>Vägningarna</h2><div class="vlist">' + ws.slice().reverse().slice(0, 12).map(w => '<div class="vrow"><span>' + esc(datumKort(w.d)) + (w.gs ? ' <small>· GymSchema</small>' : '') + '</span><span><b>' + fmt(w.kg) + ' kg</b>' + (w.gs ? '' : ' <button type="button" data-a="viktBort" data-v="' + w.d + '">Ta bort</button>') + '</span></div>').join("") + '</div>' +
+    (gsVikter().length ? '<p class="small">Vägningarna från GymSchema kommer med av sig själva.</p>' : '') + '</div>';
+  return h;
+}
+function vySomn(){
+  const mork = [9, 10, 11, 0, 1].indexOf(new Date().getMonth()) >= 0;
+  let h = '<div class="kort"><h2>Sömnen</h2><p class="lead">Somna 22.30, vakna 08.30 – tio timmar. Det här gör mest skillnad:</p>' +
+    SOMN.map((r, i) => '<div class="omr"><span style="font-size:24px" aria-hidden="true">' + r[0] + '</span><span class="tx"><b>' + esc(r[1]) + '</b><small>' + esc(r[2]) + (i === 1 && mork ? " Nu på vintern är det mörkt i Umeå när du vaknar – då gör lampan mest nytta." : "") + '</small></span></div>').join("") + '</div>';
+  h += '<div class="kort"><h2>Det bästa att ha</h2><div class="prod"><span class="ic" aria-hidden="true">💡</span><span><b>Beurer TL 95</b><small>Dagsljuslampa – en halvtimme vid frukosten.</small><a class="lank" href="' + pj("Beurer TL 95") + '" target="_blank" rel="noopener">Se priser →</a></span></div>' +
+    '<div class="prod"><span class="ic" aria-hidden="true">🪟</span><span><b>Gardinerna som väckarklocka</b><small>Låt SwitchBot-gardinerna stänga 21.30 och öppna 08.30.</small></span></div></div>';
+  h += '<div class="kort"><h2>Hållningen</h2><p class="lead">Hållningspasset kör du i GymSchema. I vardagen:</p><ul class="punkter"><li>Telefonen i ögonhöjd.</li><li>Res dig var 30:e minut.</li><li>Ryggsäcken på båda axlarna.</li><li>Sov på sidan med en kudde mellan knäna.</li></ul><a class="lank" href="../">Öppna GymSchema →</a></div>';
+  h += '<div class="kort"><button type="button" class="knapp full" data-a="ics">📅 Lägg in sömnrutinen i kalendern</button><p class="small" style="margin:10px 0 0">Snarkar du, vaknar du andfådd eller är du trött fast du sovit tio timmar: be vårdcentralen om en sömnregistrering.</p></div>';
+  return h;
+}
+function vyMun(){
+  const bh = S.plan.borsthuvud, dagar = bh ? Math.round((parse(idag()) - parse(bh)) / 864e5) : null;
+  let h = '<div class="kort"><h2>Munnen</h2><ol class="steg"><li><span><b>Morgon och kväll:</b> eltandborste i två minuter med fluortandkräm.</span></li><li><span><b>Spotta – skölj inte.</b> Då stannar fluoret kvar på tänderna.</span></li><li><span><b>Varje kväll:</b> rent mellan tänderna med tandtråd eller mellanrumsborste.</span></li><li><span><b>Waterpik</b> som ett tillägg – inte i stället för tandtråden.</span></li><li><span><b>Tandläkaren</b> en gång om året.</span></li></ol></div>';
+  h += '<div class="kort"><h2>Borsthuvudet</h2><p class="lead">' + (bh ? 'Bytt ' + esc(datumKort(bh)) + ' – ' + (dagar >= 90 ? '<b>dags att byta nu.</b>' : 'byt igen om ' + (90 - dagar) + ' dagar.') : 'Byt var tredje månad. Tryck när du har bytt, så håller appen koll.') + '</p><button type="button" class="knapp ljus" data-a="borst">Bytt i dag</button></div>';
+  h += '<div class="kort"><h2>Det bästa att ha</h2><div class="prod"><span class="ic" aria-hidden="true">🪥</span><span><b>Oral-B iO Series 9</b><small>Eltandborsten.</small><a class="lank" href="' + pj("Oral-B iO Series 9") + '" target="_blank" rel="noopener">Se priser →</a></span></div><div class="prod"><span class="ic" aria-hidden="true">💦</span><span><b>Waterpik WP-660</b><small>Vattenflossen, som tillägg på kvällen.</small><a class="lank" href="' + pj("Waterpik WP-660") + '" target="_blank" rel="noopener">Se priser →</a></span></div></div>';
+  return h;
+}
+function vyHud(){
+  const t = S.todo.hudlakare || "";
+  let h = '<div class="kort"><h2>Hud och hår</h2><p class="lead">En enkel rutin – inga extra produkter.</p><h3>Morgon</h3><ul class="punkter"><li>Mild rengöring.</li><li>Fuktkräm.</li><li>Solskydd, SPF 30 eller mer – året runt.</li></ul><h3>Kväll</h3><ul class="punkter"><li>Rengöring och fuktkräm.</li></ul><h3>Håret</h3><ul class="punkter"><li>Milt schampo, inte för varmt vatten.</li></ul></div>';
+  h += '<div class="kort"><h2>Hudläkaren</h2><p class="lead">Boka Hudläkaren på Ön och ta med dina frågor om huden och håret.</p><div class="status" role="group" aria-label="Hudläkaren">' + [["", "Inte bokat"], ["pagar", "Bokat"], ["klart", "Varit där"]].map(x => '<button type="button" data-a="todo" data-id="hudlakare" data-v="' + x[0] + '" aria-pressed="' + (t === x[0]) + '">' + x[1] + '</button>').join("") + '</div><a class="lank" href="' + g("Hudläkaren på Ön Umeå") + '" target="_blank" rel="noopener">Hitta dem →</a></div>';
+  return h;
+}
+
+/* ----- Hemmet ----- */
+function vyHem(){
+  const kl = HEM_ALLA.filter(x => hemStatus(x) === "klart").length, ko = HEM_ALLA.filter(x => hemStatus(x) === "kopa").length;
+  let h = '<div class="kort"><h2>Ett rent hem</h2><p class="lead">I den ordning det gör mest nytta. Varje sak som blir klar ger 50 p.</p><div class="stort"><div><b>' + kl + '/' + HEM_ALLA.length + '</b><small>klart</small></div><div><b>' + ko + '</b><small>att köpa</small></div></div><div class="bar"><i style="width:' + Math.round(kl / HEM_ALLA.length * 100) + '%;background:var(--hem)"></i></div></div>';
+  h += segHTML("hemf", [["alla", "Alla"], ["kvar", "Kvar"], ["kopa", "Köpa"], ["klart", "Klart"]], hemFilter);
+  let visade = 0;
+  HEM.forEach(gr => {
+    const items = gr.items.filter(x => { const s = hemStatus(x); return hemFilter === "alla" || (hemFilter === "kvar" ? s !== "klart" : s === hemFilter); });
+    if (!items.length) return;
+    visade += items.length;
+    h += '<div class="kort" id="h-' + gr.id + '"><h2>' + gr.ic + ' ' + esc(gr.t) + '</h2>' + items.map(x => { const s = hemStatus(x), val = x.kop === false ? [["", "Inte än"], ["klart", "Klart"]] : [["", "Inte än"], ["kopa", "Ska köpa"], ["klart", "Klart"]];
+      return '<div class="hrad"><div class="hh"><span class="tx"><b>' + esc(x.t) + '</b><small>' + esc(x.v) + '</small></span>' + (s === "klart" ? '<span class="tagg ok">Klart</span>' : s === "kopa" ? '<span class="tagg varn">Köpa</span>' : '') + '</div>' +
+        '<div class="val"><strong>Bästa valet:</strong> ' + esc(x.b) + (x.l ? ' <a class="lank" href="' + esc(x.l) + '" target="_blank" rel="noopener">Se mer →</a>' : '') + '</div>' +
+        '<div class="status" role="group" aria-label="' + esc(x.t) + '">' + val.map(o => '<button type="button" data-a="hem" data-id="' + x.id + '" data-v="' + o[0] + '" aria-pressed="' + (s === o[0]) + '">' + o[1] + '</button>').join("") + '</div></div>'; }).join("") + '</div>';
+  });
+  if (!visade) h += '<div class="kort"><p class="lead" style="margin:0">' + (hemFilter === "kopa" ? "Inget på inköpslistan just nu." : hemFilter === "klart" ? "Inget är klart än – börja uppifrån." : "Allt är klart! 🏡") + '</p></div>';
+  return h;
+}
+
+/* ----- Lära ----- */
+function vyLara(){
+  const u = under.lara;
+  return segHTML("lara", [["sprak", "Språk"], ["bocker", "Böcker"], ["sang", "Sång"], ["gitarr", "Gitarr"]]) + (u === "bocker" ? vyBocker() : u === "sang" ? vySang() : u === "gitarr" ? vyGitarr() : vySprak());
+}
+function veckoStaplar(id, farg){
+  const t = idag(), ws = veckaStart(t), d = [0, 1, 2, 3, 4, 5, 6].map(i => addD(ws, i)), v = d.map(x => dagen(x).min[id] || 0), max = Math.max(OVA[id].mal, ...v);
+  return '<div class="staplar" aria-label="Minuter per dag den här veckan">' + d.map((x, i) => '<div><i style="height:' + Math.max(3, Math.round(v[i] / max * 70)) + 'px;background:' + farg + (x > t ? ';opacity:.35' : '') + '"></i><span>' + VD[parse(x).getDay()] + '</span></div>').join("") + '</div>';
+}
+function vySprak(){
+  const t = idag(), ws = veckaStart(t), tot = minuter("fr") / 60, vMin = minuter("fr", ws, addD(ws, 6)), vLek = lektioner(ws, addD(ws, 6));
+  const mot = NIVAER.find(n => tot < n[1]) || NIVAER[NIVAER.length - 1], forra = NIVAER[NIVAER.indexOf(mot) - 1], fran = forra ? forra[1] : 0;
+  let eta;
+  if (tot >= mot[1]) eta = "Du har timmarna för " + mot[0] + " – snyggt!";
+  else {
+    const forsta = Object.keys(S.dag).filter(ds => (dagen(ds).min.fr || 0) > 0).sort()[0];
+    const hist = forsta ? Math.round((parse(t) - parse(forsta)) / 864e5) + 1 : 0, fonster = Math.min(28, Math.max(7, hist));
+    const snitt = minuter("fr", addD(t, -(fonster - 1)), t) / fonster * 7 / 60;    // timmar i veckan
+    if (hist >= 7 && snitt >= 0.5) eta = "I din takt, " + fmt(snitt) + " timmar i veckan, når du " + mot[0] + " runt " + manAr(addD(t, Math.round((mot[1] - tot) / snitt * 7))) + ".";
+    else eta = "Med en timme om dagen når du " + mot[0] + " runt " + manAr(addD(t, Math.ceil(mot[1] - tot))) + ".";
+  }
+  let h = '<div class="kort"><h2>🇫🇷 Franska</h2><div class="stort"><div><b>' + fmt(tot) + '</b><small>timmar totalt</small></div><div><b>' + vMin + '/210</b><small>min i veckan</small></div><div><b>' + vLek + '/3</b><small>lektioner</small></div></div>' +
+    '<p class="small" style="margin-top:10px"><b>Mot ' + mot[0] + ':</b> ' + esc(mot[2]) + ' – ungefär ' + mot[1] + ' timmar.</p><div class="bar"><i style="width:' + Math.round(clamp((tot - fran) / (mot[1] - fran)) * 100) + '%;background:var(--lara)"></i></div>' +
+    '<p class="small">' + esc(eta) + '</p>' + veckoStaplar("fr", "var(--lara)") +
+    '<div class="rad2"><button type="button" class="knapp gron" data-a="ova" data-id="fr" data-d="' + t + '">⏱ Öva nu</button><button type="button" class="knapp ljus" data-a="lektionIdag">+ Lektion i dag</button></div></div>';
+  h += '<div class="kort"><h2>Ärligt</h2><p class="lead">Nästan flytande på fyra månader går inte. USA:s utrikesdepartements språkskola räknar med 600–750 timmar för franska på yrkesnivå. Med en timme om dagen kan du föra enkla samtal till sommaren och klara dig om ungefär ett år.</p></div>';
+  h += '<div class="kort"><h2>Planen</h2><ol class="steg"><li><span><b>En lärare på italki som också talar svenska.</b> Filtrera på svenska. Tre lektioner i veckan där ni bara pratar.</span></li><li><span><b>Kurs på Folkuniversitetet i Umeå</b> – nybörjarfranska, A1. Fråga när nästa startar.</span></li><li><span><b>20–30 minuter om dagen</b> med en fransk serie och svensk text, till exempel Lupin på Netflix.</span></li><li><span><b>Appar räcker inte</b> för att kunna prata – använd dem bara som uppvärmning.</span></li></ol>' +
+    '<a class="lank" href="https://www.italki.com" target="_blank" rel="noopener">italki →</a><a class="lank" href="' + g("Folkuniversitetet Umeå franska nybörjare") + '" target="_blank" rel="noopener">Folkuniversitetet →</a></div>';
+  h += '<div class="kort"><h2>Ett språk i taget</h2><div class="omr"><span class="gaj" style="background:var(--lara);color:#fff">Nu</span><span class="tx"><b>Franska</b><small>Tills du klarar dig – ungefär B1.</small></span></div><div class="omr"><span class="gaj">Sedan</span><span class="tx"><b>Japanska</b><small>Folkuniversitetet har en nybörjarkurs för resor, på engelska med svenska som stöd.</small></span></div><div class="omr"><span class="gaj">Sist</span><span class="tx"><b>Spanska och amerikansk accent</b><small>När franskan och japanskan sitter.</small></span></div></div>';
+  return h;
+}
+function vyBocker(){
+  const egna = S.egna, alla = BOK_ALLA.length + egna.length, lasta = antalLasta();
+  let h = '<div class="kort"><h2>Böckerna</h2><p class="lead">Alla finns på svenska – lyssna som ljudbok på Storytel eller BookBeat. Varje läst bok ger 100 p.</p><div class="stort"><div><b>' + lasta + '/' + alla + '</b><small>lästa</small></div><div><b>' + Object.keys(S.bok).filter(k => S.bok[k] === "las").length + '</b><small>läser nu</small></div></div></div>';
+  const grupper = BOCKER.concat(egna.length ? [{gr: "Dina egna", items: egna.map(x => Object.assign({egen: true}, x))}] : []);
+  grupper.forEach(gr => {
+    h += '<div class="kort"><h2>' + esc(gr.gr) + '</h2>' + gr.items.map(x => { const s = S.bok[x.id] || "";
+      return '<div class="hrad"><div class="hh"><span class="tx"><b>' + esc(x.t) + '</b><small>' + esc(x.a || "") + (x.d ? ' · ' + esc(x.d) : '') + '</small></span>' + (s === "klar" ? '<span class="tagg ok">Läst</span>' : '') + '</div>' +
+        '<div class="status" role="group" aria-label="' + esc(x.t) + '">' + [["", "Vill läsa"], ["las", "Läser"], ["klar", "Läst"]].map(o => '<button type="button" data-a="bok" data-id="' + esc(x.id) + '" data-v="' + o[0] + '" aria-pressed="' + (s === o[0]) + '">' + o[1] + '</button>').join("") +
+        (x.l ? '<a class="lank" href="' + esc(x.l) + '" target="_blank" rel="noopener">Öppna →</a>' : '<a class="lank" href="' + g(x.t + " " + (x.a || "") + " ljudbok") + '" target="_blank" rel="noopener">Hitta →</a>') + (x.egen ? '<button type="button" class="lank" style="color:var(--rod)" data-a="bokBort" data-id="' + esc(x.id) + '">Ta bort</button>' : '') + '</div></div>'; }).join("") + '</div>';
+  });
+  h += '<div class="kort"><h2>Egen bok</h2><div class="falt"><span>Titel</span><input id="bokT" type="text" maxlength="80" placeholder="Till exempel Skärmhjärnan" enterkeyhint="next"></div><div class="falt"><span>Författare</span><input id="bokA" type="text" maxlength="60" enterkeyhint="done"></div><button type="button" class="knapp full" data-a="bokNy">Lägg till</button></div>';
+  h += '<div class="not"><b>Om Omgiven av idioter:</b> Vetenskap och Folkbildning utsåg Thomas Erikson till Årets förvillare för boken – färgmodellen saknar vetenskapligt stöd. Läs den som underhållning, inte som fakta.</div>';
+  return h;
+}
+function vySang(){
+  const t = idag(), vk = veckan(t), ws = veckaStart(t), m = minuter("sa", ws, addD(ws, 6)), o = +(S.plan.sangTon || 0);
+  let h = '<div class="kort"><h2>🎤 Sång</h2><div class="stort"><div><b>' + m + '/105</b><small>min i veckan</small></div><div><b>' + fmt(minuter("sa") / 60) + '</b><small>timmar totalt</small></div></div>' + veckoStaplar("sa", "var(--lila)") +
+    '<button type="button" class="knapp gron full" style="margin-top:10px" data-a="ova" data-id="sa" data-d="' + t + '">⏱ Öva nu</button></div>';
+  h += '<div class="kort"><h2>Sjung skalan</h2><p class="lead">Tryck Spela och sjung med: do-re-mi-fa-so-la-ti-do och ner igen. För högt eller för lågt? Flytta starttonen.</p><div class="metro"><button type="button" class="rund" data-a="tonNer" aria-label="Lägre starton"' + (o <= -7 ? ' disabled' : '') + '>−</button><div class="mitt"><div class="bpm">' + notNamn(o) + '</div><small class="small">starttonen</small></div><button type="button" class="rund" data-a="tonUpp" aria-label="Högre starton"' + (o >= 7 ? ' disabled' : '') + '>+</button></div>' +
+    '<div class="rad2"><button type="button" class="knapp gron" data-a="skala">▶ Spela skalan</button><button type="button" class="knapp ljus" data-a="geTon">Ge mig tonen</button></div><p class="small" style="margin:8px 0 0">Hör du inget? Skruva upp volymen.</p></div>';
+  h += '<div class="kort"><h2>Sångläraren</h2><p class="lead">En lektion i veckan – där lär du dig rätt teknik från början. Ger 30 p.</p><div class="chk' + (vk.sang ? ' klar' : '') + '"><span class="tx">Lektion den här veckan</span><button type="button" class="bock" data-a="veckaBock" data-id="sang" aria-pressed="' + !!vk.sang + '" aria-label="Lektion den här veckan">✓</button></div><a class="lank" href="' + g("sånglärare Umeå") + '" target="_blank" rel="noopener">Hitta en sånglärare i Umeå →</a></div>';
+  h += '<div class="kort"><h2>Dina 15 minuter</h2><ol class="steg"><li><span><b>3 min andning:</b> andas in så att magen går ut, ut på ett långt sss.</span></li><li><span><b>3 min uppvärmning:</b> läppdrillar och sirener, från lågt till högt.</span></li><li><span><b>5 min skalor</b> med knappen ovanför – lugnt och rent.</span></li><li><span><b>4 min en låt</b> du gillar – spela in dig och lyssna.</span></li></ol></div>';
+  return h;
+}
+function ackordSvg(a){
+  const W = 124, H = 130, x0 = 22, dx = 16, y0 = 32, dy = 22;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ackordet ' + a.id + '"><rect x="' + x0 + '" y="' + (y0 - 4) + '" width="' + (dx * 5) + '" height="5" rx="2" fill="currentColor"/>';
+  for (let i = 0; i < 6; i++) s += '<line x1="' + (x0 + i * dx) + '" y1="' + y0 + '" x2="' + (x0 + i * dx) + '" y2="' + (y0 + dy * 4) + '" stroke="currentColor" stroke-width="1.5" opacity=".75"/>';
+  for (let j = 1; j <= 4; j++) s += '<line x1="' + x0 + '" y1="' + (y0 + j * dy) + '" x2="' + (x0 + dx * 5) + '" y2="' + (y0 + j * dy) + '" stroke="currentColor" stroke-width="1.5" opacity=".45"/>';
+  a.s.forEach((v, i) => { const x = x0 + i * dx;
+    if (v === "x") s += '<text x="' + x + '" y="' + (y0 - 10) + '" text-anchor="middle" font-size="13" font-weight="800" fill="var(--svag)">×</text>';
+    else if (v === 0) s += '<circle cx="' + x + '" cy="' + (y0 - 14) + '" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/>';
+    else { const y = y0 + (v - 0.5) * dy; s += '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="var(--a)"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">' + a.f[i] + '</text>'; } });
+  return s + '</svg>';
+}
+function vyGitarr(){
+  const t = idag(), ws = veckaStart(t), m = minuter("gi", ws, addD(ws, 6)), sitter = ACKORD.filter(a => S.ackord[a.id]).length, bpm = +(S.plan.bpm || 60);
+  let h = '<div class="kort"><h2>🎸 Gitarr</h2><div class="stort"><div><b>' + m + '/105</b><small>min i veckan</small></div><div><b>' + sitter + '/5</b><small>ackord sitter</small></div></div>' + veckoStaplar("gi", "var(--hem)") +
+    '<button type="button" class="knapp gron full" style="margin-top:10px" data-a="ova" data-id="gi" data-d="' + t + '">⏱ Öva nu</button></div>';
+  h += '<div class="kort"><h2>De fem första ackorden</h2><p class="lead">Siffrorna är fingrarna: 1 pekfinger, 2 långfinger, 3 ringfinger. Ring = spela strängen öppen, × = spela den inte. Tjocka strängen till vänster. Tryck ▶ för att höra hur det ska låta.</p><div class="ackord">' +
+    ACKORD.map(a => '<div class="ack">' + ackordSvg(a) + '<b>' + a.id + '</b><div class="kn"><button type="button" class="lyssna" data-a="spelaAck" data-id="' + a.id + '" aria-label="Lyssna på ' + a.id + '">▶</button><button type="button" data-a="ackord" data-id="' + a.id + '" aria-pressed="' + !!S.ackord[a.id] + '">' + (S.ackord[a.id] ? "Sitter ✓" : "Sitter?") + '</button></div></div>').join("") + '</div><p class="small">Varje ackord som sitter ger 50 p.</p></div>';
+  h += '<div class="kort"><h2>Metronomen</h2><p class="lead">Till fingerövningen och ackordbytena. Börja långsamt – öka när det sitter.</p><div class="metro"><button type="button" class="rund" data-a="bpmNer" aria-label="Långsammare">−</button><div class="mitt"><div class="bpm">' + bpm + '</div><small class="small">slag i minuten</small></div><button type="button" class="rund" data-a="bpmUpp" aria-label="Snabbare">+</button></div><button type="button" class="knapp ' + (metro ? '' : 'gron ') + 'full" style="margin-top:10px" data-a="metro">' + (metro ? "■ Stoppa" : "▶ Starta") + '</button></div>';
+  h += '<div class="kort"><h2>Dina 15–20 minuter</h2><ol class="steg"><li><span><b>5 min ackordbyten:</b> Em → G, G → C, C → D, Am → Em. Byt så fort du kan utan att det surrar.</span></li><li><span><b>10 min en låt</b> med G, D, Em och C – de fyra räcker till hundratals poplåtar.</span></li><li><span><b>5 min fingrarna:</b> 1-2-3-4 på varje sträng, långsamt med metronomen.</span></li></ol></div>';
+  return h;
+}
+
+/* ----- Mål ----- */
+function stegHTML(id, lista){
+  const v = Math.min(lista.length, +(S.mal[id] || 0));
+  return '<div class="stegl" role="group" aria-label="Stegen">' + lista.map((s, i) => '<button type="button" data-a="malSteg" data-id="' + id + '" data-v="' + i + '" aria-pressed="' + (i < v) + '"' + (i === v ? ' class="nu"' : '') + '><span class="p" aria-hidden="true">' + (i < v ? '✓' : i + 1) + '</span><span class="t"><b>' + esc(s[0]) + '</b><small>' + esc(s[1]) + '</small></span></button>').join("") + '</div>';
+}
+function planRader(){
+  const t = idag(), ws = veckaStart(t), vk = veckan(t), sju = [0, 1, 2, 3, 4, 5, 6].map(i => addD(t, -i));
+  const hemDel = ids => { const a = HEM_ALLA.filter(x => ids.indexOf(x.gr) >= 0), k = a.filter(x => hemStatus(x) === "klart").length; return [k / a.length, k + " av " + a.length + " klart"]; };
+  const tand = sju.reduce((a, ds) => { const d = dagen(ds); return a + (d.c.tand1 ? 1 : 0) + (d.c.tand2 ? 1 : 0); }, 0);
+  const somn = sju.filter(ds => dagen(ds).c.somna).length, hud = S.todo.hudlakare || "";
+  const sang = minuter("sa", ws, addD(ws, 6)), ack = ACKORD.filter(a => S.ackord[a.id]).length;
+  const kl = Math.min(4, +S.mal.klubb || 0), bf = Math.min(4, +S.mal.backflip || 0), pr = PREPP.filter(p => (vk.prepp || {})[p[0]]).length;
+  const alla = BOK_ALLA.length + S.egna.length, lasta = antalLasta(), fr = minuter("fr") / 60, ws2 = vikter();
+  let vikt = [0, "Väg dig för att se framstegen"];
+  if (ws2.length){ const st = ws2[0].kg, cur = ws2[ws2.length - 1].kg, mal = MAL_KG(); vikt = [mal > st ? clamp((cur - st) / (mal - st)) : 1, fmt(cur) + " av " + fmt(mal) + " kg"]; }
+  return [
+    ["Vatten", "hem#h-vatten"].concat(hemDel(["vatten"])),
+    ["Kök och plastfritt", "hem#h-kok"].concat(hemDel(["kok"])),
+    ["Luften", "hem#h-luft"].concat(hemDel(["luft"])),
+    ["Munnen och vattenfloss", "kropp/mun", tand / 14, tand + " av 14 borstningar senaste veckan"],
+    ["Hud och hår", "kropp/hud", hud === "klart" ? 1 : hud === "pagar" ? 0.5 : 0, hud === "klart" ? "Du har varit hos hudläkaren" : hud === "pagar" ? "Hudläkaren är bokad" : "Nästa: boka hudläkaren"],
+    ["Sång", "lara/sang", sang / 105, sang + " av 105 minuter den här veckan"],
+    ["Gitarr", "lara/gitarr", ack / 5, ack + " av 5 ackord sitter"],
+    ["Slåss och Bruce Lee", "mal#m-klubb", kl / 4, kl >= 4 ? "Du tränar på klubb 🥊" : "Nästa: " + forstaLiten(KLUBB_STEG[kl][0])],
+    ["Sömn och hållning", "kropp/somn", somn / 7, somn + " av 7 kvällar i säng 22.30"],
+    ["Maten", "kropp/mat", pr / PREPP.length, "Söndagspreppen " + pr + " av " + PREPP.length + " den här veckan"],
+    ["Plastfritt i resten av hemmet", "hem#h-damm"].concat(hemDel(["damm", "tvatt", "sang", "bad", "klader"])),
+    ["Böcker", "lara/bocker", alla ? lasta / alla : 0, lasta + " av " + alla + " lästa"],
+    ["Språken", "lara/sprak", fr / 90, fmt(fr) + " timmar franska – A1 vid ungefär 90"],
+    ["Backflip", "mal#m-flip", bf / 4, bf >= 4 ? "Backflip klar! 🤸" : "Nästa: " + forstaLiten(BACKFLIP_STEG[bf][0])],
+    ["Batman-fysiken", "kropp/vikt"].concat(vikt)
+  ];
+}
+function vyMal(){
+  const kl = GS_KLUBB(), ws = vikter(), cur = ws.length ? ws[ws.length - 1].kg : null, mal = MAL_KG(), rader = planRader();
+  const snitt = rader.reduce((a, r) => a + clamp(r[2]), 0) / rader.length;
+  let h = '<div class="kort" id="m-plan"><h2>Hela planen</h2><p class="lead">Allt du vill bli bäst på – och hur långt du har kommit. Tryck Gå för att komma dit.</p><div class="stort"><div><b>' + Math.round(snitt * 100) + ' %</b><small>av hela planen</small></div><div><b>' + rader.filter(r => r[2] >= 1).length + '/' + rader.length + '</b><small>delar i mål</small></div></div><div class="bar"><i style="width:' + Math.round(snitt * 100) + '%;background:var(--mal)"></i></div>' +
+    rader.map(r => '<div class="prad"><span class="tx"><b>' + esc(r[0]) + '</b><small>' + esc(r[3]) + '</small><span class="bar"><i style="width:' + Math.round(clamp(r[2]) * 100) + '%' + (r[2] >= 1 ? '' : ';background:var(--mal)') + '"></i></span></span><button type="button" class="gaj" data-a="ga" data-v="' + r[1] + '">Gå →</button></div>').join("") + '</div>';
+  h += '<div class="kort" id="m-flip"><h2>🤸 Backflip</h2><p class="lead">Lär dig den med en tränare som håller i dig – inte själv på gräset. Bäst i Umeå: <b>Umeå Gymnastikförening</b>, som har truppgymnastik med trampoliner och mattor. Fråga efter vuxengrupp eller en privatlektion. Varje steg ger 100 p.</p>' +
+    stegHTML("backflip", BACKFLIP_STEG) + '<div class="sms">' + esc(SMS) + '</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knapp" data-a="kopiera">Kopiera sms:et</button><a class="knapp ljus" href="' + g("Umeå Gymnastikförening vuxen trupp") + '" target="_blank" rel="noopener">Hitta dem</a></div>' +
+    '<p class="small" style="margin:12px 0 0">Övningarna fram till backflipen ligger i GymSchema.</p><a class="lank" href="../#program/atlet-mal">Backflip steg för steg i GymSchema →</a></div>';
+  h += '<div class="kort" id="m-klubb"><h2>🥊 Kampsport på klubb</h2><p class="lead">Riktiga motståndare och en tränare går inte att ersätta hemma.</p>' +
+    '<div class="omr"><span class="gaj" style="background:var(--mal);color:#fff">Bäst</span><span class="tx"><b>Renyi Fight Camp</b><small>Umeås MMA-gym, rankat bland Sveriges 15 bästa. Slag, sparkar och brottning.</small></span></div>' +
+    '<div class="omr"><span class="gaj">Boxning</span><span class="tx"><b>IFK Umeå boxning</b><small>Om du vill satsa på slagen.</small></span></div>' +
+    '<div class="omr"><span class="gaj">Brottning</span><span class="tx"><b>IKSU kampsport</b><small>Judo, BJJ och submission wrestling – nybörjarkurser för vuxna, men inga sparkar.</small></span></div>' +
+    stegHTML("klubb", KLUBB_STEG) +
+    (kl ? '<p class="small"><span class="tagg ok">I GymSchema</span> ' + esc((kl.namn ? kl.namn + ": " : "") + kl.d.slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(w => VDL[w]).join(", ")) + '</p>' : '') +
+    '<a class="lank" href="' + g("Renyi Fight Camp Umeå") + '" target="_blank" rel="noopener">Renyi Fight Camp →</a><a class="lank" href="../#program/atlet-veckan">Kampsport på klubb i GymSchema →</a></div>';
+  h += '<div class="kort" id="m-batman"><h2>🦇 Batman-fysiken</h2><p class="lead">Styrka, kampsport, spänst, kondition och rörlighet – hela träningen ligger i GymSchema, med Bruce Lees stretch, mage och skuggboxning.</p>' +
+    (cur != null ? '<div class="stort"><div><b>' + fmt(cur) + ' kg</b><small>nu</small></div><div><b>' + fmt(mal) + ' kg</b><small>målet</small></div></div><div class="bar"><i style="width:' + Math.round(clamp((cur - ws[0].kg) / Math.max(0.1, mal - ws[0].kg)) * 100) + '%;background:var(--mal)"></i></div>' : '<p class="small">Väg in under Kroppen → Vikten, så syns resan mot ' + fmt(mal) + ' kg här.</p>') +
+    '<a class="lank" href="../#program/atlet-mal">Batman-fysiken i GymSchema →</a></div>';
+  return h;
+}
+
+/* ============ Blad ============ */
+let arkDel = null, arkDag = null, egenSek = "d", rensaKlick = false;
+function ark(html){ $("arkIn").innerHTML = html; $("ark").hidden = false; document.documentElement.style.overflow = "hidden"; }
+function stang(){ $("ark").hidden = true; $("arkIn").innerHTML = ""; document.documentElement.style.overflow = ""; arkDel = null; arkDag = null; }
+const toppHTML = t => '<div class="topp"><b>' + t + '</b><button type="button" class="x" data-a="stang" aria-label="Stäng">×</button></div>';
+function ovaArk(id, ds){
+  arkDel = id; arkDag = ds || idag();
+  const d = dagen(arkDag), o = OVA[id], m = d.min[id] || 0, arIdag = arkDag === idag(), kor = S.timer && S.timer.id === id, annan = S.timer && S.timer.id !== id;
+  let h = toppHTML(o.ic + ' ' + o.t + (arIdag ? ' i dag' : ' · ' + esc(dagNamn(arkDag))));
+  if (arIdag){
+    if (kor) h += '<div class="kort" style="text-align:center"><div class="tid-stor" data-tick>' + mmss(timerSek()) + '</div><p class="small" style="margin:0 0 12px">Timern går – du kan låsa telefonen. Målet är ' + o.mal + ' minuter.</p><button type="button" class="knapp gron full" data-a="timerStopp">■ Stoppa och logga</button><p style="margin:8px 0 0"><button type="button" class="lank" style="color:var(--rod);margin:0" data-a="timerAvbryt">Avbryt utan att logga</button></p></div>';
+    else h += '<div class="kort" style="text-align:center"><p class="lead" style="margin-top:0">' + (annan ? 'Timern går för ' + OVA[S.timer.id].t.toLowerCase() + ' – den loggas när du startar här.' : 'Starta timern när du börjar – den loggar minuterna åt dig.') + '</p><button type="button" class="knapp gron full" data-a="timerStart" data-id="' + id + '">▶ Starta timer</button></div>';
+  }
+  h += '<div class="stort"><div><b>' + m + ' min</b><small>loggat · målet ' + o.mal + '</small></div></div><p class="lead">' + (arIdag ? 'Eller lägg till direkt:' : 'Lägg till det du gjorde:') + '</p><div class="chips">' +
+    [5, 10, 15, 20, 30, 45, 60].map(n => '<button type="button" data-a="minPlus" data-n="' + n + '">+' + n + '</button>').join("") + '</div>';
+  if (id === "fr") h += '<div class="chk"><span class="tx">Italki-lektioner: ' + (d.it || 0) + '</span><button type="button" class="knapp ljus" data-a="lektion">+1 lektion</button></div>';
+  h += '<p><button type="button" class="knapp ljus" data-a="minNoll">Nollställ</button></p>';
+  ark(h);
+}
+function vagArk(){
+  const ws = vikter(), sista = ws.length ? ws[ws.length - 1].kg : "";
+  ark(toppHTML("⚖️ Väg in") + '<p class="lead">Samma morgon varje vecka, före frukost och efter toaletten.</p><div class="falt"><span>Datum</span><input id="vD" type="date" value="' + idag() + '" max="' + iso(new Date()) + '"></div><div class="falt"><span>Vikt i kg</span><input id="vKg" type="text" inputmode="decimal" autocomplete="off" placeholder="' + (sista ? fmt(sista) : "63,4") + '" enterkeyhint="done"></div><div class="falt"><span>Målvikt i kg</span><input id="vMal" type="text" inputmode="decimal" autocomplete="off" value="' + fmt(MAL_KG()) + '"></div><button type="button" class="knapp gron full" data-a="vagSpara">Spara</button>');
+}
+function egenArk(){
+  const egna = S.egnaDag.filter(x => !x.bort);
+  ark(toppHTML("⭐ Egen punkt") + '<p class="lead">Något du vill göra varje dag – till exempel visionstavlan, en promenad eller att ringa någon.</p><div class="falt"><span>Vad</span><input id="eT" type="text" maxlength="60" placeholder="Till exempel Promenad 20 min" enterkeyhint="done"></div><div class="falt"><span>När på dagen</span></div>' +
+    '<div class="seg" role="group" aria-label="När">' + DELAR.map(([k, n]) => '<button type="button" data-a="egenSek" data-v="' + k + '" aria-pressed="' + (egenSek === k) + '">' + n + '</button>').join("") + '</div><button type="button" class="knapp gron full" data-a="egenSpara">Lägg till</button>' +
+    (egna.length ? '<div class="kort"><h2>Dina punkter</h2>' + egna.map(x => '<div class="chk"><span class="tx">' + esc(x.t) + ' <span class="small">· ' + (DELAR.find(d => d[0] === x.k) || DELAR[1])[1].toLowerCase() + '</span></span><button type="button" class="lank" style="color:var(--rod);margin:0" data-a="egenBort" data-id="' + esc(x.id) + '">Ta bort</button></div>').join("") + '</div>' : ''));
+}
+function poangArk(){
+  const P = poang(), lv = niva(P.tot), fran = nivaGrans(lv), till = nivaGrans(lv + 1), har = MARKEN.filter(m => m[3]()).map(m => m[0]);
+  const rader = [["Dagarna", P.dag, "10 p per bock, 50 p extra när allt är klart"], ["Målen", P.mal, "100 p per steg mot backflip och klubb"], ["Böckerna", P.bok, "100 p per läst bok"], ["Ackorden", P.ack, "50 p per ackord som sitter"], ["Hemmet", P.hem, "50 p per sak som blir klar"], ["Vägningarna", P.vag, "20 p per vägning"], ["Veckorna", P.vecka, "50 p för söndagspreppen, 30 p för sånglektionen"]];
+  ark(toppHTML("⛰️ Dina poäng") + '<div class="kort"><div class="stort"><div><b>' + P.tot.toLocaleString("sv-SE") + '</b><small>poäng</small></div><div><b>' + lv + '</b><small>' + esc(nivaNamn(lv)) + '</small></div></div><div class="bar"><i style="width:' + Math.round(clamp((P.tot - fran) / (till - fran)) * 100) + '%;background:var(--guld)"></i></div><p class="small">' + (till - P.tot).toLocaleString("sv-SE") + ' p kvar till nivå ' + (lv + 1) + ' – ' + esc(nivaNamn(lv + 1)) + '. Nivå ' + NIVA_NAMN.length + ' heter Toppen.</p></div>' +
+    '<div class="kort"><h2>Så får du poäng</h2>' + rader.map(r => '<div class="prow"><span><b style="font-weight:800">' + r[0] + '</b><small>' + r[2] + '</small></span><b>' + r[1].toLocaleString("sv-SE") + ' p</b></div>').join("") + '</div>' +
+    '<div class="kort"><h2>Märken</h2><p class="lead">' + har.length + ' av ' + MARKEN.length + '</p><div class="marken">' + MARKEN.map(m => '<div class="marke' + (har.indexOf(m[0]) >= 0 ? '' : ' last') + '"><i aria-hidden="true">' + m[1] + '</i>' + esc(m[2]) + '</div>').join("") + '</div></div>');
+}
+function merArk(){
+  ark(toppHTML("Mer") + '<div class="kort"><h2>Poäng och märken</h2><p class="lead">Nivåerna går som en bergsbestigning – från Foten till Toppen.</p><button type="button" class="knapp ljus" data-a="poang">Visa poängen</button></div>' +
+    '<div class="kort"><h2>Backup</h2><p class="lead">Allt du fyller i sparas bara i den här telefonen. Spara en backup ibland – till exempel i Filer.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knapp" data-a="backup">Spara backup</button><label class="knapp ljus" style="cursor:pointer">Läs in backup<input id="lasIn" type="file" accept="application/json,.json" class="dold"></label></div></div>' +
+    '<div class="kort"><h2>Kalendern</h2><p class="lead">Påminnelserna i telefonens kalender.</p><button type="button" class="knapp ljus" data-a="ics">Lägg in i kalendern</button></div>' +
+    '<div class="kort"><h2>GymSchema</h2><p class="lead">Träningen – Bruce Lee, Batman-fysiken och klubben – ligger i GymSchema.</p><a class="knapp ljus" href="../">Öppna GymSchema</a></div>' +
+    '<div class="kort"><h2>Börja om</h2><p class="lead">Tar bort allt du har fyllt i Prime. Går inte att ångra.</p><button type="button" class="knapp rod" data-a="rensa">' + (rensaKlick ? "Tryck igen för att rensa allt" : "Rensa allt") + '</button></div>');
+}
+
+/* ============ Timern ============ */
+const timerSek = () => S.timer ? Math.max(0, (Date.now() - S.timer.t) / 1000) : 0;
+function timerLogga(){
+  if (!S.timer || !OVA[S.timer.id]){ S.timer = null; return 0; }
+  const id = S.timer.id, min = Math.min(180, Math.max(1, Math.round(timerSek() / 60))), ds = idag(), fore = dagPct(ds), d = dagen(ds, true);
+  d.min[id] = Math.min(600, (d.min[id] || 0) + min); S.timer = null; spara();
+  toast("+" + min + " min " + OVA[id].t.toLowerCase()); efter(fore, ds);
+  return min;
+}
+setInterval(() => {
+  if (!S.timer) return;
+  const s = timerSek(), txt = mmss(s);
+  document.querySelectorAll("[data-tick]").forEach(e => { e.textContent = txt; });
+  const o = OVA[S.timer.id];
+  if (o && !S.timer.ringt && s >= o.mal * 60){ S.timer.ringt = 1; spara(); pling(); toast(o.t + ": " + o.mal + " minuter – målet nått 🎉"); }
+}, 1000);
+
+/* ============ Ljud ============ */
+// Allt ljud görs i telefonen med Web Audio – inga ljudfiler. Gitarren är en Karplus–Strong-sträng.
+let AC = null, metro = null;
+function ljud(){
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+  if (!AC){ const K = window.AudioContext || window.webkitAudioContext; if (!K) return null; AC = new K(); }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function ton(c, f, t, dur, vol){
+  const o = c.createOscillator(), gn = c.createGain(), v = vol || 0.3; o.type = "triangle"; o.frequency.value = f;
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(v, t + 0.03); gn.gain.setValueAtTime(v, t + Math.max(0.05, dur - 0.1)); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(gn); gn.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function pling(){ const c = AC; if (!c) return; const t = c.currentTime + 0.02; ton(c, 880, t, 0.25, 0.25); ton(c, 1318.5, t + 0.22, 0.5, 0.25); }
+function strang(c, f, t0){
+  const sr = c.sampleRate, N = Math.max(2, Math.round(sr / f)), len = Math.round(sr * 2.6), buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0), r = new Float32Array(N);
+  let last = 0; for (let i = 0; i < N; i++){ last = last * 0.5 + (Math.random() * 2 - 1) * 0.5; r[i] = last; }
+  let p = 0; for (let i = 0; i < len; i++){ const nx = p + 1 === N ? 0 : p + 1; d[i] = r[p]; r[p] = 0.4985 * (r[p] + r[nx]); p = nx; }
+  const s = c.createBufferSource(), gn = c.createGain(); s.buffer = buf;
+  gn.gain.setValueAtTime(0.17, t0); gn.gain.setValueAtTime(0.17, t0 + 1.8); gn.gain.linearRampToValueAtTime(0, t0 + 2.55);
+  s.connect(gn); gn.connect(c.destination); s.start(t0);
+}
+function spelaAckord(id){
+  const a = ACKORD.find(x => x.id === id), c = ljud(); if (!a || !c) return;
+  const t = c.currentTime + 0.05; let k = 0;
+  a.s.forEach((v, i) => { if (v === "x") return; strang(c, STRANG[i] * Math.pow(2, v / 12), t + k * 0.035); k++; });
+}
+function spelaSkala(){
+  const c = ljud(); if (!c) return;
+  const bas = 130.81 * Math.pow(2, (+S.plan.sangTon || 0) / 12), steg = [0, 2, 4, 5, 7, 9, 11, 12, 11, 9, 7, 5, 4, 2, 0], t = c.currentTime + 0.05;
+  steg.forEach((s, i) => ton(c, bas * Math.pow(2, s / 12), t + i * 0.55, 0.5));
+}
+function geTon(){ const c = ljud(); if (c) ton(c, 130.81 * Math.pow(2, (+S.plan.sangTon || 0) / 12), c.currentTime + 0.05, 1.6); }
+function klick(c, t, betonad){
+  const o = c.createOscillator(), gn = c.createGain(); o.type = "square"; o.frequency.value = betonad ? 1600 : 1100;
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.22, t + 0.002); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+  o.connect(gn); gn.connect(c.destination); o.start(t); o.stop(t + 0.06);
+}
+function metroStart(){
+  const c = ljud(); if (!c) return;
+  metro = {nx: c.currentTime + 0.08, n: 0};
+  metro.iv = setInterval(() => { if (!metro) return; const bpm = +(S.plan.bpm || 60); while (metro.nx < c.currentTime + 0.15){ klick(c, metro.nx, metro.n % 4 === 0); metro.nx += 60 / bpm; metro.n++; } }, 25);
+}
+function metroStopp(){ if (metro){ clearInterval(metro.iv); metro = null; } }
+
+/* ============ Kalender och backup ============ */
+function ics(){
+  const st = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const dag0 = (hh, mm) => { const d = new Date(); if (d.getHours() * 60 + d.getMinutes() > hh * 60 + mm) d.setDate(d.getDate() + 1); return d; };
+  const nastaVd = (vd, hh, mm) => { const d = new Date(); let n = (vd - d.getDay() + 7) % 7; if (n === 0 && d.getHours() * 60 + d.getMinutes() > hh * 60 + mm) n = 7; d.setDate(d.getDate() + n); return d; };
+  const dt = d => d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "T" + p2(d.getHours()) + p2(d.getMinutes()) + "00";
+  const ev = [
+    ["vakna", "☀️ Vakna – dagsljuslampan 30 min", 8, 30, 30, "FREQ=DAILY", dag0(8, 30)],
+    ["telefon", "📵 Telefonen bort – lås med Brick", 21, 30, 5, "FREQ=DAILY", dag0(21, 30)],
+    ["tander", "🪥 Tänderna och mellan tänderna", 22, 10, 5, "FREQ=DAILY", dag0(22, 10)],
+    ["somna", "🌙 Somna – mörkt och svalt", 22, 30, 5, "FREQ=DAILY", dag0(22, 30)],
+    ["matlador", "🍱 Matlådor för veckan", 15, 0, 120, "FREQ=WEEKLY;BYDAY=SU", nastaVd(0, 15, 0)],
+    ["vag", "⚖️ Väg dig – samma morgon varje vecka", 8, 35, 5, "FREQ=WEEKLY;BYDAY=MO", nastaVd(1, 8, 35)]
+  ];
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Prime//Paminnelser//SV", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Prime"];
+  ev.forEach(e => { const s = new Date(e[6].getTime()); s.setHours(e[2], e[3], 0, 0); const slut = new Date(s.getTime() + e[4] * 60000);
+    L.push("BEGIN:VEVENT", "UID:prime-" + e[0] + "@prime", "DTSTAMP:" + st, "DTSTART:" + dt(s), "DTEND:" + dt(slut), "RRULE:" + e[5], "SUMMARY:" + e[1],
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + e[1], "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"); });
+  L.push("END:VCALENDAR");
+  return L.map(viks).join("\r\n") + "\r\n";
+}
+// Rader över 75 byte viks (RFC 5545): fortsättningen börjar med ett blanksteg
+function viks(rad){ const ut = []; let cur = "", n = 0; for (const ch of rad){ const c = ch.codePointAt(0), bt = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; if (n + bt > (ut.length ? 74 : 75)){ ut.push(cur); cur = ""; n = 0; } cur += ch; n += bt; } ut.push(cur); return ut.join("\r\n "); }
+async function dela(blob, namn, typ, titel){
+  try { const f = new File([blob], namn, {type: typ}); if (navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], title: titel}); return; } }
+  catch(e){ if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = namn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
+/* ============ Småsaker ============ */
+// Meddelandena: högst tre i kö, och ett nytt tar över när det förra har synts en stund – så hänger inga gamla kvar
+const toastKo = []; let toastT = 0, toastSen = 0;
+function toast(t){
+  if (window.__prime) window.__prime.toasts.push(t);
+  if (toastKo[toastKo.length - 1] === t || (!$("toast").hidden && $("toast").textContent === t)) return;
+  toastKo.push(t); if (toastKo.length > 3) toastKo.splice(0, toastKo.length - 3);
+  if ($("toast").hidden || Date.now() - toastSen > 900) nastaToast();
+}
+function nastaToast(){
+  const e = $("toast"); clearTimeout(toastT);
+  if (!toastKo.length){ e.hidden = true; return; }
+  e.hidden = true; void e.offsetWidth; e.textContent = toastKo.shift(); e.hidden = false; toastSen = Date.now();
+  toastT = setTimeout(nastaToast, toastKo.length ? 1600 : 2300);
+}
+function konfetti(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const w = document.createElement("div"); w.className = "konf"; const f = ["#19B960", "#E9A800", "#3D6FF2", "#FF6B2C", "#7B5CF2"];
+  for (let i = 0; i < 60; i++){ const c = document.createElement("i"); c.style.left = Math.random() * 100 + "%"; c.style.background = f[i % f.length]; c.style.animationDelay = Math.random() * 0.5 + "s"; w.appendChild(c); }
+  document.body.appendChild(w); setTimeout(() => w.remove(), 2400);
+}
+function efter(fore, ds){
+  const nu = dagPct(ds); spara();
+  if (fore < 1 && nu >= 1){ konfetti(); toast("Allt klart" + (ds === idag() ? " i dag" : "") + "! +50 p 🎉"); }
+  else if (fore < 0.8 && nu >= 0.8) toast("80 % – dagen räknas i streaken 🔥");
+}
+let kandNiva = null, kandaMarken = null;
+function kollaNytt(P){
+  const lv = niva(P.tot), har = MARKEN.filter(m => m[3]()).map(m => m[0]);
+  if (kandNiva !== null && lv > kandNiva){ toast("Nivå " + lv + " – " + nivaNamn(lv) + " ⛰️"); konfetti(); }
+  if (kandaMarken !== null) har.filter(k => kandaMarken.indexOf(k) < 0).forEach(k => { const m = MARKEN.find(x => x[0] === k); toast("Nytt märke: " + m[2] + " " + m[1]); konfetti(); });
+  kandNiva = lv; kandaMarken = har;
+}
+
+/* ============ Knapparna ============ */
+function gor(a, b){
+  const ds0 = b.dataset || {}, id = ds0.id, v = ds0.v;
+  if (a === "flik"){ flik = v; if (flik !== "idag") valdDag = null; rita(); window.scrollTo(0, 0); return; }
+  if (a === "under"){ if (ds0.f === "hemf") hemFilter = v; else under[ds0.f] = v; rita(); return; }
+  if (a === "ga"){
+    const [vag, ank] = v.split("#"), [f, u] = vag.split("/"); flik = f; if (u) under[f] = u; if (f === "hem") hemFilter = "alla"; rita();
+    const el = ank && $(ank); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 12); else window.scrollTo(0, 0); return;
+  }
+  if (a === "dag"){ valdDag = v || null; if (!valdDag) veckaOff = 0; rita(); return; }
+  if (a === "veckaBak"){ veckaOff = Math.max(-104, veckaOff - 1); rita(); return; }
+  if (a === "veckaFram"){ veckaOff = Math.min(0, veckaOff + 1); rita(); return; }
+  if (a === "bock"){ const dd = ds0.d || idag(), fore = dagPct(dd), d = dagen(dd, true); if (d.c[id]) delete d.c[id]; else d.c[id] = true; efter(fore, dd); rita(); return; }
+  if (a === "nplus" || a === "nminus"){ const dd = ds0.d || idag(), fore = dagPct(dd), d = dagen(dd, true), x = DAG.find(y => y.id === id); if (!x) return; d.n[id] = Math.max(0, Math.min(x.n + 4, (d.n[id] || 0) + (a === "nplus" ? 1 : -1))); efter(fore, dd); rita(); return; }
+  if (a === "gsInfo"){ toast("Det här bockade du i GymSchema"); return; }
+  if (a === "ova"){ ovaArk(id, ds0.d || idag()); return; }
+  if (a === "minPlus" && arkDel){ const dd = arkDag || idag(), fore = dagPct(dd), d = dagen(dd, true), k = arkDel; d.min[k] = Math.min(600, (d.min[k] || 0) + (+ds0.n)); efter(fore, dd); rita(); ovaArk(k, dd); return; }
+  if (a === "minNoll" && arkDel){ const dd = arkDag || idag(), d = dagen(dd, true), k = arkDel; delete d.min[k]; spara(); rita(); ovaArk(k, dd); return; }
+  if (a === "lektion"){ const dd = arkDag || idag(), d = dagen(dd, true), k = arkDel; d.it = (d.it || 0) + 1; spara(); toast("Lektion loggad 🇫🇷"); rita(); if (k) ovaArk(k, dd); return; }
+  if (a === "lektionIdag"){ const d = dagen(idag(), true); d.it = (d.it || 0) + 1; spara(); toast("Lektion loggad 🇫🇷"); rita(); return; }
+  if (a === "timerStart"){ if (S.timer && S.timer.id !== id) timerLogga(); ljud(); S.timer = {id, t: Date.now()}; spara(); rita(); ovaArk(id, idag()); return; }
+  if (a === "timerStopp"){ const k = S.timer && S.timer.id; timerLogga(); rita(); if (k && arkDel === k) ovaArk(k, idag()); return; }
+  if (a === "timerAvbryt"){ const k = S.timer && S.timer.id; S.timer = null; spara(); toast("Timern är avbruten"); rita(); if (k && arkDel === k) ovaArk(k, idag()); return; }
+  if (a === "stang"){ stang(); return; }
+  if (a === "handla"){ const wk = veckaStart(idag()), k = ds0.k; S.lista[wk] = S.lista[wk] || {}; if (S.lista[wk][k]) delete S.lista[wk][k]; else S.lista[wk][k] = true; spara(); rita(); return; }
+  if (a === "handlaNoll"){ delete S.lista[veckaStart(idag())]; spara(); rita(); toast("Listan är tom"); return; }
+  if (a === "prepp"){ const vk = veckan(idag(), true); vk.prepp = vk.prepp || {}; if (vk.prepp[id]) delete vk.prepp[id]; else vk.prepp[id] = true; spara(); rita(); if (PREPP.every(x => vk.prepp[x[0]])) toast("Veckans matlådor klara 🍱 +50 p"); return; }
+  if (a === "veckaBock"){ const vk = veckan(idag(), true); vk[id] = !vk[id]; spara(); rita(); return; }
+  if (a === "vagIn"){ vagArk(); return; }
+  if (a === "vagSpara"){
+    const d = ($("vD").value || "").trim(), kg = parseFloat(String($("vKg").value || "").replace(",", ".")), mk = parseFloat(String($("vMal").value || "").replace(",", "."));
+    if (mk >= 40 && mk <= 150) S.plan.malKg = Math.round(mk * 10) / 10;
+    if (!String($("vKg").value || "").trim()){ spara(); stang(); rita(); toast("Målvikten är sparad"); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !(kg >= 30 && kg <= 200)){ toast("Skriv vikten i kg, till exempel 63,4"); return; }
+    S.vikt = S.vikt.filter(w => w.d !== d).concat([{d, kg: Math.round(kg * 10) / 10}]).sort((x, y) => x.d < y.d ? -1 : 1); spara(); stang(); rita(); toast("Vägningen är sparad +20 p"); return;
+  }
+  if (a === "viktBort"){ S.vikt = S.vikt.filter(w => w.d !== v); spara(); rita(); return; }
+  if (a === "borst"){ S.plan.borsthuvud = idag(); spara(); rita(); toast("Nästa byte om tre månader"); return; }
+  if (a === "todo"){ if (v) S.todo[id] = v; else delete S.todo[id]; spara(); rita(); return; }
+  if (a === "hem"){ const x = HEM_ALLA.find(y => y.id === id), std = x && x.klar ? "klart" : ""; if (v === std) delete S.hem[id]; else S.hem[id] = v || "inte"; spara(); rita(); if (v === "klart") toast("Ett steg närmare ett rent hem 🏡"); return; }
+  if (a === "bok"){ if (v) S.bok[id] = v; else delete S.bok[id]; spara(); rita(); if (v === "klar") toast("En bok till 📚 +100 p"); return; }
+  if (a === "bokNy"){ const t = ($("bokT").value || "").trim(), au = ($("bokA").value || "").trim(); if (!t){ toast("Skriv en titel"); return; } S.egna.push({id: "e" + Date.now().toString(36), t: t.slice(0, 80), a: au.slice(0, 60)}); spara(); rita(); toast("Boken är tillagd"); return; }
+  if (a === "bokBort"){ S.egna = S.egna.filter(x => x.id !== id); delete S.bok[id]; spara(); rita(); return; }
+  if (a === "ackord"){ if (S.ackord[id]) delete S.ackord[id]; else S.ackord[id] = true; spara(); rita(); return; }
+  if (a === "spelaAck"){ spelaAckord(id); return; }
+  if (a === "bpmNer" || a === "bpmUpp"){ S.plan.bpm = Math.max(40, Math.min(200, +(S.plan.bpm || 60) + (a === "bpmUpp" ? 5 : -5))); spara(); rita(); return; }
+  if (a === "metro"){ if (metro) metroStopp(); else metroStart(); rita(); return; }
+  if (a === "tonNer" || a === "tonUpp"){ S.plan.sangTon = Math.max(-7, Math.min(7, +(S.plan.sangTon || 0) + (a === "tonUpp" ? 1 : -1))); spara(); rita(); geTon(); return; }
+  if (a === "skala"){ spelaSkala(); return; }
+  if (a === "geTon"){ geTon(); return; }
+  if (a === "malSteg"){ const i = +v, fore = +(S.mal[id] || 0); S.mal[id] = fore > i ? i : i + 1; spara(); rita(); if (S.mal[id] > fore) toast("+100 p 💪"); return; }
+  if (a === "kopiera"){ (navigator.clipboard ? navigator.clipboard.writeText(SMS) : Promise.reject()).then(() => toast("Sms:et är kopierat"), () => toast("Markera texten och kopiera den")); return; }
+  if (a === "dolj"){ S.plan.installDold = true; spara(); rita(); return; }
+  if (a === "ics"){ dela(new Blob([ics()], {type: "text/calendar"}), "prime-paminnelser.ics", "text/calendar", "Prime i kalendern"); return; }
+  if (a === "poang"){ poangArk(); return; }
+  if (a === "mer"){ rensaKlick = false; merArk(); return; }
+  if (a === "backup"){ dela(new Blob([JSON.stringify(S)], {type: "application/json"}), "prime-backup-" + idag() + ".json", "application/json", "Prime backup"); return; }
+  if (a === "rensa"){ if (!rensaKlick){ rensaKlick = true; merArk(); return; } metroStopp(); S = norm(null); spara(); rensaKlick = false; kandNiva = kandaMarken = null; valdDag = null; veckaOff = 0; stang(); rita(); toast("Allt är rensat"); return; }
+  if (a === "egenNy"){ egenArk(); return; }
+  if (a === "egenSek"){ egenSek = v; document.querySelectorAll('[data-a="egenSek"]').forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === v))); return; }
+  if (a === "egenSpara"){ const t = ($("eT").value || "").trim(); if (!t){ toast("Skriv vad du vill göra"); return; } S.egnaDag.push({id: "u" + Date.now().toString(36), t: t.slice(0, 60), k: egenSek, fran: aktiv()}); spara(); stang(); rita(); toast("Punkten är tillagd ⭐"); return; }
+  if (a === "egenBort"){ const x = S.egnaDag.find(y => y.id === id); if (x) x.bort = idag(); S.egnaDag = S.egnaDag.filter(y => !(y.bort && y.fran && y.bort <= y.fran)); spara(); rita(); egenArk(); return; }
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b || b.disabled) return; gor(b.dataset.a, b); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("ark").hidden){ stang(); return; }
+  if (e.key !== "Enter" || !e.target || !e.target.id) return;
+  const m = {vKg: "vagSpara", vMal: "vagSpara", bokA: "bokNy", eT: "egenSpara"}[e.target.id];
+  if (m){ e.preventDefault(); gor(m, e.target); } else if (e.target.id === "bokT"){ e.preventDefault(); const n = $("bokA"); if (n) n.focus(); }
+});
+document.addEventListener("change", e => {
+  if (e.target && e.target.id === "lasIn"){
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    f.text().then(t => { const o = JSON.parse(t); if (!o || o.v !== 1 || typeof o.dag !== "object") throw new Error("fel"); S = norm(o); spara(); kandNiva = kandaMarken = null; stang(); rita(); toast("Backupen är inläst"); }).catch(() => toast("Det gick inte att läsa filen"));
+  }
+});
+$("ark").addEventListener("click", e => { if (e.target === $("ark")) stang(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden"){ metroStopp(); return; } if ($("ark").hidden) rita(); });
+setInterval(() => { if (document.visibilityState === "visible" && $("ark").hidden && flik === "idag") rita(); }, 60000);
+
+// Start: fliken ur adressen (#kropp/vikt), annars Idag
+(function(){ const m = (location.hash || "").slice(1).split("/"); if (FLIKAR.some(f => f[0] === m[0])){ flik = m[0]; if (m[1]) under[m[0]] = m[1]; } })();
+rita();
+if ("serviceWorker" in navigator) window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+if (/[?&]selftest\b/.test(location.search)) window.__prime = {toasts: [], S: () => S, dagPct, poang, strak, basta, takt, vikter, nasta: () => nasta(idag()), ics, rita, gor: (a, ds) => gor(a, {dataset: ds || {}}), setFlik: (f, u) => { flik = f; if (u) under[f] = u; rita(); }, setDag: d => { valdDag = d; rita(); }};
+})();
+</script>
+</body>
+</html>
