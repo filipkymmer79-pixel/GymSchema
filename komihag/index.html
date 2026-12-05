@@ -463,6 +463,7 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 .msg{display:flex;align-items:flex-end;gap:8px;max-width:100%}
 .msg.forst{margin-top:6px}
 .msg.min{justify-content:flex-end}
+.msg.min .msgk{max-width:74%}
 .avaplats{width:30px;flex:none}
 .msgk{display:flex;flex-direction:column;align-items:flex-start;max-width:78%;min-width:0}
 .msg.min .msgk{align-items:flex-end}
@@ -491,6 +492,83 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 .skicka{flex:none;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transition:transform .1s}
 .skicka:active{transform:scale(.9)}
 .skicka svg{width:22px;height:22px;stroke-width:2.6}
+
+/* Chatten: svar, reaktioner, delade tider, prickar och menyn */
+.effekt{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:80}
+.nyalinje{display:flex;align-items:center;gap:10px;margin:12px 4px 6px;font:750 11.5px/1 var(--font);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.nyalinje::before,.nyalinje::after{content:"";flex:1;height:1.5px;background:var(--accent);opacity:.35}
+.msg{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative}
+.msg.min>.ava,.msg.min>.avaplats{margin-left:0}
+.msg .bub{transition:transform .15s,box-shadow .15s}
+.msg.valt .bub{transform:scale(1.03);box-shadow:0 0 0 3px var(--tint),0 8px 20px -8px var(--skuggfarg)}
+.msg.min.valt .bub{box-shadow:0 0 0 3px var(--yta),0 8px 20px -8px var(--a2)}
+.msg.blink .bub{animation:blinka 1.2s}
+@keyframes blinka{20%,60%{box-shadow:0 0 0 4px var(--accent)}}
+.msg.hjarta .msgk::after{content:"❤️";position:absolute;left:50%;top:50%;font-size:58px;transform:translate(-50%,-50%) scale(0);animation:hjarta .75s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none;z-index:3}
+@keyframes hjarta{40%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-90%) scale(1);opacity:0}}
+.msgk{position:relative}
+.bub .text{display:block}
+.citat{display:block;margin:0 0 6px;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.06);border-left:3px solid var(--accent);font:550 13px/1.3 var(--font);color:var(--svag);cursor:pointer;white-space:normal}
+.citat b{display:block;font-weight:800;color:var(--text);font-size:12px;margin-bottom:1px}
+.msg.min .citat{background:rgba(255,255,255,.2);border-left-color:#fff;color:rgba(255,255,255,.9)}
+.msg.min .citat b{color:#fff}
+.bub.kortbub{padding:5px;background:var(--yta)!important}
+.msg.min .bub.kortbub{background:var(--accent)!important}
+.tidkort{display:flex;gap:11px;align-items:center;width:100%;min-width:210px;padding:10px 12px;border-radius:15px;background:var(--yta);color:var(--text);text-align:left;box-shadow:inset 0 0 0 1.5px var(--linje)}
+.msg.min .bub:not(.kortbub) .tidkort{margin-bottom:6px}
+.tidkort .magnet{width:40px;height:40px;border-radius:13px;margin:0}
+.tidkort .magnet svg{width:33px;height:33px}
+.tidkort b{display:block;font:800 15px/1.2 var(--font)}
+.tidkort small{display:block;font:600 12.5px/1.3 var(--font);color:var(--mf2);margin-top:2px}
+.reak{display:flex;gap:4px;margin:-8px 8px 0;position:relative;z-index:2}
+.msg.min .reak{justify-content:flex-end}
+.rk{display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:2px 8px;border-radius:20px;background:var(--yta);box-shadow:0 0 0 2px var(--bg),0 2px 6px -2px var(--skuggfarg);font-size:14px;line-height:1}
+.rk small{font:800 11px/1 var(--font);color:var(--svag)}
+.rk.min{background:var(--tint)}
+.msg.harreak .msgk .tid{margin-top:4px}
+.sett{align-self:flex-end;display:flex;align-items:center;gap:5px;margin:2px 44px 0 6px;font:650 11.5px/1.2 var(--font);color:var(--svag)}
+.sett svg{width:13px;height:13px;stroke-width:3;color:var(--ok)}
+.skriver .bub{display:flex;gap:5px;align-items:center;padding:14px 16px;background:var(--yta)}
+.skriver .bub i{width:8px;height:8px;border-radius:50%;background:var(--svagare);animation:prick 1.2s infinite}
+.skriver .bub i:nth-child(2){animation-delay:.18s}.skriver .bub i:nth-child(3){animation-delay:.36s}
+@keyframes prick{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+.skriver .vem2{font-weight:650}
+.chattover{min-height:0}
+.msgmeny{display:grid;gap:8px}
+.reakrad{display:flex;justify-content:space-between;gap:4px;background:var(--yta);border-radius:99px;padding:5px 8px;box-shadow:0 6px 18px -8px var(--skuggfarg)}
+.reakrad button{width:44px;height:44px;border-radius:50%;font-size:26px;line-height:44px;text-align:center;transition:transform .12s}
+.reakrad button:active{transform:scale(1.3)}
+.reakrad button[aria-pressed="true"]{background:var(--tint)}
+.msgknappar{display:flex;gap:6px;flex-wrap:wrap}
+.msgknappar .val{min-height:38px;padding:0 13px;font-size:13.5px;box-shadow:none}
+.msgknappar .val svg{width:15px;height:15px}
+.msgknappar .val.farlig{color:var(--rod)}
+.msgknappar .val:last-child{margin-left:auto;padding:0 11px}
+.emojipanel{display:grid;gap:6px}
+.emojiflikar{display:flex;gap:5px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.emojiflikar::-webkit-scrollbar{display:none}
+.emojiflikar .val{flex:none;min-height:32px;padding:0 12px;font-size:12.5px;box-shadow:none}
+.emojirutor{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;height:170px;overflow-y:auto;background:var(--yta);border-radius:18px;padding:6px;overscroll-behavior:contain}
+.emojirutor button{height:40px;font-size:27px;line-height:40px;text-align:center;border-radius:10px}
+.emojirutor button:active{background:var(--yta2);transform:scale(1.2)}
+.tidpanel{display:grid;gap:6px;max-height:230px;overflow-y:auto;overscroll-behavior:contain}
+.tidpanel>small{font:700 12.5px/1 var(--font);color:var(--svag);margin:2px 4px 2px}
+.tidval{display:flex;gap:11px;align-items:center;width:100%;padding:9px 12px;border-radius:16px;background:var(--yta);text-align:left}
+.tidval .magnet{width:36px;height:36px;border-radius:12px;margin:0}
+.tidval .magnet svg{width:30px;height:30px}
+.tidval b{display:block;font:750 14.5px/1.2 var(--font)}
+.tidval small{display:block;font:600 12.5px/1.2 var(--font);color:var(--svag);margin-top:2px}
+.svarrad{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:16px;background:var(--yta);border-left:3px solid var(--accent);font:550 13px/1.3 var(--font);color:var(--svag)}
+.svarrad span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svarrad b{color:var(--text);margin-right:6px}
+.svarrad button{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--yta2)}
+.svarrad button svg{width:14px;height:14px}
+.skrivknapp{flex:none;width:40px;height:46px;display:grid;place-items:center;color:var(--svag);border-radius:14px}
+.skrivknapp svg{width:25px;height:25px}
+.skrivknapp[aria-pressed="true"]{color:var(--accent);background:var(--tint)}
+.skrivrad{gap:4px}
+.skrivrad .in{margin-left:2px}
+@media (max-width:350px){.skrivknapp{width:34px}.reakrad button{width:38px;height:38px;font-size:23px;line-height:38px}.emojirutor{grid-template-columns:repeat(7,1fr)}}
 
 @media (min-width:760px){
   #app{max-width:720px;padding-left:24px;padding-right:24px}
@@ -856,7 +934,7 @@ let MOLN = las('moln', {slots: {}, rev: {}});
 let MITT = las('mitt', {}), SMUTS = new Set(las('smuts', [])), BORT = las('bort', []), NOTISKO = las('notisko', []);
 let SKEV = las('skev', 0);
 const KLART = new Map();
-let LAPPAR = [], LOGG = [], SUMMA = {}, BILDER = {}, CHATT = {m: [], las: {}};
+let LAPPAR = [], LOGG = [], SUMMA = {}, BILDER = {}, CHATT = {m: [], las: {}, skriver: {}, reakt: {}}, CHATT_VANTAR = [];
 const sparaMitt = () => { spara('mitt', MITT); spara('smuts', Array.from(SMUTS)); spara('bort', BORT); spara('notisko', NOTISKO); };
 // b-f: Filips profilbild, c-f: det Filip har skrivit i chatten och när han senast läste den. Var och en skriver bara sina egna.
 const postTyp = i => i.indexOf('~') > 0 ? 'sido' : i.startsWith('s-') ? 'logg' : i.startsWith('z-') ? 'summa' : i.startsWith('b-') ? 'bild' : i.startsWith('c-') ? 'chatt' : 'lapp';
@@ -905,12 +983,20 @@ function berakna(l) {
 async function bygg() {
   const alla = Array.from(vinnare().values()), nu = Date.now();
   await Promise.all(alla.map(innehall));
-  const lappar = [], logg = [], summa = {}, sido = {}, bilder = {}, chatt = {m: [], las: {}};
+  const lappar = [], logg = [], summa = {}, sido = {}, bilder = {}, chatt = {m: [], las: {}, skriver: {}, reakt: {}};
   for (const p of alla) {
     const o = p.x ? null : KLART.get(p.c), typ = postTyp(p.i);
     if (typ === 'sido') { if (o) { const a = p.i.split('~'); (sido[a[0]] || (sido[a[0]] = {}))[a[1]] = o; } }
     else if (typ === 'bild') { const b = p.i.slice(2); if (o && FACK[b] && typeof o.b === 'string' && /^[A-Za-z0-9+/=]+$/.test(o.b)) bilder[b] = 'data:image/jpeg;base64,' + o.b; }
-    else if (typ === 'chatt') { const b = p.i.slice(2); if (o && FACK[b]) { chatt.las[b] = +o.l || 0; for (const q of (Array.isArray(o.m) ? o.m : [])) if (q && q.i && q.x) chatt.m.push({i: String(q.i), t: +q.t || 0, x: String(q.x).slice(0, 500), av: b}); } }
+    else if (typ === 'chatt') { const b = p.i.slice(2); if (o && FACK[b]) {
+      chatt.las[b] = +o.l || 0; chatt.skriver[b] = +o.s || 0;
+      for (const q of (Array.isArray(o.m) ? o.m : [])) if (q && q.i && (q.x || (q.tid && q.tid.i))) {
+        const k = q.tid && q.tid.i ? q.tid : null;
+        chatt.m.push({i: String(q.i).slice(0, 12), t: +q.t || 0, x: String(q.x || '').slice(0, 500), av: b, sv: q.sv ? String(q.sv).slice(0, 12) : '',
+          tid: k ? {i: String(k.i).slice(0, 40), ti: String(k.ti || '').slice(0, 70), da: /^\d{4}-\d{2}-\d{2}$/.test(k.da) ? k.da : '', kl: /^\d{2}:\d{2}$/.test(k.kl) ? k.kl : '', ca: k.ca ? 1 : 0, pl: String(k.pl || '').slice(0, 50), ka: MAGNETER[k.ka] ? k.ka : 'annat'} : null});
+      }
+      if (o.r && typeof o.r === 'object') for (const [mid, e] of Object.entries(o.r)) if (typeof e === 'string' && e.length <= 16) (chatt.reakt[mid] || (chatt.reakt[mid] = {}))[b] = e;
+    } }
     else if (typ === 'logg') { if (o && !(p.e && p.e < nu)) logg.push(Object.assign({id: p.i}, o)); }
     else if (typ === 'summa') { if (o) summa[p.i.slice(-1)] = o; }
     else if (o && o.ti != null) lappar.push({id: p.i, post: p, x: o});
@@ -1196,12 +1282,13 @@ async function skicka() {
   if (nu < takTill) return;
   if (nu - skickT < 1250) { skickaSnart(1300 - (nu - skickT)); return; }
   pagar = true; skickT = nu; visaLampa();
-  const notis = NOTISKO.slice(0, 6);
+  const notis = NOTISKO.slice(0, 6), medC = ids.indexOf('c-' + jag) >= 0 ? CHATT_VANTAR.slice() : [];
   try {
     const j = await anropa('/komihag/skriv', {vem: FACK[jag], d: enhet(), upp: ids.map(id => MITT[id]), bort: BORT.slice(0, 200), notis});
     UPPE = true;
     if (j._s === 200 && j.ok) {
-      omforsok = 0;
+      omforsok = 0; raknaSkriv();
+      if (medC.length) CHATT_VANTAR = CHATT_VANTAR.filter(i => medC.indexOf(i) < 0);
       NOTISKO = NOTISKO.filter(q => !notis.some(y => y.id === q.id));
       for (const id of (Array.isArray(j.avvisade) ? j.avvisade : [])) if (MITT[id]) { avvisad[id] = (avvisad[id] || 0) + 1; MITT[id].u = Math.min(MITT[id].u, j.t || nu); }   // mobilens klocka gick före: stämpla om
       const nytt = taEmot(j);
@@ -1221,7 +1308,7 @@ async function skicka() {
 function takt() {
   clearTimeout(pollT);
   if (document.hidden || !NYCKEL) return;
-  pollT = setTimeout(async () => { await hamta(); takt(); }, Date.now() < snabbTill ? 7000 : 30000);
+  pollT = setTimeout(async () => { await hamta(); takt(); }, chattOppen() ? 2500 : Date.now() < snabbTill ? 7000 : 30000);   // med chatten öppen: var 2,5 sekund
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(pollT); else if (NYCKEL) { hamta(); takt(); } });
 window.addEventListener('online', () => { if (NYCKEL) hamta(); });
@@ -1292,36 +1379,82 @@ async function valjBild(fil) {
 }
 
 /* Chatten */
+// Var och en har en post c-f (c-m, c-p) med sina egna meddelanden {i, t, x, sv: svar på, tid: en delad tid},
+// när de senast läste (l), när de senast skrev på något (s, för prickarna) och sina reaktioner (r: {meddelande: emoji}).
 const MITT_C = () => 'c-' + jag;
 async function minChatt() {
   const p = vinnare().get(MITT_C());
   let o = p && !p.x ? await innehall(p) : null;
   o = o ? JSON.parse(JSON.stringify(o)) : {};
   if (!Array.isArray(o.m)) o.m = [];
+  if (!o.r || typeof o.r !== 'object' || Array.isArray(o.r)) o.r = {};
   return o;
 }
-// Ett eget meddelande läggs sist. Blir posten för stor försvinner de äldsta av mina egna, så att den ryms hos mellanhanden.
-function trimmaChatt(o) { while (o.m.length > 1 && te.encode(JSON.stringify(o)).length > 6300) o.m.shift(); return o; }
-function skickaChatt(text) {
-  const t = String(text || '').replace(/\s+$/, '').replace(/^\s+/, '').slice(0, 500);
-  if (!t || !jag) return Promise.resolve(false);
+// En post får vara högst 9000 tecken hos mellanhanden. Blir den för stor försvinner mina egna äldsta meddelanden.
+function trimmaChatt(o) {
+  const finns = new Set(CHATT.m.map(q => q.i));
+  for (const k of Object.keys(o.r)) if (!finns.has(k) && !o.m.some(q => q.i === k)) delete o.r[k];
+  let ks = Object.keys(o.r); while (ks.length > 60) delete o.r[ks.shift()];
+  const stor = () => te.encode(JSON.stringify(o)).length > 6300;
+  while (o.m.length > 1 && stor()) o.m.shift();
+  ks = Object.keys(o.r); while (ks.length && stor()) delete o.r[ks.shift()];
+  return o;
+}
+function skickaChatt(text, extra) {
+  const t = String(text || '').trim().slice(0, 500), tid = extra && extra.tid;
+  if ((!t && !tid) || !jag) return Promise.resolve(false);
+  const m = {i: slump(6), t: 0, x: t};
+  if (extra && extra.sv) m.sv = String(extra.sv).slice(0, 12);
+  if (tid) m.tid = tid;
   return gor(async () => {
-    const o = await minChatt(), nu = Math.max(Date.now() + SKEV, (o.m.length ? o.m[o.m.length - 1].t : 0) + 1);
-    o.m.push({i: slump(6), t: nu, x: t}); o.l = Math.max(+o.l || 0, nu);
+    const o = await minChatt();
+    m.t = Math.max(Date.now() + SKEV, (o.m.length ? o.m[o.m.length - 1].t : 0) + 1);
+    o.m.push(m); o.l = Math.max(+o.l || 0, m.t); o.s = 0;
+    CHATT_VANTAR.push(m.i);
     await sparaEnkel(MITT_C(), trimmaChatt(o));
-    await koaNotis('komm', {s: 'ch', x: t.slice(0, 160)}, {lapp: 'chatt'});
-  }).then(() => true);
+    await koaNotis('komm', {s: 'ch', x: (t || '📅 ' + tid.ti).slice(0, 160)}, {lapp: 'chatt'});
+  }).then(() => { const e = effektFor(m); if (e) { effektSedd(m.i); effekt(e); } return true; });
+}
+function reagera(mid, emoji) {
+  const q = CHATT.m.find(x => x.i === mid); if (!q || !jag) return Promise.resolve();
+  return gor(async () => {
+    const o = await minChatt(), fore = o.r[mid];
+    if (fore === emoji) delete o.r[mid]; else o.r[mid] = emoji;
+    await sparaEnkel(MITT_C(), trimmaChatt(o));
+    if (fore !== emoji && q.av !== jag) await koaNotis('komm', {s: 're', e: emoji, x: (q.x || (q.tid && q.tid.ti) || '').slice(0, 80)}, {lapp: 'chatt', till: FACK[q.av]});
+  });
 }
 const taBortChatt = mid => gor(async () => { const o = await minChatt(); const n = o.m.length; o.m = o.m.filter(q => q.i !== mid); if (o.m.length !== n) await sparaEnkel(MITT_C(), o); });
 const olastChatt = () => jag ? CHATT.m.filter(q => q.av !== jag && q.t > (CHATT.las[jag] || 0)).length : 0;
+function chattOppen() { return !!(ARK.oppet && arkTopp() && arkTopp().typ === 'chatt'); }
 let lasTimer = 0;
 function markeraChattLast() {
   if (!jag) return;
   const senast = CHATT.m.reduce((s, q) => q.av !== jag && q.t > s ? q.t : s, 0);
   if (!senast || senast <= (CHATT.las[jag] || 0)) return;
   clearTimeout(lasTimer);
-  lasTimer = setTimeout(() => { if (document.hidden || !(ARK.oppet && arkTopp() && arkTopp().typ === 'chatt')) return; gor(async () => { const o = await minChatt(); if ((+o.l || 0) >= senast) return; o.l = senast; await sparaEnkel(MITT_C(), o); }); }, 900);
+  lasTimer = setTimeout(() => { if (document.hidden || !chattOppen()) return; gor(async () => { const o = await minChatt(); if ((+o.l || 0) >= senast) return; o.l = senast; await sparaEnkel(MITT_C(), trimmaChatt(o)); }); }, 900);
 }
+// Prickarna när någon skriver. Det kostar en skrivning hos mellanhanden, så det skickas högst var tionde sekund
+// och bara så länge dagens skrivningar räcker gott till det viktiga.
+function skrivIdag() { const r = las('skrivIdag', null); return r && r.d === idag() ? r.n : 0; }
+function raknaSkriv() { spara('skrivIdag', {d: idag(), n: skrivIdag() + 1}); }
+let skrevT = 0, skrivTimer = 0;
+function jagSkriver() {
+  if (!jag || LAGE !== 'ok' || Date.now() - skrevT < 10e3 || skrivIdag() > (jag === 'f' ? 130 : 85)) return;
+  clearTimeout(skrivTimer);
+  skrivTimer = setTimeout(() => {
+    const t = $('#chattText'); if (!t || !t.value.trim() || !chattOppen()) return;
+    skrevT = Date.now();
+    gor(async () => { const o = await minChatt(); o.s = Date.now() + SKEV; await sparaEnkel(MITT_C(), trimmaChatt(o)); });
+  }, 1100);
+}
+const skriverNu = () => ['f', 'm', 'p'].filter(b => {
+  if (b === jag) return false;
+  const s = CHATT.skriver[b] || 0, sista = CHATT.m.reduce((x, q) => q.av === b && q.t > x ? q.t : x, 0);
+  return s > sista && Date.now() + SKEV - s < 15e3;
+});
+
 // När någon annan skriver medan appen är öppen men chatten stängd: ett besked som går att trycka på
 let chattSett = -1;
 function vaktaChatt() {
@@ -1329,73 +1462,200 @@ function vaktaChatt() {
   if (chattSett < 0) { chattSett = t; return; }
   if (t > chattSett) {
     chattSett = t;
-    const oppen = ARK.oppet && arkTopp() && arkTopp().typ === 'chatt';
-    if (!oppen && sista.t > (CHATT.las[jag] || 0)) { toast(VILKA[sista.av] + ': ' + (sista.x.length > 60 ? sista.x.slice(0, 58) + '…' : sista.x), 'Svara', () => visaArk(chattArk())); ljud('klick'); if (navigator.vibrate) navigator.vibrate([12, 60, 12]); }
+    if (!chattOppen() && sista.t > (CHATT.las[jag] || 0)) { toast(VILKA[sista.av] + ': ' + kortText(sista, 58), 'Svara', () => visaArk(chattArk())); ljud('klick'); if (navigator.vibrate) navigator.vibrate([12, 60, 12]); }
   }
 }
+const kortText = (q, n) => { const x = q.x || (q.tid ? '📅 ' + q.tid.ti : ''); return x.length > n ? x.slice(0, n - 1) + '…' : x; };
 
-const namnI = b => b === 'f' ? 'Filip' : (VILKA[b] || '').toLowerCase();     // mitt i en mening: Filip, mamma, pappa
+/* Effekter: konfetti för grattis och 🎉, hjärtan för ❤️ */
+function effektFor(q) {
+  const x = String(q.x || '').trim(), utan = x.replace(/[️‍\s]/g, '');
+  if (/^(🎉|🥳|🎊|🎂)+$/u.test(utan) || /grattis|hurra/i.test(x)) return 'konfetti';
+  if (/^(❤|♥|😍|🥰|💕|💖|💗|💘|💞|😘)+$/u.test(utan) || /älskar dig/i.test(x)) return 'hjartan';
+  return '';
+}
+const effektSedd = id => { const a = las('effekter', []).filter(x => x !== id).concat([id]).slice(-60); spara('effekter', a); };
+function effekt(typ) {
+  if (lugnt()) return;
+  const c = document.createElement('canvas'), g = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr; c.className = 'effekt'; document.body.appendChild(c); g.scale(dpr, dpr);
+  const F = ['#FF5A1F', '#FFD23F', '#F2508A', '#3D7BF2', '#1DA05A', '#6B4EF6'], bitar = [];
+  const n = typ === 'konfetti' ? 140 : 36;
+  for (let i = 0; i < n; i++) bitar.push(typ === 'konfetti'
+    ? {x: W / 2 + (Math.random() - .5) * 80, y: H * .62, vx: (Math.random() - .5) * 13, vy: -9 - Math.random() * 11, r: Math.random() * 6.3, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 9 + Math.random() * 7, f: F[i % F.length]}
+    : {x: Math.random() * W, y: H + 20 + Math.random() * H * .5, vx: (Math.random() - .5) * 1.2, vy: -2.4 - Math.random() * 2.6, s: 18 + Math.random() * 22, fas: Math.random() * 6, e: ['❤️', '💕', '💖', '💗'][i % 4]});
+  const start = performance.now();
+  const steg = nu => {
+    const t = nu - start; g.clearRect(0, 0, W, H);
+    for (const b of bitar) {
+      if (typ === 'konfetti') { b.vy += .32; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr; g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = b.f; g.globalAlpha = Math.max(0, 1 - t / 2600); g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r * 2))); g.restore(); }
+      else { b.x += b.vx + Math.sin(t / 300 + b.fas) * .6; b.y += b.vy; g.globalAlpha = Math.max(0, Math.min(1, (H - b.y) / 120) * (1 - t / 3600)); g.font = b.s + 'px serif'; g.fillText(b.e, b.x, b.y); }
+    }
+    if (t < (typ === 'konfetti' ? 2700 : 3700)) requestAnimationFrame(steg); else c.remove();
+  };
+  requestAnimationFrame(steg);
+  if (navigator.vibrate) navigator.vibrate(typ === 'konfetti' ? [20, 40, 20] : 25);
+}
+
+/* Emojierna */
+const EMOJI = [
+  ['Glad', '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 😉 😊 😇 🥰 😍 🤩 😘 😋 😛 😜 🤪 😝 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 🙄 😏 😬 😌 😔 😪 😴 😷 🤒 🤕 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 💀 💩 🤡 👻 👽 🤖'],
+  ['Hjärtan', '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ♥️ 💋 😻 🫶 💌'],
+  ['Händer', '👍 👎 👌 🤌 🤏 ✌️ 🤞 🫰 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🫡 👏 🙌 🫶 👐 🤲 🤝 🙏 ✍️ 💪 🦾 🦵 👀 🧠 🫀 🦷 👂 👃'],
+  ['Djur', '🐶 🐕 🦮 🐩 🐱 🐈 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🐺 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🐙 🐠 🐬 🐳 🦈 🌸 🌹 🌻 🌲 🍀 🍁 ❄️ ☀️ 🌙 ⭐ 🌈 ☔ 🔥 💧 🌊'],
+  ['Mat', '🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🥦 🥕 🌽 🥔 🥐 🥖 🧀 🥚 🍳 🥞 🥓 🥩 🍗 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🥗 🍝 🍜 🍣 🍱 🍦 🍩 🍪 🎂 🍰 🧁 🍫 🍬 🍿 ☕ 🍵 🥤 🧃 🥛 🍺 🍷 🥂'],
+  ['Fritid', '⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🏸 🥊 🥋 ⛳ ⛸️ 🎿 🏂 🏋️ 🤸 🚴 🏃 🧘 🏊 🏆 🥇 🎮 🎲 🧩 🎯 🎳 🎸 🎹 🎧 🎤 🎬 📸 🎨 🎁 🎉 🎊 🎈 🎄 🕯️ 🧸'],
+  ['Resor', '🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚲 🛴 🛵 🏍️ 🚂 🚆 🚇 ✈️ 🚀 🛳️ ⛵ 🏠 🏡 🏢 🏥 🏫 🏪 ⛪ 🏰 🗼 🏔️ 🏖️ 🏝️ 🗺️ 📍 🧭 ⛽ 🚦'],
+  ['Saker', '📱 💻 ⌚ 📷 🔋 🔌 💡 🔦 🕯️ 💸 💵 💳 🧾 ✉️ 📦 📅 📆 🗓️ 📌 📎 ✂️ 🖊️ 📝 📚 📖 🔑 🔒 🔓 🛒 🛍️ 🎒 👕 👖 👟 🧢 👓 💊 💉 🩺 🩹 🧴 🪥 🛏️ 🚿 🧹 🧺'],
+  ['Symboler', '✅ ☑️ ✔️ ❌ ❎ ➕ ➖ ❓ ❗ ‼️ ⁉️ 💯 🔔 🔕 ⏰ ⏳ ⌛ 🕐 💤 💬 💭 🗯️ ♻️ ⚠️ 🚫 ⛔ 🆗 🆕 🆒 🔝 🔜 ⬆️ ⬇️ ➡️ ⬅️ 🔁 ▶️ ⏸️ 🟢 🟡 🔴 🔵 ⚪ ⚫']
+].map(([n, s]) => [n, s.split(' ')]);
+const REAKT = ['❤️', '😂', '👍', '😮', '😢', '🔥'];
+const senasteEmoji = () => las('emojier', ['👍', '❤️', '😂', '🙏', '🔥', '😊', '🎉', '😅']);
+const minnsEmoji = e => spara('emojier', [e].concat(senasteEmoji().filter(x => x !== e)).slice(0, 24));
+
+/* Tråden */
 const SNABB = ['👍', 'Okej!', 'Tack!', 'Ring mig', 'Jag är på väg', 'Klart ✓'];
 const ISKICKA = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+const IGLAD = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.2 4 2.2 4-2.2 4-2.2"/><path d="M9 9.6h.01M15 9.6h.01" stroke-width="3"/></svg>';
+const IKAL2 = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M12 13.5v5M9.5 16h5"/></svg>';
+const namnI = b => b === 'f' ? 'Filip' : (VILKA[b] || '').toLowerCase();     // mitt i en mening: Filip, mamma, pappa
 function dagEtikett(t) {
   const da = dagStr(new Date(t)), n = dagarTill(da);
   return n === 0 ? 'I dag' : n === -1 ? 'I går' : stor(datumKort(da));
 }
-function tradHtml() {
-  const M = CHATT.m;
-  if (!M.length) return '<div class="chattnoll"><div class="trio">' + ['f', 'm', 'p'].map(b => ava(b, 'mellan')).join('') + '</div><b>Säg hej!</b><span>Det ni skriver här ser alla tre. Det är låst med nyckeln i länken, som allt annat i appen.</span></div>';
+function tidKortHtml(k) {
+  const l = hitta(k.i), x = l ? l.x : k, mg = MAGNETER[x.ka] || MAGNETER.annat;
+  const nar = x.da ? narKort(x.da) + (x.kl ? ' · ' + (x.ca ? 'ca ' : '') + x.kl : ' · hela dagen') : 'Utan datum';
+  return '<button class="tidkort" type="button" data-oppna="' + esc(k.i) + '" style="--mf:' + mg.f + ';--mf2:' + mg.f2 + '">' + magnet(x.ka) + '<span><b>' + esc(x.ti || k.ti) + '</b><small>' + esc(nar) + (x.pl ? ' · ' + esc(x.pl) : '') + (l ? '' : ' · borttagen') + '</small></span></button>';
+}
+function tradHtml(lage) {
+  const M = CHATT.m, R = CHATT.reakt;
+  if (!M.length && !skriverNu().length) return '<div class="chattnoll"><div class="trio">' + ['f', 'm', 'p'].map(b => ava(b, 'mellan')).join('') + '</div><b>Säg hej!</b><span>Det ni skriver här ser alla tre. Det är låst med nyckeln i länken, som allt annat i appen.</span></div>';
   const samma = (a, b) => a && b && a.av === b.av && b.t - a.t < 6 * 60e3 && dagStr(new Date(a.t)) === dagStr(new Date(b.t));
-  let h = '', dag = '';
+  let h = '', dag = '', nyaVisad = false;
   M.forEach((q, i) => {
-    const da = dagStr(new Date(q.t)), forra = M[i - 1], nasta = M[i + 1];
+    const da = dagStr(new Date(q.t)), forra = M[i - 1], nasta = M[i + 1], min = q.av === jag;
     if (da !== dag) { dag = da; h += '<div class="chattdag">' + esc(dagEtikett(q.t)) + '</div>'; }
-    const forst = !samma(forra, q) || dagStr(new Date(forra.t)) !== da, sist = !samma(q, nasta), min = q.av === jag;
-    h += '<div class="msg' + (min ? ' min' : '') + (forst ? ' forst' : '') + (sist ? ' sist' : '') + '" data-msg="' + esc(q.i) + '" data-av="' + esc(q.av) + '">' +
+    if (!nyaVisad && !min && lage.las != null && q.t > lage.las && q.t <= lage.oppnad) { nyaVisad = true; h += '<div class="nyalinje"><span>Nya meddelanden</span></div>'; }
+    const forst = !samma(forra, q) || dagStr(new Date(forra.t)) !== da, sist = !samma(q, nasta);
+    const reak = R[q.i] ? Object.entries(R[q.i]) : [], grupper = {};
+    for (const [b, e] of reak) (grupper[e] || (grupper[e] = [])).push(b);
+    const sv = q.sv ? M.find(x => x.i === q.sv) : null;
+    const bara = !q.tid && !sv && /^(\p{Extended_Pictographic}|️|‍){1,8}$/u.test(q.x) && Array.from(q.x.replace(/[️‍]/g, '')).length <= 3;
+    h += '<div class="msg' + (min ? ' min' : '') + (forst ? ' forst' : '') + (sist ? ' sist' : '') + (lage.valt === q.i ? ' valt' : '') + (reak.length ? ' harreak' : '') + '" data-msg="' + esc(q.i) + '">' +
       (min ? '' : sist ? ava(q.av, 'liten') : '<span class="avaplats"></span>') +
       '<div class="msgk">' + (!min && forst ? '<small class="vem2">' + esc(VILKA[q.av]) + '</small>' : '') +
-      '<div class="bub' + (/^\p{Extended_Pictographic}{1,3}$/u.test(q.x) ? ' emoji' : '') + '">' + lanka(q.x) + '</div>' + (sist ? '<small class="tid tab">' + klStr(q.t) + '</small>' : '') + '</div></div>';
+      '<div class="bub' + (bara ? ' emoji' : '') + (q.tid && !q.x ? ' kortbub' : '') + '">' +
+        (q.sv ? '<span class="citat" data-hopp="' + esc(q.sv) + '"><b>' + esc(sv ? (sv.av === jag ? 'Du' : VILKA[sv.av]) : 'Borttaget') + '</b>' + esc(sv ? kortText(sv, 70) : 'Meddelandet finns inte kvar') + '</span>' : '') +
+        (q.tid ? tidKortHtml(q.tid) : '') + (q.x ? '<span class="text">' + lanka(q.x) + '</span>' : '') + '</div>' +
+      (reak.length ? '<div class="reak">' + Object.entries(grupper).map(([e, vem]) => '<button type="button" class="rk' + (vem.indexOf(jag) >= 0 ? ' min' : '') + '" data-reakt="' + esc(e) + '" data-pa="' + esc(q.i) + '" aria-label="' + esc(e + ' från ' + vem.map(b => VILKA[b]).join(' och ')) + '">' + e + (vem.length > 1 ? '<small>' + vem.length + '</small>' : '') + '</button>').join('') + '</div>' : '') +
+      (sist ? '<small class="tid tab">' + klStr(q.t) + '</small>' : '') + '</div>' +
+      (min ? (sist ? ava(jag, 'liten') : '<span class="avaplats"></span>') : '') + '</div>';
   });
   const sista = M[M.length - 1];
-  if (sista.av === jag) {
+  if (sista && sista.av === jag) {
     const sett = ['f', 'm', 'p'].filter(b => b !== jag && (CHATT.las[b] || 0) >= sista.t);
-    if (sett.length) h += '<div class="sett">' + sett.map(b => ava(b, 'mini')).join('') + 'Sett av ' + sett.map(namnI).join(' och ') + '</div>';
+    const st = sett.length ? sett.map(b => ava(b, 'mini')).join('') + 'Sett av ' + sett.map(namnI).join(' och ')
+      : LAGE !== 'ok' ? 'Skickas när delningen är igång' : CHATT_VANTAR.indexOf(sista.i) >= 0 ? 'Skickas …' : ik('bock') + 'Skickat';
+    h += '<div class="sett">' + st + '</div>';
   }
+  for (const b of skriverNu()) h += '<div class="msg sist skriver"><span>' + ava(b, 'liten') + '</span><div class="msgk"><small class="vem2">' + esc(VILKA[b]) + ' skriver …</small><div class="bub"><i></i><i></i><i></i></div></div></div>';
   return h;
 }
 const andraTva = () => ['f', 'm', 'p'].filter(b => b !== jag).map(namnI).join(' och ');
 function chattArk() {
+  const lage = {valt: '', svar: '', panel: '', flik: 0, las: CHATT.las[jag] || 0, oppnad: Date.now() + SKEV};
+  let tryck = {id: '', t: 0}, valjTimer = 0, tick = 0;
   const nere = () => { const n = $('#arkInne'); return n.scrollHeight - n.scrollTop - n.clientHeight < 90; };
   const tillBotten = () => { const n = $('#arkInne'); n.scrollTop = n.scrollHeight; };
   const vax = t => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 132) + 'px'; };
-  const skicka = (text) => {
+  const ritaTrad = (tvinga) => { const t = $('#trad'); if (!t) return; const var2 = nere(), h = tradHtml(lage); if (tvinga || t.dataset.h !== h) { t.dataset.h = h; t.innerHTML = h; if (var2) tillBotten(); } };
+  const overHtml = () => {
+    if (lage.valt) {
+      const q = CHATT.m.find(x => x.i === lage.valt); if (!q) { lage.valt = ''; return overHtml(); }
+      const mitt = (CHATT.reakt[q.i] || {})[jag];
+      return '<div class="msgmeny"><div class="reakrad">' + REAKT.map(e => '<button type="button" data-reakt="' + e + '" data-pa="' + esc(q.i) + '"' + (mitt === e ? ' aria-pressed="true"' : '') + '>' + e + '</button>').join('') + '</div>' +
+        '<div class="msgknappar"><button class="val" type="button" data-akt="svara">' + ik('tillbaka') + 'Svara</button>' + (q.x ? '<button class="val" type="button" data-akt="kopiera">' + ik('kopiera') + 'Kopiera</button>' : '') +
+        (q.av === jag ? '<button class="val farlig" type="button" data-akt="bort">' + ik('kryss') + 'Ta bort</button>' : '') + '<button class="val" type="button" data-akt="avvalj" aria-label="Stäng">' + ik('kryss') + '</button></div></div>';
+    }
+    if (lage.panel === 'emoji') {
+      const flikar = [['Senaste', senasteEmoji()]].concat(EMOJI), [, lista] = flikar[lage.flik] || flikar[0];
+      return '<div class="emojipanel"><div class="emojiflikar">' + flikar.map(([n], i) => '<button type="button" class="val" data-flik="' + i + '"' + (i === lage.flik ? ' aria-pressed="true"' : '') + '>' + esc(n) + '</button>').join('') + '</div>' +
+        '<div class="emojirutor">' + lista.map(e => '<button type="button" data-emoji="' + e + '">' + e + '</button>').join('') + '</div></div>';
+    }
+    if (lage.panel === 'tider') {
+      const K = kommande().slice(0, 12).map(q => q.l), utan = synliga().filter(l => !l.x.da && !l.klar).slice(0, 4), alla = K.concat(utan);
+      return '<div class="tidpanel"><small>Skicka en tid i chatten</small>' + (alla.length ? alla.map(l => '<button type="button" class="tidval" data-dela="' + esc(l.id) + '">' + magnet(l.x.ka) + '<span><b>' + esc(l.x.ti) + '</b><small>' + esc(l.x.da ? narKort(l.x.da) + (l.x.kl ? ' · ' + l.x.kl : '') : 'Utan datum') + '</small></span></button>').join('') : '<p class="aitext">Inga kommande tider att skicka.</p>') + '</div>';
+    }
+    return '<div class="snabbval" aria-label="Snabbsvar">' + SNABB.map(s => '<button class="val" type="button" data-snabb="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>';
+  };
+  const ritaOver = () => {
+    const o = $('#chattOver'); if (o) o.innerHTML = overHtml();
+    const s = $('#svarRad'); if (s) { const q = lage.svar && CHATT.m.find(x => x.i === lage.svar); s.hidden = !q; s.innerHTML = q ? '<span><b>Svarar ' + esc(q.av === jag ? 'dig själv' : namnI(q.av)) + '</b>' + esc(kortText(q, 60)) + '</span><button type="button" data-akt="slutasvara" aria-label="Sluta svara">' + ik('kryss') + '</button>' : ''; }
+    $$('#ark [data-akt="emoji"], #ark [data-akt="tider"]').forEach(b => b.setAttribute('aria-pressed', b.dataset.akt === lage.panel ? 'true' : 'false'));
+    $$('#trad .msg').forEach(m => m.classList.toggle('valt', m.dataset.msg === lage.valt));
+  };
+  const skicka = (text, extra) => {
     const t = $('#chattText'), x = text != null ? text : t ? t.value : '';
-    if (!String(x).trim()) { if (t) t.focus(); return; }
+    if (!String(x).trim() && !(extra && extra.tid)) { if (t) t.focus(); return; }
     if (text == null && t) { t.value = ''; vax(t); }
-    skickaChatt(x).then(ok => { if (ok) { tillBotten(); ljud('klick'); } });
+    const sv = lage.svar; lage.svar = ''; lage.valt = ''; if (lage.panel === 'tider') lage.panel = ''; ritaOver();
+    skickaChatt(x, Object.assign({sv}, extra || {})).then(ok => { if (ok) { tillBotten(); ljud('klick'); } });
     if (LAGE !== 'ok' && !las('chattTipsat', 0)) { spara('chattTipsat', 1); toast('Meddelandet skickas till de andra när delningen är igång.'); }
+  };
+  const valj = id => { lage.valt = lage.valt === id ? '' : id; if (lage.valt) lage.panel = ''; ritaOver(); };
+  const kollaEffekter = () => {
+    const sedda = las('effekter', []), nu = Date.now();
+    for (const q of CHATT.m.slice(-6)) { if (q.av === jag || nu - q.t > 10 * 60e3 || sedda.indexOf(q.i) >= 0) continue; const e = effektFor(q); if (e) { effektSedd(q.i); effekt(e); break; } }
   };
   return {typ: 'chatt', levande: true,
     bygg() {
       return {titel: 'Chatten', knappar: '<span class="trio liten" aria-label="Filip, mamma och pappa">' + ['f', 'm', 'p'].map(b => ava(b, 'mini2')).join('') + '</span>',
-        html: '<div class="trad" id="trad">' + tradHtml() + '</div>',
-        botten: '<form class="skriv" autocomplete="off"><div class="snabbval" aria-label="Snabbsvar">' + SNABB.map(s => '<button class="val" type="button" data-snabb="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>' +
-          '<div class="skrivrad"><textarea class="in" id="chattText" rows="1" maxlength="500" enterkeyhint="send" placeholder="Skriv till ' + esc(andraTva()) + '" aria-label="Meddelande"></textarea><button class="skicka" type="submit" aria-label="Skicka">' + ISKICKA + '</button></div></form>'};
+        html: '<div class="trad" id="trad">' + tradHtml(lage) + '</div>',
+        botten: '<div class="chattover" id="chattOver">' + overHtml() + '</div><form class="skriv" autocomplete="off"><div class="svarrad" id="svarRad" hidden></div>' +
+          '<div class="skrivrad"><button type="button" class="skrivknapp" data-akt="emoji" aria-label="Emojier" aria-pressed="false">' + IGLAD + '</button><button type="button" class="skrivknapp" data-akt="tider" aria-label="Skicka en tid" aria-pressed="false">' + IKAL2 + '</button>' +
+          '<textarea class="in" id="chattText" rows="1" maxlength="500" enterkeyhint="send" placeholder="Meddelande" aria-label="Meddelande till ' + esc(andraTva()) + '"></textarea><button class="skicka" type="submit" aria-label="Skicka">' + ISKICKA + '</button></div></form>'};
     },
-    efter(nytt) { if (nytt) { tillBotten(); setTimeout(tillBotten, 60); markeraChattLast(); } },
-    uppdatera() {
-      const t = $('#trad'); if (!t) return;
-      const var2 = nere(), h = tradHtml();
-      if (t.dataset.h !== h) { t.dataset.h = h; t.innerHTML = h; if (var2) tillBotten(); }
-      markeraChattLast();
+    efter(nytt) {
+      if (!nytt) return;
+      tillBotten(); setTimeout(tillBotten, 60); markeraChattLast(); kollaEffekter();
+      hamta(); takt();
+      clearInterval(tick); tick = setInterval(() => { if (!chattOppen()) { clearInterval(tick); takt(); return; } ritaTrad(false); }, 2000);
     },
+    uppdatera() { ritaTrad(false); if (lage.panel === 'tider' || lage.valt) ritaOver(); markeraChattLast(); kollaEffekter(); },
     submit() { skicka(); },
     keydown(e) { if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'chattText' && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); skicka(); } },
-    input(e) { if (e.target.id === 'chattText') vax(e.target); },
+    input(e) { if (e.target.id === 'chattText') { vax(e.target); if (e.target.value.trim()) jagSkriver(); if (lage.panel === 'emoji' && document.activeElement === e.target) { lage.panel = ''; ritaOver(); } } },
     click(e) {
-      const s = e.target.closest('[data-snabb]'); if (s) { skicka(s.dataset.snabb); return; }
-      if (e.target.closest('a')) return;
-      const m = e.target.closest('.msg.min');
-      if (m) toast('Ta bort meddelandet för alla?', 'Ta bort', () => taBortChatt(m.dataset.msg).then(() => toast('Borttaget.')));
+      const q = s => e.target.closest(s); let n;
+      if ((n = q('[data-snabb]'))) { skicka(n.dataset.snabb); return; }
+      if ((n = q('[data-reakt]'))) { const id = n.dataset.pa; lage.valt = ''; ritaOver(); reagera(id, n.dataset.reakt).then(() => ritaTrad(true)); if (navigator.vibrate) navigator.vibrate(10); return; }
+      if ((n = q('[data-emoji]'))) { const t = $('#chattText'), e2 = n.dataset.emoji, a = t.selectionStart != null ? t.selectionStart : t.value.length, b = t.selectionEnd != null ? t.selectionEnd : a; t.value = (t.value.slice(0, a) + e2 + t.value.slice(b)).slice(0, 500); t.selectionStart = t.selectionEnd = a + e2.length; vax(t); minnsEmoji(e2); return; }
+      if ((n = q('[data-flik]'))) { lage.flik = +n.dataset.flik; ritaOver(); return; }
+      if ((n = q('[data-dela]'))) { const l = hitta(n.dataset.dela); if (l) skicka('', {tid: Object.assign({i: l.id, ka: l.x.ka || 'annat'}, kortOm(l.x))}); return; }
+      if ((n = q('[data-oppna]'))) { if (!oppnaLapp(n.dataset.oppna)) toast('Den tiden finns inte kvar.'); return; }
+      if ((n = q('[data-akt]'))) {
+        const a = n.dataset.akt, valt = CHATT.m.find(x => x.i === lage.valt);
+        if (a === 'emoji' || a === 'tider') { lage.panel = lage.panel === a ? '' : a; lage.valt = ''; if (lage.panel) { const t = $('#chattText'); if (t) t.blur(); } ritaOver(); }
+        else if (a === 'svara' && valt) { lage.svar = valt.i; lage.valt = ''; ritaOver(); $('#chattText').focus(); }
+        else if (a === 'kopiera' && valt) { kopiera(valt.x, () => toast('Kopierat.'), () => toast('Det gick inte att kopiera.')); lage.valt = ''; ritaOver(); }
+        else if (a === 'bort' && valt) { const id = valt.i; lage.valt = ''; ritaOver(); taBortChatt(id).then(() => toast('Borttaget för alla.')); }
+        else if (a === 'avvalj') { lage.valt = ''; ritaOver(); }
+        else if (a === 'slutasvara') { lage.svar = ''; ritaOver(); }
+        return;
+      }
+      if (q('a')) return;
+      const m = q('#trad .msg[data-msg]');
+      if (m) {
+        const id = m.dataset.msg, nu = Date.now();
+        // Två snabba tryck: ett hjärta. Ett tryck: menyn med reaktioner (eller hoppa till det man svarade på).
+        if (tryck.id === id && nu - tryck.t < 330) { clearTimeout(valjTimer); tryck = {id: '', t: 0}; const har = (CHATT.reakt[id] || {})[jag] === '❤️'; if (!har) { m.classList.remove('hjarta'); void m.offsetWidth; m.classList.add('hjarta'); reagera(id, '❤️').then(() => ritaTrad(true)); } return; }
+        tryck = {id, t: nu}; clearTimeout(valjTimer);
+        if ((n = q('[data-hopp]'))) { const mal = $('#trad [data-msg="' + n.dataset.hopp + '"]'); if (mal) { mal.scrollIntoView({block: 'center', behavior: lugnt() ? 'auto' : 'smooth'}); mal.classList.remove('blink'); void mal.offsetWidth; mal.classList.add('blink'); } return; }
+        valjTimer = setTimeout(() => valj(id), 260);
+        return;
+      }
+      if (lage.valt && !q('#chattOver')) { lage.valt = ''; ritaOver(); }
     }
   };
 }
@@ -1736,7 +1996,8 @@ function lappVy(l, lage) {
   if (l.knuff) h += '<div class="knuffad" style="margin-top:14px;padding:11px 12px">' + ik('knuff') + '<span style="flex:1">' + esc(VILKA[l.knuff.av]) + ' påminner dig om den här · ' + esc(sedan(l.knuff.t)) + '</span><button class="knapp liten gron" type="button" data-svar="Jag har koll 👍">Jag har koll</button></div>';
   h += '<div class="atgarder"><button class="atg' + (l.klar ? '' : ' gron') + '" type="button" data-gor="klar">' + ik(l.klar ? 'tillbaka' : 'bock') + (l.klar ? 'Ångra klar' : 'Klar') + '</button>' +
     (x.fo !== jag ? '<button class="atg" type="button" data-gor="knuffa">' + ik('knuff') + 'Påminn ' + esc(x.fo === 'a' ? 'alla' : VILKA[x.fo || 'f']) + '</button>' : '<button class="atg" type="button" data-gor="tillprat">' + ik('prat') + 'Skriv</button>') +
-    '<button class="atg" type="button" data-gor="skjut" aria-expanded="' + (lage.skjut ? 'true' : 'false') + '">' + ik('klocka') + 'Skjut upp</button><button class="atg" type="button" data-gor="dela">' + ik('dela') + 'Dela</button></div>';
+    '<button class="atg" type="button" data-gor="skjut" aria-expanded="' + (lage.skjut ? 'true' : 'false') + '">' + ik('klocka') + 'Skjut upp</button><button class="atg" type="button" data-gor="dela" aria-expanded="' + (lage.dela ? 'true' : 'false') + '">' + ik('dela') + 'Dela</button></div>';
+  if (lage.dela) h += '<div class="valj" style="margin-top:10px"><button class="val" type="button" data-gor="delachatt">' + ik('prat') + 'I chatten</button><button class="val" type="button" data-gor="delaannat">' + ik('dela') + 'Annan app</button></div>';
   if (lage.skjut) h += '<div class="valj" style="margin-top:10px"><button class="val" type="button" data-skjut="1">I morgon</button><button class="val" type="button" data-skjut="7">Om en vecka</button><label class="val" style="position:relative">Välj dag<input type="date" data-skjutdag style="position:absolute;inset:0;opacity:0;width:100%" min="' + idag() + '"></label>' + (x.da ? '<button class="val" type="button" data-skjut="0">Ta bort datumet</button>' : '') + '</div>';
   const info = [];
   if (x.pl) info.push('<div class="inforad">' + ik('plats') + '<div>' + esc(x.pl) + '<small><a href="' + esc(kartlank(x.pl)) + '" target="_blank" rel="noopener">Visa vägen</a></small></div></div>');
@@ -1805,7 +2066,9 @@ function lappArk(id) {
       }
       else if (gor2 === 'tillprat') { const n = $('[data-behall="komm"]'); if (n) { n.scrollIntoView({block: 'center', behavior: 'smooth'}); setTimeout(() => n.focus(), 300); } }
       else if (gor2 === 'skjut') { lage.skjut = !lage.skjut; ritaArk(false); }
-      else if (gor2 === 'dela') { const t = delaText(l); if (navigator.share) navigator.share({text: t}).catch(() => {}); else kopiera(t, () => toast('Kopierad.'), () => toast('Det gick inte att kopiera.')); }
+      else if (gor2 === 'dela') { lage.dela = !lage.dela; lage.skjut = false; ritaArk(false); }
+      else if (gor2 === 'delachatt') { lage.dela = false; skickaChatt('', {tid: Object.assign({i: l.id, ka: l.x.ka || 'annat'}, kortOm(l.x))}).then(() => { ritaArk(false); toast('Skickad i chatten.', 'Öppna', () => visaArk(chattArk())); }); }
+      else if (gor2 === 'delaannat') { lage.dela = false; const t = delaText(l); if (navigator.share) navigator.share({text: t}).catch(() => {}); else kopiera(t, () => toast('Kopierad.'), () => toast('Det gick inte att kopiera.')); }
       else if (gor2 === 'andra') visaArk(formArk(l));
       else if (gor2 === 'notiser') visaArk(merArk('notiser'));
       else if (gor2 === 'uppfoljning') visaArk(formArk(null, {ti: 'Uppföljning: ' + l.x.ti, pl: l.x.pl || '', ka: l.x.ka, fo: l.x.fo}));
