@@ -999,6 +999,72 @@ img.kira{display:block;height:auto}
 @keyframes vt-ut{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
 
+/* ---------- Flikraden: plattan som glider ---------- */
+.flikar>div{position:relative}
+.flik{z-index:1}
+.flik-pil{position:absolute;top:2px;height:34px;width:58px;left:calc(100% / var(--n) * (var(--i) + .5) - 29px);border-radius:17px;background:var(--rod-lj);transition:left .36s cubic-bezier(.3,.9,.25,1);z-index:0;pointer-events:none}
+::view-transition-old(flikar){animation:none;opacity:0}
+::view-transition-new(flikar){animation:none}
+.flik[aria-current="page"] span{font-weight:750}
+@media (prefers-reduced-motion:reduce){.flik-pil{transition:none}}
+
+/* ---------- Vems tur ---------- */
+.tur{display:flex;align-items:center;gap:12px;border-radius:20px;padding:12px 16px;background:var(--gras-lj)}
+.tur>.ik{width:38px;height:38px;padding:8px;border-radius:50%;background:var(--gras);color:#fff}
+.tur b{display:block;font-size:15.5px}
+.tur span span{display:block;color:var(--dov);font-size:14px;margin-top:1px}
+
+/* ---------- Kiras dagbok ---------- */
+.db-lista{display:flex;flex-direction:column;gap:10px}
+.db-dag{display:flex;gap:14px;align-items:flex-start;background:var(--yta);border-radius:20px;padding:14px}
+.db-bild{flex:none;width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--yta2)}
+.db-bild img{width:100%;height:100%;object-fit:cover}
+.blad .db-dag{background:var(--sida)}
+.db-text{min-width:0}
+.db-text b{display:block;font:700 15px/1.25 var(--text)}
+.db-text p{margin-top:5px;font-size:15px;line-height:1.5;color:var(--pals)}
+
+/* ---------- Månaden ---------- */
+.man-ingang{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;background:var(--yta);color:var(--pals);border-radius:22px;padding:14px 16px}
+.man-ingang>.ik{width:42px;height:42px;padding:9px;border-radius:50%;background:var(--rod-lj);color:var(--rod-text)}
+.man-ingang b{display:block;font:800 16px/1.2 var(--disp)}
+.man-ingang span span{display:block;font-size:14px;color:var(--dov);margin-top:2px}
+.man-ingang .ar-ing-spela{background:var(--rod);color:#fff}
+.man-ingang.ny{box-shadow:0 0 0 3px var(--gul) inset}
+.ar-ar.ar-man-t{font-size:min(11.5vw,60px);line-height:1;letter-spacing:-.04em}
+
+/* ---------- Hallskärmen ---------- */
+.blad.hall-blad{padding:0 !important;background:var(--sida);max-width:none}
+.hall{min-height:100%;padding:calc(22px + var(--upp)) 26px calc(26px + var(--ner));display:flex;flex-direction:column;gap:18px;position:relative}
+.hall-stang{position:absolute;right:16px;top:calc(14px + var(--upp));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yta);color:var(--pals)}
+.hall-topp{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:50px}
+.hall-klocka{font:900 min(18vw,120px)/.9 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.hall-dag{font:700 min(5vw,24px)/1.2 var(--text);color:var(--dov);margin-top:8px}
+.hall-kira{width:min(24vw,140px);aspect-ratio:1;flex:none;border-radius:50%;background:var(--rod);display:grid;place-items:center;padding:8%}
+.hall-kira svg,.hall-sover svg{width:100%;height:auto;display:block}
+.hall-rutor{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,240px),1fr));gap:12px}
+.hall-ruta{background:var(--yta);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:4px;min-height:140px}
+.hall-ruta>.ik{width:30px;height:30px;color:var(--rod-text);margin-bottom:6px}
+.hall-rt{font-weight:700;font-size:15px;color:var(--dov)}
+.hall-ruta b{font:800 min(7vw,34px)/1.1 var(--disp);letter-spacing:-.02em}
+.hall-ru{font-size:15px;color:var(--dov);line-height:1.35}
+.hall-ruta.varn{background:var(--rod);color:#fff}.hall-ruta.varn .ik,.hall-ruta.varn .hall-rt,.hall-ruta.varn .hall-ru{color:#fff}
+.hall-ruta.pa{background:var(--gras);color:#fff}.hall-ruta.pa .ik,.hall-ruta.pa .hall-rt,.hall-ruta.pa .hall-ru{color:#fff}
+.hall-lappar{display:flex;flex-direction:column;gap:8px}
+.hall-lappar p{display:flex;gap:12px;align-items:flex-start;background:var(--gul-lj);color:var(--gul-text);border-radius:18px;padding:14px 16px;font-size:17px;line-height:1.4}
+.hall-natt{background:#000;color:#5d636b;align-items:center;justify-content:center;text-align:center;min-height:100dvh;cursor:pointer}
+.hall-natt .hall-klocka{color:#8a9099;font-size:min(24vw,150px)}
+.hall-natt .hall-stang{background:#111;color:#5d636b}
+.hall-sover{width:min(60vw,300px);opacity:.55;margin:10px auto 0}
+.hall-natt .hall-dag{color:#5d636b}
+.hall>.hjalp{margin-top:auto}
+@media (max-width:600px){.hall-kira{display:none}}
+.hall-lappar em{display:block;font-style:normal;font-size:14px;opacity:.8;margin-top:2px}
+
+/* ---------- Tryck som känns ---------- */
+.ligarad,.ar-ingang,.man-ingang{transition:transform .12s ease}
+.ligarad:active,.ar-ingang:active,.man-ingang:active{transform:scale(.985)}
+
 </style>
 </head>
 <body>
@@ -5254,6 +5320,9 @@ function nfcBlad() {
       '<details class="ak-hlr"><summary>Logga utan att något öppnas (Genvägar)</summary><p class="hjalp" style="margin-top:10px">Med Genvägar i iPhone loggar brickan direkt och visar en notis. Det görs i varje mobil för sig, med din egen länk.</p>' +
       '<ol class="ak-steg" style="margin-top:12px">' + ['Öppna Genvägar, välj Automatisering och tryck på plus.', 'Välj NFC, tryck Skanna och håll mobilen mot brickan. Välj Kör omedelbart.', 'Välj Ny tom genväg och lägg till Hämta innehållet i URL. Klistra in länken här under.', 'Lägg till Visa avisering och välj Innehållet i URL. Klart.'].map(function (t, i) { return '<li><b>' + (i + 1) + '</b><span>' + t + '</span></li>'; }).join('') + '</ol>' +
       NFCVAD.map(function (v) { return '<div class="nfc-gv"><span>' + v[1] + ' (' + esc(namnPa(Jag.vem)) + ')</span>' + kn('Kopiera', 'nfc-gv-kop', 'tyst2 liten', {v: v[0]}) + '</div>'; }).join('') + '</details>' +
+      '<details class="ak-hlr"><summary>Säg det till Siri, eller tryck på klockan</summary><ol class="ak-steg" style="margin-top:12px">' + ['Öppna Genvägar och tryck på plus för en ny genväg.', 'Lägg till Hämta innehållet i URL och klistra in din länk för maten, från rutan här ovanför.',
+        'Lägg till Visa resultat, och döp genvägen till Kira har fått mat.', 'Säg ”Hej Siri, Kira har fått mat”. Slå på Visa på Apple Watch i genvägens inställningar, så finns den i klockan också.'].map(function (t, i) { return '<li><b>' + (i + 1) + '</b><span>' + t + '</span></li>'; }).join('') + '</ol>' +
+      '<p class="hjalp" style="margin-top:10px">Samma sak går för promenaden och vattnet, med de länkarna.</p></details>' +
       '<p class="hjalp" style="margin-top:16px">Har en bricka kommit bort? Gör nya länkar, så slutar de gamla brickorna fungera.</p><div class="fot">' + kn('Gör nya länkar', 'nfc-byt', 'tyst2') + '</div>';
   }
   b = Blad.oppna(html(), {namn: 'nfc', hel: true});
@@ -5514,8 +5583,8 @@ function aretTopp(l, vikt) {
   var u = {}; l.forEach(function (x) { if (x.av && !GAST[x.av]) u[x.av] = (u[x.av] || 0) + (vikt ? vikt(x) : 1); });
   var k = Object.keys(u).sort(function (a, b) { return u[b] - u[a]; })[0]; return k ? {vem: k, n: u[k]} : null;
 }
-function aretData(ar) {
-  var fran = ar + '-01-01', till = ar < idag().slice(0, 4) ? ar + '-12-31' : idag(), M = function (t) { return Lager.mellan(t, fran, till); };
+function aretData(ar, P) {                                          // P: en kortare tid, till exempel en månad {fran, till, namn}
+  var fran = P ? P.fran : ar + '-01-01', till = P ? P.till : ar < idag().slice(0, 4) ? ar + '-12-31' : idag(), M = function (t) { return Lager.mellan(t, fran, till); };
   var prom = M('prom').filter(function (x) { return !x.pa; }), klapp = M('klapp'), bild = Album.lista().filter(function (x) { return x.d >= fran && x.d <= till; });
   var man = [], i; for (i = 0; i < 12; i++) man.push({p: 0, bild: null});
   prom.forEach(function (x) { man[+x.d.slice(5, 7) - 1].p++; });
@@ -5523,17 +5592,17 @@ function aretData(ar) {
   var and = M('andning'), vikt = M('vikt'), id = Lager.bas('id');
   return {ar: ar, prom: prom, pmin: prom.reduce(function (s, x) { return s + (x.min || 0); }, 0), langst: prom.reduce(function (b, x) { return !b || (x.min || 0) > (b.min || 0) ? x : b; }, null),
     mat: M('mat'), godis: M('godis'), klappN: klapp.reduce(function (s, x) { return s + (x.n || 0); }, 0), klapp: klapp, bild: bild, film: M('film'), and: and, vikt: vikt, vet: M('vet'), tran: M('tran'), man: man,
-    andSnitt: and.length ? and.reduce(function (s, x) { return s + x.rpm; }, 0) / and.length : 0, hem: id.hem && id.hem <= till ? dagarMellan(id.hem, till) : 0, vinster: Liga.aretsVinster(ar)};
+    andSnitt: and.length ? and.reduce(function (s, x) { return s + x.rpm; }, 0) / and.length : 0, hem: id.hem && id.hem <= till ? dagarMellan(id.hem, till) : 0, vinster: P ? {} : Liga.aretsVinster(ar), P: P};
 }
-function aretSidor(ar) {
-  var D = aretData(ar), S = [], MB = 'JFMAMJJASOND';
-  S.push({k: 'intro', bg: 'rod', h: '<div class="ar-liten">Kira K.</div><div class="ar-ar">' + ar + '</div><div class="ar-t">Kiras år</div><div class="ar-kira">' + Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', nummer: String(Logik.nummer())}) + '</div>' +
-    '<div class="ar-u">' + (D.hem ? aretTal(D.hem) + ' dagar hos familjen' : 'Ett år med Kira') + '</div>'});
+function aretSidor(ar, P) {
+  var D = aretData(ar, P), S = [], MB = 'JFMAMJJASOND';
+  S.push({k: 'intro', bg: 'rod', h: '<div class="ar-liten">Kira K.</div><div class="ar-ar' + (P ? ' ar-man-t' : '') + '">' + (P ? esc(P.namn) : ar) + '</div><div class="ar-t">' + (P ? 'med Kira' : 'Kiras år') + '</div><div class="ar-kira">' + Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', nummer: String(Logik.nummer())}) + '</div>' +
+    '<div class="ar-u">' + (P ? 'Månaden i siffror och bilder' : D.hem ? aretTal(D.hem) + ' dagar hos familjen' : 'Ett år med Kira') + '</div>'});
   if (D.prom.length) {
     var max = Math.max.apply(null, D.man.map(function (m) { return m.p; })) || 1, tp = aretTopp(D.prom);
     S.push({k: 'prom', bg: 'natt', h: '<div class="ar-liten">Ni gick</div><div class="ar-tal" data-till="' + D.prom.length + '">' + aretTal(D.prom.length) + '</div><div class="ar-t2">promenader</div>' +
       '<div class="ar-u">Det blir ' + minTxt(D.pmin) + ' ute.' + (D.langst && D.langst.min ? ' Längst: ' + minTxt(D.langst.min) + ', ' + langtDatum(D.langst.d) + '.' : '') + '</div>' +
-      '<div class="ar-staplar">' + D.man.map(function (m, j) { return '<span><i style="height:' + Math.max(3, Math.round(100 * m.p / max)) + '%;animation-delay:' + (j * 60) + 'ms"></i><b>' + MB[j] + '</b></span>'; }).join('') + '</div>' +
+      (P ? '' : '<div class="ar-staplar">' + D.man.map(function (m, j) { return '<span><i style="height:' + Math.max(3, Math.round(100 * m.p / max)) + '%;animation-delay:' + (j * 60) + 'ms"></i><b>' + MB[j] + '</b></span>'; }).join('') + '</div>') +
       (tp ? '<div class="ar-vem">Flest promenader: <b>' + esc(namnPa(tp.vem)) + '</b>, ' + tp.n + '</div>' : '')});
   }
   if (D.mat.length) {
@@ -5558,22 +5627,22 @@ function aretSidor(ar) {
     S.push({k: 'bilder', bg: 'svart', h: '<div class="ar-liten">Albumet</div><div class="ar-t2"><span class="ar-tal" data-till="' + D.bild.length + '">' + aretTal(D.bild.length) + '</span> bilder</div><div class="ar-bilder">' +
       val.map(function (x, j) { var u = Album.tumme(x.i); return '<span style="animation-delay:' + (j * 90) + 'ms">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span>'; }).join('') + '</div>'});
   }
-  if (D.prom.length || D.bild.length) S.push({k: 'manad', bg: 'rod', h: '<div class="ar-liten">Månad för månad</div><div class="ar-man">' + D.man.map(function (m, j) {
+  if (!P && (D.prom.length || D.bild.length)) S.push({k: 'manad', bg: 'rod', h: '<div class="ar-liten">Månad för månad</div><div class="ar-man">' + D.man.map(function (m, j) {
     var u = m.bild ? Album.tumme(m.bild.i) : ''; return '<span' + (u ? ' class="bild"' : '') + '>' + (u ? '<img src="' + u + '" alt="">' : '<b>' + m.p + '</b>') + '<em>' + MAN_KORT[j] + '</em></span>';
   }).join('') + '</div><div class="ar-u">Siffrorna är promenader.</div>'});
   var vk = Object.keys(D.vinster).sort(function (a, b) { return D.vinster[b] - D.vinster[a]; });
   if (vk.length) S.push({k: 'liga', bg: 'guld', h: '<div class="ar-liten">Familjeligan</div><div class="ar-krona">' + ik('krona') + '</div><div class="ar-t2">' + esc(namnPa(vk[0])) + '</div><div class="ar-u">Årets mästare med ' + (D.vinster[vk[0]] === 1 ? 'en vunnen vecka' : D.vinster[vk[0]] + ' vunna veckor') + '.' +
     (vk[1] ? ' Sedan ' + vk.slice(1).map(function (s) { return esc(namnPa(s)) + ' ' + D.vinster[s]; }).join(', ') + '.' : '') + '</div>'});
-  S.push({k: 'slut', bg: 'rod', h: '<div class="ar-t">Tack för ' + ar + '</div><div class="ar-u">Från Kira, till alla som tar hand om henne.</div><div class="ar-kira ar-kira-liten">' + Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', nummer: String(Logik.nummer())}) + '</div>' +
-    '<div class="ar-knappar">' + kn('Dela året', 'ar-dela', 'stor', null, 'dela') + kn('Se igen', 'ar-igen', 'tyst2 stor') + '</div>'});
+  S.push({k: 'slut', bg: 'rod', h: '<div class="ar-t">Tack för ' + (P ? P.namn.toLowerCase() : ar) + '</div><div class="ar-u">Från Kira, till alla som tar hand om henne.</div><div class="ar-kira ar-kira-liten">' + Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', nummer: String(Logik.nummer())}) + '</div>' +
+    '<div class="ar-knappar">' + kn(P ? 'Dela månaden' : 'Dela året', 'ar-dela', 'stor', null, 'dela') + kn('Se igen', 'ar-igen', 'tyst2 stor') + '</div>'});
   return {S: S, D: D};
 }
 var Aret = (function () {
   var S = [], D = null, i = 0, tim = 0, LANGD = 6500, raknar = 0;
-  function oppna(ar) {
-    Album.ladda(); var r = aretSidor(ar || aretAr()); S = r.S; D = r.D; i = 0;
+  function oppna(ar, P) {
+    Album.ladda(); var r = aretSidor(ar || aretAr(), P); S = r.S; D = r.D; i = 0;
     var el = Blad.oppna('<div class="ar" id="ar"></div>', {hel: true, namn: 'aret', stangd: function () { clearTimeout(tim); cancelAnimationFrame(raknar); }});
-    el.classList.add('ar-blad'); Jag.aretSett = D.ar; Jag.spara(); visa(0);
+    el.classList.add('ar-blad'); if (P) Jag.manSett = P.fran.slice(0, 7); else Jag.aretSett = D.ar; Jag.spara(); visa(0);
   }
   function visa(n) {
     var box = $('ar'); if (!box) return;
@@ -5599,8 +5668,8 @@ var Aret = (function () {
     g.fillStyle = '#D4202C'; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.moveTo(0, H * .72); g.lineTo(W, H * .58); g.lineTo(W, H); g.lineTo(0, H); g.fill();
     g.fillStyle = '#fff'; g.font = '900 64px Unbounded, sans-serif'; g.fillText('KIRA K.', 80, 140);
-    g.font = '900 330px Unbounded, sans-serif'; g.fillText(D.ar, 64, 470);
-    g.font = '700 54px Figtree, sans-serif'; g.fillText('Kiras år', 84, 560);
+    g.font = (D.P ? '900 170px' : '900 330px') + ' Unbounded, sans-serif'; g.fillText(D.P ? D.P.namn : D.ar, 64, D.P ? 420 : 470);
+    g.font = '700 54px Figtree, sans-serif'; g.fillText(D.P ? 'med Kira, ' + D.ar : 'Kiras år', 84, 560);
     if (D.prom.length) rader.push([aretTal(D.prom.length), 'promenader, ' + minTxt(D.pmin)]);
     if (D.mat.length) rader.push([aretTal(D.mat.length), 'måltider']);
     if (D.klappN) rader.push([aretTal(D.klappN), 'klappar']);
@@ -5613,7 +5682,7 @@ var Aret = (function () {
   Akt['ar-igen'] = function () { visa(0); };
   Akt['ar-dela'] = function () {
     bild().then(function (b) {
-      var f = new File([b], 'Kiras år ' + D.ar + '.png', {type: 'image/png'});
+      var f = new File([b], (D.P ? 'Kira ' + D.P.namn.toLowerCase() + ' ' : 'Kiras år ') + D.ar + '.png', {type: 'image/png'});
       if (navigator.canShare && navigator.canShare({files: [f]})) { navigator.share({files: [f]}).catch(function () {}); return; }
       var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast('Bilden laddas ner');
     });
@@ -5788,6 +5857,167 @@ ga = (function (orig) {
     return r;
   };
 })(ga);
+
+/* ============================================================
+   28. Lyftet. Flikraden får en röd platta som glider till den valda fliken, Vems tur säger vem som har gått minst i veckan, Kiras dagbok skriver en
+       text om varje dag ur loggen, Månaden visar förra månaden som en film, Hallskärmen gör en gammal iPad till en
+       tavla i hallen, och NFC-arket visar hur man säger det till Siri eller trycker på klockan.
+   ============================================================ */
+/* ---- Flikraden: plattan glider från förra fliken till den nya ---- */
+var flikForra = -1;
+ritaFlikar = (function (orig) {
+  return function () {
+    orig();
+    var el = $('flikar'), rad = el && !el.hidden ? el.firstElementChild : null; if (!rad) return;
+    var k = rad.querySelectorAll('.flik'), nu = -1, i;
+    for (i = 0; i < k.length; i++) if (k[i].getAttribute('aria-current') === 'page') nu = i;
+    if (nu < 0) return;
+    var pil = document.createElement('i'); pil.className = 'flik-pil'; pil.setAttribute('aria-hidden', 'true');
+    pil.style.setProperty('--n', k.length); pil.style.setProperty('--i', flikForra >= 0 && flikForra < k.length ? flikForra : nu);
+    rad.insertBefore(pil, rad.firstChild);
+    if (flikForra !== nu && flikForra >= 0) requestAnimationFrame(function () { requestAnimationFrame(function () { pil.style.setProperty('--i', nu); }); });
+    flikForra = nu;
+  };
+})(ritaFlikar);
+
+/* ---- Vems tur att gå ut: den som har gått minst den senaste veckan, bland dem som har gått med henne de senaste dagarna.
+        Är hon hos mamma och bara mamma går, syns inget. ---- */
+function vemsTur() {
+  var nu = idag(), n = {}, nyss = {};
+  Lager.mellan('prom', plusDagar(nu, -6), nu).forEach(function (x) { if (x.pa || !x.av || GAST[x.av]) return; n[x.av] = (n[x.av] || 0) + 1; if (x.d >= plusDagar(nu, -3)) nyss[x.av] = 1; });
+  var l = Object.keys(nyss).sort(function (a, b) { return n[a] - n[b] || (a < b ? -1 : 1); });
+  return l.length < 2 || n[l[0]] === n[l[l.length - 1]] ? null : {vem: l[0], n: n, l: l};
+}
+function genitiv(s) { return /[sxz]$/i.test(s) ? s : s + 's'; }
+function turRad() {
+  var t = vemsTur(); if (!t) return '';
+  return '<div class="tur">' + ik('prom') + '<span><b>' + (t.vem === Jag.vem ? 'Din tur att gå ut?' : esc(genitiv(namnPa(t.vem))) + ' tur att gå ut?') + '</b><span>Promenader senaste veckan: ' +
+    t.l.map(function (s) { return esc(namnPa(s)) + ' ' + t.n[s]; }).join(', ') + '.</span></span></div>';
+}
+
+/* ---- Kiras dagbok: en text om dagen, skriven ur loggen ---- */
+var TALORD = ['noll', 'en', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio'];
+function antalOrd(n, en, flera, ett) { return (n === 1 && ett ? 'ett' : n <= 10 ? TALORD[n] : String(n)) + ' ' + (n === 1 ? en : flera); }
+function dagText(d) {
+  var M = function (t) { return Lager.mellan(t, d, d); }, s = [], prom = M('prom').filter(function (x) { return !x.pa; }), mat = M('mat'), godis = M('godis'), kl = M('klapp');
+  var bajs = M('bajs'), krak = M('krak'), and = M('andning'), hand = M('hand'), tran = M('tran'), vikt = M('vikt'), vet = M('vet'), film = M('film'), tot = Logik.matInst().tider.length;
+  if (prom.length) {
+    var min = prom.reduce(function (a, x) { return a + (x.min || 0); }, 0), l = prom.reduce(function (b, x) { return (x.min || 0) > (b.min || 0) ? x : b; }, prom[0]);
+    s.push(prom.length === 1 ? 'Hon gick en promenad' + (min ? ' på ' + minTxt(min) : '') + ', med ' + namnPa(prom[0].av) + '.' :
+      'Hon gick ' + antalOrd(prom.length, 'promenad', 'promenader') + (min ? ', ' + minTxt(min) + ' sammanlagt' : '') + '.' + (l.min ? ' Längst med ' + namnPa(l.av) + ', ' + minTxt(l.min) + '.' : ''));
+  }
+  var gb = godis.reduce(function (a, x) { return a + (x.n || 1); }, 0), gt = gb ? antalOrd(gb, 'godisbit', 'godisbitar') : '';
+  if (mat.length) s.push((d < idag() && mat.length >= tot ? 'Hon fick alla sina mål' : 'Hon fick ' + antalOrd(mat.length, 'mål', 'mål', true)) + (gt ? ' och ' + gt : '') + '.');
+  else if (gt) s.push('Hon fick ' + gt + '.');
+  var kn = kl.reduce(function (a, x) { return a + (x.n || 0); }, 0), top = aretTopp(kl, function (x) { return x.n || 0; });
+  if (kn) s.push(aretTal(kn) + ' klappar' + (top && kl.length > 1 ? ', flest från ' + namnPa(top.vem) : '') + '.');
+  if (bajs.length) { var blod = bajs.filter(function (x) { return x.bl; }).length, los = bajs.filter(function (x) { return x.s >= 4; }).length; s.push(blod ? 'Blod i bajset ' + antalOrd(blod, 'gång', 'gånger') + '.' : los ? 'Magen var lite lös.' : 'Magen var fin.'); }
+  if (krak.length) s.push('Hon kräktes ' + antalOrd(krak.length, 'gång', 'gånger') + '.');
+  if (hand.length) { var sett = []; hand.forEach(function (x) { var t = (HAND[x.sort] || x.sort || '').toLowerCase(); if (t && sett.indexOf(t) < 0) sett.push(t); }); s.push('Ni såg: ' + sett.join(', ') + '.'); }
+  if (and.length) s.push('Andetag i sömnen: ' + and.map(function (x) { return x.rpm; }).join(' och ') + '.');
+  var lek = tran.filter(function (x) { return /^lek\./.test(x.trick || ''); }).length, tr = tran.length - lek;
+  if (tr) s.push('Hon tränade trick ' + antalOrd(tr, 'gång', 'gånger') + '.');
+  if (lek) s.push('Ni lekte ' + antalOrd(lek, 'lek', 'lekar') + ' med henne.');
+  if (vikt.length) s.push('Hon vägde ' + tal(vikt[vikt.length - 1].kg, 1) + ' kg.');
+  if (vet.length) s.push('Hon var hos veterinären' + (vet[0].orsak ? ': ' + vet[0].orsak.toLowerCase() : '') + '.');
+  if (film.length) s.push(storBokstav(antalOrd(film.length, 'film', 'filmer')) + ' till veterinären.');
+  if (prom.concat(mat, godis, bajs).some(function (x) { return x.av === 'h'; })) s.push(namnPa('h') + ' passade henne.');
+  return s.join(' ');
+}
+function dagbokRuta(d) {
+  var t = dagText(d); if (!t) return '';
+  var b = Album.lista().filter(function (x) { return x.d === d; }), f = b.filter(function (x) { return x.fav; })[0] || b[0], u = f ? Album.tumme(f.i) : '';
+  return '<article class="db-dag">' + (f ? '<span class="db-bild' + (u ? '' : ' laddar') + '"><img data-tid="' + f.i + '"' + (u ? ' src="' + u + '"' : '') + ' alt=""></span>' : '') +
+    '<div class="db-text"><b>' + esc(storBokstav(narDag(d) === 'i dag' || narDag(d) === 'i går' ? narDag(d) + ', ' + langtDatum(d) : langtDatum(d))) + '</b><p>' + esc(t) + '</p></div></article>';
+}
+function dagbok(n) { var u = [], d = idag(), i; for (i = 0; i < 70 && u.length < n; i++) { var r = dagbokRuta(plusDagar(d, -i)); if (r) u.push(r); } return u.join(''); }
+kiraMinnen = (function (orig) {
+  return function () {
+    var d = orig(), h = dagbok(3); if (!h) return d;
+    var k = d.map(function (x) { return x.k; }), i = ['fav', 'alla', 'tom', 'mil'].map(function (n) { return k.indexOf(n); }).filter(function (n) { return n >= 0; })[0];
+    d.splice(i == null ? d.length : i, 0, {k: 'dagbok', c: 'avs', h: '<h2>Kiras dagbok<button type="button" class="lank" data-a="dagbok">Fler dagar</button></h2><div class="db-lista">' + h + '</div>'});
+    return d;
+  };
+})(kiraMinnen);
+Akt.dagbok = function () { Album.ladda(); Blad.oppna(bladHuvud('Kiras dagbok') + '<p class="dov">Appen skriver en text om varje dag ur det ni har loggat.</p><div class="db-lista">' + (dagbok(30) || '<p class="tomt">Inget loggat än.</p>') + '</div>', {hel: true, namn: 'dagbok'}); };
+
+/* ---- Månaden: förra månaden som en film, som Kiras år ---- */
+function forraManad() { var m = plusDagar(idag().slice(0, 8) + '01', -1); return {fran: m.slice(0, 8) + '01', till: m, namn: storBokstav(MANAD_LANG[+m.slice(5, 7) - 1]), ar: m.slice(0, 4)}; }
+Akt.manaden = function () { var P = forraManad(); Aret.oppna(P.ar, P); };
+function manadIngang(ny) {
+  var P = forraManad();
+  return '<button type="button" class="man-ingang' + (ny ? ' ny' : '') + '" data-a="manaden">' + ik('kalender') + '<span><b>' + esc(P.namn) + ' med Kira</b><span>' + (ny ? 'Ny! ' : '') + 'Förra månaden som en film</span></span><span class="ar-ing-spela">' + ik('spela') + '</span></button>';
+}
+kiraKort = (function (orig) {
+  return function () { var d = orig(), i = d.map(function (x) { return x.k; }).indexOf('aret'); d.splice(i < 0 ? d.length : i + 1, 0, {k: 'manaden', c: 'avs', h: manadIngang(false)}); return d; };
+})(kiraKort);
+
+/* ---- Hallskärmen: en tavla för en gammal iPad i hallen. Den kommer ihåg att den är en tavla och öppnas igen när
+        sidan laddas om. På natten (22–06) blir den svart med en svag klocka, ett tryck visar allt en minut. ---- */
+var Hall = (function () {
+  var tim = 0, las = null, el = null, vaken = 0;
+  function ruta(ik2, t, stor, u, klass) { return '<div class="hall-ruta' + (klass ? ' ' + klass : '') + '">' + ik(ik2) + '<span class="hall-rt">' + t + '</span><b>' + stor + '</b><span class="hall-ru">' + u + '</span></div>'; }
+  function natt() { var h = new Date().getHours(); return (h >= 22 || h < 6) && Date.now() - vaken > 60000; }
+  function html() {
+    var stang = '<button type="button" class="hall-stang" data-a="blad-stang" aria-label="Stäng hallskärmen">' + ik('kryss') + '</button>';
+    if (natt()) return '<div class="hall hall-natt" data-a="hall-vakna">' + stang + '<div class="hall-klocka">' + tidStr() + '</div><div class="hall-sover">' + Konst.sover({bild: 1}) + '</div><p class="hall-dag">Kira sover. Tryck för att se allt.</p></div>';
+    var mal = Logik.maltider(), given = mal.filter(function (m) { return m.post; }).pop(), nasta = mal.filter(function (m) { return !m.post; })[0], pa = Logik.pagar();
+    var prom = Lager.mellan('prom', plusDagar(idag(), -1), idag()).filter(function (x) { return !x.pa; }).pop(), kiss = Lager.senaste('kiss'), bajs = Lager.senaste('bajs');
+    var v = Jag.vader, b = bastaTid(), t = vemsTur(), lig = Liga.vecka(veckaStart(idag()))[0], lapp = Lager.typ('lapp').filter(function (x) { return !x.klar; }).slice(-2).reverse();
+    var narT = function (x) { return x ? (x.d === idag() ? x.h || '' : narDag(x.d) + ' ' + (x.h || '')) : ''; };
+    return '<div class="hall">' + stang +
+      '<div class="hall-topp"><div><div class="hall-klocka">' + tidStr() + '</div><div class="hall-dag">' + storBokstav(langtDatum(idag())) + '</div></div><div class="hall-kira">' + Konst.ansikte({ogon: 'glada', mun: 'tunga', bild: 1}) + '</div></div>' +
+      '<div class="hall-rutor">' +
+      ruta('mat', 'Maten', given ? esc(given.namn) + ' ' + (given.post.h || '') : 'Ingen än', (given ? esc(namnPa(given.post.av)) + '. ' : '') + (nasta ? 'Nästa ' + nasta.tid : 'Klart för i dag'), nasta && (nasta.status === 'dags' || nasta.status === 'sen') ? 'varn' : '') +
+      (pa ? ruta('ute', 'Ute nu', minTxt(Math.max(1, Math.round((Date.now() - pa.st) / 60000))), 'Med ' + esc(namnPa(pa.av)), 'pa') : ruta('ute', 'Senaste promenaden', prom ? narT(prom) : 'Ingen', prom ? (prom.min ? minTxt(prom.min) + ', ' : '') + esc(namnPa(prom.av)) : 'Dags att gå ut?')) +
+      ruta('kiss', 'Kiss och bajs', kiss ? narT(kiss) : '–', bajs ? 'Bajs ' + narT(bajs) : 'Inget bajs loggat') +
+      (v && v.c ? ruta(Vader.ord(v.c.weather_code)[1] || 'sol', 'Ute är det', Vader.grad(v.c.temperature_2m) + '°', b && b.s >= 40 ? 'Bästa tiden ' + (b.nu ? 'nu' : nolla(b.h) + '–' + nolla((b.h + 1) % 24)) : 'Känns som ' + Vader.grad(v.c.apparent_temperature) + '°') : '') +
+      (t ? ruta('folk', 'Vems tur', esc(namnPa(t.vem)), 'Har gått minst den senaste veckan') : '') +
+      (lig && lig.p ? ruta('krona', 'Ligan', esc(namnPa(lig.vem)), lig.p + ' poäng i veckan') : '') + '</div>' +
+      (lapp.length ? '<div class="hall-lappar">' + lapp.map(function (x) { return '<p>' + ik('lapp') + '<span>' + esc(x.txt || '') + '<em>' + esc(namnPa(x.av)) + '</em></span></p>'; }).join('') + '</div>' : '') +
+      (navigator.wakeLock ? '' : '<p class="hjalp">Tips: ställ Autolås på Aldrig i iPadens inställningar, under Skärm och ljusstyrka, så slocknar inte skärmen.</p>') + '</div>';
+  }
+  function om() { if (el && el.isConnected) { var n = html(); if (n !== el._h) { el.innerHTML = n; el._h = n; } } }
+  async function vaka() { try { if (navigator.wakeLock && document.visibilityState === 'visible') las = await navigator.wakeLock.request('screen'); } catch (e) {} }
+  function oppna() {
+    if (el && el.isConnected) return;
+    Jag.hall = 1; Jag.spara();
+    el = Blad.oppna('', {hel: true, namn: 'hall', stangd: function () { clearInterval(tim); try { if (las) las.release(); } catch (e) {} las = null; el = null; Jag.hall = 0; Jag.spara(); }});
+    el.classList.add('hall-blad'); om(); vaka(); clearInterval(tim);
+    tim = setInterval(om, 15000);
+  }
+  Akt['hall-vakna'] = function (x, e) { if (e && e.target.closest('[data-a="blad-stang"]')) return; vaken = Date.now(); om(); };
+  Lager.pa(function () { if (el) setTimeout(om, 50); });
+  document.addEventListener('visibilitychange', function () { if (el && document.visibilityState === 'visible') { vaka(); om(); } });
+  var forsok = 0;
+  (function vanta() { if (!App.klar) { if (++forsok < 80) setTimeout(vanta, 300); return; } if (Jag.hall && !App.start && !GAST[Jag.vem]) oppna(); })();
+  return {oppna: oppna, html: html};
+})();
+Akt.hall = function () { Hall.oppna(); };
+gaTill = (function (orig) { return function (mal) { if (mal === 'hall') { if (App.flik !== 'idag') ga('idag'); Hall.oppna(); return; } orig(mal); }; })(gaTill);
+kiraInst = (function (orig) {
+  return function () {
+    var d = orig();
+    for (var i = 0; i < d.length; i++) if (d[i].h.indexOf('data-a="notiser"') >= 0) { d[i].h = d[i].h.replace('<button type="button" data-a="notiser"', rad({ik: 'hem', t: 'Hallskärm', u: 'Gör en gammal iPad till en tavla i hallen', a: 'hall', h: ik('pil')}) + '<button type="button" data-a="notiser"'); break; }
+    return d;
+  };
+})(kiraInst);
+
+/* ---- I dag: vädret på tröjan, vems tur, och månaden de första dagarna ---- */
+Vyer.idag = (function (orig) {
+  return function () {
+    var d = orig();
+    if (GAST[Jag.vem]) return d;
+    var tr = turRad(), i = d.map(function (x) { return x.k; }).indexOf('ligarad');
+    if (tr) d.splice(i < 0 ? Math.max(1, d.map(function (x) { return x.k; }).indexOf('ringar') + 1) : i + 1, 0, {k: 'tur', c: 'avs', h: tr});
+    var P = forraManad(), aretVisas = d.some(function (x) { return x.k === 'aretnu'; });
+    if (+idag().slice(8, 10) <= 4 && Jag.manSett !== P.fran.slice(0, 7) && !aretVisas) {
+      var j = d.map(function (x) { return x.k; }).indexOf('nu');
+      d.splice(j < 0 ? 1 : j + 1, 0, {k: 'manadnu', c: 'avs', h: manadIngang(true)});
+    }
+    return d;
+  };
+})(Vyer.idag);
 
 /* ============================================================
    99. Uppstarten.
