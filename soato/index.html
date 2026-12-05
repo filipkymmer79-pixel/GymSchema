@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#16233f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Soato">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Soato</title>
+<script>
+// iPhone lägger hemskärmsappen på manifestets start_url. Där får nyckeln efter # inte tappas bort, så iPhone får ett manifest
+// utan start_url (då gäller adressen som den är, med nyckeln), alla andra det vanliga. Samma lösning som i Prime och Kom ihåg.
+(function(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),l=document.createElement('link');l.rel='manifest';l.href=ios?'manifest-ios.webmanifest':'manifest.webmanifest';document.head.appendChild(l);})();
+</script>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/figtree.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/caveat.woff2">
+<style>
+@font-face{font-family:"Figtree";src:url("fonts/figtree.woff2") format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Caveat";src:url("fonts/caveat.woff2") format("woff2");font-weight:400 700;font-display:swap}
+/* Soato: märkets egen ton. Navy band som en hänglapp, rött för det viktiga, kräm som stöd.
+   Figtree för allt, Caveat bara för handskrivna siffror – som 01/40 skrivet för hand på lappen. */
+:root{
+  --bg:#ffffff;--ink:#151a2b;--mute:#5b6275;--faint:#8b92a3;--line:#e3e5eb;--card:#ffffff;--soft:#f6f3ec;--soft2:#eef0f4;
+  --navy:#16233f;--red:#d22f3c;--cream:#efe4cc;--pri:#16233f;--onpri:#ffffff;--bar:rgba(255,255,255,.94);--tabpill:#e7ebf4;--claude:#5a3fb0;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.07);
+  --f:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1322;--ink:#eef1f7;--mute:#a6aec0;--faint:#7d869a;--line:#26324c;--card:#111b2f;--soft:#152039;--soft2:#18233b;
+  --pri:#efe4cc;--onpri:#16233f;--bar:rgba(11,19,34,.94);--tabpill:#1f2d4b;--claude:#c8b8ff;--shadow:0 1px 2px rgba(0,0,0,.45);color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 var(--f);padding-bottom:calc(86px + env(safe-area-inset-bottom));overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--navy);z-index:30}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Toppen */
+.hero{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 0 18px;position:relative;overflow:hidden}
+.hero::after{content:"01/40";position:absolute;right:-8px;bottom:-34px;font:700 132px/1 var(--hand);color:rgba(255,255,255,.045);pointer-events:none}
+.hero-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;position:relative;z-index:1}
+.logo{width:clamp(104px,31vw,176px);height:auto;display:block}
+.hero h1{margin:0;font-size:clamp(34px,9.5vw,48px);line-height:1;font-weight:850;letter-spacing:-.02em}
+.count{margin:8px 0 0;color:#d9deea;font-size:16px;line-height:1.3}
+.count b{font:700 44px/.7 var(--hand);color:#fff;margin:0 3px;vertical-align:-3px;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:rgba(255,255,255,.16);border-radius:6px;overflow:hidden;margin-top:18px;position:relative;z-index:1}
+.bar i{display:block;height:100%;width:0;background:var(--cream);border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.prog{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d9deea;margin-top:6px;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.head{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 0 14px}
+.head-in{display:flex;align-items:center;gap:14px}
+.mini{width:64px;height:auto;flex:none}
+.head h1{margin:0;font-size:27px;line-height:1.1;font-weight:850;letter-spacing:-.01em}
+.head p{margin:2px 0 0;color:#d9deea;font-size:14px}
+
+/* Kort och knappar */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.note{background:var(--soft);border:0}
+.note p{margin:0;font-size:15px}
+.note .btns{margin-top:10px}
+.hem{display:flex;gap:12px;align-items:flex-start;padding:12px 12px 12px 14px}
+.hem svg{flex:none;width:24px;height:24px;margin-top:1px;fill:none;stroke:var(--pri);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hem p{flex:1;font-size:14.5px;line-height:1.45}
+.hem .x{width:36px;height:36px;font-size:22px;background:none;color:var(--mute);margin:-6px -4px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15.5px;color:var(--ink);text-decoration:none;line-height:1.15;text-align:center}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.warn{color:var(--red)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14.5px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lank{border:0;background:none;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
+.hint{margin:0;color:var(--mute);font-size:14.5px}
+.empty{color:var(--mute);padding:24px 0;margin:0}
+
+/* Nästa steg */
+.next{border:0;box-shadow:var(--shadow);margin-top:16px;position:relative}
+@media (prefers-color-scheme:dark){.next{border:1px solid var(--line)}}
+.next .lbl{margin:0;color:var(--red);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.next h2{margin:4px 0 8px;font-size:22px;line-height:1.22;letter-spacing:-.01em;text-wrap:balance}
+.next .tip{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--mute);font-size:14px}
+.late{color:var(--red);font-weight:700}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.p1{background:#e1e8f5;color:#1d2d4d}.p2{background:#f3e8d2;color:#5b4216}.p3{background:#dcefe3;color:#1c5a35}
+.p4{background:#fadfe2;color:#8e1c2b}.p5{background:var(--red);color:#fff}.p6{background:#e8e8ec;color:#373c4a}
+.p7{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+@media (prefers-color-scheme:dark){.p1{background:#22345a;color:#cfdcf5}.p2{background:#4a3a1c;color:#f3e3c0}.p3{background:#1b3d2a;color:#bfe8cf}
+  .p4{background:#4a1d25;color:#f8cdd3}.p6{background:#2a3042;color:#d5d9e3}}
+.cl{font-size:13px;font-weight:700;color:var(--claude);white-space:nowrap}
+.cl::before{content:"✦ "}
+.week{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.week b{color:var(--ink);font-weight:700}
+.week .late b{color:var(--red)}
+
+/* Listan */
+.tools{display:flex;gap:8px;align-items:center;margin:22px 0 2px}
+.chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px;margin:0 -2px}
+.add{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(210,47,60,.3)}
+.add svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.chip small{font-weight:600;opacity:.7;margin-left:2px}
+.month{margin-top:22px}
+.month h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.month h3 span{font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.tasks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.task{display:flex;align-items:flex-start;border-bottom:1px solid var(--line)}
+.ck{flex:none;width:52px;min-height:60px;border:0;background:none;display:grid;place-items:center;padding:0}
+.ck i{width:27px;height:27px;border-radius:9px;border:2px solid var(--faint);display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s}
+.ck:active i{transform:scale(.88)}
+.ck svg{width:17px;height:17px;stroke:var(--onpri);fill:none;opacity:0}
+.task.done .ck i{background:var(--pri);border-color:var(--pri)}
+.task.done .ck svg{opacity:1}
+.tb{flex:1;min-width:0;text-align:start;border:0;background:none;padding:15px 8px 13px 0;display:grid;gap:5px}
+.tt{font-weight:650;line-height:1.3;font-size:16px}
+.task.done .tt{text-decoration:line-through;color:var(--mute);font-weight:500}
+.task .nt{font-size:13px;color:var(--mute)}
+.task.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,30%{background:color-mix(in srgb,var(--red) 14%,transparent)}100%{background:transparent}}
+
+/* Låset */
+.lock{text-align:left}
+.lock h2{margin:0 0 6px;font-size:21px}
+.lock p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.lock .row{display:flex;gap:8px}
+.lock input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px;min-height:46px}
+.lock .err{color:var(--red);font-weight:700;margin:10px 0 0;font-size:14.5px}
+
+/* Teckningar */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stat{background:var(--soft);border-radius:14px;padding:10px 12px 12px}
+.stat b{display:block;font:700 36px/1 var(--hand);font-variant-numeric:tabular-nums}
+.stat b small{font-size:22px;color:var(--mute)}
+.stat span{font-size:13px;color:var(--mute);font-weight:700}
+.stat i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.stat i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:3px;transition:width .5s ease}
+.dtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin:14px 0 12px}
+.tile{position:relative;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--soft);overflow:hidden;padding:0}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.tile b{position:absolute;left:8px;top:2px;font:700 30px/1 var(--hand);color:var(--ink)}
+.tile.has b{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.75);z-index:1}
+.tile.has::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(rgba(10,15,30,.42),transparent);z-index:1}
+.tile .dot{position:absolute;right:7px;bottom:7px;width:12px;height:12px;border-radius:50%;background:var(--line);box-shadow:0 0 0 2px var(--card)}
+.st1 .dot,.lg1{background:#3b6fd8}
+.st2 .dot,.lg2{background:var(--pri)}
+.lg0{background:var(--line)}.lg3{background:var(--red)}
+.tile.st3 .dot{display:none}
+.tile.st3::after{content:"Släppt";position:absolute;left:0;right:0;bottom:0;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:2px 0 3px}
+.tile.flash{animation:flash 1.2s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* Räknaren */
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
+@media (min-width:760px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.res{position:sticky;top:16px}}
+.res{border-radius:16px;background:var(--navy);color:#fff;padding:18px}
+.res .rl{margin:0;color:#c9d0de;font-size:15px}
+.big{margin:2px 0 0;font:700 clamp(56px,15vw,80px)/1 var(--hand);white-space:nowrap;font-variant-numeric:tabular-nums}
+.big.neg{color:#ff9aa4}
+.stackb{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:14px 0 10px;background:rgba(255,255,255,.12)}
+.stackb i{display:block;height:100%}
+.lgd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:4px 14px;font-size:14px;color:#dfe4ee}
+.lgd li{display:flex;justify-content:space-between;gap:8px}
+.lgd b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sums{margin:16px 0 0;display:grid;gap:8px}
+.sums div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+.sums dt{color:#c9d0de}
+.sums dd{margin:0;font-weight:800;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.rnote{margin:12px 0 0;font-size:13px;color:#c9d0de}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.mini-res{position:fixed;left:0;right:0;top:0;z-index:25;display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 9px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.18);transform:translateY(-110%);transition:transform .22s ease}
+.mini-res.on{transform:none}
+.mini-res b{font:700 26px/1 var(--hand);white-space:nowrap}
+.mini-res span{color:#d9deea;white-space:nowrap}
+.mini-res .neg{color:#ff9aa4}
+@media (min-width:760px){.mini-res{display:none}}
+.fld{display:grid;gap:4px;align-content:end}
+.fld.w{grid-column:1/-1}
+.fl{font-size:14px;color:var(--mute);font-weight:700}
+.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding-right:12px}
+.inp:focus-within{border-color:var(--pri)}
+.inp input{flex:1;min-width:0;border:0;background:none;padding:10px 12px;font-size:16px;min-height:46px;width:100%;outline:none;font-variant-numeric:tabular-nums}
+.inp em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+
+/* Mer */
+.mc h2{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.mc p{margin:0;color:var(--mute);font-size:15px}
+.mc .btns{margin-top:12px}
+.shift{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.foot{margin:26px 0 0;color:var(--faint);font-size:13px;text-align:center}
+
+/* Bladet */
+.scrim{position:fixed;inset:0;background:rgba(8,12,22,.55);z-index:40}
+.sheet{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:92vh;max-height:92svh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:20px 20px 0 0;padding:0 max(16px,env(safe-area-inset-left)) calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media (min-width:640px){.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(580px,92vw);max-height:88vh;border-radius:20px}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+.shh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0 10px}
+.shh h2{margin:0;font-size:20px;line-height:1.25}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);font-size:26px;line-height:1}
+.form{display:grid;gap:12px;padding-bottom:6px}
+.form label:not(.btn),.flbl{display:grid;gap:4px;align-content:start;font-size:14px;font-weight:700;color:var(--mute);margin:0}
+.form input:focus,.form textarea:focus,.form select:focus,.lock input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
+.form input[type=text],.form input[type=date],.form input[type=number],.form select,.form textarea{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font-size:16px;min-height:46px;color:var(--ink);font-weight:400;width:100%;-webkit-appearance:none;appearance:none}
+.form input[type=date]{display:block;min-width:0}
+.form select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.form textarea{min-height:88px;resize:vertical;line-height:1.45}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.quick .btn{white-space:nowrap;padding:0 10px}
+.form label.chk{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:16px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--navy)}
+.tipbox{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
+.tipbox b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+.ai{border-top:1px solid var(--line);padding-top:14px}
+.ai p{margin:0 0 10px;font-size:14.5px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.slots{display:grid;grid-template-columns:1fr 1fr;background:var(--soft2);border-radius:12px;padding:4px;gap:4px}
+.slots button{min-height:40px;border:0;border-radius:9px;background:none;font-weight:700;font-size:15px;color:var(--mute)}
+.slots button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.photo{border-radius:14px;background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;color:var(--mute);border:0;padding:0;width:100%;text-align:center}
+.photo img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
+.photo span{padding:12px;font-size:15px}
+.dmsg{min-height:1.4em}
+.sure{color:#fff!important;background:var(--red)!important;border-color:var(--red)!important}
+
+/* Bilden i helskärm */
+.viewer{position:fixed;inset:0;z-index:50;background:#000;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.viewer img{width:100%;height:100%;object-fit:contain;padding-top:env(safe-area-inset-top)}
+.vbar{display:flex;gap:8px;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.vbar button{min-height:46px;padding:0 20px;border-radius:12px;border:0;background:#fff;color:#16233f;font-weight:800;font-size:16px}
+
+/* Firandet */
+.party{position:fixed;inset:0;z-index:55;display:grid;place-items:center;background:rgba(8,12,22,.72);padding:24px}
+.party-in{background:var(--navy);color:#fff;border-radius:22px;padding:26px 22px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.party-in img{width:150px;height:auto;margin:0 auto 6px;display:block}
+.party-big{margin:0;font:700 46px/1.05 var(--hand)}
+.party-in p{margin:8px 0 0;color:#d9deea}
+.party-in .btn{margin-top:18px;background:var(--cream);border-color:var(--cream);color:var(--navy);min-width:160px}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+
+/* Meddelandet */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;width:max-content;max-width:calc(100vw - 32px);background:var(--navy);color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);min-height:48px}
+@media (prefers-color-scheme:dark){.toast{background:#22345a}}
+.toast span{font-size:15px;line-height:1.3;padding:6px 0}
+.toast button{flex:none;min-height:40px;border:0;border-radius:10px;background:var(--cream);color:var(--navy);font-weight:800;padding:0 14px}
+.toast.solo{padding-right:16px}
+
+/* Flikarna */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabbar button{display:grid;justify-items:center;gap:1px;min-height:54px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:800;padding:2px 0}
+.tabbar .ic{width:58px;height:31px;border-radius:999px;display:grid;place-items:center;transition:background .2s}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar [aria-selected=true]{color:var(--ink)}
+.tabbar [aria-selected=true] .ic{background:var(--tabpill);color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="sbar" aria-hidden="true"></div>
+
+<main>
+<section id="v-plan" class="view" aria-label="Plan">
+  <header class="hero">
+    <div class="wrap hero-in">
+      <img class="logo" src="logo.png" width="720" height="531" alt="Soatos logga: en blyertsfigur som grundaren ritade på en vägg som liten">
+      <div>
+        <h1>Soato</h1>
+        <p class="count" id="count">Drop 01/40</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="bar" role="progressbar" aria-label="Hur mycket av planen som är klart" aria-valuemin="0" aria-valuemax="100" id="barBox"><i id="barFill"></i></div>
+      <div class="prog"><span id="progTxt"></span><span id="progPct"></span></div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div id="hemHint"></div>
+    <div id="lockBox"></div>
+    <div id="planBox">
+      <div class="card next" id="next"></div>
+      <div class="tools">
+        <div class="chips" id="chips" role="group" aria-label="Visa">
+          <button class="chip" data-f="kvar" aria-pressed="true">Kvar</button>
+          <button class="chip" data-f="veckan" aria-pressed="false">Veckan</button>
+          <button class="chip" data-f="alla" aria-pressed="false">Alla</button>
+          <button class="chip" data-f="klara" aria-pressed="false">Klara</button>
+          <button class="chip" data-f="claude" aria-pressed="false">Claude hjälper</button>
+        </div>
+        <button class="add" id="addBtn" aria-label="Ny uppgift" title="Ny uppgift"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div id="list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-teckningar" class="view" aria-label="Teckningar" hidden>
+  <header class="head"><div class="wrap head-in"><img class="mini" src="logo.png" width="720" height="531" alt=""><div><h1>Teckningar</h1><p>40 teckningar blir 40 drops</p></div></div></header>
+  <div class="wrap">
+    <div class="stats" id="dStats"></div>
+    <div class="dtools">
+      <label class="btn pri sm" for="bulkFile"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Lägg in flera foton</label>
+      <input class="vh" type="file" id="bulkFile" accept="image/*" multiple>
+      <span class="hint" id="bulkMsg"></span>
+    </div>
+    <p class="hint" style="margin-top:10px">Tryck på en ruta för foto, ren fil, namn och historia. Rutans nummer är dropens nummer.</p>
+    <div class="grid" id="grid"></div>
+    <p class="legend"><span><i class="lg0"></i>Inte fotad</span><span><i class="lg1"></i>Fotad</span><span><i class="lg2"></i>Ren fil klar</span><span><i class="lg3"></i>Släppt</span></p>
+  </div>
+</section>
+
+<section id="v-raknare" class="view" aria-label="Räknare" hidden>
+  <header class="head"><div class="wrap head-in"><img class="mini" src="logo.png" width="720" height="531" alt=""><div><h1>Räknare</h1><p>Vad du tjänar på ett plagg och på en drop</p></div></div></header>
+  <div class="mini-res" id="rMini" aria-hidden="true"><span>Per plagg <b id="rMini1"></b></span><span>Dropen <b id="rMini2"></b></span></div>
+  <div class="wrap">
+    <div class="calc">
+      <div class="res" id="rRes" aria-live="polite">
+        <p class="rl">Vinst per plagg</p>
+        <p class="big" id="rProfit">0 kr</p>
+        <div class="stackb" id="rStack" aria-hidden="true"></div>
+        <ul class="lgd" id="rLegend"></ul>
+        <dl class="sums">
+          <div><dt>Vinst för hela dropen</dt><dd id="rDrop"></dd></div>
+          <div><dt>Till psykisk hälsa</dt><dd id="rGift"></dd></div>
+          <div><dt>Moms att betala</dt><dd id="rMoms"></dd></div>
+          <div><dt>Sålda plagg för att gå jämnt</dt><dd id="rBe"></dd></div>
+        </dl>
+        <p class="rnote" id="rNote"></p>
+      </div>
+      <div class="inputs" id="calcForm"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-mer" class="view" aria-label="Mer" hidden>
+  <header class="head"><div class="wrap head-in"><img class="mini" src="logo.png" width="720" height="531" alt=""><div><h1>Mer</h1><p>Kalendern, säkerhetskopian och planen</p></div></div></header>
+  <div class="wrap" id="merBox"></div>
+</section>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="Delar av appen">
+  <button role="tab" id="tab-plan" data-v="plan" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 6.5l1.8 1.8L8.6 5"/><path d="M11.5 7h9"/><path d="M3.5 12.5l1.8 1.8L8.6 11"/><path d="M11.5 13h9"/><path d="M4.5 18.5h3"/><path d="M11.5 19h9"/></svg></span>Plan</button>
+  <button role="tab" id="tab-teckningar" data-v="teckningar" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.2L15.8 5a2 2 0 0 1 2.9 0l.3.3a2 2 0 0 1 0 2.9L8.2 19z"/><path d="M13.8 7l3.2 3.2"/></svg></span>Teckningar</button>
+  <button role="tab" id="tab-raknare" data-v="raknare" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.6"/><path d="M8.5 7.2h7"/><path d="M8.6 11.5h.01M12 11.5h.01M15.4 11.5h.01M8.6 15h.01M12 15h.01M15.4 15h.01M8.6 18h.01M12 18h.01M15.4 18h.01" stroke-width="2.6"/></svg></span>Räknare</button>
+  <button role="tab" id="tab-mer" data-v="mer" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></span>Mer</button>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="shh"><h2 id="sheetTitle"></h2><button class="x" id="sheetClose" aria-label="Stäng">×</button></div>
+  <div id="sheetBody"></div>
+</div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Bilden i helskärm" hidden>
+  <img id="viewerImg" alt="">
+  <div class="vbar"><button id="viewerShare">Dela</button><button id="viewerClose">Stäng</button></div>
+</div>
+<div class="party" id="party" role="dialog" aria-modal="true" aria-labelledby="partyBig" hidden>
+  <div class="party-in"><img src="logo.png" width="720" height="531" alt=""><p class="party-big" id="partyBig"></p><p id="partySub"></p><button class="btn" id="partyOk">Fortsätt</button></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastTxt"></span><button id="toastUndo" hidden>Ångra</button></div>
+
+<!-- Planen ligger förseglad: AES-128-GCM, base64 av IV (12 byte) + chiffertext + tagg (16 byte). Nyckeln står bara i Filips länk. -->
+<script type="text/plain" id="planData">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</script>
+<script>
+(function(){
+"use strict";
+const BUILD = "5 december 2026, 01.16";
+const LS = "soato.v1", LK = "soato.k", MAGIC = "SOATO-BACKUP-1\n";
+const PH = ["Grunden", "Produkten", "Pengar & butik", "Publiken", "Drop 01", "Efter dropen", "Senare"];
+const PC = {"Grunden": "p1", "Produkten": "p2", "Pengar & butik": "p3", "Publiken": "p4", "Drop 01": "p5", "Efter dropen": "p6", "Senare": "p7"};
+const MON = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+const ST = ["Inte fotad", "Fotad", "Ren fil klar", "Släppt"];
+const CDEF = {pris: 1200, antal: 25, plagg: 350, brodyr: 150, etikett: 20, forp: 30, frakt: 0, avgift: 3, gava: 100, fasta: 2000, moms: 25};
+const CF = [["pris", "Pris till kund, inklusive moms", "kr", 1], ["antal", "Plagg i dropen", "st", 0], ["plagg", "Blank hoodie", "kr", 0], ["brodyr", "Brodyr eller tryck", "kr", 0], ["etikett", "Etiketter och nummer", "kr", 0], ["forp", "Förpackning och kort", "kr", 0], ["frakt", "Frakt du står för", "kr", 0], ["avgift", "Betalavgift", "%", 0], ["gava", "Till psykisk hälsa per plagg", "kr", 1], ["fasta", "Fasta kostnader: prov, butik och foto", "kr", 1], ["moms", "Moms", "%", 0]];
+const VIEWS = ["plan", "teckningar", "raknare", "mer"];
+const CK = '<svg viewBox="0 0 16 16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
+const I_CLAUDE = '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>';
+const I_SHARE = '<svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v7.5h14V12"/></svg>';
+const I_CAL = '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
+const p2 = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+const today = () => iso(new Date());
+const pd = s => { if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; const a = s.split("-").map(Number), d = new Date(a[0], a[1] - 1, a[2]); return isNaN(d) ? null : d; };
+const fd = s => { const d = pd(s); return d ? d.toLocaleDateString("sv-SE", {weekday: "short", day: "numeric", month: "short"}) : ""; };
+const fdl = s => { const d = pd(s); return d ? d.getDate() + " " + MON[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "") : ""; };
+const dd = s => { const d = pd(s); return d ? Math.round((d - pd(today())) / 864e5) : null; };
+const addDays = (s, n) => { const d = pd(s); if (!d) return s; d.setDate(d.getDate() + n); return iso(d); };
+const endOfWeek = () => { const d = new Date(); d.setDate(d.getDate() + (7 - d.getDay()) % 7); return iso(d); };
+const nf = new Intl.NumberFormat("sv-SE", {maximumFractionDigits: 0});
+const kr = n => nf.format(Math.round(n)) + " kr";
+const str = v => typeof v === "string" ? v : "";
+const dKey = n => "d" + p2(n);
+const reduced = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const standalone = () => !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone);
+
+/* ============ Det som sparas i telefonen ============ */
+// soato.v1 i webbläsarens minne: uppgifterna, teckningarnas text och status, räknaren. Bilderna ligger i IndexedDB (soato/bilder).
+function fresh(){ return {v: 1, tasks: {}, seen: [], drawings: {}, calc: null, ui: {}, ctx: "", backupAt: null, start: today()}; }
+function cleanTask(t, id){
+  if (!t || typeof t !== "object") return null;
+  const o = {id, order: Number(t.order) || 0, title: str(t.title).trim() || "Uppgift", due: pd(t.due) ? t.due : null, phase: PH.includes(t.phase) ? t.phase : "Senare",
+    claude: !!t.claude, tip: str(t.tip), note: str(t.note), done: !!t.done, doneAt: pd(t.doneAt) ? t.doneAt : null, seed: !!t.seed, u: !!t.u};
+  if (t.key === "drop") o.key = "drop";
+  return o;
+}
+function cleanDrawing(d){
+  d = d && typeof d === "object" ? d : {};
+  const a = Number(d.age);
+  return {title: str(d.title), age: d.age !== null && d.age !== "" && Number.isFinite(a) ? Math.max(0, Math.min(99, Math.round(a))) : null, story: str(d.story),
+    status: ST.includes(d.status) ? d.status : ST[0], foto: Number(d.foto) || null, ren: Number(d.ren) || null, renNamn: str(d.renNamn)};
+}
+function clean(s){
+  const o = fresh();
+  if (!s || typeof s !== "object") return o;
+  if (s.tasks && typeof s.tasks === "object") for (const id of Object.keys(s.tasks)) { if (!/^[A-Za-z0-9_-]{1,40}$/.test(id)) continue; const t = cleanTask(s.tasks[id], id); if (t) o.tasks[id] = t; }
+  o.seen = Array.isArray(s.seen) ? s.seen.filter(x => typeof x === "string") : [];
+  if (s.drawings && typeof s.drawings === "object") for (const id of Object.keys(s.drawings)) if (/^d(0[1-9]|[1-3]\d|40)$/.test(id)) o.drawings[id] = cleanDrawing(s.drawings[id]);
+  if (s.calc && typeof s.calc === "object"){ const c = {}; for (const k in CDEF){ const v = Number(s.calc[k]); c[k] = Number.isFinite(v) ? v : CDEF[k]; } o.calc = c; }
+  if (s.ui && typeof s.ui === "object") o.ui = {hemDold: !!s.ui.hemDold};
+  o.ctx = str(s.ctx); o.backupAt = str(s.backupAt) || null; o.start = pd(s.start) ? s.start : today();
+  return o;
+}
+function load(){ try { const s = JSON.parse(localStorage.getItem(LS) || "null"); if (s && s.v === 1) return clean(s); } catch(e){} return fresh(); }
+let S = load();
+let saveFel = false;
+function persist(){
+  try { localStorage.setItem(LS, JSON.stringify(S)); saveFel = false; }
+  catch(e){ if (!saveFel) toast("Kunde inte spara. Telefonens minne kan vara fullt."); saveFel = true; }
+}
+const TL = () => Object.values(S.tasks);
+const byDue = (a, b) => { const x = a.due || "9999", y = b.due || "9999"; return x < y ? -1 : x > y ? 1 : (a.order - b.order) || (a.id < b.id ? -1 : 1); };
+const monthKey = t => { const d = pd(t.due); return d ? d.getFullYear() * 100 + d.getMonth() : 999999; };
+const monthName = k => { if (k === 999999) return "Senare"; const y = Math.floor(k / 100), m = MON[k % 100]; return m[0].toUpperCase() + m.slice(1) + (y !== new Date().getFullYear() ? " " + y : ""); };
+const drawing = id => S.drawings[id] || (S.drawings[id] = cleanDrawing({}));
+const dropTask = () => TL().find(t => t.key === "drop") || null;
+
+/* ============ Bilderna (IndexedDB) ============ */
+// Varje bild sparas som {t: typ, b: ArrayBuffer, n: filnamn}: d07:foto, d07:foto:t (liten), d07:ren, d07:ren:t
+const IDB = (() => {
+  let p = null;
+  const open = () => p || (p = new Promise((res, rej) => {
+    if (!window.indexedDB){ rej(new Error("idb")); return; }
+    const r = indexedDB.open("soato", 1);
+    r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("bilder")) r.result.createObjectStore("bilder"); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error("blocked"));
+  }).catch(e => { p = null; throw e; }));
+  const run = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => {
+    const tx = db.transaction("bilder", mode), st = tx.objectStore("bilder"); const out = fn(st);
+    tx.oncomplete = () => res(out && "result" in out ? out.result : (Array.isArray(out) ? out.map(r => r.result) : undefined));
+    tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error || new Error("abort"));
+  }); };
+  return {
+    get: k => run("readonly", st => st.get(k)),
+    many: ks => run("readonly", st => ks.map(k => st.get(k))),
+    keys: () => run("readonly", st => st.getAllKeys()),
+    batch: ops => run("readwrite", st => { ops.forEach(o => o.del ? st.delete(o.k) : st.put(o.v, o.k)); return null; }),
+    clear: () => run("readwrite", st => { st.clear(); return null; })
+  };
+})();
+async function rec(blob, namn){ return {t: blob.type || "application/octet-stream", b: await blob.arrayBuffer(), n: namn || ""}; }
+const toBlob = r => r && r.b ? new Blob([r.b], {type: r.t || "application/octet-stream"}) : null;
+const URLS = {};
+function dropUrl(k){ if (URLS[k]){ URL.revokeObjectURL(URLS[k]); delete URLS[k]; } }
+function dropAllUrls(){ for (const k of Object.keys(URLS)) dropUrl(k); }
+function loadImg(blob){ return new Promise((res, rej) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => res({im, u}); im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("bild")); }; im.src = u; }); }
+async function scaled(blob, max, q){
+  const {im, u} = await loadImg(blob);
+  try {
+    const s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth * s)), h = Math.max(1, Math.round(im.naturalHeight * s));
+    const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("bild")), "image/jpeg", q));
+  } finally { URL.revokeObjectURL(u); }
+}
+let bedOmPlats = false;
+function askPersist(){ if (bedOmPlats) return; bedOmPlats = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e){} }
+
+/* ============ Den förseglade planen ============ */
+// Repot är öppet för alla, så planen ligger krypterad i #planData. Nyckeln står efter k= i länken från Claude
+// och sparas bara i telefonen (soato.k). Utan nyckel syns ett lås – teckningarna och räknaren fungerar ändå.
+let KEY = null, PLAN = null, LAS = "";   // LAS: "" låst, "provar", "fel", "ok"
+function b64(s){ s = String(s).trim().replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+function keyFrom(t){
+  t = String(t || "").trim();
+  let m = t.match(/[#&?]k=([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/); if (m) return m[1];
+  m = t.match(/^([A-Za-z0-9_-]{22})$/); return m ? m[1] : null;
+}
+async function openPlan(k){
+  const el = $("planData"), txt0 = el ? el.textContent.trim() : "";
+  if (!txt0 || !window.crypto || !crypto.subtle) throw new Error("saknas");
+  const raw = b64(txt0), nk = await crypto.subtle.importKey("raw", b64(k), "AES-GCM", false, ["decrypt"]);
+  const pt = new Uint8Array(await crypto.subtle.decrypt({name: "AES-GCM", iv: raw.subarray(0, 12)}, nk, raw.subarray(12)));
+  let txt;
+  if (pt[0] === 0x1f && pt[1] === 0x8b){
+    if (!window.DecompressionStream) throw new Error("gzip");
+    txt = await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  } else txt = new TextDecoder().decode(pt);
+  const p = JSON.parse(txt);
+  if (!p || !Array.isArray(p.tasks)) throw new Error("form");
+  return p;
+}
+// Nya uppgifter i planen läggs till en gång. Uppgifter som Filip inte har ändrat följer planen; det han har ändrat behåller han.
+function mergePlan(p){
+  let nya = 0;
+  for (const s of p.tasks){
+    if (!s || typeof s.id !== "string") continue;
+    const base = cleanTask(Object.assign({}, s, {seed: true, u: false, note: ""}), s.id);
+    if (!base) continue;
+    if (!S.seen.includes(s.id)){ S.seen.push(s.id); if (!S.tasks[s.id]){ S.tasks[s.id] = base; nya++; } }
+    else { const t = S.tasks[s.id]; if (t && t.seed && !t.u){ t.order = base.order; t.title = base.title; t.due = base.due; t.phase = base.phase; t.claude = base.claude; t.tip = base.tip; if (base.key) t.key = base.key; else delete t.key; } }
+  }
+  if (typeof p.ctx === "string") S.ctx = p.ctx;
+  persist();
+  return nya;
+}
+async function unlock(k){
+  LAS = "provar"; renderLock();
+  try {
+    const p = await openPlan(k);
+    KEY = k; PLAN = p; LAS = "ok";
+    try { localStorage.setItem(LK, k); } catch(e){}
+    mergePlan(p); setHash(); renderAll();
+    return true;
+  } catch(e){ LAS = "fel"; renderLock(); return false; }
+}
+
+/* ============ Toppen ============ */
+function renderTop(){
+  const all = TL(), n = all.length, d = all.filter(t => t.done).length, pct = n ? Math.round(d / n * 100) : 0;
+  $("barFill").style.width = pct + "%"; $("barBox").setAttribute("aria-valuenow", String(pct));
+  $("progTxt").textContent = n ? d + " av " + n + " klara" : (KEY || LAS === "provar" ? "Öppnar planen…" : "Planen är låst");
+  $("progPct").textContent = n ? pct + " %" : "";
+  const dt = dropTask(), c = $("count");
+  if (!dt || !dt.due){ c.textContent = "Drop 01/40"; return; }
+  const k = dd(dt.due);
+  if (dt.done) c.textContent = "Drop 01/40 är ute";
+  else if (k > 1) c.innerHTML = "Drop 01/40 om <b>" + k + "</b> dagar";
+  else if (k === 1) c.textContent = "Drop 01/40 öppnar i morgon";
+  else if (k === 0) c.textContent = "Drop 01/40 öppnar i dag";
+  else c.textContent = "Drop 01/40 skulle ha öppnat för " + (-k) + " dagar sedan";
+}
+
+/* ============ Hemskärmen och låset ============ */
+function renderHem(){
+  const box = $("hemHint");
+  if (standalone() || S.ui.hemDold){ box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="card note hem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v7.5h14V12"/></svg><p><b>Lägg Soato på hemskärmen först:</b> Dela och sedan Lägg till på hemskärmen. Appen där har ett eget minne, så bockar du här i Safari följer de inte med.</p><button class="x" id="hemOk" aria-label="Dölj tipset om hemskärmen">×</button></div>';
+  $("hemOk").onclick = () => { S.ui.hemDold = true; persist(); renderHem(); };
+}
+function renderLock(){
+  const box = $("lockBox"), har = TL().length > 0;
+  $("planBox").hidden = !har;
+  if (har && LAS !== "fel"){ box.innerHTML = ""; renderTop(); return; }
+  if (har && LAS === "fel"){ box.innerHTML = '<div class="card note"><p>Nyckeln i länken stämmer inte med den här versionen av planen. Det du redan har syns som vanligt. Har du fått en ny länk av Claude, öppna den.</p></div>'; renderTop(); return; }
+  if (LAS === "provar"){ box.innerHTML = '<div class="card lock"><h2>Öppnar planen…</h2></div>'; renderTop(); return; }
+  box.innerHTML = '<div class="card lock"><h2>Planen är låst</h2><p>Sidan är öppen för alla, så planen ligger krypterad. Öppna Soato med länken du fick av Claude – den slutar med en nyckel efter #k=. Eller klistra in länken här.</p>' +
+    '<div class="row"><input id="keyIn" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/soato/#k=…" enterkeyhint="go" aria-label="Länken från Claude"><button class="btn pri" id="keyGo">Öppna</button></div>' +
+    (LAS === "fel" ? '<p class="err">Det där är inte rätt nyckel. Kolla att hela länken kom med.</p>' : "") +
+    '<p class="hint" style="margin-top:12px">Teckningarna och räknaren fungerar utan nyckel.</p></div>';
+  const go = () => { const k = keyFrom($("keyIn").value); if (!k){ LAS = "fel"; renderLock(); return; } unlock(k); };
+  $("keyGo").onclick = go;
+  $("keyIn").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  renderTop();
+}
+
+/* ============ Nästa steg ============ */
+function metaHtml(t){
+  let date = "";
+  if (t.due){
+    const k = dd(t.due);
+    date = !t.done && k < 0 ? '<span class="late">Försenad: ' + esc(fd(t.due)) + '</span>' : !t.done && k === 0 ? '<span class="late">I dag</span>' : !t.done && k === 1 ? '<span>I morgon</span>' : '<span>' + esc(fd(t.due)) + '</span>';
+  }
+  return date + '<span class="pill ' + PC[t.phase] + '">' + esc(t.phase) + '</span>' + (t.claude ? '<span class="cl">Claude hjälper</span>' : '');
+}
+function weekInfo(){
+  const open = TL().filter(t => !t.done), eow = endOfWeek(), td = today();
+  const late = open.filter(t => t.due && t.due < td).length, week = open.filter(t => t.due && t.due >= td && t.due <= eow).length;
+  let pace = "";
+  const dt = dropTask();
+  if (dt && dt.due && !dt.done){
+    const k = dd(dt.due), fore = open.filter(t => t.due && t.due <= dt.due).length;
+    if (k > 0 && fore){ const w = Math.max(1, Math.ceil(k / 7)); pace = "Till dropen: <b>" + fore + "</b> kvar på " + w + (w === 1 ? " vecka" : " veckor") + ", ungefär <b>" + Math.ceil(fore / w) + "</b> i veckan."; }
+  }
+  return {late, week, pace};
+}
+function renderNext(){
+  const box = $("next"), open = TL().filter(t => !t.done).sort(byDue), t = open[0];
+  if (!t){
+    box.innerHTML = '<p class="lbl">Nästa steg</p><h2>' + (TL().length ? "Allt är klart. Snyggt jobbat." : "Planen är tom.") + '</h2><p class="tip">Lägg till en ny uppgift när du vet vad som kommer härnäst.</p>';
+    delete box.dataset.id; return;
+  }
+  const w = weekInfo();
+  box.dataset.id = t.id;
+  box.innerHTML = '<p class="lbl">Nästa steg</p><h2>' + esc(t.title) + '</h2><div class="meta">' + metaHtml(t) + '</div>' +
+    (t.tip ? '<p class="tip">' + esc(t.tip) + '</p>' : '') +
+    '<div class="btns"><button class="btn pri" data-a="nextDone">' + CK.replace('<svg', '<svg style="stroke:currentColor;fill:none;width:18px;height:18px"') + 'Klar</button>' +
+    (t.claude ? '<button class="btn" data-a="nextAsk">' + I_CLAUDE + 'Fråga Claude</button>' : '') +
+    '<button class="btn" data-a="nextOpen">Visa mer</button></div>' +
+    '<div class="week"><span>Den här veckan: <b>' + w.week + '</b> kvar' + (w.late ? '</span><span class="late">Försenade: <b>' + w.late + '</b> – <button class="lank" data-a="shift">skjut fram planen</button>' : '') + '</span>' +
+    (w.pace ? '<span>' + w.pace + '</span>' : '') + '</div>';
+}
+
+/* ============ Listan ============ */
+let filter = "kvar";
+function rowHtml(t){
+  return '<li class="task' + (t.done ? " done" : "") + '" data-id="' + esc(t.id) + '"><button class="ck" aria-pressed="' + t.done + '" aria-label="' + (t.done ? "Markera som inte klar: " : "Markera som klar: ") + esc(t.title) + '"><i>' + CK + '</i></button>' +
+    '<button class="tb"><span class="tt">' + esc(t.title) + '</span><span class="meta">' + metaHtml(t) + '</span>' + (t.note ? '<span class="nt">Anteckning: ' + esc(t.note.length > 70 ? t.note.slice(0, 68).trim() + "…" : t.note) + '</span>' : '') + '</button></li>';
+}
+function renderChips(){
+  const open = TL().filter(t => !t.done), eow = endOfWeek();
+  const n = {kvar: open.length, veckan: open.filter(t => t.due && t.due <= eow).length, alla: TL().length, klara: TL().length - open.length, claude: open.filter(t => t.claude).length};
+  for (const c of $("chips").children){ const f = c.dataset.f, base = {kvar: "Kvar", veckan: "Veckan", alla: "Alla", klara: "Klara", claude: "Claude hjälper"}[f]; c.innerHTML = esc(base) + ' <small>' + n[f] + '</small>'; c.setAttribute("aria-pressed", String(f === filter)); }
+}
+function renderList(){
+  const L = $("list");
+  if (!TL().length){ L.innerHTML = ""; return; }
+  let ts = TL().sort(byDue);
+  const eow = endOfWeek();
+  if (filter === "kvar") ts = ts.filter(t => !t.done);
+  else if (filter === "veckan") ts = ts.filter(t => !t.done && t.due && t.due <= eow);
+  else if (filter === "klara") ts = ts.filter(t => t.done).sort((a, b) => (b.doneAt || "").localeCompare(a.doneAt || "") || byDue(a, b));
+  else if (filter === "claude") ts = ts.filter(t => t.claude && !t.done);
+  if (!ts.length){ L.innerHTML = '<p class="empty">' + (filter === "klara" ? "Inget är bockat än." : filter === "veckan" ? "Inget mer den här veckan. Ta något från nästa vecka om du vill ligga före." : "Inget kvar här. Snyggt jobbat.") + '</p>'; return; }
+  if (filter === "klara"){ L.innerHTML = '<div class="month"><h3>Klart<span>' + ts.length + ' st</span></h3><ul class="tasks">' + ts.map(rowHtml).join("") + '</ul></div>'; return; }
+  const groups = new Map();
+  for (const t of ts){ const k = monthKey(t); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
+  let h = "";
+  for (const [k, arr] of groups){
+    const all = TL().filter(t => monthKey(t) === k), dn = all.filter(t => t.done).length;
+    h += '<div class="month"><h3>' + esc(monthName(k)) + '<span>' + dn + ' av ' + all.length + ' klara</span></h3><ul class="tasks">' + arr.map(rowHtml).join("") + '</ul></div>';
+  }
+  L.innerHTML = h;
+}
+function renderPlan(){ renderTop(); renderHem(); renderLock(); if (TL().length){ renderNext(); renderChips(); renderList(); } }
+
+/* ============ Bocka av och fira ============ */
+// el är knappen (eller dess ruta) som trycktes – konfettin utgår därifrån. Rutan mäts innan listan ritas om.
+function toggle(id, el){
+  const t = S.tasks[id]; if (!t) return;
+  const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : el || null;
+  t.done = !t.done; t.doneAt = t.done ? today() : null; persist();
+  renderPlan(); if (view === "mer") renderMer();
+  const msg = t.done ? celebrate(t, r) : null;
+  toast(msg || ((t.done ? "Klar: " : "Inte klar: ") + t.title), () => toggle(id));
+}
+function celebrate(t, r){
+  const all = TL(), n = all.length, d = all.filter(x => x.done).length;
+  const x = r && r.width ? r.left + r.width / 2 : innerWidth / 2, y = r && r.height ? r.top + r.height / 2 : innerHeight / 2;
+  if (t.key === "drop"){ party("Drop 01/40 är ute!", "Nu börjar det på riktigt. Skicka till väntelistan och svara på allt som kommer in."); return "Drop 01/40 är ute!"; }
+  if (d === n){ party("Hela planen är klar!", "Allt är bockat. Dags att planera drop 02/40."); return "Hela planen är klar!"; }
+  const ph = all.filter(z => z.phase === t.phase);
+  if (ph.length > 1 && ph.every(z => z.done)){ boom(x, y); return "Allt i " + t.phase + " är klart!"; }
+  const mk = monthKey(t), mt = all.filter(z => monthKey(z) === mk);
+  if (mk !== 999999 && mt.length > 1 && mt.every(z => z.done)){ boom(x, y); return "Hela " + monthName(mk).toLowerCase() + " är klar!"; }
+  const q0 = Math.floor((d - 1) / n * 4), q1 = Math.floor(d / n * 4);
+  if (q1 > q0 && q1 < 4){ boom(x, y); return ["", "En fjärdedel", "Halva", "Tre fjärdedelar"][q1] + " av planen är klar!"; }
+  burst(x, y, 28, 9);
+  return null;
+}
+
+/* ============ Bladet ============ */
+let lastFocus = null, sheetKind = "", onClose = null;
+function openSheet(kind, title, html){
+  if (!$("sheet").hidden) closeSheet(true);
+  lastFocus = document.activeElement; sheetKind = kind;
+  $("sheetTitle").textContent = title; $("sheetBody").innerHTML = html;
+  $("scrim").hidden = false; $("sheet").hidden = false; $("sheet").scrollTop = 0; document.body.style.overflow = "hidden";
+  $("sheetClose").focus({preventScroll: true});
+}
+function closeSheet(quiet){
+  if ($("sheet").hidden) return;
+  const f = onClose; onClose = null; if (f) f();
+  $("scrim").hidden = true; $("sheet").hidden = true; $("sheetBody").innerHTML = ""; document.body.style.overflow = ""; sheetKind = "";
+  if (!quiet && lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll: true});
+}
+$("sheetClose").onclick = () => closeSheet();
+$("scrim").onclick = () => closeSheet();
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("viewer").hidden) closeViewer(); else if (!$("party").hidden) closeParty(); else if (!$("sheet").hidden) closeSheet();
+});
+function sure(b, txt){ if (b.dataset.sure === "1") return true; b.dataset.sure = "1"; b.classList.add("sure"); b.textContent = txt; setTimeout(() => { if (b.isConnected && b.dataset.sure === "1"){ b.dataset.sure = ""; b.classList.remove("sure"); b.textContent = b.dataset.txt || b.textContent; } }, 4000); return false; }
+
+/* ============ En uppgift ============ */
+function taskForm(t){
+  const ph = PH.map(p => '<option' + (p === t.phase ? " selected" : "") + '>' + esc(p) + '</option>').join("");
+  return '<label>Vad ska göras?<input type="text" id="fT" value="' + esc(t.title) + '" placeholder="Till exempel: Ring brodyrföretaget" autocomplete="off"></label>' +
+    '<div class="row2"><div><label>Senast<input type="date" id="fD" value="' + esc(t.due || "") + '"></label><div class="quick"><button type="button" class="btn sm" data-q="1">+1 dag</button><button type="button" class="btn sm" data-q="7">+1 vecka</button></div></div><label>Fas<select id="fP">' + ph + '</select></label></div>' +
+    '<label class="chk"><input type="checkbox" id="fC"' + (t.claude ? " checked" : "") + '>Claude kan hjälpa till</label>' +
+    '<label>Tips<textarea id="fTip" rows="2">' + esc(t.tip) + '</textarea></label>' +
+    '<label>Anteckningar<textarea id="fN" rows="3" placeholder="Vad du har gjort, priser, namn, länkar…">' + esc(t.note) + '</textarea></label>';
+}
+function formVals(){
+  const p = $("fP").value;
+  return {title: $("fT").value.trim() || "Uppgift", due: pd($("fD").value) ? $("fD").value : null, phase: PH.includes(p) ? p : "Senare", claude: $("fC").checked, tip: $("fTip").value.trim(), note: $("fN").value.trim()};
+}
+function wireQuick(){
+  $("sheetBody").querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const f = $("fD"), base = pd(f.value) ? f.value : today(); f.value = addDays(base, Number(b.dataset.q)); f.dispatchEvent(new Event("change", {bubbles: true})); });
+}
+function openTask(id){
+  const t = S.tasks[id]; if (!t) return;
+  openSheet("task", t.done ? "Klar uppgift" : "Uppgift",
+    '<div class="form">' + taskForm(t) +
+    '<div class="btns" style="margin-top:2px"><button class="btn pri" id="fDone">' + (t.done ? "Markera som inte klar" : "Markera som klar") + '</button>' +
+    (t.due ? '<button class="btn" id="fCal">' + I_CAL + 'Lägg i kalendern</button>' : '') +
+    '<button class="btn warn" id="fDel" data-txt="Ta bort">Ta bort</button></div>' +
+    '<div class="ai"><p>Claude öppnas med en färdig fråga om just den här uppgiften. Frågan kopieras också, så att du kan klistra in den.</p><button class="btn" id="fAsk">' + I_CLAUDE + 'Fråga Claude</button></div>' +
+    '<p class="hint">Allt sparas medan du skriver.</p></div>');
+  wireQuick();
+  let tmr = 0;
+  const spara = () => {
+    clearTimeout(tmr); const tt = S.tasks[id]; if (!tt || !$("fT")) return;
+    const v = formVals(), seedEdit = v.title !== tt.title || v.due !== tt.due || v.phase !== tt.phase || v.claude !== tt.claude || v.tip !== tt.tip;
+    Object.assign(tt, v); if (seedEdit) tt.u = true; persist(); renderPlan();
+  };
+  // Lyssnarna sitter på formuläret, som byts ut med bladet – inte på #sheetBody, där de skulle bli kvar till nästa uppgift
+  const form = $("sheetBody").querySelector(".form");
+  form.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(spara, 350); });
+  form.addEventListener("change", spara);
+  onClose = spara;
+  $("fDone").onclick = () => { spara(); const r = $("fDone").getBoundingClientRect(); closeSheet(); toggle(id, r); };
+  if ($("fCal")) $("fCal").onclick = () => { spara(); const tt = S.tasks[id]; dela(new Blob([ics([tt])], {type: "text/calendar"}), "Soato-" + id + ".ics", "text/calendar", "Soato i kalendern"); };
+  $("fDel").onclick = () => {
+    if (!sure($("fDel"), "Säker? Ta bort")) return;
+    const copy = JSON.parse(JSON.stringify(S.tasks[id])); onClose = null; delete S.tasks[id]; persist(); closeSheet(); renderPlan();
+    toast("Borttagen: " + copy.title, () => { S.tasks[id] = copy; persist(); renderPlan(); });
+  };
+  $("fAsk").onclick = () => { spara(); askClaude(S.tasks[id]); };
+}
+function newTask(){
+  const due0 = addDays(today(), 7);
+  openSheet("new", "Ny uppgift", '<div class="form">' + taskForm({title: "", due: due0, phase: "Grunden", claude: false, tip: "", note: ""}) +
+    '<div class="btns"><button class="btn pri" id="fAdd">Lägg till</button></div></div>');
+  wireQuick();
+  $("fT").focus({preventScroll: true});
+  $("fAdd").onclick = () => {
+    const v = formVals(), id = "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const order = TL().reduce((m, t) => Math.max(m, t.order), 0) + 1;
+    S.tasks[id] = cleanTask(Object.assign({}, v, {order, done: false, seed: false, u: true}), id); persist(); closeSheet(); renderPlan();
+    toast("Tillagd: " + v.title);
+    flashTask(id);
+  };
+}
+function flashTask(id){
+  requestAnimationFrame(() => { const li = document.querySelector('.task[data-id="' + CSS.escape(id) + '"]'); if (li){ li.classList.add("flash"); li.scrollIntoView({block: "center", behavior: reduced() ? "auto" : "smooth"}); setTimeout(() => li.classList.remove("flash"), 1300); } });
+}
+
+/* ============ Fråga Claude ============ */
+function askClaude(t){
+  if (!t) return;
+  const L = ["Jag bygger mitt klädmärke Soato och jobbar igenom planen i min Soato-app."];
+  if (S.ctx) L.push(S.ctx);
+  L.push("", "Uppgiften jag är på nu: " + t.title, "Fas: " + t.phase + (t.due ? ". Senast " + fdl(t.due) + "." : "."));
+  if (t.tip) L.push("Tips i planen: " + t.tip);
+  if (t.note) L.push("Mina anteckningar: " + t.note);
+  L.push("", "Hjälp mig att få just den här uppgiften gjord. Ge korta, konkreta steg på enkel svenska. Ska något skrivas, skriv ett färdigt utkast som jag kan använda direkt. Är du inte säker på något, säg vad jag ska kolla och var.");
+  const q = L.join("\n");
+  let kopierad = false;
+  try { if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(q).catch(() => {}); kopierad = true; } } catch(e){}
+  try { window.open("https://claude.ai/new?q=" + encodeURIComponent(q), "_blank", "noopener"); } catch(e){}
+  toast(kopierad ? "Frågan är kopierad. Står den inte redan hos Claude, klistra in den." : "Claude öppnas med frågan.");
+}
+
+/* ============ Skjut fram planen ============ */
+function openShift(){
+  const open = TL().filter(t => !t.done && t.due), late = open.filter(t => dd(t.due) < 0).length;
+  openSheet("shift", "Skjut fram planen",
+    '<div class="form"><p class="hint" style="font-size:15.5px">Ligger du efter? Då flyttas alla ' + open.length + ' uppgifter som är kvar och har ett datum lika långt framåt' + (dropTask() ? ', också dropen' : '') + '. Avståndet mellan dem blir detsamma.' + (late ? ' Just nu är ' + late + ' försenade.' : '') + '</p>' +
+    '<div class="shift">' + [[3, "3 dagar"], [7, "1 vecka"], [14, "2 veckor"], [28, "4 veckor"]].map(([n, t]) => '<button class="btn" data-n="' + n + '">' + t + '</button>').join("") + '</div>' +
+    (late ? '<div class="ai"><p>Eller flytta bara de försenade till i dag och låt resten stå kvar.</p><button class="btn" id="lateToday">Försenade till i dag</button></div>' : '') + '</div>');
+  $("sheetBody").querySelectorAll("[data-n]").forEach(b => b.onclick = () => shift(Number(b.dataset.n)));
+  if ($("lateToday")) $("lateToday").onclick = () => {
+    const td = today(), before = {};
+    TL().forEach(t => { if (!t.done && t.due && t.due < td){ before[t.id] = [t.due, t.u]; t.due = td; t.u = true; } });
+    persist(); closeSheet(); renderPlan(); if (view === "mer") renderMer();
+    toast(Object.keys(before).length + " uppgifter är flyttade till i dag", () => undoShift(before));
+  };
+}
+function shift(n){
+  const before = {};
+  TL().forEach(t => { if (!t.done && t.due){ before[t.id] = [t.due, t.u]; t.due = addDays(t.due, n); t.u = true; } });
+  persist(); closeSheet(); renderPlan(); if (view === "mer") renderMer();
+  toast("Planen är framskjuten " + (n === 3 ? "3 dagar" : n === 7 ? "1 vecka" : n === 14 ? "2 veckor" : "4 veckor"), () => undoShift(before));
+}
+function undoShift(before){ for (const id of Object.keys(before)){ const t = S.tasks[id]; if (t){ t.due = before[id][0]; t.u = before[id][1]; } } persist(); renderPlan(); if (view === "mer") renderMer(); }
+
+/* ============ Teckningarna ============ */
+let thumbsT = 0;
+function tileImg(id){ const d = S.drawings[id]; if (!d) return null; return d.ren ? URLS[id + ":ren:t"] : d.foto ? URLS[id + ":foto:t"] : null; }
+function renderDrawings(){
+  let h = "", f = 0, r = 0, s = 0, saknas = false;
+  for (let n = 1; n <= 40; n++){
+    const id = dKey(n), d = S.drawings[id] || cleanDrawing({}), st = Math.max(0, ST.indexOf(d.status)), img = tileImg(id);
+    if (d.foto || st >= 1) f++; if (d.ren || st >= 2) r++; if (st === 3) s++;
+    if ((d.foto || d.ren) && !img) saknas = true;
+    h += '<button class="tile st' + st + (img ? " has" : "") + '" data-n="' + n + '" aria-label="Teckning ' + p2(n) + ': ' + esc(d.title || ST[st]) + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + p2(n) + '</b><span class="dot"></span></button>';
+  }
+  $("grid").innerHTML = h;
+  const box = (lbl, v, c) => '<div class="stat"><b>' + v + '<small>/40</small></b><span>' + lbl + '</span><i style="--w:' + (v / 40 * 100).toFixed(1) + '%;--c:' + c + '"></i></div>';
+  $("dStats").innerHTML = box("Fotade", f, "#3b6fd8") + box(r === 1 ? "Ren fil" : "Rena filer", r, "var(--pri)") + box("Släppta", s, "var(--red)");
+  if (saknas){ clearTimeout(thumbsT); thumbsT = setTimeout(loadThumbs, 0); }
+}
+let thumbsBusy = false;
+async function loadThumbs(){
+  if (thumbsBusy) return; thumbsBusy = true; let ny = false;
+  try {
+    for (let n = 1; n <= 40; n++){
+      const id = dKey(n), d = S.drawings[id]; if (!d) continue;
+      const k = d.ren ? id + ":ren:t" : d.foto ? id + ":foto:t" : null; if (!k || URLS[k]) continue;
+      const b = toBlob(await IDB.get(k).catch(() => null));
+      if (b){ URLS[k] = URL.createObjectURL(b); ny = true; } else { if (d.ren) d.ren = null; else d.foto = null; persist(); ny = true; }
+    }
+  } finally { thumbsBusy = false; }
+  if (ny) renderDrawings();
+}
+
+let curD = null;   // {id, n, slot, url: {foto, ren}, blob: {foto, ren}}
+function openDrawing(n, slot){
+  const id = dKey(n), d = drawing(id);
+  curD = {id, n, slot: slot || (d.ren ? "ren" : "foto"), url: {}, blob: {}};
+  const me = curD;
+  const nums = Array.from({length: 40}, (_, i) => '<option value="' + (i + 1) + '"' + (i + 1 === n ? " selected" : "") + '>' + p2(i + 1) + (S.drawings[dKey(i + 1)] && S.drawings[dKey(i + 1)].title ? " – " + esc(S.drawings[dKey(i + 1)].title) : "") + '</option>').join("");
+  openSheet("drawing", "Teckning " + p2(n) + "/40",
+    '<div class="form">' +
+    '<div class="slots" role="group" aria-label="Bild"><button type="button" data-slot="foto" aria-pressed="' + (curD.slot === "foto") + '">Fotot</button><button type="button" data-slot="ren" aria-pressed="' + (curD.slot === "ren") + '">Ren fil</button></div>' +
+    '<button type="button" class="photo" id="dPh" aria-label="Visa bilden större"></button>' +
+    '<div class="btns" style="margin-top:0" id="dBtns"></div>' +
+    '<p class="hint dmsg" id="dMsg" aria-live="polite"></p>' +
+    '<label>Vad föreställer den?<input type="text" id="dT" value="' + esc(d.title) + '" autocomplete="off"></label>' +
+    '<label>Hur gammal var du?<input type="number" inputmode="numeric" id="dA" min="0" max="99" value="' + (d.age == null ? "" : d.age) + '"></label>' +
+    '<label>Historien<textarea id="dS" rows="3" placeholder="Vad du minns om den, var den hittades…">' + esc(d.story) + '</textarea></label>' +
+    '<div class="flbl">Status<div class="seg" id="dSt">' + ST.map(s => '<button type="button" aria-pressed="' + (s === d.status) + '">' + esc(s) + '</button>').join("") + '</div></div>' +
+    '<label>Nummer (byter plats med den som står där)<select id="dNr">' + nums + '</select></label>' +
+    '<p class="hint">Allt sparas medan du skriver.</p></div>');
+  const sparaText = () => {
+    const dd_ = drawing(me.id); if (curD !== me || !$("dT")) return;
+    const a = Number($("dA").value), hasA = $("dA").value !== "" && Number.isFinite(a);
+    dd_.title = $("dT").value.trim(); dd_.age = hasA ? Math.max(0, Math.min(99, Math.round(a))) : null; dd_.story = $("dS").value.trim();
+    persist(); renderDrawings();
+  };
+  $("dT").addEventListener("input", sparaText); $("dA").addEventListener("input", sparaText); $("dS").addEventListener("input", sparaText);
+  $("dSt").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const dd_ = drawing(me.id), was = dd_.status; dd_.status = b.textContent; persist();
+    for (const x of $("dSt").children) x.setAttribute("aria-pressed", String(x === b));
+    renderDrawings();
+    if (dd_.status === "Släppt" && was !== "Släppt"){ const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 40, 11); toast("Teckning " + p2(me.n) + " är släppt!"); }
+  });
+  $("sheetBody").querySelector(".slots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; me.slot = b.dataset.slot; for (const x of b.parentNode.children) x.setAttribute("aria-pressed", String(x === b)); paintSlot(); });
+  $("dPh").onclick = () => { if (me.url[me.slot]) openViewer(); };
+  $("dNr").onchange = () => { const to = Number($("dNr").value); if (to !== me.n) moveDrawing(me.n, to); };
+  onClose = () => { sparaText(); for (const k of ["foto", "ren"]) if (me.url[k]) URL.revokeObjectURL(me.url[k]); if (curD === me) curD = null; };
+  paintSlot();
+  // Hela bilderna hämtas direkt, så att Dela fungerar med en gång
+  for (const k of ["foto", "ren"]) if (d[k]) IDB.get(me.id + ":" + k).then(r => { const b = toBlob(r); if (!b || curD !== me) return; me.blob[k] = b; me.url[k] = URL.createObjectURL(b); if (me.slot === k) paintSlot(); }).catch(() => {});
+}
+function paintSlot(){
+  const me = curD; if (!me || !$("dPh")) return;
+  const d = drawing(me.id), k = me.slot, har = !!d[k];
+  $("dPh").innerHTML = me.url[k] ? '<img alt="Teckning ' + p2(me.n) + (k === "ren" ? ", ren fil" : ", foto") + '" src="' + me.url[k] + '">' : '<span>' + (har ? "Hämtar bilden…" : k === "foto" ? "Inget foto än. Fota i dagsljus, rakt uppifrån och utan blixt." : "Ingen ren fil än. Skicka fotot till Claude och be om en ren linjefil, som loggan. Lägg sedan in den här.") + '</span>';
+  const fid = "dFile";
+  $("dBtns").innerHTML = '<label class="btn pri sm" for="' + fid + '">' + (k === "foto" ? (har ? "Byt foto" : "Ladda upp foto") : (har ? "Byt ren fil" : "Lägg in ren fil")) + '</label><input class="vh" type="file" id="' + fid + '" accept="image/*">' +
+    (har ? '<button class="btn sm" id="dShare">' + I_SHARE + (k === "foto" ? "Skicka till Claude" : "Dela") + '</button><button class="btn sm warn" id="dRm" data-txt="Ta bort">Ta bort</button>' : '');
+  $(fid).onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) upload(me, k, f); };
+  if ($("dShare")) $("dShare").onclick = () => shareImg(me, k);
+  if ($("dRm")) $("dRm").onclick = () => { if (sure($("dRm"), "Säker? Ta bort")) removeImg(me, k); };
+}
+async function addImage(id, slot, file){
+  let full;
+  if (slot === "foto") full = await scaled(file, 3000, 0.9);
+  else full = file.size <= 30e6 && /^image\/(png|jpeg|webp)$/.test(file.type) ? file : await scaled(file, 4000, 0.92);
+  const th = await scaled(full, 360, 0.82);
+  await IDB.batch([{k: id + ":" + slot, v: await rec(full, file.name)}, {k: id + ":" + slot + ":t", v: await rec(th)}]);
+  const d = drawing(id), st = ST.indexOf(d.status);
+  d[slot] = Date.now(); if (slot === "ren") d.renNamn = file.name || "";
+  if (slot === "foto" && st < 1) d.status = ST[1];
+  if (slot === "ren" && st < 2) d.status = ST[2];
+  persist(); askPersist(); dropUrl(id + ":" + slot + ":t");
+  return full;
+}
+async function upload(me, slot, file){
+  const msg = $("dMsg"); if (msg) msg.textContent = "Sparar bilden…";
+  try {
+    const full = await addImage(me.id, slot, file);
+    if (curD === me){
+      if (me.url[slot]) URL.revokeObjectURL(me.url[slot]);
+      me.blob[slot] = full; me.url[slot] = URL.createObjectURL(full); me.slot = slot;
+      paintSlot();
+      const d = drawing(me.id);
+      for (const x of $("dSt").children) x.setAttribute("aria-pressed", String(x.textContent === d.status));
+      if ($("dMsg")) $("dMsg").textContent = slot === "foto" ? "Fotot är sparat. Skicka det till Claude för en ren linjefil." : "Den rena filen är sparad.";
+    }
+    renderDrawings(); checkAllPhotos();
+  } catch(e){
+    const t = e && e.name === "QuotaExceededError" ? "Telefonens minne är fullt." : "Bilden gick inte att läsa. Prova en JPG eller PNG.";
+    if (curD === me && $("dMsg")) $("dMsg").textContent = t; else toast(t);
+  }
+}
+async function removeImg(me, slot){
+  const id = me.id, ks = [id + ":" + slot, id + ":" + slot + ":t"];
+  try {
+    const old = await IDB.many(ks), d = drawing(id), was = {v: d[slot], status: d.status, renNamn: d.renNamn};
+    await IDB.batch(ks.map(k => ({k, del: true})));
+    d[slot] = null;
+    if (slot === "foto" && d.status === "Fotad" && !d.ren) d.status = ST[0];
+    if (slot === "ren" && d.status === "Ren fil klar") d.status = d.foto ? ST[1] : ST[0];
+    persist(); ks.forEach(dropUrl);
+    if (curD === me){ if (me.url[slot]) URL.revokeObjectURL(me.url[slot]); delete me.url[slot]; delete me.blob[slot]; paintSlot(); for (const x of $("dSt").children) x.setAttribute("aria-pressed", String(x.textContent === d.status)); }
+    renderDrawings();
+    toast(slot === "foto" ? "Fotot är borttaget" : "Den rena filen är borttagen", async () => {
+      await IDB.batch(ks.map((k, i) => old[i] ? {k, v: old[i]} : {k, del: true}));
+      const dd_ = drawing(id); dd_[slot] = was.v; dd_.status = was.status; dd_.renNamn = was.renNamn; persist(); ks.forEach(dropUrl);
+      if (curD && curD.id === id){ const b = toBlob(old[0]); if (b){ curD.blob[slot] = b; curD.url[slot] = URL.createObjectURL(b); } paintSlot(); }
+      renderDrawings();
+    });
+  } catch(e){ toast("Det gick inte att ta bort bilden."); }
+}
+function imgName(n, slot, blob){ const ext = /png/.test(blob.type) ? "png" : /webp/.test(blob.type) ? "webp" : "jpg"; return "Soato-teckning-" + p2(n) + (slot === "ren" ? "-ren" : "") + "." + ext; }
+function shareImg(me, slot){
+  const b = me.blob[slot]; if (!b){ toast("Bilden hämtas fortfarande. Försök igen om en sekund."); return; }
+  const text = slot === "foto" ? "Gör en ren linjefil av den här teckningen, precis som Soato-loggan: exakt samma linjer, bara linjerna, svarta på vit botten. Det är teckning " + p2(me.n) + "/40." : "";
+  dela(b, imgName(me.n, slot, b), b.type, "Teckning " + p2(me.n), text);
+}
+// Bladet stängs först, så att det som står i fälten sparas på rätt nummer innan teckningarna byter plats
+async function moveDrawing(from, to){
+  const a = dKey(from), b = dKey(to);
+  closeSheet(true);
+  try { await swapDrawings(a, b); } catch(e){ toast("Det gick inte att byta plats."); return; }
+  openDrawing(to);
+  toast("Teckningen ligger nu på nummer " + p2(to), async () => { if (sheetKind === "drawing") closeSheet(true); try { await swapDrawings(a, b); } catch(e){} renderDrawings(); flashTile(from); });
+  flashTile(to);
+}
+async function swapDrawings(a, b){
+  const ks = id => [id + ":foto", id + ":foto:t", id + ":ren", id + ":ren:t"];
+  const ra = await IDB.many(ks(a)), rb = await IDB.many(ks(b)), ops = [];
+  ks(a).forEach((k, i) => ops.push(rb[i] ? {k, v: rb[i]} : {k, del: true}));
+  ks(b).forEach((k, i) => ops.push(ra[i] ? {k, v: ra[i]} : {k, del: true}));
+  await IDB.batch(ops);
+  const da = S.drawings[a], db_ = S.drawings[b];
+  if (db_) S.drawings[a] = db_; else delete S.drawings[a];
+  if (da) S.drawings[b] = da; else delete S.drawings[b];
+  persist(); [...ks(a), ...ks(b)].forEach(dropUrl); renderDrawings();
+}
+function flashTile(n){ requestAnimationFrame(() => { const t = document.querySelector('.tile[data-n="' + n + '"]'); if (t){ t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1300); } }); }
+async function bulkAdd(files){
+  const list = Array.from(files || []).filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|heic|heif|webp)$/i.test(f.name));
+  const msg = $("bulkMsg");
+  if (!list.length){ msg.textContent = "Välj en eller flera bilder."; return; }
+  const empty = []; for (let n = 1; n <= 40; n++){ const d = S.drawings[dKey(n)]; if (!d || !d.foto) empty.push(n); }
+  if (!empty.length){ msg.textContent = "Alla 40 har redan ett foto."; return; }
+  const n = Math.min(list.length, empty.length); let ok = 0, forst = 0;
+  $("bulkFile").disabled = true;
+  for (let i = 0; i < n; i++){
+    msg.textContent = "Lägger in " + (i + 1) + " av " + n + "…";
+    try { await addImage(dKey(empty[i]), "foto", list[i]); ok++; if (!forst) forst = empty[i]; renderDrawings(); } catch(e){}
+  }
+  $("bulkFile").disabled = false;
+  msg.textContent = ok ? ok + (ok === 1 ? " foto är inlagt" : " foton är inlagda") + (forst ? " från nummer " + p2(forst) : "") + "." + (list.length > empty.length ? " " + (list.length - empty.length) + " fick inte plats." : "") : "Bilderna gick inte att läsa.";
+  if (ok) checkAllPhotos();
+}
+function checkAllPhotos(){
+  let f = 0; for (let n = 1; n <= 40; n++){ const d = S.drawings[dKey(n)]; if (d && d.foto) f++; }
+  if (f === 40 && !S.ui.alla40){ S.ui.alla40 = true; persist(); party("Alla 40 är fotade!", "Nu kan Claude göra rena linjefiler av dem, en efter en."); }
+}
+
+/* ============ Bilden i helskärm ============ */
+let viewerBlob = null, viewerUrl = null, viewerName = "";
+function openViewer(){
+  const me = curD; if (!me || !me.blob[me.slot]) return;
+  viewerBlob = me.blob[me.slot]; viewerName = imgName(me.n, me.slot, viewerBlob); viewerUrl = URL.createObjectURL(viewerBlob);
+  $("viewerImg").src = viewerUrl; $("viewerImg").alt = "Teckning " + p2(me.n); $("viewer").hidden = false; $("viewerClose").focus({preventScroll: true});
+}
+function closeViewer(){ $("viewer").hidden = true; $("viewerImg").removeAttribute("src"); if (viewerUrl) URL.revokeObjectURL(viewerUrl); viewerUrl = null; viewerBlob = null; if ($("dPh")) $("dPh").focus({preventScroll: true}); }
+$("viewerClose").onclick = closeViewer;
+$("viewerShare").onclick = () => { if (viewerBlob) dela(viewerBlob, viewerName, viewerBlob.type, viewerName); };
+
+/* ============ Räknaren ============ */
+function calc(){ return S.calc || Object.assign({}, CDEF); }
+function renderCalcInputs(){
+  const c = calc();
+  $("calcForm").innerHTML = CF.map(([k, l, u, w]) => '<label class="fld' + (w ? " w" : "") + '"><span class="fl">' + esc(l) + '</span><span class="inp"><input type="text" inputmode="decimal" id="c-' + k + '" value="' + esc(String(c[k]).replace(".", ",")) + '" autocomplete="off"><em>' + u + '</em></span></label>').join("") +
+    '<div class="fld w"><button type="button" class="btn" id="cReset">Återställ exempelsiffrorna</button></div>';
+  $("cReset").onclick = () => { S.calc = null; persist(); renderCalcInputs(); renderCalc(); toast("Exempelsiffrorna är tillbaka"); };
+}
+function renderCalc(){
+  const c = calc(), ex = c.pris / (1 + c.moms / 100), mk = c.pris - ex, fee = c.pris * c.avgift / 100, cost = c.plagg + c.brodyr + c.etikett + c.forp + c.frakt, gift = c.gava, prof = ex - fee - cost - gift;
+  const big = $("rProfit"); big.textContent = kr(prof); big.classList.toggle("neg", prof < 0);
+  const segs = [["Moms", mk, "#8e97ab"], ["Betalavgift", fee, "#c3c9d6"], ["Kostnad", cost, "#efe4cc"], ["Psykisk hälsa", gift, "#d22f3c"], ["Vinst", Math.max(0, prof), "#ffffff"]];
+  const tot = Math.max(1, segs.reduce((s, x) => s + Math.max(0, x[1]), 0));
+  $("rStack").innerHTML = segs.map(s => '<i style="width:' + (Math.max(0, s[1]) / tot * 100).toFixed(2) + '%;background:' + s[2] + '"></i>').join("");
+  $("rLegend").innerHTML = segs.map(s => '<li><span><i style="background:' + s[2] + '"></i>' + s[0] + '</span><b>' + kr(s[1]) + '</b></li>').join("");
+  $("rDrop").textContent = kr(prof * c.antal - c.fasta);
+  if ($("rMini1")){ $("rMini1").textContent = kr(prof); $("rMini1").classList.toggle("neg", prof < 0); $("rMini2").textContent = kr(prof * c.antal - c.fasta); $("rMini2").classList.toggle("neg", prof * c.antal - c.fasta < 0); }
+  $("rGift").textContent = kr(gift * c.antal);
+  $("rMoms").textContent = kr(mk * c.antal);
+  $("rBe").textContent = prof > 0 ? Math.ceil(c.fasta / prof) + " st" : "Går inte, du går back per plagg";
+  $("rNote").textContent = (S.calc ? "" : "Exempelsiffror. Byt till dina egna. ") + "Vinsten är före inkomstskatt och egenavgifter.";
+}
+// Den lilla raden överst syns bara när den stora siffran för vinsten har rullat ut ur bild
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(es => { for (const e of es) $("rMini").classList.toggle("on", !e.isIntersecting && e.boundingClientRect.bottom < 0); }, {threshold: 0}).observe($("rProfit"));
+}
+$("calcForm").addEventListener("input", e => {
+  const k = (e.target.id || "").slice(2); if (!(k in CDEF)) return;
+  const v = parseFloat(String(e.target.value).replace(/\s/g, "").replace(",", "."));
+  const c = calc(); c[k] = Number.isFinite(v) && v >= 0 ? v : 0; S.calc = c; persist(); renderCalc();
+});
+
+/* ============ Mer ============ */
+function renderMer(){
+  const open = TL().filter(t => !t.done && t.due), foton = Object.values(S.drawings).filter(d => d.foto || d.ren).length;
+  const har = TL().length > 0;
+  $("merBox").innerHTML =
+    (har ? '<div class="card mc"><h2>Kalendern</h2><p>Lägg in de ' + open.length + ' uppgifter som är kvar i telefonens kalender, som heldagshändelser med en påminnelse kl. 9 samma dag. Gör det en gång – lägger du in dem igen kan det bli dubbletter.</p><div class="btns"><button class="btn pri" id="mCal">' + I_CAL + 'Lägg in i kalendern</button></div></div>' : '') +
+    (har ? '<div class="card mc"><h2>Ligger du efter?</h2><p>Skjut fram allt som är kvar lika långt, så att planen går ihop igen.</p><div class="btns"><button class="btn" id="mShift">Skjut fram planen</button></div></div>' : '') +
+    '<div class="card mc"><h2>Säkerhetskopia</h2><p>Allt sparas bara i den här telefonen: bockarna, anteckningarna, teckningarna och ' + foton + (foton === 1 ? ' bild' : ' bilder') + '. Spara en kopia i Filer då och då, så att inget försvinner om du byter telefon.' + (S.backupAt ? ' Senaste kopian: ' + esc(fdl(S.backupAt)) + '.' : ' Du har inte sparat någon kopia än.') + '</p>' +
+    '<div class="btns" id="bkBtns"><button class="btn pri" id="mBk">Gör en säkerhetskopia</button><label class="btn" for="mIn">Läs in en kopia</label><input class="vh" type="file" id="mIn"></div><p class="hint" id="bkMsg" aria-live="polite" style="margin-top:8px"></p></div>' +
+    (har ? '<div class="card mc"><h2>Hela planen som text</h2><p>Kopiera allt – klart, kvar, datum och anteckningar – och klistra in det hos Claude när du vill prata om helheten.</p><div class="btns"><button class="btn" id="mTxt">Kopiera planen</button></div></div>' : '') +
+    (KEY ? '<div class="card mc"><h2>Länken</h2><p>Länken till Soato innehåller nyckeln till planen. Spara den, och dela den bara med den som får se planen.</p><div class="btns"><button class="btn" id="mLink">Kopiera länken</button></div></div>' : '') +
+    '<div class="card mc"><h2>Hemskärmen</h2><p>Öppna länken i Safari, tryck på Dela och välj Lägg till på hemskärmen. Då får Soato en egen ikon och öppnas utan nät.' + (standalone() ? ' Du har redan gjort det.' : '') + '</p></div>' +
+    '<div class="card mc"><h2>Börja om</h2><p>Tar bort allt du har fyllt i och alla bilder i den här telefonen. Planen kommer tillbaka från början.</p><div class="btns"><button class="btn warn" id="mReset" data-txt="Börja om">Börja om</button></div></div>' +
+    '<p class="foot">Soato · version ' + esc(BUILD) + ' · inget skickas någonstans</p>';
+  if ($("mCal")) $("mCal").onclick = () => { const l = TL().filter(t => !t.done && t.due).sort(byDue); if (!l.length){ toast("Inget med datum kvar."); return; } dela(new Blob([ics(l)], {type: "text/calendar"}), "Soato-planen.ics", "text/calendar", "Soato i kalendern"); };
+  if ($("mShift")) $("mShift").onclick = openShift;
+  $("mBk").onclick = makeBackup;
+  $("mIn").onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) askRestore(f); };
+  if ($("mTxt")) $("mTxt").onclick = () => kopiera(planText(), "Planen är kopierad");
+  if ($("mLink")) $("mLink").onclick = () => kopiera(location.origin + location.pathname + "#k=" + KEY, "Länken är kopierad");
+  $("mReset").onclick = () => { if (sure($("mReset"), "Säker? Allt tas bort")) resetAll(); };
+}
+function kopiera(text, ok){
+  try { if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(() => toast(ok), () => fallbackCopy(text, ok)); return; } } catch(e){}
+  fallbackCopy(text, ok);
+}
+function fallbackCopy(text, ok){
+  const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+  let lyckad = false; try { lyckad = document.execCommand("copy"); } catch(e){} ta.remove();
+  toast(lyckad ? ok : "Det gick inte att kopiera.");
+}
+function planText(){
+  const all = TL().sort(byDue), d = all.filter(t => t.done).length;
+  const L = ["Soato – planen, " + fdl(today()), d + " av " + all.length + " uppgifter klara."];
+  const dt = dropTask(); if (dt && dt.due) L.push("Drop 01/40: " + fdl(dt.due) + (dt.done ? " (öppnad)" : " (om " + dd(dt.due) + " dagar)") + ".");
+  let mk = null;
+  for (const t of all){
+    const k = monthKey(t);
+    if (k !== mk){ mk = k; L.push("", monthName(k)); }
+    L.push((t.done ? "[x] " : "[ ] ") + t.title + (t.due ? " – " + fd(t.due) : "") + " (" + t.phase + ")" + (t.done && t.doneAt ? ", klar " + fdl(t.doneAt) : !t.done && t.due && dd(t.due) < 0 ? ", FÖRSENAD" : ""));
+    if (t.tip) L.push("    Tips: " + t.tip);
+    if (t.note) L.push("    Anteckning: " + t.note.replace(/\n+/g, " / "));
+  }
+  const dr = Object.entries(S.drawings).filter(([, x]) => x.title || x.story || x.foto);
+  if (dr.length){ L.push("", "Teckningarna"); dr.sort().forEach(([id, x]) => L.push(id.slice(1) + "/40: " + (x.title || "utan namn") + (x.age != null ? ", " + x.age + " år" : "") + " – " + x.status + (x.story ? ". " + x.story : ""))); }
+  return L.join("\n");
+}
+
+/* ============ Kalendern ============ */
+const icsEsc = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+// Rader över 75 byte viks (RFC 5545): fortsättningen börjar med ett blanksteg
+function viks(rad){ const ut = []; let cur = "", n = 0; for (const ch of rad){ const c = ch.codePointAt(0), bt = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; if (n + bt > (ut.length ? 74 : 75)){ ut.push(cur); cur = ""; n = 0; } cur += ch; n += bt; } ut.push(cur); return ut.join("\r\n "); }
+function ics(list){
+  const st = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Soato//Planen//SV", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Soato"];
+  for (const t of list){
+    if (!t || !t.due) continue;
+    const s = t.due.replace(/-/g, ""), e = addDays(t.due, 1).replace(/-/g, ""), sum = icsEsc("Soato: " + t.title);
+    L.push("BEGIN:VEVENT", "UID:soato-" + t.id + "-" + s + "@soato", "DTSTAMP:" + st, "DTSTART;VALUE=DATE:" + s, "DTEND;VALUE=DATE:" + e, "SUMMARY:" + sum);
+    if (t.tip) L.push("DESCRIPTION:" + icsEsc(t.tip));
+    L.push("TRANSP:TRANSPARENT", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + sum, "TRIGGER:PT9H", "END:VALARM", "END:VEVENT");
+  }
+  L.push("END:VCALENDAR");
+  return L.map(viks).join("\r\n") + "\r\n";
+}
+async function dela(blob, namn, typ, titel, text){
+  try {
+    const f = new File([blob], namn, {type: typ}), data = {files: [f]};
+    if (titel) data.title = titel; if (text) data.text = text;
+    if (navigator.canShare && navigator.canShare(data)){ await navigator.share(data); return "delad"; }
+  } catch(e){ if (e && e.name === "AbortError") return "avbruten"; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = namn; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60000);
+  return "nedladdad";
+}
+
+/* ============ Säkerhetskopian ============ */
+// Filen: raden SOATO-BACKUP-1, sedan längden på huvudet, huvudet (JSON med allt utom bilderna) och bilderna efter varandra.
+// Bilderna läses ur filen en i taget, så att en stor kopia inte behöver ligga i minnet på en gång.
+let bkFil = null;
+async function makeBackup(){
+  const msg = $("bkMsg"), btn = $("mBk"); btn.disabled = true; msg.textContent = "Packar…";
+  try {
+    const keys = (await IDB.keys().catch(() => [])).filter(k => typeof k === "string" && /^d\d\d:(foto|ren)(:t)?$/.test(k)).sort();
+    const imgs = [], parts = []; let off = 0;
+    for (const k of keys){ const r = await IDB.get(k); if (!r || !r.b) continue; imgs.push({k, t: r.t, n: r.n || "", o: off, l: r.b.byteLength}); parts.push(r.b); off += r.b.byteLength; }
+    const made = today();
+    const head = new TextEncoder().encode(JSON.stringify({app: "soato", v: 1, made: new Date().toISOString(), key: KEY, state: Object.assign({}, S, {backupAt: made}), imgs}));
+    bkFil = new File([MAGIC, String(head.byteLength), "\n", head, ...parts], "Soato-sakerhetskopia-" + made + ".soato", {type: "application/octet-stream"});
+    S.backupAt = made; persist();
+    const mb = bkFil.size / 1048576;
+    msg.textContent = "Kopian är klar (" + (mb < 1 ? "under 1 MB" : mb.toFixed(mb < 10 ? 1 : 0).replace(".", ",") + " MB") + "). Tryck på Spara filen och välj Spara i Filer.";
+    btn.outerHTML = '<button class="btn pri" id="mBkSave">Spara filen</button>';
+    $("mBkSave").onclick = () => dela(bkFil, bkFil.name, "application/octet-stream", "Soato säkerhetskopia").then(r => { if (r !== "avbruten") toast(r === "delad" ? "Kopian är skickad" : "Kopian är sparad"); });
+  } catch(e){ msg.textContent = "Det gick inte att göra en kopia."; btn.disabled = false; }
+}
+async function readBackup(file){
+  const first = new TextDecoder().decode(await file.slice(0, 64).arrayBuffer());
+  if (!first.startsWith(MAGIC)) throw new Error("fel fil");
+  const nl = first.indexOf("\n", MAGIC.length), hl = parseInt(first.slice(MAGIC.length, nl), 10);
+  if (!(hl > 0)) throw new Error("fel fil");
+  const hs = nl + 1, head = JSON.parse(new TextDecoder().decode(await file.slice(hs, hs + hl).arrayBuffer()));
+  if (!head || head.app !== "soato" || !head.state || !Array.isArray(head.imgs)) throw new Error("fel fil");
+  return {head, base: hs + hl};
+}
+async function askRestore(file){
+  let info;
+  try { info = await readBackup(file); } catch(e){ $("bkMsg").textContent = "Det där är ingen säkerhetskopia från Soato."; return; }
+  const st = clean(info.head.state), n = Object.keys(st.tasks).length, d = Object.values(st.tasks).filter(t => t.done).length, b = info.head.imgs.filter(i => !/:t$/.test(i.k)).length;
+  openSheet("restore", "Läsa in kopian?", '<div class="form"><p style="margin:0;font-size:16px">Kopian är gjord ' + esc(fdl(String(info.head.made || "").slice(0, 10)) || "okänt datum") + ' och har ' + n + ' uppgifter (' + d + ' klara) och ' + b + (b === 1 ? ' bild' : ' bilder') + '.</p><p class="hint" style="font-size:15px">Allt som finns i appen nu byts ut mot det som står i kopian.</p><div class="btns"><button class="btn pri" id="rsOk">Läs in</button><button class="btn" id="rsNo">Avbryt</button></div><p class="hint" id="rsMsg" aria-live="polite"></p></div>');
+  $("rsNo").onclick = () => closeSheet();
+  $("rsOk").onclick = async () => {
+    $("rsOk").disabled = true; $("rsNo").disabled = true; $("rsMsg").textContent = "Läser in…";
+    try {
+      const ops = [];
+      for (const im of info.head.imgs){
+        if (typeof im.k !== "string" || !/^d(0[1-9]|[1-3]\d|40):(foto|ren)(:t)?$/.test(im.k) || !(im.l > 0) || !(im.o >= 0)) continue;
+        const buf = await file.slice(info.base + im.o, info.base + im.o + im.l).arrayBuffer();
+        if (buf.byteLength !== im.l) throw new Error("kort fil");
+        ops.push({k: im.k, v: {t: String(im.t || "image/jpeg"), b: buf, n: String(im.n || "")}});
+      }
+      await IDB.clear(); for (let i = 0; i < ops.length; i += 6) await IDB.batch(ops.slice(i, i + 6));
+      S = st; persist(); dropAllUrls();
+      if (!KEY && keyFrom(String(info.head.key || ""))){ await unlock(info.head.key); }
+      closeSheet(); renderAll(); toast("Kopian är inläst");
+    } catch(e){ $("rsMsg").textContent = "Det gick inte att läsa in kopian. Inget är ändrat i bilderna om felet kom innan de skrevs."; $("rsNo").disabled = false; }
+  };
+}
+async function resetAll(){
+  try { await IDB.clear(); } catch(e){}
+  dropAllUrls(); S = fresh(); if (PLAN) mergePlan(PLAN); else persist();
+  renderAll(); toast("Allt är borttaget. Planen börjar om.");
+}
+
+/* ============ Konfetti ============ */
+const FX = {parts: [], raf: 0, c: null, x: null, w: 0, h: 0};
+const COLS = ["#16233f", "#d22f3c", "#efe4cc", "#3b6fd8", "#e9b949"];
+function fxInit(){
+  if (!FX.c){ FX.c = $("fx"); FX.x = FX.c.getContext("2d"); }
+  const r = Math.min(2, window.devicePixelRatio || 1), w = innerWidth, h = innerHeight;
+  if (FX.w !== w || FX.h !== h){ FX.w = w; FX.h = h; FX.c.width = Math.round(w * r); FX.c.height = Math.round(h * r); FX.x.setTransform(r, 0, 0, r, 0, 0); }
+}
+function burst(x, y, n, power){
+  if (reduced()) return; fxInit();
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2, v = (0.35 + Math.random() * 0.65) * power;
+    FX.parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - power * 0.55, g: 0.32, s: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: COLS[i % COLS.length], t: 0, max: 70 + Math.random() * 40, k: Math.random() < 0.35});
+  }
+  if (!FX.raf) FX.raf = requestAnimationFrame(fxLoop);
+}
+function boom(x, y){ burst(x, y, 60, 13); setTimeout(() => burst(innerWidth * 0.2, innerHeight * 0.35, 40, 12), 160); setTimeout(() => burst(innerWidth * 0.8, innerHeight * 0.35, 40, 12), 300); }
+function rain(ms){
+  if (reduced()) return; fxInit(); const end = performance.now() + ms;
+  (function drop(){ for (let i = 0; i < 6; i++) FX.parts.push({x: Math.random() * FX.w, y: -12, vx: (Math.random() - 0.5) * 2, vy: 2 + Math.random() * 3, g: 0.05, s: 5 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: COLS[(Math.random() * COLS.length) | 0], t: 0, max: 260, k: Math.random() < 0.3});
+    if (!FX.raf) FX.raf = requestAnimationFrame(fxLoop); if (performance.now() < end) setTimeout(drop, 60); })();
+}
+function fxLoop(){
+  const x = FX.x; x.clearRect(0, 0, FX.w, FX.h);
+  FX.parts = FX.parts.filter(p => p.t < p.max && p.y < FX.h + 30);
+  for (const p of FX.parts){
+    p.t++; p.vy += p.g; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    x.save(); x.globalAlpha = Math.max(0, Math.min(1, (p.max - p.t) / 25)); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
+    if (p.k){ x.beginPath(); x.arc(0, 0, p.s / 2, 0, Math.PI * 2); x.fill(); } else x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+    x.restore();
+  }
+  FX.raf = FX.parts.length ? requestAnimationFrame(fxLoop) : 0;
+  if (!FX.raf) x.clearRect(0, 0, FX.w, FX.h);
+}
+function party(big, sub){
+  $("partyBig").textContent = big; $("partySub").textContent = sub; $("party").hidden = false; $("partyOk").focus({preventScroll: true});
+  rain(2600); burst(innerWidth / 2, innerHeight * 0.4, 80, 14);
+}
+function closeParty(){ $("party").hidden = true; }
+$("partyOk").onclick = closeParty;
+$("party").addEventListener("click", e => { if (e.target === $("party")) closeParty(); });
+
+/* ============ Meddelanden ============ */
+let toastT = 0, undoFn = null;
+function toast(msg, undo){
+  $("toastTxt").textContent = msg; undoFn = undo || null; $("toastUndo").hidden = !undo; $("toast").classList.toggle("solo", !undo); $("toast").hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { $("toast").hidden = true; undoFn = null; }, undo ? 6000 : 3800);
+}
+$("toastUndo").onclick = () => { const f = undoFn; $("toast").hidden = true; undoFn = null; if (f) f(); };
+
+/* ============ Flikarna ============ */
+let view = "plan";
+const scrolls = {};
+function viewFromHash(){ const h = (location.hash || "").slice(1).split("&")[0]; return VIEWS.includes(h) ? h : "plan"; }
+function setHash(){ try { history.replaceState(null, "", "#" + view + (KEY ? "&k=" + KEY : "")); } catch(e){} }
+function show(v, keep){
+  if (!VIEWS.includes(v)) v = "plan";
+  if (v !== view) scrolls[view] = scrollY;
+  view = v;
+  for (const x of VIEWS){ $("v-" + x).hidden = x !== v; $("tab-" + x).setAttribute("aria-selected", String(x === v)); }
+  if (v === "mer") renderMer();
+  if (v === "teckningar") renderDrawings();
+  setHash();
+  if (!keep) window.scrollTo(0, scrolls[v] || 0);
+}
+document.querySelector(".tabbar").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; if (b.dataset.v === view) window.scrollTo({top: 0, behavior: reduced() ? "auto" : "smooth"}); else show(b.dataset.v); });
+addEventListener("hashchange", () => {
+  const k = keyFrom(location.hash);
+  if (k && k !== KEY) unlock(k);
+  const v = viewFromHash(); if (v !== view) show(v);
+});
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.f; renderChips(); renderList(); });
+$("list").addEventListener("click", e => { const li = e.target.closest(".task"); if (!li) return; const ck = e.target.closest(".ck"); if (ck) toggle(li.dataset.id, ck); else if (e.target.closest(".tb")) openTask(li.dataset.id); });
+$("next").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"), id = $("next").dataset.id; if (!b) return;
+  if (b.dataset.a === "shift"){ openShift(); return; }
+  if (!id) return;
+  if (b.dataset.a === "nextDone") toggle(id, b); else if (b.dataset.a === "nextAsk") askClaude(S.tasks[id]); else if (b.dataset.a === "nextOpen") openTask(id);
+});
+$("grid").addEventListener("click", e => { const b = e.target.closest(".tile"); if (b) openDrawing(Number(b.dataset.n)); });
+$("addBtn").onclick = newTask;
+$("bulkFile").onchange = e => { const fs = e.target.files; const copy = fs ? Array.from(fs) : []; e.target.value = ""; bulkAdd(copy); };
+// Ett annat flikfönster (eller en annan flik i Safari) kan ha ändrat minnet
+addEventListener("storage", e => { if (e.key === LS){ S = load(); renderAll(); } });
+// Dagen kan ha bytts medan appen låg i bakgrunden
+document.addEventListener("visibilitychange", () => { if (!document.hidden) renderPlan(); });
+
+function renderAll(){ renderPlan(); renderDrawings(); renderCalcInputs(); renderCalc(); if (view === "mer") renderMer(); }
+
+/* ============ Start ============ */
+// Fliken ur adressen (#teckningar), nyckeln efter &k= eller #k=. Det som redan finns i telefonen visas direkt, planen öppnas sedan.
+(async function start(){
+  view = viewFromHash();
+  for (const x of VIEWS){ $("v-" + x).hidden = x !== view; $("tab-" + x).setAttribute("aria-selected", String(x === view)); }
+  const fromLink = keyFrom(location.hash);
+  let stored = null; try { stored = keyFrom(localStorage.getItem(LK) || ""); } catch(e){}
+  if (fromLink || stored) LAS = "provar";
+  renderAll();
+  let ok = false;
+  if (fromLink) ok = await unlock(fromLink);
+  if (!ok && stored && stored !== fromLink) ok = await unlock(stored);
+  if (!ok && !fromLink && !stored){ LAS = ""; renderPlan(); }
+  if (!ok) setHash();
+  window.__soato = {state: () => S, key: () => KEY, IDB, build: BUILD};
+})();
+if ("serviceWorker" in navigator) addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+})();
+</script>
+</body>
+</html>
