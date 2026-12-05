@@ -570,6 +570,62 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 .skrivrad .in{margin-left:2px}
 @media (max-width:350px){.skrivknapp{width:34px}.reakrad button{width:38px;height:38px;font-size:23px;line-height:38px}.emojirutor{grid-template-columns:repeat(7,1fr)}}
 
+/* ---------- Mer: nästa-kortets ikon och dagens ring, dags att åka, svep, nu-linjen, rösten ---------- */
+.hrad{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hdag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.16);border-radius:99px;padding:4px 11px 4px 5px;font:800 13px/1 var(--font);font-variant-numeric:tabular-nums}
+.ring{width:22px;height:22px;transform:rotate(-90deg);flex:none}
+.ring circle{fill:none;stroke-width:3.2}
+.ring .rb{stroke:rgba(255,255,255,.3)}
+.ring .rf{stroke:#fff;stroke-linecap:round;transition:stroke-dasharray .5s}
+.hikon{position:absolute;right:-26px;top:78px;width:150px;height:150px;opacity:.15;pointer-events:none;z-index:0;color:transparent;transform:rotate(-8deg)}
+.hikon svg{width:100%;height:100%}
+.hero .htitel{max-width:calc(100% - 30px)}
+.dagring{display:inline-flex;align-items:center;gap:6px;font-weight:750;color:var(--text)}
+.dagring .ring{width:17px;height:17px}
+.dagring .ring .rb{stroke:var(--yta3)}
+.dagring .ring .rf{stroke:var(--ok)}
+.nukort{margin-top:10px;padding:16px;border:2px solid var(--tint)}
+.nuhuvud{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nuetikett{font:900 21px/1.1 var(--font);letter-spacing:-.015em;color:var(--accent)}
+.nuaka{font:650 13.5px/1.2 var(--font);color:var(--svag)}
+.nuaka b{color:var(--text);font-weight:850}
+.nusteg{display:grid;gap:2px;margin-top:10px}
+.nupunkt{display:flex;align-items:center;gap:11px;width:100%;padding:9px 2px;text-align:left;font:600 15px/1.3 var(--font);border-top:1px solid var(--linje)}
+.nupunkt:first-child{border-top:0}
+.nupunkt .ruta{flex:none;width:24px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 2px #CFCDC6;display:grid;place-items:center;color:transparent;transition:background .2s}
+.nupunkt .ruta svg{width:15px;height:15px;stroke-width:3.2}
+.nupunkt.klar .ruta{background:var(--ok);box-shadow:none;color:#fff}
+.nupunkt.klar>span:last-child{text-decoration:line-through;color:var(--svag)}
+.nuknappar{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.nuknappar .knapp{flex:1;min-height:48px;white-space:nowrap;padding:0 14px}
+.nuknappar .knapp.farg{flex:1.6}
+.pavag{flex:1;display:flex;align-items:center;gap:7px;font:700 14px/1.3 var(--font);color:var(--ok)}
+.svepbak{position:absolute;z-index:0;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;color:#fff;font:800 14px/1 var(--font);background:var(--yta3);pointer-events:none}
+.svepbak span{display:none;align-items:center;gap:7px}
+.svepbak svg{width:20px;height:20px;stroke-width:2.6}
+.svepbak.hoger{background:#9BD7B3}.svepbak.hoger .v{display:flex}
+.svepbak.vanster{background:#A9C4F5;justify-content:flex-end}.svepbak.vanster .h{display:flex}
+.svepbak.hoger.las{background:var(--ok)}.svepbak.vanster.las{background:var(--p)}
+.lapp{z-index:1}
+.nulinje{position:relative;display:flex;align-items:center;gap:8px;height:16px;margin:2px 0;color:var(--rod);font:800 11.5px/1 var(--font)}
+.nulinje::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rod);flex:none;margin-left:6px;box-shadow:0 0 0 3px rgba(229,55,43,.18)}
+.nulinje::after{content:"";flex:1;height:2px;background:var(--rod);border-radius:2px;opacity:.85}
+.nulinje span{order:2;padding:0 2px 0 4px}
+.nulinje::after{order:3}
+.kl .omk{color:var(--accent);font-weight:800}
+.kl .omk.pag{color:var(--ok)}
+.kl .omk.pag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin:0 5px 1px 2px;animation:blink 1.2s infinite}
+.rik.bla{background:var(--p)}
+.snabbruta{position:relative}
+.mik{position:absolute;right:10px;bottom:10px;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--svart);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.mik svg{width:21px;height:21px}
+.mik.pa{background:var(--rod);animation:mik 1.1s infinite}
+@keyframes mik{0%{box-shadow:0 0 0 0 rgba(229,55,43,.5)}100%{box-shadow:0 0 0 16px rgba(229,55,43,0)}}
+.snabbruta textarea{padding-right:62px}
+#vyLappar:not([hidden]),#vyAlmanacka:not([hidden]),#vyBurk:not([hidden]){animation:vyin .28s ease-out}
+@keyframes vyin{from{opacity:0;transform:translateY(8px)}}
+.hero,.vit,.svart,.lapp,.kort{will-change:auto}
+
 @media (min-width:760px){
   #app{max-width:720px;padding-left:24px;padding-right:24px}
   .htitel{font-size:40px}
@@ -615,7 +671,8 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
   </header>
   <main>
     <button class="hero" type="button" data-gor="nasta" id="hero" aria-label="Nästa tid">
-      <span class="chip"><i></i><span id="heroNar">Nästa tid</span></span>
+      <span class="hikon" id="heroIkon" aria-hidden="true"></span>
+      <span class="hrad"><span class="chip"><i></i><span id="heroNar">Nästa tid</span></span><span class="hdag" id="heroDag" hidden></span></span>
       <span class="htitel" id="heroTitel"></span>
       <span class="hmeta" id="heroMeta"></span>
       <span class="nedr" id="nedr">
@@ -623,6 +680,7 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
         <span class="pil" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </span>
     </button>
+    <div id="nuKort"></div>
     <section class="svart" id="sedan" hidden><h3 id="sedanRubrik">Samma dag</h3><div id="sedanLista"></div></section>
     <div id="kort"></div>
     <section id="vyLappar" aria-label="Tiderna">
@@ -1669,6 +1727,173 @@ if (window.visualViewport) {
   vv.addEventListener('resize', flytta); vv.addEventListener('scroll', flytta);
 }
 
+/* ---------- Mer funktioner: svep, dags att åka, rösten, kalendern, siffran på ikonen ---------- */
+
+// Hälsningen överst: God morgon, Filip · lördag 5 dec
+function halsning() {
+  const h = new Date().getHours(), d = h < 5 ? 'God natt' : h < 10 ? 'God morgon' : h < 17 ? 'God dag' : h < 22 ? 'God kväll' : 'God natt';
+  return d + (jag ? ', ' + VILKA[jag] : '') + ' · ' + datumKort(idag());
+}
+
+// Hur långt det är kvar, kort: om 25 min, om 2 tim, pågår
+function omKort(l) {
+  if (!l.x.kl || !l.x.da || l.x.da !== idag() || l.klar) return '';
+  const m = Math.round((l.start - Date.now()) / 60e3);
+  if (m < -60) return '';
+  if (m <= 0) return 'pågår';
+  return m < 60 ? 'om ' + m + ' min' : m < 600 ? 'om ' + Math.floor(m / 60) + ' tim' + (m % 60 >= 15 && m < 180 ? ' ' + (m % 60) + ' min' : '') : '';
+}
+
+// Dagens framsteg: hur många av dagens som är klara
+function dagensLage() {
+  const i0 = idag(), alla = synliga().filter(l => l.x.da === i0 || (l.forsenad && !l.klar) || (l.klar && l.x.da === i0));
+  const dagens = synliga().filter(l => l.x.da === i0);
+  return {klara: dagens.filter(l => l.klar).length, alla: dagens.length, kvar: alla.filter(l => !l.klar).length};
+}
+const ring = (del, hel, r) => { const o = 2 * Math.PI * r, f = hel ? del / hel : 0; return '<svg class="ring" viewBox="0 0 ' + (r * 2 + 6) + ' ' + (r * 2 + 6) + '" aria-hidden="true"><circle cx="' + (r + 3) + '" cy="' + (r + 3) + '" r="' + r + '" class="rb"/><circle cx="' + (r + 3) + '" cy="' + (r + 3) + '" r="' + r + '" class="rf" stroke-dasharray="' + (o * f).toFixed(1) + ' ' + o.toFixed(1) + '"/></svg>'; };
+let alltKlartVisat = las('alltKlart', '');
+function kollaAlltKlart() {
+  const d = dagensLage();
+  if (d.alla >= 2 && d.klara === d.alla && alltKlartVisat !== idag()) { alltKlartVisat = idag(); spara('alltKlart', alltKlartVisat); setTimeout(() => { effekt('konfetti'); toast('Allt klart i dag! ' + d.alla + ' av ' + d.alla + '.'); }, 450); }
+}
+
+/* Dags att åka: ett kort under nästa tid när den börjar inom tre timmar, eller i morgon med något att förbereda */
+function ritaNuKort() {
+  const el = $('#nuKort'); if (!el) return;
+  let html = '';
+  if (NASTA && VY === 'lappar' && NASTA.l.x.kl) {
+    const l = NASTA.l, x = l.x, kvar = l.start - Date.now(), st = x.st || [], ogjorda = st.filter(s => !(l.steg[s.i] && l.steg[s.i].on));
+    const snart = kvar < 3 * 3600e3, inforImorgon = !snart && kvar < 20 * 3600e3 && ogjorda.length;
+    if (snart || inforImorgon) {
+      const aka = x.re ? l.start - x.re * 60e3 : 0, akaKvar = aka ? Math.round((aka - Date.now()) / 60e3) : null, pavag = las('pavag', '') === l.id + '|' + l.occ;
+      html = '<section class="vit nukort" aria-label="Inför ' + esc(x.ti) + '"><div class="nuhuvud"><span class="nuetikett">' + (snart ? (akaKvar != null && akaKvar > 0 ? 'Åk om ' + (akaKvar < 60 ? akaKvar + ' min' : Math.floor(akaKvar / 60) + ' tim ' + (akaKvar % 60) + ' min') : akaKvar != null && akaKvar <= 0 ? 'Dags att åka' : 'Snart dags') : 'Förbered inför i morgon') + '</span>' +
+        (aka ? '<span class="nuaka">Åk senast <b>' + klStr(aka) + '</b></span>' : '') + '</div>' +
+        (st.length ? '<div class="nusteg">' + st.map(s => { const on = !!(l.steg[s.i] && l.steg[s.i].on); return '<button type="button" class="nupunkt' + (on ? ' klar' : '') + '" data-nusteg="' + esc(s.i) + '" data-id="' + esc(l.id) + '" aria-pressed="' + on + '"><span class="ruta">' + ik('bock') + '</span><span>' + esc(s.t) + '</span></button>'; }).join('') + '</div>' : '') +
+        (snart ? '<div class="nuknappar">' + (pavag ? '<span class="pavag">' + ik('bock') + esc(andraNamn()) + ' vet att du är på väg</span>' :
+          '<button class="knapp farg" type="button" data-pavag="' + esc(l.id) + '">' + IBIL + 'Jag är på väg</button>') + '<button class="knapp lugn" type="button" data-nuklar="' + esc(l.id) + '">' + ik('bock') + 'Klar</button></div>' : '') + '</section>';
+    }
+  }
+  if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
+}
+const andraNamn = () => jag === 'm' ? 'Filip och pappa' : jag === 'p' ? 'Filip och mamma' : 'Mamma och pappa';
+const IBIL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6.5 17V12l1.8-4.5A2 2 0 0 1 10.2 6h3.6a2 2 0 0 1 1.9 1.5L17.5 12v5"/><path d="M5 12h14"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>';
+function paVag(id) {
+  const l = hitta(id); if (!l) return;
+  spara('pavag', l.id + '|' + l.occ);
+  const x = l.x;
+  skickaChatt('🚗 På väg till ' + x.ti + (x.pl ? ', ' + x.pl : '') + (x.kl ? ' (' + x.kl + ')' : ''));
+  toast(LAGE === 'ok' ? 'Skickat i chatten.' : 'Det skickas i chatten när delningen är igång.');
+  ritaNuKort();
+}
+
+/* Svep i listan: åt höger för klar, åt vänster för i morgon */
+(() => {
+  let s = null, svepte = 0;
+  const lista = () => $('#app');
+  const slut = (ok) => {
+    if (!s) return;
+    const {el, bak, dx, id} = s; s = null;
+    const bred = el.offsetWidth;
+    if (ok && Math.abs(dx) > Math.min(110, bred * .32)) {
+      el.style.transition = 'transform .22s ease-in'; el.style.transform = 'translateX(' + (dx > 0 ? bred : -bred) + 'px)';
+      svepte = Date.now();
+      setTimeout(() => {
+        bak.remove(); el.style.transition = ''; el.style.transform = '';
+        const l = hitta(id); if (!l) return;
+        if (dx > 0) klarTryck(id);
+        else { const bas = l.x.da && l.x.da > idag() ? l.x.da : idag(); flytta(l, plusDagar(bas, 1)); }
+      }, 210);
+    } else {
+      el.style.transition = 'transform .25s cubic-bezier(.2,.9,.3,1.2)'; el.style.transform = '';
+      setTimeout(() => { bak.remove(); el.style.transition = ''; }, 260);
+      if (Math.abs(dx) > 8) svepte = Date.now();
+    }
+  };
+  document.addEventListener('touchstart', e => {
+    const el = e.target.closest && e.target.closest('#lista .lapp[data-id], .almdag .lapp[data-id]');
+    if (!el || e.touches.length !== 1 || e.target.closest('.bock')) { s = null; return; }
+    s = {el, x0: e.touches[0].clientX, y0: e.touches[0].clientY, dx: 0, lage: '', bak: null, id: el.dataset.id};
+  }, {passive: true});
+  document.addEventListener('touchmove', e => {
+    if (!s) return;
+    const dx = e.touches[0].clientX - s.x0, dy = e.touches[0].clientY - s.y0;
+    if (!s.lage) { if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) s.lage = 'svep'; else if (Math.abs(dy) > 10) { s = null; return; } else return; }
+    e.preventDefault();
+    s.dx = dx;
+    if (!s.bak) {
+      const l = hitta(s.id), b = document.createElement('div');
+      b.className = 'svepbak'; b.innerHTML = '<span class="v">' + ik(l && l.klar ? 'tillbaka' : 'bock') + (l && l.klar ? 'Ångra' : 'Klar') + '</span><span class="h">' + ik('klocka') + 'I morgon</span>';
+      const r = s.el.getBoundingClientRect(), p = s.el.offsetParent || document.body, pr = p.getBoundingClientRect();
+      Object.assign(b.style, {top: (r.top - pr.top + p.scrollTop) + 'px', left: (r.left - pr.left) + 'px', width: r.width + 'px', height: r.height + 'px'});
+      p.appendChild(b); s.bak = b;
+    }
+    s.bak.classList.toggle('hoger', dx > 0); s.bak.classList.toggle('vanster', dx < 0);
+    s.bak.classList.toggle('las', Math.abs(dx) > Math.min(110, s.el.offsetWidth * .32));
+    s.el.style.transform = 'translateX(' + dx + 'px)';
+  }, {passive: false});
+  document.addEventListener('touchend', () => slut(true));
+  document.addEventListener('touchcancel', () => slut(false));
+  // Ett svep ska inte också öppna tiden
+  document.addEventListener('click', e => { if (Date.now() - svepte < 400 && e.target.closest('.lapp')) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+
+/* Rösten: säg tiden i stället för att skriva */
+const Tal = window.SpeechRecognition || window.webkitSpeechRecognition;
+let lyssnar = null;
+function lyssna(knapp, falt) {
+  if (!Tal) return;
+  if (lyssnar) { try { lyssnar.stop(); } catch (e) {} return; }
+  const r = new Tal(), fore = falt.value ? falt.value.replace(/\s+$/, '') + ' ' : '';
+  r.lang = 'sv-SE'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+  r.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; falt.value = (fore + t).slice(0, 6000); falt.dispatchEvent(new Event('input', {bubbles: true})); };
+  r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Appen får inte använda mikrofonen. Tillåt det i inställningarna.'); else if (e.error !== 'aborted' && e.error !== 'no-speech') toast('Det gick inte att höra. Prova igen.'); };
+  r.onend = () => { lyssnar = null; knapp.classList.remove('pa'); knapp.setAttribute('aria-pressed', 'false'); };
+  try { r.start(); lyssnar = r; knapp.classList.add('pa'); knapp.setAttribute('aria-pressed', 'true'); if (navigator.vibrate) navigator.vibrate(15); } catch (e) { lyssnar = null; }
+}
+const IMIK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+
+/* Kalendern i mobilen: en .ics-fil som mobilen själv erbjuder att lägga in */
+function icsFor(lista) {
+  const p = n => String(n).padStart(2, '0'), stamp = d => d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + '00Z';
+  const rena = t => String(t || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
+  const vik = rad => { const ut = []; let r = rad; while (te.encode(r).length > 73) { let n = 73; while (te.encode(r.slice(0, n)).length > 73) n--; ut.push(r.slice(0, n)); r = ' ' + r.slice(n); } ut.push(r); return ut.join('\r\n'); };
+  const rader = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kom ihag//SV', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  for (const l of lista) {
+    const x = l.x; if (!x.da) continue;
+    const d = x.da.replace(/-/g, ''), nu = new Date();
+    rader.push('BEGIN:VEVENT', 'UID:' + l.id + '-' + d + '@komihag', 'DTSTAMP:' + stamp(nu), 'SUMMARY:' + rena(x.ti));
+    if (x.kl) { const s = new Date(l.start || fran(x.da).getTime()), e2 = new Date(s.getTime() + 60 * 60e3); rader.push('DTSTART:' + stamp(s), 'DTEND:' + stamp(e2)); }
+    else { rader.push('DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + plusDagar(x.da, 1).replace(/-/g, '')); }
+    if (x.pl) rader.push('LOCATION:' + rena(x.pl));
+    const besk = [x.an || '', (x.st || []).length ? 'Förbered: ' + x.st.map(s => s.t).join(', ') : ''].filter(Boolean).join('\n');
+    if (besk) rader.push('DESCRIPTION:' + rena(besk));
+    if (x.kl) rader.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + rena(x.ti), 'TRIGGER:-PT' + (x.re ? Math.max(15, +x.re) : 60) + 'M', 'END:VALARM');
+    rader.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + rena(x.ti), x.kl ? 'TRIGGER:-P1D' : 'TRIGGER:-PT6H', 'END:VALARM', 'END:VEVENT');
+  }
+  rader.push('END:VCALENDAR');
+  return rader.map(vik).join('\r\n') + '\r\n';
+}
+function tillKalendern(lista, namn) {
+  const med = lista.filter(l => l.x.da);
+  if (!med.length) { toast('Det finns inget med datum att lägga in.'); return; }
+  const blob = new Blob([icsFor(med)], {type: 'text/calendar;charset=utf-8'}), url = URL.createObjectURL(blob);
+  if (arIos()) { const w = window.open(url, '_blank'); if (!w) location.href = url; }
+  else { const a = document.createElement('a'); a.href = url; a.download = (namn || 'kom-ihag') + '.ics'; document.body.appendChild(a); a.click(); a.remove(); }
+  setTimeout(() => URL.revokeObjectURL(url), 60e3);
+  toast(med.length === 1 ? 'Mobilen frågar om den ska läggas i kalendern.' : 'Mobilen frågar om ' + med.length + ' tider ska läggas i kalendern.');
+}
+
+/* Siffran på appikonen: det som är kvar i dag och det olästa i chatten */
+let ikonSiffra = -1;
+function ritaIkonSiffra() {
+  if (!('setAppBadge' in navigator) || !jag) return;
+  const n = las('ikonSiffra', 1) ? dagensLage().kvar + olastChatt() : 0;
+  if (n === ikonSiffra) return;
+  ikonSiffra = n;
+  (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+  if (window.caches) caches.open('ki-nyckel').then(c => c.put('ki-siffra', new Response(las('ikonSiffra', 1) ? String(n) : 'av'))).catch(() => {});
+}
+
 /* ---------- Rita ---------- */
 let VY = 'lappar', FILTER = 'alla', SOK = '', forstaRitning = true, synligaForr = null;
 const lugnt = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1699,17 +1924,20 @@ function kommande() {                                   // det som har en stund 
 function ritaKlocka() {
   const K = kommande(), hero = $('#hero');
   NASTA = K[0] || null;
-  $('#idagText').textContent = stor(datumLangt(idag()));
+  $('#idagText').textContent = halsning();
+  const dl = dagensLage(), hd = $('#heroDag');
+  hd.hidden = !dl.alla; if (dl.alla) { hd.innerHTML = ring(dl.klara, dl.alla, 8) + '<span>' + dl.klara + '/' + dl.alla + '</span>'; hd.setAttribute('aria-label', 'I dag: ' + dl.klara + ' av ' + dl.alla + ' klara'); }
   if (!NASTA) {
     const kvar = synliga().filter(l => !l.klar).length;
     $('#heroNar').textContent = kvar ? 'Inget med klockslag' : 'Allt är klart';
     $('#heroTitel').textContent = kvar ? kvar + (kvar === 1 ? ' sak väntar' : ' saker väntar') : 'Inga kommande tider';
     $('#heroMeta').innerHTML = '<span>' + (kvar ? 'De ligger längre ner, utan datum.' : 'Tryck här för att lägga till en.') + '</span>';
-    $('#nedr').classList.add('tom'); hero.classList.remove('snart');
+    $('#nedr').classList.add('tom'); hero.classList.remove('snart'); $('#heroIkon').innerHTML = '';
     $('#sedan').hidden = true;
     hero.setAttribute('aria-label', 'Inga kommande tider. Lägg till en');
   } else {
-    const x = NASTA.l.x;
+    const x = NASTA.l.x, ikon = '<svg viewBox="0 0 48 48">' + (MAGNETER[x.ka] || MAGNETER.annat).svg + '</svg>';
+    if ($('#heroIkon').dataset.ka !== (x.ka || 'annat')) { $('#heroIkon').dataset.ka = x.ka || 'annat'; $('#heroIkon').innerHTML = ikon; }
     $('#heroTitel').textContent = x.ti;
     $('#heroMeta').innerHTML = '<span>' + IKAL + esc(narKort(x.da) + (x.kl ? ' · ' + (x.ca ? 'ca ' : '') + x.kl : ' · hela dagen')) + '</span>' +
       (x.pl ? '<span>' + IPIN + esc(x.pl) + '</span>' : '') + (x.re && x.kl ? '<span><b>Åk senast ' + klStr(NASTA.l.start - x.re * 60e3) + '</b></span>' : '');
@@ -1724,7 +1952,7 @@ function ritaKlocka() {
     const el = $('#sedanLista'); if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
     hero.setAttribute('aria-label', 'Nästa: ' + x.ti + ', ' + datumLangt(x.da) + (x.kl ? ' klockan ' + x.kl : '') + '. Öppna');
   }
-  tickKlocka();
+  tickKlocka(); ritaNuKort();
 }
 function tickKlocka() {
   const tal = $('#tal'), nedr = $('#nedr'), hero = $('#hero'); if (!tal) return;
@@ -1771,7 +1999,7 @@ function lappHtml(l) {
   const x = l.x, av = x.av || 'f', utan = !x.da, m = marken(l), mg = MAGNETER[x.ka] || MAGNETER.annat;
   const kl = utan ? 'När du hinner' : x.kl ? (x.ca ? 'ca ' : '') + x.kl : 'Hela dagen';
   return '<div class="lapp' + (l.klar ? ' klar' : '') + (l.varit ? ' varit' : '') + (utan ? ' utan' : '') + '" role="button" tabindex="0" data-id="' + esc(l.id) + '" data-av="' + esc(av) + '" style="--mf:' + mg.f + ';--mf2:' + mg.f2 + '" aria-label="' + esc(x.ti) + (x.kl ? ', ' + x.kl : '') + (l.klar ? ', klar' : '') + '">' + magnet(x.ka) +
-    '<span class="mitt"><span class="kl">' + esc(kl) + (l.varit ? '<small>har varit</small>' : '') + '</span><span class="rubr">' + esc(x.ti) + (l.ny ? '<span class="ny">' + (l.aldrigSedd ? 'NY' : 'ÄNDRAD') + '</span>' : '') + '</span>' +
+    '<span class="mitt"><span class="kl">' + esc(kl) + (l.varit ? '<small>har varit</small>' : (om => om ? '<small class="omk' + (om === 'pågår' ? ' pag' : '') + '">' + om + '</small>' : '')(omKort(l))) + '</span><span class="rubr">' + esc(x.ti) + (l.ny ? '<span class="ny">' + (l.aldrigSedd ? 'NY' : 'ÄNDRAD') + '</span>' : '') + '</span>' +
     (x.pl ? '<span class="plats">' + esc(x.pl) + '</span>' : '') + (m ? '<span class="marken">' + m + '</span>' : '') +
     (l.knuff ? '<span class="knuffad">' + ik('knuff') + esc(VILKA[l.knuff.av]) + ' påminner dig · ' + esc(sedan(l.knuff.t)) + '</span>' : '') + '</span>' +
     '<button class="bock" type="button" data-bock="' + esc(l.id) + '" aria-label="' + (l.klar ? 'Ångra klar' : 'Bocka av') + '" aria-pressed="' + (l.klar ? 'true' : 'false') + '">' + ik('bock') + '</button></div>';
@@ -1779,7 +2007,8 @@ function lappHtml(l) {
 function dagRubrik(da, extra) {
   const n = dagarTill(da), h = helg(da), d = fran(da);
   const namn = n === 0 ? 'I dag' : n === 1 ? 'I morgon' : stor(VD[d.getDay()]) + ' ' + d.getDate() + ' ' + MANK[d.getMonth()];
-  return '<div class="dagrad"><h2 class="dagnamn' + (n === 0 ? ' idag' : '') + '">' + esc(namn) + '</h2><span class="om">' + esc(n >= 0 && n <= 1 ? datumKort(da) : narText(da)) + (extra || '') + '</span>' + vaderDag(da) +
+  const dl = n === 0 ? dagensLage() : null;
+  return '<div class="dagrad"><h2 class="dagnamn' + (n === 0 ? ' idag' : '') + '">' + esc(namn) + '</h2><span class="om">' + (dl && dl.alla > 1 && VY === 'lappar' ? '<span class="dagring">' + ring(dl.klara, dl.alla, 6) + dl.klara + ' av ' + dl.alla + ' klara</span>' : esc(n >= 0 && n <= 1 ? datumKort(da) : narText(da)) + (extra || '')) + '</span>' + vaderDag(da) +
     (h ? '<span class="helg">' + esc(h.namn) + '</span>' : '') + '</div>';
 }
 function passar(l) {
@@ -1827,7 +2056,12 @@ function ritaLista() {
   for (const l of visas) if (l.x.da && !l.forsenad) (dagar[l.x.da] || (dagar[l.x.da] = [])).push(l);
   for (const da of Object.keys(dagar).sort()) {
     const kvar = dagar[da].filter(l => !l.klar && !l.varit).length;
-    html += '<section class="dag" data-grupp="' + da + '">' + dagRubrik(da, dagar[da].length > 1 ? ' · ' + (kvar === dagar[da].length ? kvar + ' tider' : kvar + ' kvar av ' + dagar[da].length) : '') + '<div class="lappar">' + dagar[da].map(lappHtml).join('') + '</div></section>';
+    let rader = dagar[da].map(lappHtml);
+    if (da === idag()) {                                         // nu-linjen: var i dagen man är just nu
+      const nu = Date.now(), i = dagar[da].findIndex(l => l.x.kl && l.start > nu);
+      if (dagar[da].some(l => l.x.kl)) rader.splice(i < 0 ? rader.length : i, 0, '<div class="nulinje" aria-hidden="true"><span>Nu ' + klStr(nu) + '</span></div>');
+    }
+    html += '<section class="dag" data-grupp="' + da + '">' + dagRubrik(da, dagar[da].length > 1 ? ' · ' + (kvar === dagar[da].length ? kvar + ' tider' : kvar + ' kvar av ' + dagar[da].length) : '') + '<div class="lappar">' + rader.join('') + '</div></section>';
   }
   const utan = visas.filter(l => !l.x.da).sort((a, b) => (a.klar ? 1 : 0) - (b.klar ? 1 : 0) || (b.x.vi ? 1 : 0) - (a.x.vi ? 1 : 0) || (a.x.sk || 0) - (b.x.sk || 0));
   if (utan.length) html += '<section class="dag" data-grupp="utan"><div class="dagrad"><h2 class="dagnamn">Utan datum</h2><span class="om">när du hinner</span></div><div class="lappar">' + utan.map(lappHtml).join('') + '</div></section>';
@@ -1893,6 +2127,12 @@ function ritaKort() {
       (fb.length ? '<p style="margin-top:9px">Förbered: ' + esc(fb.slice(0, 3).join(' · ')) + (fb.length > 3 ? ' …' : '') + '</p>' : '') +
       '<div class="rad"><button class="knapp liten" type="button" data-oppna="' + esc(imorgon[0].id) + '">Visa</button><button class="knapp lugn liten" type="button" data-gor="gomImorgon">Jag har koll</button></div></div>');
   }
+  // På söndagar: veckan som kommer
+  if (nu.getDay() === 0 && las('gomVecka', '') !== i0) {
+    const slut = plusDagar(i0, 7), veckan = synliga().filter(l => l.x.da > i0 && l.x.da <= slut && !l.klar).sort((a, b) => (a.start || 0) - (b.start || 0));
+    if (veckan.length) kort.push('<div class="kort imorgon"><h2>Veckan som kommer</h2><ol>' + veckan.slice(0, 6).map(l => '<li><b class="tab">' + esc(stor(VDK[fran(l.x.da).getDay()]) + ' ' + fran(l.x.da).getDate()) + '</b> ' + esc((l.x.kl ? l.x.kl + ' ' : '') + l.x.ti) + '</li>').join('') + '</ol>' + (veckan.length > 6 ? '<p style="margin-top:8px">… och ' + (veckan.length - 6) + ' till</p>' : '') +
+      '<div class="rad"><button class="knapp liten" type="button" data-kalalla="1">' + ik('dela') + 'Lägg i kalendern</button><button class="knapp lugn liten" type="button" data-gor="gomVecka">Jag har koll</button></div></div>');
+  }
   const mobil = arIos() || arAndroid();
   if (jag && mobil && !fristaende() && Date.now() > las('hemInte', 0)) kort.push('<div class="kort"><h2>Lägg Kom ihåg på hemskärmen</h2><p>Då öppnas den som en vanlig app' + (arIos() ? ', och det är först då notiserna går att slå på i en iPhone' : ' och är lätt att hitta') + '.</p><div class="rad"><button class="knapp liten" type="button" data-gor="guide">Visa hur</button><button class="knapp lugn liten" type="button" data-gor="hemInte">Inte nu</button></div></div>');
   else if (jag && LAGE === 'ok' && notisGar() && !las('notisPa', 0) && Date.now() > las('notisInte', 0)) kort.push('<div class="kort"><h2>Få en notis inför tiderna</h2><p>Kvällen innan, på morgonen och en timme före. Och när någon lägger till eller ändrar något.</p><div class="rad"><button class="knapp liten" type="button" data-gor="notisPa">' + ik('bjallra') + 'Slå på notiser</button><button class="knapp lugn liten" type="button" data-gor="notisInte">Inte nu</button></div></div>');
@@ -1905,6 +2145,7 @@ function ritaNav() {
   a.hidden = !nya; a.textContent = nya;
   const c = olastChatt(), ca = $('#chattAntal');
   if (ca) { ca.hidden = !c; ca.textContent = c > 9 ? '9+' : c; }
+  ritaIkonSiffra();
 }
 function bytVy(v) {
   VY = v;
@@ -1997,7 +2238,7 @@ function lappVy(l, lage) {
   h += '<div class="atgarder"><button class="atg' + (l.klar ? '' : ' gron') + '" type="button" data-gor="klar">' + ik(l.klar ? 'tillbaka' : 'bock') + (l.klar ? 'Ångra klar' : 'Klar') + '</button>' +
     (x.fo !== jag ? '<button class="atg" type="button" data-gor="knuffa">' + ik('knuff') + 'Påminn ' + esc(x.fo === 'a' ? 'alla' : VILKA[x.fo || 'f']) + '</button>' : '<button class="atg" type="button" data-gor="tillprat">' + ik('prat') + 'Skriv</button>') +
     '<button class="atg" type="button" data-gor="skjut" aria-expanded="' + (lage.skjut ? 'true' : 'false') + '">' + ik('klocka') + 'Skjut upp</button><button class="atg" type="button" data-gor="dela" aria-expanded="' + (lage.dela ? 'true' : 'false') + '">' + ik('dela') + 'Dela</button></div>';
-  if (lage.dela) h += '<div class="valj" style="margin-top:10px"><button class="val" type="button" data-gor="delachatt">' + ik('prat') + 'I chatten</button><button class="val" type="button" data-gor="delaannat">' + ik('dela') + 'Annan app</button></div>';
+  if (lage.dela) h += '<div class="valj" style="margin-top:10px"><button class="val" type="button" data-gor="delachatt">' + ik('prat') + 'I chatten</button>' + (x.da ? '<button class="val" type="button" data-gor="delakal">' + ik('kalender') + 'I kalendern</button>' : '') + '<button class="val" type="button" data-gor="delaannat">' + ik('dela') + 'Annan app</button></div>';
   if (lage.skjut) h += '<div class="valj" style="margin-top:10px"><button class="val" type="button" data-skjut="1">I morgon</button><button class="val" type="button" data-skjut="7">Om en vecka</button><label class="val" style="position:relative">Välj dag<input type="date" data-skjutdag style="position:absolute;inset:0;opacity:0;width:100%" min="' + idag() + '"></label>' + (x.da ? '<button class="val" type="button" data-skjut="0">Ta bort datumet</button>' : '') + '</div>';
   const info = [];
   if (x.pl) info.push('<div class="inforad">' + ik('plats') + '<div>' + esc(x.pl) + '<small><a href="' + esc(kartlank(x.pl)) + '" target="_blank" rel="noopener">Visa vägen</a></small></div></div>');
@@ -2039,7 +2280,7 @@ function klarTryck(id, nod) {
   const l = hitta(id); if (!l) return;
   const on = !l.klar;
   if (on) { NYSS.add(id); ljud('bock'); if (navigator.vibrate) navigator.vibrate(18); } else ljud('klick');
-  bocka(l, on).then(() => { if (on) toast(l.x.up ? 'Klar för den här gången.' : 'Klar.', 'Ångra', () => { const l2 = hitta(id); if (l2 && l2.klar) bocka(l2, false); }); });
+  bocka(l, on).then(() => { if (on) { toast(l.x.up ? 'Klar för den här gången.' : 'Klar.', 'Ångra', () => { const l2 = hitta(id); if (l2 && l2.klar) bocka(l2, false); }); kollaAlltKlart(); } });
 }
 function lappArk(id) {
   const lage = {skjut: false, taner: false};
@@ -2068,6 +2309,7 @@ function lappArk(id) {
       else if (gor2 === 'skjut') { lage.skjut = !lage.skjut; ritaArk(false); }
       else if (gor2 === 'dela') { lage.dela = !lage.dela; lage.skjut = false; ritaArk(false); }
       else if (gor2 === 'delachatt') { lage.dela = false; skickaChatt('', {tid: Object.assign({i: l.id, ka: l.x.ka || 'annat'}, kortOm(l.x))}).then(() => { ritaArk(false); toast('Skickad i chatten.', 'Öppna', () => visaArk(chattArk())); }); }
+      else if (gor2 === 'delakal') { lage.dela = false; ritaArk(false); tillKalendern([l], (l.x.ti || 'tid').toLowerCase().replace(/[^a-z0-9åäö]+/g, '-').slice(0, 30)); }
       else if (gor2 === 'delaannat') { lage.dela = false; const t = delaText(l); if (navigator.share) navigator.share({text: t}).catch(() => {}); else kopiera(t, () => toast('Kopierad.'), () => toast('Det gick inte att kopiera.')); }
       else if (gor2 === 'andra') visaArk(formArk(l));
       else if (gor2 === 'notiser') visaArk(merArk('notiser'));
@@ -2162,7 +2404,7 @@ function formArk(l, forval) {
       '<div class="falt"><span>Frågor att ta upp</span><div class="punkter">' + punktlista('fr', x.fr) + '</div><div class="laggtill"><input class="in" data-ny="fr" type="text" maxlength="140" placeholder="Det du vill fråga om" aria-label="Ny fråga" enterkeyhint="done"><button class="knapp lugn" type="button" data-laggtill="fr" aria-label="Lägg till">' + ik('plus') + '</button></div></div>' +
       '<label class="falt"><span>Anteckning</span><textarea class="in" data-falt="an" maxlength="800" placeholder="Annat som är bra att veta">' + esc(x.an || '') + '</textarea></label>';
   };
-  const html = () => (ny ? '<div class="snabbruta"><textarea class="in" id="fText" rows="2" maxlength="6000" placeholder="' + (jag === 'f' ? '12/14 15:00 tandläkaren' : 'Tandläkaren 14 dec kl 15') + '" aria-label="Skriv som du brukar">' + esc(text) + '</textarea></div><div class="tolkat" id="fTolkat">' + tolkatHtml() + '</div><div id="fFlera">' + fleraHtml() + '</div>' +
+  const html = () => (ny ? '<div class="snabbruta">' + (Tal ? '<button type="button" class="mik" data-gor="mik" aria-label="Säg det i stället" aria-pressed="false">' + IMIK + '</button>' : '') + '<textarea class="in" id="fText" rows="2" maxlength="6000" placeholder="' + (jag === 'f' ? '12/14 15:00 tandläkaren' : 'Tandläkaren 14 dec kl 15') + '" aria-label="Skriv som du brukar">' + esc(text) + '</textarea></div><div class="tolkat" id="fTolkat">' + tolkatHtml() + '</div><div id="fFlera">' + fleraHtml() + '</div>' +
       '<div class="mallar" id="fMallar"' + (flera ? ' hidden' : '') + '>' + MALLAR.map((m, i) => '<button class="mall" type="button" data-mall="' + i + '">' + magnet(m.x.ka) + esc(m.namn) + '</button>').join('') + '</div>' +
       '<div class="ai"><button class="knapp lugn liten" type="button" data-gor="ai">' + ik('glitter') + 'Låt AI tolka</button><label class="knapp lugn liten" style="position:relative">' + ik('kamera') + 'Fota en kallelse<input type="file" accept="image/*" id="fBild" style="position:absolute;inset:0;opacity:0;width:100%"></label></div><p class="aitext" id="fAi">' + esc(aiLage) + '</p>' : '') +
     '<details class="mer" id="fMer"' + (oppenMer ? ' open' : '') + (flera ? ' hidden' : '') + '><summary>' + (ny ? 'Fler val' : 'Detaljer') + ik('ner') + '</summary><div id="fFalt">' + falten() + '</div></details>';
@@ -2215,6 +2457,7 @@ function formArk(l, forval) {
     click(e) {
       const q = s => e.target.closest(s);
       let n;
+      if ((n = q('[data-gor="mik"]'))) { lyssna(n, $('#fText')); return; }
       if ((n = q('[data-byt]'))) { x.da = n.dataset.byt; rort.add('da'); ritaDelar({tolkat: 1, falt: 1}); return; }
       if ((n = q('[data-hoppa]'))) { const i = +n.dataset.hoppa; if (hoppa.has(i)) hoppa.delete(i); else hoppa.add(i); ritaDelar({tolkat: 1}); return; }
       if ((n = q('[data-mall]'))) {
@@ -2431,13 +2674,15 @@ function merArk(fokus) {
         '<div class="profiltext"><b>' + VILKA[jag] + '</b><small>Det här är din mobil</small><div class="profilknappar"><label class="knapp liten">' + ik('kamera') + (BILDER[jag] ? 'Byt bild' : 'Lägg till bild') + fil + '</label>' +
         (BILDER[jag] ? '<button class="knapp lugn liten" type="button" data-gor="bildBort">Ta bort</button>' : '') + '<button class="knapp lugn liten" type="button" data-gor="vem">Byt person</button></div></div></div>' +
         '<p class="familjrad">' + andra.map(b => ava(b, 'mini2')).join('') + '<span>' + VILKA[andra[0]] + ' och ' + VILKA[andra[1]].toLowerCase() + ' ser din bild, och du ser deras.</span></p>' +
-        '<button class="radknapp" type="button" data-gor="klart"><span class="rik">' + ik('bock') + '</span><span><b>Klart</b><small>Det du har bockat av</small></span>' + ik('hoger') + '</button>';
+        '<button class="radknapp" type="button" data-gor="klart"><span class="rik">' + ik('bock') + '</span><span><b>Klart</b><small>Det du har bockat av</small></span>' + ik('hoger') + '</button>' +
+        '<button class="radknapp" type="button" data-gor="kalalla"><span class="rik bla">' + ik('kalender') + '</span><span><b>Lägg i mobilens kalender</b><small>Alla kommande tider, med larm</small></span>' + ik('hoger') + '</button>';
       h += '<h3 id="merNotiser">Notiser</h3>';
       if (!notisGar()) h += '<p class="stycke">' + (arIos() && !fristaende() ? 'I en iPhone går notiser först när Kom ihåg ligger på hemskärmen och öppnas därifrån.' : 'Den här webbläsaren kan inte ta emot notiser.') + '</p>' + (arIos() ? '<button class="knapp lugn liten" type="button" data-gor="guide" style="margin-top:10px">Visa hur man lägger den på hemskärmen</button>' : '');
       else {
         h += '<div class="grupp"><div class="reglage"><div><b>Notiser i den här mobilen</b><small>' + (LAGE === 'ok' ? 'Inför tiderna och när någon gör något' : 'Kommer igång när delningen är på') + '</small></div>' + brytare('notis', pa, 'Notiser i den här mobilen') + '</div>';
         if (pa) h += NOTISTYPER.map(t => '<div class="reglage"><div><b>' + t[1] + '</b><small>' + t[2] + '</small></div>' + brytare('typ:' + t[0], nej.indexOf(t[0]) < 0, t[1]) + '</div>').join('') +
           '<div class="reglage"><div><b>Bara det som gäller mig</b><small>Gäller påminnelserna inför tiderna</small></div>' + brytare('mina', !!notisMina(), 'Bara det som gäller mig') + '</div>';
+        if ('setAppBadge' in navigator) h += '<div class="reglage"><div><b>Siffra på appikonen</b><small>Det som är kvar i dag och det olästa i chatten</small></div>' + brytare('ikonSiffra', !!las('ikonSiffra', 1), 'Siffra på appikonen') + '</div>';
         h += '</div>' + (pa ? '<button class="knapp lugn liten" type="button" data-gor="test" style="margin-top:12px">' + ik('bjallra') + 'Skicka en testnotis hit</button>' : '');
       }
       h += '<h3>Färg</h3><div class="fargval">' + ACCENTER.map(a => '<button type="button" data-accent="' + a[0] + '" aria-pressed="' + (accent === a[0] ? 'true' : 'false') + '" aria-label="Färg: ' + a[1] + '" style="--c:' + a[2] + '"></button>').join('') + '</div>' +
@@ -2460,6 +2705,7 @@ function merArk(fokus) {
         const k = n.dataset.brytare, pa = n.getAttribute('aria-checked') !== 'true';
         if (k === 'notis') { (pa ? notisPa() : notisAv()).then(() => { if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); }); return; }
         if (k === 'ljud') { ljudPa = pa ? 1 : 0; spara('ljud', ljudPa); if (pa) ljud('klick'); }
+        else if (k === 'ikonSiffra') { spara('ikonSiffra', pa ? 1 : 0); ikonSiffra = -1; ritaIkonSiffra(); }
         else if (k === 'mina') { spara('notisMina', pa ? 1 : 0); notisVal(); }
         else if (k.startsWith('typ:')) { const t = k.slice(4), nej = notisNej().filter(x => x !== t); if (!pa) nej.push(t); spara('notisNej', nej); notisVal(); }
         n.setAttribute('aria-checked', pa ? 'true' : 'false'); return;
@@ -2469,6 +2715,7 @@ function merArk(fokus) {
       if (g === 'vem') visaArk(vemArk(false));
       else if (g === 'bildBort') taBortBild().then(() => { toast('Bilden är borttagen.'); if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); });
       else if (g === 'klart') { stangArk(); bytVy('burk'); }
+      else if (g === 'kalalla') { const i0 = idag(); tillKalendern(synliga().filter(l => l.x.da && l.x.da >= i0 && !l.klar), 'kom-ihag'); }
       else if (g === 'guide') visaArk(guideArk());
       else if (g === 'mellanhand') visaArk(mellanhandArk());
       else if (g === 'kolla') { n.textContent = 'Kollar …'; hamta().then(() => { if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); }); }
@@ -2664,7 +2911,7 @@ async function startaApp(mal) {
   hamta().then(() => { if (las('notisPa', 0)) notisAnmal(true); if (mal && !ARK.oppet && jag) oppnaLapp(mal); });
   takt(); hamtaVader();
   setInterval(tickKlocka, 1000);
-  setInterval(() => { if (!document.hidden) { nyDag(); hamtaVader(); } }, 60e3);
+  setInterval(() => { if (!document.hidden) { nyDag(); hamtaVader(); if (VY === 'lappar') { ritaLista(); ritaNuKort(); } $('#idagText').textContent = halsning(); } }, 60e3);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 (async () => {
@@ -2687,6 +2934,10 @@ function aktivera(nod, f) { nod.addEventListener('click', f); nod.addEventListen
 aktivera($('#app'), e => {
   const q = s => e.target.closest(s); let n;
   if ((n = q('[data-bock]'))) { e.stopPropagation(); klarTryck(n.dataset.bock, n); return; }
+  if ((n = q('[data-nusteg]'))) { const l = hitta(n.dataset.id); if (l) { const pid = n.dataset.nusteg, on = !(l.steg[pid] && l.steg[pid].on); bockaPunkt(l, 'st', pid, on); if (on) ljud('bock'); } return; }
+  if ((n = q('[data-pavag]'))) { paVag(n.dataset.pavag); return; }
+  if ((n = q('[data-nuklar]'))) { klarTryck(n.dataset.nuklar, n); return; }
+  if ((n = q('[data-kalalla]'))) { const i0 = idag(); tillKalendern(synliga().filter(l => l.x.da && l.x.da >= i0 && !l.klar), 'kom-ihag'); return; }
   if ((n = q('[data-hoppa]'))) { const sek = $('#lista section[data-grupp="' + n.dataset.hoppa + '"]'); if (sek) sek.scrollIntoView({behavior: lugnt() ? 'auto' : 'smooth', block: 'start'}); else visaArk(formArk(null, {da: n.dataset.hoppa})); return; }
   if ((n = q('[data-filter]'))) { FILTER = n.dataset.filter; $('#filter').dataset.h = ''; ritaFilter(); ritaLista(); return; }
   if ((n = q('[data-oppna]'))) { oppnaLapp(n.dataset.oppna); return; }
@@ -2709,13 +2960,14 @@ aktivera($('#app'), e => {
     else if (g === 'notisInte') { spara('notisInte', Date.now() + 14 * 864e5); ritaKort(); }
     else if (g === 'gomDelning') { spara('gomDelning', 1); ritaKort(); }
     else if (g === 'gomImorgon') { spara('gomImorgon', plusDagar(idag(), 1)); ritaKort(); }
+    else if (g === 'gomVecka') { spara('gomVecka', idag()); ritaKort(); }
     return;
   }
   if ((n = q('[data-id]'))) oppnaLapp(n.dataset.id);
 });
 $('#app').addEventListener('input', e => { if (e.target.id === 'sok') { SOK = e.target.value.trim(); ritaLista(); } });
 // Bara när appen provkörs på den egna datorn: en lucka in till proven
-if (location.hostname === 'localhost') window.__ki = {hamta, skicka, lappar: () => LAPPAR, synliga, mitt: () => MITT, lage: () => LAGE, logg: () => LOGG, smuts: () => Array.from(SMUTS), ko: () => NOTISKO, summa: () => SUMMA, vantar};
+if (location.hostname === 'localhost') window.__ki = {hamta, skicka, ics: lista => icsFor(lista || synliga()), lappar: () => LAPPAR, synliga, mitt: () => MITT, lage: () => LAGE, logg: () => LOGG, smuts: () => Array.from(SMUTS), ko: () => NOTISKO, summa: () => SUMMA, vantar};
 
 })();
 </script>
