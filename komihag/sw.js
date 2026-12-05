@@ -3,7 +3,7 @@
 //    kommer av sig själva.
 // 2) Tar emot notiserna. Texten kommer låst från mellanhanden och låses upp här, med nyckeln som appen har lagt i
 //    cachen ki-nyckel. Går den inte att låsa upp visas bara att det finns en påminnelse.
-const C = 'komihag-4';
+const C = 'komihag-5';
 const SKAL = ['./', 'index.html', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'badge-96.png',
   'fonts/archivo.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => Promise.all(SKAL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
@@ -44,6 +44,7 @@ function tidNotis(o) {
   else if (s === 'ak') { title = 'Dags att åka: ' + o.ti; rader = ['Åk senast ' + o.ak + (o.kl ? ' för att hinna till ' + o.kl : '') + (o.pl ? ' · ' + o.pl : '')]; }
   else if (s === 'st') { title = 'Förbered: ' + (o.x || ''); rader = ['Inför ' + o.ti + ' ' + narOrd(o.da) + tid]; }
   else if (s === 'm0') { title = vi + 'Nu: ' + o.ti; }
+  else if (s === 'sn') { title = vi + 'Påminnelse: ' + o.ti; rader = [o.da ? stor(narOrd(o.da)) + tid : 'Du bad om en påminnelse', o.pl || '']; }
   else if (/^m\d+$/.test(s)) { const m = +s.slice(1); title = vi + 'Om ' + (m === 120 ? '2 timmar' : m === 60 ? '1 timme' : m + ' min') + (o.kl ? ' (' + o.kl + ')' : '') + ': ' + o.ti; if (o.ak) rader.push('Åk senast ' + o.ak); }
   return {title, body: rader.filter(Boolean).join('\n')};
 }
