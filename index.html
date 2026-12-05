@@ -10808,7 +10808,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "5 dec 15.34" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "5 dec 18.30" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -11985,6 +11985,7 @@ const GU = [
     ["📋", "Dagens plan", "Allt du ska göra i dag i en lista direkt under den stora rutan på Idag – varje del i ordning, gympasset också, med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna.", "pass", "#dpCard"],
     ["🥊", "Snabba slag", "Snabbhetsronden – Bruce Lees snabbhet sist i Skuggboxning: 6 × 10 s så snabba slag du kan, 30 s vila, med timer och röst. Den byter ut rond 3 – Slag i rörelse finns kvar i Slåss.", "pass", "#atCard"],
     ["👣", "Fotarbete i fem nivåer", "Rond 1 i Slåss och Skuggboxning har en nivå som appen kommer ihåg. Tryck på Gard och fotarbete och välj nivå 1–5 – gå upp en nivå när den känns lätt en hel rond.", "pass", "#atCard"],
+    ["🔵", "Plankan på bollen", "Copenhagen-plankan: sidoplankan med övre benet på pilatesbollen, sist i Mage och rygg med viktväst och utan väst. Den byter ut sidoplankan med västen – samma tid, 2 × 20–30 s per sida – och tränar sidan av magen och insidan av låret, som skyddar ljumsken när du sparkar.", "pass", "#atCard"],
     ["🧭", "Kapitelraden", "De långa flikarna – Pass, Vanor och Framsteg – har en rad med kapitel under rutorna. Den följer med överst när du rullar och visar var du är. Ett tryck hoppar dit. Trycker du på fliken du redan står i åker du högst upp.", "pass", "#kapBar"],
     ["✎", "Anteckna", "Tryck på datumet högst upp, i vilken flik som helst, och skriv en rad till dig själv. Den sparas med tid och flik, följer med i backupen och i texten till Coachen.", "pass", "#rgDate"],
     ["✨", "Nytt i appen", "Det som kommit de senaste gångerna, nyast först, med knappar som hoppar dit. En röd prick på Allt betyder att något är nytt.", "pass", ".brand .gu-btn"],
@@ -20372,6 +20373,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["5 dec", "Copenhagen-plankan från i dag: i Mage och rygg med viktväst byter den ut sidoplankan med västen – övre benet på pilatesbollen, sist i blocket och utan väst. Samma tid, 2 × 20–30 s per sida, med teckning och video. Den tränar sidan av magen och insidan av låret", ["Plankan på bollen"]],
   ["5 dec", "Mer Bruce Lee från 6 december: snabbhetsronden sist i Skuggboxning (6 × 10 s med timer och röst), fotarbete i fem nivåer som appen kommer ihåg, armhävningar på knogarna och fingertopparna i Underarmar, och chinstipset att försöka böja handtagen. Inget läggs ovanpå – det byter ut rond 3 i skuggboxningen och ett set handledscurl", ["Snabba slag", "Fotarbete i fem nivåer"]],
   ["5 dec", "Dagens plan överst på Idag: allt du ska göra i dag står i en lista direkt under den stora rutan – Bruce Lees stretch, skuggboxningen, magen, gympasset och resten, i ordning med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna", ["Dagens plan"]],
   ["4 dec", "Bruce Lee och Batman från 5 december: hans fem morgonstretchar, hans magrunda i stället för Mage två dagar i veckan, underarmar efter Slåss och skuggboxning med timern de dagar utan Slåss – med teckningar och videor. Under Mål: Batman-fysiken i fem delar och vikten mot målet. Kampsport på klubb lägger du in i Veckan när du börjar", ["Batman-fysiken", "Kampsport på klubb", "Skuggboxning: starta boxningen"]],
@@ -27360,11 +27362,55 @@ atCoachLines = (f => function(){
 })(atCoachLines);
 if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {fnN, fnSet, bl2Box, bl2Guide: k => { const g = GUIDE.find(x => x.key === k); return g ? g.cue : null; }, bl2Tip: id => GT_BY[id] ? GT_BY[id].a.id : null});
 
+/* ---------- Copenhagen-plankan (5 dec 2026) ---------- */
+// Filip 5 dec 16.30 skickade en video med sidoplankan där övre benet ligger på en pilatesboll – Copenhagen-plankan. Den tränar sidan av
+// magen och insidan av låret (adduktorerna) och skyddar ljumsken; Copenhagen-programmet är väl studerat i fotboll. Han svarade 18.02
+// "Ja är de bra" på frågan om den ska byta ut Sidoplanka med viktväst. Byt in – lägg inte ovanpå: från 5 december har Mage och rygg med
+// viktväst Copenhagen-plankan sist (utan väst, så västen tas av en gång) i stället för sidoplankan, samma dos och tid. Dagar före
+// 5 december ändras inte (atDay ger blocket sina gamla övningar där).
+const CP_FROM = "2026-12-05";
+const cpOn = ds => (ds || iso(today())) >= CP_FROM;
+const CP_OLD = {};
+(b => { if (b) CP_OLD.viktvast = {ex: (b.ex || []).slice(), note: b.note}; })(AT.block.viktvast);
+AT.ovningar.v_copen = {id: "v_copen", klipp: null, bild: null, storlek: null, name: "Copenhagen-plankan på bollen", dose: "2 × 20–30 s per sida", svg: "v_copen", src: "Teckning", yt: "aC5_6vfdgKA",
+  cues: ["Sist i blocket, utan väst. Ligg på sidan med armbågen rakt under axeln. Lägg det övre benet rakt på pilatesbollen, med underbenet och foten mot bollen.",
+    "Det undre knät är böjt och ligger i golvet. Pressa ner det övre benet i bollen och lyft höften tills kroppen är rak från axeln till foten.",
+    "Håll, sedan andra sidan. Sjunker höften är setet slut. För lätt? Lyft det undre benet från golvet.",
+    "Den tränar sidan av magen och insidan av låret – det skyddar ljumsken när du sparkar. Gör det ont i ljumsken: sluta för dagen."]};
+AT.teckningar.v_copen = {stor: "<svg class=\"popup\" viewBox=\"0 0 480 120\" role=\"img\" aria-label=\"Copenhagen-plankan på bollen: övre benet på bollen, lyft höften tills kroppen är rak, håll och byt sida\"><rect x=\"8\" y=\"104\" width=\"144\" height=\"10\" rx=\"5\" fill=\"#D7263D\" opacity=\".85\"/><circle cx=\"124\" cy=\"86\" r=\"18\" fill=\"#5B6474\" fill-opacity=\".28\" stroke=\"#5B6474\" stroke-width=\"3\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" stroke-opacity=\".45\" d=\"M64 97 L90 101\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M38 100 L24 100 L24 80\"/><circle cx=\"12\" cy=\"74.9\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M24 80 L64 97\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M64 97 L114 70\"/><path stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M114 70 L126 67.5\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M24 80 L40 70 L58 90\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M120 42 L120 58 M116.6 51.9 L120 58 L123.4 51.9\"/><rect x=\"168\" y=\"104\" width=\"144\" height=\"10\" rx=\"5\" fill=\"#D7263D\" opacity=\".85\"/><circle cx=\"284\" cy=\"86\" r=\"18\" fill=\"#5B6474\" fill-opacity=\".28\" stroke=\"#5B6474\" stroke-width=\"3\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" stroke-opacity=\".45\" d=\"M228 75 L242 100\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M198 100 L184 100 L184 80\"/><circle cx=\"171.1\" cy=\"81.4\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M184 80 L228 75\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M228 75 L274 70\"/><path stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M274 70 L286 67.5\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M184 80 L200 66 L222 72\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M234 62 L234 46 M237.4 52.1 L234 46 L230.6 52.1\"/><rect x=\"328\" y=\"104\" width=\"144\" height=\"10\" rx=\"5\" fill=\"#D7263D\" opacity=\".85\"/><circle cx=\"356\" cy=\"86\" r=\"18\" fill=\"#5B6474\" fill-opacity=\".28\" stroke=\"#5B6474\" stroke-width=\"3\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" stroke-opacity=\".45\" d=\"M412 75 L398 100\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M442 100 L456 100 L456 80\"/><circle cx=\"468.9\" cy=\"81.4\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M456 80 L412 75\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M412 75 L366 70\"/><path stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M366 70 L354 67.5\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M456 80 L440 66 L418 72\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M372 40 L428 40 M421.9 43.4 L428 40 L421.9 36.6 M378.1 36.6 L372 40 L378.1 43.4\"/></svg>", liten: "<svg class=\"popup\" viewBox=\"0 0 160 120\" role=\"img\" aria-label=\"Copenhagen-plankan på bollen\"><rect x=\"8\" y=\"104\" width=\"144\" height=\"10\" rx=\"5\" fill=\"#D7263D\" opacity=\".85\"/><circle cx=\"124\" cy=\"86\" r=\"18\" fill=\"#5B6474\" fill-opacity=\".28\" stroke=\"#5B6474\" stroke-width=\"3\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" stroke-opacity=\".45\" d=\"M68 75 L82 100\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M38 100 L24 100 L24 80\"/><circle cx=\"11.1\" cy=\"81.4\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M24 80 L68 75\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M68 75 L114 70\"/><path stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M114 70 L126 67.5\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M24 80 L40 66 L62 72\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M74 62 L74 46 M77.4 52.1 L74 46 L70.6 52.1\"/></svg>", steg: ["1 Övre benet på bollen", "2 Lyft höften – rak kropp", "3 Håll och byt sida"]};
+if (AT.block.viktvast && CP_OLD.viktvast) Object.assign(AT.block.viktvast, {ex: CP_OLD.viktvast.ex.filter(k => k !== "v_sidoplanka").concat(["v_copen"]),
+  note: "Två set av varje, 45 sekunders vila. Copenhagen-plankan sist, utan väst. Håller inte formen med västen: kör utan tills det går."});
+atDay = (f => function(date){
+  const r = f.apply(this, arguments);
+  try {
+    if (!r || !r.date || cpOn(r.date) || !CP_OLD.viktvast || !Array.isArray(r.blocks) || !r.blocks.some(b => b && b.id === "viktvast")) return r;
+    return Object.assign({}, r, {blocks: r.blocks.map(b => b && b.id === "viktvast" ? Object.assign({}, b, CP_OLD.viktvast) : b)});
+  } catch(e){ return r; }
+})(atDay);
+// Programfliken: gruppen visar den nya övningen sist (från 5 december)
+try { const g = (AT.grupper || []).find(x => (x.ids || []).indexOf("v_sidoplanka") >= 0 && /viktväst/.test(x.name)); if (g && cpOn()) g.ids = g.ids.filter(k => k !== "v_sidoplanka").concat(["v_copen"]); } catch(e){}
+// Grundtipset för västen: ett om benet på bollen
+try { const a = GT.areas.find(x => x.id === "vast"); const t = {id: "w_copen", t: "Pressa ner benet i bollen", x: "I Copenhagen-plankan är det övre benet som håller dig uppe. Tryck ner det i bollen hela tiden – då jobbar insidan av låret. Börja med det undre knät i golvet, och lyft det först när 30 sekunder per sida känns lätt."};
+  if (a && !GT_BY[t.id]){ a.tips.push(t); GT_BY[t.id] = {a, t}; } } catch(e){}
+// Coachen: bytet i raden om Atletprogrammet
+atCoachLines = (f => function(){
+  const L = f.apply(this, arguments);
+  try {
+    const i = L.findIndex(l => /^ATLETPROGRAMMET/.test(l));
+    if (i >= 0 && cpOn()) L[i] = L[i].replace(/\.$/, "") + "; från 5 december Copenhagen-plankan på pilatesbollen (2 × 20–30 s per sida, sist utan väst) i stället för sidoplankan med västen i Mage och rygg med viktväst.";
+  } catch(e){}
+  return L;
+})(atCoachLines);
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {
+  cpBlock: ds => { const d = atDay(ds), b = d && (d.blocks || []).find(x => x && x.id === "viktvast"); return b ? {ex: b.ex.slice(), note: b.note, min: b.min} : null; },
+  cpGroup: () => { const g = (AT.grupper || []).find(x => /viktväst/.test(x.name)); return g ? g.ids.slice() : null; },
+  cpTip: id => GT_BY[id] ? GT_BY[id].a.id : null, cpCoach: () => atCoachLines().join("\n")});
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612051534, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612051830, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -27396,7 +27442,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "5 dec 15.34", BUILD_NOTE = "Mer Bruce Lee: snabbhetsronden, fotarbete i fem nivåer och armhävningar på knogarna";
+const BUILD = "5 dec 18.30", BUILD_NOTE = "Copenhagen-plankan på bollen i stället för sidoplankan med västen";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
