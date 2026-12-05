@@ -2162,6 +2162,21 @@ body.timer-on .app{padding-bottom:calc(var(--tabs-h) + var(--tabs-b) + 112px)}
 .bt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .bt-t{border-radius:var(--rt);background:#FFFFFF;color:var(--ink);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:124px;min-width:0}
 .bt-t.wide{grid-column:1 / -1}
+/* Dagens plan högst upp på Idag (5 dec 2026): hela dagen i en lista under den stora rutan – tryck på en rad för att hoppa dit */
+.bt-t.dp-card{min-height:0;gap:2px;justify-content:flex-start;padding:15px 16px 6px}
+.dp-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:4px}
+.dp-sum{font-weight:700;font-size:12.5px;line-height:1.2;color:var(--muted);text-align:right}
+.dp-list{list-style:none;margin:0;padding:0}
+.dp-list li + li .dp-row{border-top:1px solid var(--line)}
+.dp-row{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:7px 0;margin:0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dp-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--off);color:var(--muted);font-size:12.5px;font-weight:800;line-height:1}
+.dp-row.now .dp-n{background:var(--day);box-shadow:none;color:var(--on-day)}
+.dp-row.done .dp-n{background:var(--ink);box-shadow:none;color:var(--surface)}
+.dp-t{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.dp-row.done .dp-t{color:var(--muted);font-weight:600}
+.dp-m{flex:none;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.dp-row:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:10px}
+@media (hover:hover){.dp-row:hover .dp-t{text-decoration:underline;text-underline-offset:3px}}
 .bt-l{font-weight:700;font-size:12.5px;line-height:1.2;color:var(--muted)}
 .bt-v{display:flex;flex-direction:column;min-width:0}
 .bt-v b{font-weight:800;font-size:36px;line-height:1;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -10787,7 +10802,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "4 dec 21.05" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "5 dec 02.00" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -11961,6 +11976,7 @@ const GU = [
     ["‹", "Igår", "Se hela gårdagen igen – gympasset, alla block med övningarna och vanorna – och bocka av det du gör i efterhand; det räknas på den dagen. Ta med till i dag lägger blocken överst på Idag som ett stort extra-block, bara den dagen. Välj dag i raden överst, upp till sex dagar bakåt. Dagen byter kl 04, så det du gör efter midnatt räknas på kvällen.", "pass", "#strip .dg-btn", "", "Knappen ‹ Igår sitter i veckorutan på Idag."],
     ["›", "I morgon", "Se hela morgondagen i förväg – gympasset med övningarna och vikterna som står på tur, och alla block med övningarna. Välj dag i raden överst, upp till sex dagar framåt, eller tryck på en dag som kommer i veckoraden. Bara att titta på: du bockar när dagen är här. Tillbaka till idag tar dig tillbaka.", "pass", "#strip .fw-btn", "", "Knappen I morgon › sitter bredvid ‹ Igår i veckorutan på Idag."],
     ["🎯", "Rutorna högst upp", "Den stora rutan är dagens pass i passets färg, och den runda knappen startar Kör passet. Under den: hur mycket som är klart, nästa set, Atlet i dag och hur länge passet tar. Varje flik har sina egna rutor.", "pass", "#rgHero"],
+    ["📋", "Dagens plan", "Allt du ska göra i dag i en lista direkt under den stora rutan på Idag – varje del i ordning, gympasset också, med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna.", "pass", "#dpCard"],
     ["🧭", "Kapitelraden", "De långa flikarna – Pass, Vanor och Framsteg – har en rad med kapitel under rutorna. Den följer med överst när du rullar och visar var du är. Ett tryck hoppar dit. Trycker du på fliken du redan står i åker du högst upp.", "pass", "#kapBar"],
     ["✎", "Anteckna", "Tryck på datumet högst upp, i vilken flik som helst, och skriv en rad till dig själv. Den sparas med tid och flik, följer med i backupen och i texten till Coachen.", "pass", "#rgDate"],
     ["✨", "Nytt i appen", "Det som kommit de senaste gångerna, nyast först, med knappar som hoppar dit. En röd prick på Allt betyder att något är nytt.", "pass", ".brand .gu-btn"],
@@ -20348,6 +20364,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["5 dec", "Dagens plan överst på Idag: allt du ska göra i dag står i en lista direkt under den stora rutan – Bruce Lees stretch, skuggboxningen, magen, gympasset och resten, i ordning med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna", ["Dagens plan"]],
   ["4 dec", "Bruce Lee och Batman från 5 december: hans fem morgonstretchar, hans magrunda i stället för Mage två dagar i veckan, underarmar efter Slåss och skuggboxning med timern de dagar utan Slåss – med teckningar och videor. Under Mål: Batman-fysiken i fem delar och vikten mot målet. Kampsport på klubb lägger du in i Veckan när du börjar", ["Batman-fysiken", "Kampsport på klubb", "Skuggboxning: starta boxningen"]],
   ["3 dec", "I morgon ›: se hela morgondagen i förväg – gympasset med övningarna och vikterna som står på tur, och alla block. Knappen sitter bredvid ‹ Igår i veckorutan, och du kan trycka på en dag som kommer i veckoraden. Upp till sex dagar framåt, bara att titta på", ["I morgon"]],
   ["3 dec", "Skjut fram från i går: blev gårdagen inte av? Välj I går i Skjut fram schemat, så hamnar gårdagens dag i dag och allt efter flyttas en dag. Inget hoppas över, och du ångrar på samma ställe", ["Skjut fram schemat"]],
@@ -26879,6 +26896,68 @@ guHTML = (f => function(){
 if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {verState: () => ({list: verList, err: verErr, busy: verBusy}), verLoad, verUse});
 
 
+/* ---------- Dagens plan högst upp på Idag (5 dec 2026) ---------- */
+// Filip 5 dec 01.02: "Alla dessa super övningar har legat gömda innan allt måste finnas med på den dagen nått ska göras", och på frågan
+// vad som varit gömt: "Listan ligger för långt ner". Atlet idag ligger långt ner under Dagen (efter raderna, morgonkänslan och sjukdagen).
+// Därför står hela dagens plan direkt under den stora rutan: varje del i ordning – gympasset också – med minuter och bock. Tryck på en
+// rad = hoppa till delen i Atlet idag och fäll ut den (gympasset: till passet). Inte en sjukdag (då vilar Atlet) och inte före starten.
+function dpDay(){
+  const t = today();
+  if (t < START || (typeof skIs === "function" && skIs(t))) return null;
+  const day = atDay(t); return day && day.blocks && day.blocks.length ? day : null;
+}
+function dpHTML(){
+  const day = dpDay(); if (!day) return "";
+  let cur = false, nDone = 0, min = 0;
+  const rows = day.blocks.map((b, i) => {
+    const c = atBlkCount(b, day.date), done = c[1] > 0 && c[0] >= c[1], part = !done && c[0] > 0;
+    let k = done ? "done" : ""; if (!done && !cur){ cur = true; k = "now"; }
+    if (done) nDone++;
+    min += +b.min || 0;
+    const right = part ? c[0] + "/" + c[1] : b.min ? b.min + " min" : "";
+    const lab = b.name + (b.min ? ", " + b.min + " min" : "") + (done ? ", klart" : part ? ", " + c[0] + " av " + c[1] + " klara" : k === "now" ? ", står på tur" : "");
+    return '<li><button type="button" class="dp-row' + (k ? " " + k : "") + '" data-dp="' + esc(b.id) + '" aria-label="' + esc(lab) + '">' +
+      '<span class="dp-n num" aria-hidden="true">' + (done ? "✓" : i + 1) + '</span><span class="dp-t">' + esc(b.name) + '</span>' + (right ? '<span class="dp-m num">' + right + '</span>' : '') + '</button></li>';
+  });
+  return '<section class="bt-t wide dp-card" id="dpCard" aria-label="Dagens plan"><div class="dp-hd"><span class="bt-l">Dagens plan</span><span class="dp-sum num">' +
+    nDone + ' av ' + day.blocks.length + ' delar klara' + (min ? ' · ca ' + min + ' min' : '') + '</span></div><ol class="dp-list">' + rows.join("") + '</ol></section>';
+}
+// Direkt under den stora rutan (före de små rutorna), annars sist
+rgPass = (f => function(){
+  const h = f.apply(this, arguments);
+  try {
+    const p = dpHTML(); if (!p) return h;
+    const i = h.indexOf('<div class="bt-grid">');
+    return i >= 0 ? h.slice(0, i) + p + h.slice(i) : h + p;
+  } catch(e){ return h; }
+})(rgPass);
+// Den nya ordningen delar Idag i underflikarna Dagen och Passet (det som hör till den andra är dolt): gympasset byter till Passet,
+// ett block byter till Dagen om du står i Passet. Raden överst (kapitlen/underflikarna) är klistrad – målet hamnar under den.
+function dpScroll(el){
+  const bar = $("kapBar"), off = bar && !bar.hidden ? (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight : 0;
+  window.scrollTo({top: Math.max(0, Math.round(window.scrollY + el.getBoundingClientRect().top - off - 10)), behavior: l16Calm() ? "auto" : "smooth"});
+}
+function dpGo(id){
+  const ds = iso(today()), ny = typeof NY !== "undefined" && NY && typeof nyTab === "function";
+  if (AT_GYMB.indexOf(id) >= 0){
+    let el = null;
+    if (ny){ nyTab(1); el = Array.from($("v-pass").children).find(c => !c.classList.contains("ny-off") && c.getClientRects().length) || null; }
+    else el = l16Find(["#v-pass .picker", "#v-pass article.ex", "#v-pass .sess-head"]);
+    if (el) dpScroll(el);
+    return;
+  }
+  const sel = '#v-pass .at-card [data-blk="' + id + '"]';
+  // först till Dagen (atRefresh ritar om kortet, och då tappar det märket för underfliken tills nästa omritning)
+  try { const el0 = document.querySelector(sel); if (ny && el0) nyReveal(el0); } catch(e){}
+  try { atOpen[ds + "|" + id] = true; atRefresh(); } catch(e){}
+  const el = document.querySelector(sel); if (el) dpScroll(el);
+}
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-dp]"); if (!r || !r.closest("#rgHero")) return;
+  dpGo(r.dataset.dp);
+});
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {dpHTML, dpGo});
+
 /* ---------- Bruce Lee och Batman (4 dec 2026) ---------- */
 // Filip: "Exakt allt ska in i GymSchema" – Bruce Lee-planen och Batman-fysiken. Från 5 december, och måndagen är som förut:
 // Bruce Lees fem morgonstretchar efter Morgonsträck (inte måndag), hans magrunda i stället för Mage på tisdag och fredag,
@@ -27120,7 +27199,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612042105, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612050200, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -27152,7 +27231,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "4 dec 21.05", BUILD_NOTE = "Fredagen blev vilodag – Ö1 på lördag, allt en dag framåt";
+const BUILD = "5 dec 02.00", BUILD_NOTE = "Hela dagens plan står nu överst på Idag";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
