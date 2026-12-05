@@ -10808,7 +10808,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "5 dec 23.15" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "5 dec 23.35" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -21546,23 +21546,34 @@ const SJ_DEC4 = "gymschema.skjut.dec4";   // "ja", "ok" (raden bortklickad), "ne
     store(SJ_DEC4, "ja");
   } catch(e){}
 })();
-// 5 dec 2026 sent (lr36h): lördagen 5 dec. Filip 23.05: "Måste fan tyvärr skjuta upp hela schemat en gång till, är sjuk idag, kör
-// imorgon igen". Lördagen blir en sjukdag och läggs in som extra vilodag – det knappen Sjuk i dag gör (skMark): Över · pass 1 blir söndag
-// och allt efter ligger en dag senare. En sjukdag har inga block i Atlet, bryter ingen serie och har tysta påminnelser, och dagen efter
-// frågar appen hur han mår. Görs en gång – lördag 5 dec eller söndag 6 dec (appens dag, som byter kl 04) – och bara om: ingen dag är
-// inlagd från lördagen och framåt (han har flyttat själv), lördagen inte redan är en sjukdag (han har tryckt själv), inget gympass är
-// sparat sedan lördagen och inget set är klart i dagens pass. På söndagen dessutom bara om söndagens pass inte är påbörjat och flytten
-// inte gömmer något som redan är bockat på söndagen. Går att ångra som varje sjukdag. Från måndag 7 dec gör den ingenting.
-const SJ_DEC5 = "gymschema.skjut.dec5";   // "ja", "nej", "sent", "ny"
+// 5 dec 2026 sent (lr36h, rättad i lr36i): lördagen 5 dec. Filip 23.05 bad att hela schemat skjuts upp en gång till. 23.15-versionen
+// gjorde lördagen till en sjukdag – fel: 23.17 "skriv inte sjuk, ... ha kvar allt som det var, skjut bara upp allt, ... tog bara inte mig
+// till gymmet, kör hemma". Nu: lördagen läggs in i schemat en gång (Över · pass 1 blir söndag, allt efter en dag senare) men är ingen
+// sjukdag och ingen vilodag – den behåller sina hemmablock utan gympasset och heter Hemma (dec5Day). Läggs in lördag 5 dec eller söndag
+// 6 dec (appens dag, som byter kl 04) och bara om: ingen dag är inlagd från lördagen och framåt (han har flyttat själv), lördagen inte är en
+// sjukdag han lagt in själv, inget gympass är sparat sedan lördagen och inget set är klart i dagens pass; på söndagen dessutom bara om
+// söndagens pass inte är påbörjat och flytten inte gömmer något som redan är bockat. Har 23.15-versionen redan kört ("ja") tas sjukdagen
+// bort, och har han ångrat den på sjukkortet (då försvann flytten också) läggs flytten in igen på samma villkor. Från måndag 7 dec läggs
+// inget nytt in – men en sjukdag från 23.15-versionen tas alltid bort.
+const SJ_DEC5 = "gymschema.skjut.dec5";       // "hemma" (inlagd, lördagen är Hemma), "ja" (23.15-versionen: sjukdag), "nej", "sent", "ny"
+const SJ_DEC5OK = "gymschema.skjut.dec5ok";   // "ok" när raden på Idag är bortklickad
+const DEC5_W = "2026-12-05";
 (function(){
   try {
-    if (store(SJ_DEC5)) return;
+    const W = DEC5_W, T2 = "2026-12-06", f0 = store(SJ_DEC5);
+    if (f0 && f0 !== "ja") return;
     if (/[?&]selftest\b/.test(location.search) && !/[?&]dec5\b/.test(location.search)) return;   // testerna kör den bara när de ber om det
-    let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-    if (!prev){ store(SJ_DEC5, "ny"); return; }
-    const W = "2026-12-05", T2 = "2026-12-06", ti = iso(today());
+    if (f0 === "ja"){                                                   // 23.15-versionen: ta bort sjukdagen den lade in
+      const sk = skLoad();
+      if (sk.d.indexOf(W) >= 0 || sk.s.indexOf(W) >= 0){ sk.d = sk.d.filter(x => x !== W); sk.s = sk.s.filter(x => x !== W); sk.ok = null; skStore(); }
+      if (sjLoad().indexOf(W) >= 0){ store(SJ_DEC5, "hemma"); return; }   // flytten står kvar
+    } else {
+      let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
+      if (!prev){ store(SJ_DEC5, "ny"); return; }
+    }
+    const ti = iso(today());
     if (ti < W) return;                                                // före lördagen (appens dag) – vänta
-    if (ti > T2){ store(SJ_DEC5, "sent"); return; }                    // måndag och senare: dagarna har redan gått på det gamla schemat
+    if (ti > T2){ store(SJ_DEC5, f0 === "ja" ? "nej" : "sent"); return; }   // måndag och senare: dagarna har redan gått på det gamla schemat
     const L = sjLoad(), sk = skLoad(), ses = store("lyftloggen.sessions.v1"), d0 = store("lyftloggen.draft.v1");
     const dr = d0 && !d0.late && d0.date === ti ? d0 : null;            // dagens utkast – ett från i går laddas aldrig mer
     const begun = !!(dr && (Object.keys(dr.sets || {}).some(k => (dr.sets[k] || []).some(x => x && x.done)) || (dr.started && ti === T2)));
@@ -21576,13 +21587,24 @@ const SJ_DEC5 = "gymschema.skjut.dec5";   // "ja", "nej", "sent", "ny"
     }
     sjL = L2; sjStore(); sjTexts();
     try { sjFlyttClean([W]); } catch(e){}
-    sk.d = sjNorm(sk.d.concat([W])); sk.s = sjNorm(sk.s.concat([W])); sk.ok = null; skStore();   // som knappen: sjukdag, inlagd som vilodag
     sjDraftFix();
-    // raden efter fredagens engångsflytt stämmer inte längre (Ö1 ligger inte på lördagen) – sjukdagen säger resten
+    // raden efter fredagens engångsflytt stämmer inte längre (Ö1 ligger inte på lördagen) – raden nedan tar över
     const f4 = store(SJ_DEC4); if (f4 === "ja" || f4 === "ok") store(SJ_DEC4, "dec5");
-    store(SJ_DEC5, "ja");
+    store(SJ_DEC5, "hemma");
   } catch(e){}
 })();
+// Lördagen är Hemma: den inlagda dagen får lördagens hemmablock som de låg före flytten, utan gympasset (som ligger på söndagen nu)
+const dec5On = d => { try { return sjIso(d) === DEC5_W && store(SJ_DEC5) === "hemma" && sjBlank(DEC5_W) && !skIs(DEC5_W); } catch(e){ return false; } };
+function dec5Day(){
+  const L0 = sjLoad().filter(x => x !== DEC5_W), k0 = sjKey(parseIso(DEC5_W), L0), day = AT.dagar.find(x => x.k === k0);
+  if (!day) return null;
+  const id = x => typeof x === "string" ? x : x.id;
+  return Object.assign({}, day, {k: "paus", name: "Hemma", label: "Hemma", labels: null, labelOld: null, blocks: day.blocks.filter(x => AT_GYMB.indexOf(id(x)) < 0)});
+}
+sjPausDay = (f => function(d){
+  try { if (dec5On(d)){ const h = dec5Day(); if (h) return h; } } catch(e){}
+  return f.apply(this, arguments);
+})(sjPausDay);
 // 4 dec 2026 (lr36c): raden efter engångsflytten av torsdagen 3 dec. Står kvar tills OK, som längst till 8 dec.
 sjBannerHTML = (f => function(){
   let h = f.apply(this, arguments);
@@ -21621,6 +21643,24 @@ sjBannerHTML = (f => function(){
       let k = ""; try { const g = gymOn(parseIso("2026-12-05")); k = g && PROGRAM[g] ? PROGRAM[g].name : ""; } catch(e){}
       h = '<div class="banner info sj-ban sj-dec4"><span>⏩</span><span><b>Schemat är framflyttat en dag till.</b> Fredagen 4 dec blev vilodag' + (k ? ', och ' + esc(k) + ' ligger på lördagen' : '') + ' – allt efter ligger en dag senare, som du bad om.</span><span class="sj-bb"><button type="button" class="btn sm" data-sj="open">Visa</button><button type="button" class="btn sm ghost" data-sj="dec4ok">OK</button></span></div>' + h;
     }
+  } catch(e){}
+  return h;
+})(sjBannerHTML);
+
+// 5 dec 2026 sent (lr36i): raden efter lördagens flytt. Lördagen: "i dag kör du hemma" i stället för "Vilodag – schemat är framflyttat".
+// Söndagen: tills OK. Den vanliga raden om de inlagda dagarna tas bort medan den här syns (och alltid på lördagen).
+sjBannerHTML = (f => function(){
+  let h = f.apply(this, arguments);
+  try {
+    const ti = iso(today());
+    if (!dec5On(DEC5_W) || justSaved || ti < DEC5_W || ti > "2026-12-06") return h;
+    const show = store(SJ_DEC5OK) !== "ok";
+    if (ti === DEC5_W || show) h = h.replace(/<div class="banner info sj-ban( sj-dec[234])?">[\s\S]*?<\/div>/g, "");
+    if (!show) return h;
+    let k = ""; try { const g = gymOn(parseIso("2026-12-06")); k = g && PROGRAM[g] ? PROGRAM[g].name : ""; } catch(e){}
+    const txt = ti === DEC5_W ? (k ? esc(k) + ' blir i morgon, och allt efter det ligger en dag senare. I dag kör du hemma.' : 'Allt ligger en dag senare. I dag kör du hemma.')
+      : 'I går körde du hemma' + (k ? ', och ' + esc(k) + ' ligger i dag' : '') + ' – allt efter ligger en dag senare, som du bad om.';
+    h = '<div class="banner info sj-ban sj-dec5"><span>⏩</span><span><b>Schemat är framflyttat en dag till.</b> ' + txt + '</span><span class="sj-bb"><button type="button" class="btn sm" data-sj="open">Visa</button><button type="button" class="btn sm ghost" data-sj="dec5ok">OK</button></span></div>' + h;
   } catch(e){}
   return h;
 })(sjBannerHTML);
@@ -21737,6 +21777,7 @@ document.addEventListener("click", e => {
   if (a === "dec2ok"){ store(SJ_DEC2, "ok"); if (view === "pass") renderPass(); return; }
   if (a === "dec3ok"){ store(SJ_DEC3, "ok"); if (view === "pass") renderPass(); return; }
   if (a === "dec4ok"){ store(SJ_DEC4, "ok"); if (view === "pass") renderPass(); return; }
+  if (a === "dec5ok"){ store(SJ_DEC5OK, "ok"); if (view === "pass") renderPass(); return; }
   if (a === "n"){ sjDays = Math.max(1, Math.min(SJ_MAX, +b.dataset.v || 1)); sjPaint(); return; }
   if (a === "go"){
     const ig = sjFrom < 0, add = sjPush(sjDays, sjFrom); if (!add.length) return;
@@ -21754,7 +21795,7 @@ document.addEventListener("click", e => {
   if (a === "nej"){ store(SJ_NEJ, b.dataset.d); if (view === "pass") renderPass(); return; }
   if (a === "undo"){ if (sjUndo(b.dataset.d)){ sjPaint(); toast(sjLoad().length ? "Ångrat – allt efter den dagen ligger en dag tidigare" : "Ångrat – dagarna ligger som förut"); } return; }
 });
-if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {sjState: () => ({d: sjLoad().slice(), shift: sjShift(), fresh: sjFresh, dec2: store(SJ_DEC2) || "", dec3: store(SJ_DEC3) || "", dec4: store(SJ_DEC4) || "", dec5: store(SJ_DEC5) || "", sk: (x => ({d: x.d.slice(), s: x.s.slice(), ok: x.ok}))(skLoad())}), sjYestOk, sjYestMiss, sjDow, sjGym, sjRun, sjKey, sjTxt, sjGoal, sjLab, sjNowTxt, sjGymDays, sjPush, sjUndo, sjCand, sjExport, sjImport, sjAlla, sjMissed, sjResume,
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {sjState: () => ({d: sjLoad().slice(), shift: sjShift(), fresh: sjFresh, dec2: store(SJ_DEC2) || "", dec3: store(SJ_DEC3) || "", dec4: store(SJ_DEC4) || "", dec5: store(SJ_DEC5) || "", dec5ok: store(SJ_DEC5OK) || "", dec5atl: (d => d ? {label: d.label, ids: d.blocks.map(x => x.id)} : null)(dec5On(DEC5_W) ? atDay(DEC5_W) : null), sk: (x => ({d: x.d.slice(), s: x.s.slice(), ok: x.ok}))(skLoad())}), sjYestOk, sjYestMiss, sjDow, sjGym, sjRun, sjKey, sjTxt, sjGoal, sjLab, sjNowTxt, sjGymDays, sjPush, sjUndo, sjCand, sjExport, sjImport, sjAlla, sjMissed, sjResume,
   // bara för testerna: vad appen visar en viss dag
   sjPlan: ds => { const d = parseIso(ds), a = atDay(ds); return {gym: gymOn(d) || null, run: !!sjRun(d), iv: !!a3IvDay(d), key: a.key, label: a.label, ids: a.blocks.map(x => x.id)}; },
   sjEvents: () => ntEvents().map(e => e.id + " | " + e.title), sjRunPlan: () => gmRunPlan().map(e => e.uid),
@@ -21918,6 +21959,21 @@ function skStrip(){
 }
 renderStrip = (f => function(){ const r = f.apply(this, arguments); try { skStrip(); } catch(e){} return r; })(renderStrip);
 rgStrip = (f => function(){ const r = f.apply(this, arguments); try { skStrip(); } catch(e){} return r; })(rgStrip);
+
+// 5 dec 2026 sent (lr36i): i veckan heter lördagen 5 dec Hemma, inte Vila
+function dec5Strip(){
+  if (!dec5On(DEC5_W)) return;
+  const st = $("strip"); if (!st) return;
+  const w = weekInfo();
+  st.querySelectorAll(".day").forEach((el, i) => {
+    if (iso(addDays(w.ws, i)) !== DEC5_W) return;
+    el.title = "Hemma – gympasset ligger på söndagen";
+    const s = el.querySelector(".day-s"); if (s) s.textContent = "Hemma";
+    const x = el.querySelector(".day-x"); if (x) x.remove();
+  });
+}
+renderStrip = (f => function(){ const r = f.apply(this, arguments); try { dec5Strip(); } catch(e){} return r; })(renderStrip);
+rgStrip = (f => function(){ const r = f.apply(this, arguments); try { dec5Strip(); } catch(e){} return r; })(rgStrip);
 renderPass = (f => function(){ const r = f.apply(this, arguments); try { skStrip(); skPassTidy(); } catch(e){} return r; })(renderPass);
 
 /* ===== serierna, vanorna och påminnelserna ===== */
@@ -27447,7 +27503,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612052315, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612052335, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -27479,7 +27535,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "5 dec 23.15", BUILD_NOTE = "Lördagen blev sjukdag – Ö1 på söndag, allt en dag framåt";
+const BUILD = "5 dec 23.35", BUILD_NOTE = "Ingen sjukdag – i dag hemma, Ö1 i morgon och allt en dag framåt";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
