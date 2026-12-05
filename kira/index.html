@@ -1416,7 +1416,8 @@ var Moln = (function () {
     L: L, BAS: BAS, kor: kor, snart: snart, borja: borja, anropa: anropa,
     pa: function (f) { lyss.push(f); },
     osparat: function () { return Object.keys(Lager.D).some(function (d) { return smutsig(Lager.D[d]); }); },
-    notis: function (n) { if (notiser.length < 6) notiser.push(n); },
+    notis: function (n) { for (var i = 0; i < notiser.length; i++) if (n.tag && notiser[i].tag === n.tag) { notiser[i] = n; return; } if (notiser.length < 6) notiser.push(n); },   // samma tagg ersätter den som inte har gått iväg
+    notisBort: function (tag) { notiser = notiser.filter(function (n) { return n.tag !== tag; }); },
     push: function (extra) { var b = {k: Jag.k, vem: Jag.vem, d: Jag.enhet}; Object.keys(extra || {}).forEach(function (k) { b[k] = extra[k]; }); return anropa('/kira/push', b); }
   };
 })();
@@ -3534,7 +3535,7 @@ Akt['moln-hjalp'] = function () {
   }
   hamta().catch(function () {});
   var uppd = Moln.L.status === 'ok' || (Jag.ki || 0) >= 1;       // delningen fungerar redan, men koden är äldre än albumet, filmerna och hundvakten
-  Blad.oppna(bladHuvud(uppd ? 'Byt koden i Cloudflare' : 'Sätt igång delningen') + '<p class="dov">' + (uppd ? 'Delningen fungerar, men för albumet, filmerna till veterinären och hundvakten behöver mellanhanden på Cloudflare den nya koden. Det görs en gång, helst på en dator. Bilderna och filmerna skickas sedan av sig själva.' :
+  Blad.oppna(bladHuvud(uppd ? 'Byt koden i Cloudflare' : 'Sätt igång delningen') + '<p class="dov">' + (uppd ? 'Delningen fungerar, men för det nya i appen (som notiserna om bilder och allt som loggas) behöver mellanhanden på Cloudflare den nya koden. Det görs en gång, helst på en dator. Bilderna och filmerna skickas sedan av sig själva.' :
     'Appen fungerar redan på den här mobilen. För att ni ska se samma sak på alla mobilerna behöver mellanhanden på Cloudflare den nya koden. Det gör Filip en gång, helst på en dator.') + ' Allt det gamla följer med i den nya koden, så de andra apparna fungerar som förut.</p>' +
     '<ol class="hemsteg"><li><b class="nr">1</b><span>Tryck på <b>Kopiera koden</b> här under. Det är hela filen gymschema-worker.js.</span></li><li><b class="nr">2</b><span>Öppna Cloudflare, tryck på <b>gymschema-switchbot</b> och sedan <b>Edit code</b>.</span></li><li><b class="nr">3</b><span>Markera allt som står där, klistra in den nya koden över det och tryck <b>Deploy</b>.</span></li></ol>' +
     '<textarea class="falt kodruta" id="mo-kod" readonly hidden aria-label="Koden till mellanhanden"></textarea><p class="hjalp" id="mo-lage" role="status"></p>' +
@@ -3588,16 +3589,18 @@ Akt.profil = function () {
        Planen (klockslag och villkor) räknas ur det som delas och lämnas till mellanhanden när den har ändrats.
    ============================================================ */
 var Push = (function () {
-  var STD = {mat: 2, missad: 2, gav: 0, skotsel: 2, halsa: 1, andning: 2, lapp: 1, larm: 1, prom: 0};
+  var STD = {mat: 2, missad: 2, gav: 1, skotsel: 2, halsa: 1, andning: 2, lapp: 1, larm: 1, prom: 1, bild: 1, logg: 1};
   var SORTER = [
     ['mat', 'Dags för mat', 'När klockan är mat och ingen har loggat den.'],
     ['missad', 'Maten är sen', 'Om maten inte är loggad efter 45 minuter.'],
-    ['gav', 'Någon gav mat', 'När den andra har loggat en måltid.'],
+    ['gav', 'Någon gav mat', 'När någon annan har loggat en måltid.'],
     ['skotsel', 'Skötsel', 'En notis på kvällen med det som är dags, till exempel pälsen och tänderna.'],
     ['andning', 'Räkna andetagen', 'En påminnelse på kvällen när det är dags att räkna.'],
     ['larm', 'Viktigt om hälsan', 'När den andra loggar kräkning, blod eller snabb andning.'],
     ['lapp', 'Lappar', 'När den andra skriver en lapp eller ändrar var Kira är.'],
-    ['prom', 'Promenader', 'När den andra går ut med Kira.'],
+    ['prom', 'Promenader', 'När någon annan går ut med Kira och när de är hemma igen.'],
+    ['bild', 'Nya bilder', 'När någon lägger in bilder på Kira.'],
+    ['logg', 'Allt annat som loggas', 'Kiss, bajs, godis, vatten, vikt, skötsel, träning, puls och annat. Det som loggas inom tio minuter kommer i samma notis.'],
     ['halsa', 'Bokade tider och annat', 'Veterinären i morgon, vaccination, fodret tar slut och födelsedagen.']
   ];
   function vill() { var v = Jag.vill || {}, ut = {}; Object.keys(STD).forEach(function (k) { ut[k] = v[k] == null ? STD[k] : v[k]; }); return ut; }
@@ -3638,6 +3641,7 @@ Akt.notiser = function () {
     var h = bladHuvud('Notiser'), v = Push.vill();
     if (!Push.kan()) return h + '<div class="ruta gul"><p>' + (Jag.fristaende ? 'Den här mobilen kan inte ta emot notiser från appen.' : 'På iPhone fungerar notiser först när appen ligger på hemskärmen. Lägg den där och öppna den från ikonen.') + '</p>' + (Jag.fristaende ? '' : kn('Visa hur', 'hemskarm', 'mork')) + '</div>';
     if (Moln.L.status === 'gammal') return h + '<div class="ruta gul"><p>Notiserna behöver delningen. Den är inte igång än.</p>' + kn('Visa hur', 'moln-hjalp', 'mork') + '</div>';
+    h += notisKod() + notisFolk();
     h += '<div class="rad"><span class="bricka ' + (Jag.pushPa ? 'klar' : '') + '">' + ik('klocka2') + '</span><span class="mitt"><span class="t">Notiser på den här mobilen</span><span class="u" style="display:block">' + (Jag.pushPa ? 'På' : 'Av') + '</span></span><button type="button" class="omkopplare" data-a="notis-pa" aria-pressed="' + !!Jag.pushPa + '" aria-label="Notiser på eller av"></button></div>';
     if (Jag.pushPa) {
       h += '<p class="hjalp" style="margin:12px 0 4px">Välj för varje sort: alltid, bara när Kira är hos dig, eller aldrig.</p>';
@@ -3655,7 +3659,8 @@ Akt.notiser = function () {
     return h;
   }
   var el = Blad.oppna(html(), {namn: 'notiser'});
-  function om() { el.innerHTML = '<div class="grepp"></div>' + html(); }
+  function om() { if (el.isConnected) el.innerHTML = '<div class="grepp"></div>' + html(); }
+  if (Jag.k && Jag.vem !== 'h' && Moln.L.status === 'ok') Moln.push({}).then(om, function () {});   // vilka som har notiser på
   Akt['notis-pa'] = function (b) {
     b.disabled = true;
     (Jag.pushPa ? Push.stangAv() : Push.slaPa()).then(function () { om(); ritaSnart(); if (Jag.pushPa) toast('Notiserna är på'); }, function (e) {
@@ -6018,6 +6023,125 @@ Vyer.idag = (function (orig) {
     return d;
   };
 })(Vyer.idag);
+
+/* ============================================================
+   29. Notiser om allt. Det någon loggar går som en notis till de andra: kiss, bajs, godis, vatten, vikt, skötsel,
+       träning, puls och annat (sorten Allt annat som loggas). Det som loggas inom tio minuter samlas i samma notis,
+       som byts ut på de andras mobiler i stället för att bli flera. Nya bilder blir en egen notis, en promenad som
+       loggas i efterhand eller avslutas blir en promenadnotis, och det som redan har gått som ett larm kommer inte två gånger.
+   ============================================================ */
+var NotisLogg = (function () {
+  var LARM = {bajs: 'bajs', krak: 'krak', andning: 'and', hand: 'hand', puls: 'puls', tandkott: 'tand', temp: 'temp'}, larmT = {}, pass = null, bpass = null;
+  function lagre(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
+  function fras(x) {
+    switch (x.t) {
+      case 'kiss': return 'kiss';
+      case 'bajs': return 'bajs' + (x.s ? ', ' + BAJS[x.s].toLowerCase() : '');
+      case 'godis': return 'godis' + (x.vad ? ' (' + x.vad + ')' : '') + (x.n > 1 ? ' × ' + x.n : '');
+      case 'vatten': return 'nytt vatten';
+      case 'dag': return lagre(mening(x));
+      case 'andning': return 'andning ' + x.rpm + ' i minuten';
+      case 'hand': return (HAND[x.sort] || 'en händelse').toLowerCase();
+      case 'vikt': return 'vägde ' + tal(x.kg, 1) + ' kg';
+      case 'skotsel': return 'skötsel: ' + lagre(mening(x));
+      case 'tran': case 'vet': return lagre(mening(x));
+      case 'puls': return 'puls ' + x.bpm + ' i minuten';
+      case 'temp': return 'temp ' + tal(x.c, 1) + ' grader';
+      case 'tandkott': return 'tandköttet ' + (x.farg && x.farg !== 'rosa' ? fargNamn(x.farg).toLowerCase() : 'rosa');
+      case 'vaccin': return 'vaccination: ' + (x.namn || '');
+      case 'bokning': return 'bokad tid: ' + lagre(x.vad || 'tid') + ' ' + kortDatum(x.d) + (x.h ? ' ' + x.h : '');
+      case 'minne': return 'ny milstolpe: ' + (x.titel || '');
+    }
+    return '';
+  }
+  function ochLista(l) { return l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + ' och ' + l[l.length - 1]; }
+  function rubrik(delar) {
+    var n = {}, ord = []; delar.forEach(function (d) { if (!n[d.f]) ord.push(d.f); n[d.f] = (n[d.f] || 0) + 1; });
+    var l = ord.map(function (f) { return f + (n[f] > 1 && f.indexOf('×') < 0 ? ' × ' + n[f] : ''); }), t = 'Kira: ' + ochLista(l), k = l.length;
+    while (t.length > 80 && k > 1) { k--; t = 'Kira: ' + l.slice(0, k).join(', ') + ' och ' + (l.length - k) + ' till'; }
+    return t;
+  }
+  function skickaPass() {
+    if (!pass) return;
+    if (!pass.delar.length) { Moln.notisBort(pass.tag); return; }
+    var a = pass.delar[0].h, b = pass.delar[pass.delar.length - 1].h;
+    Moln.notis({kat: 'logg', title: rubrik(pass.delar), body: namnPa(pass.av) + ' loggade det ' + (a === b ? a : 'mellan ' + a + ' och ' + b) + '.', tag: pass.tag, url: './#g=idag'});
+  }
+  function ny(x) {
+    if (!x || x.x) return;
+    if (x.t === 'prom') { if (!x.pa) Moln.notis({kat: 'prom', title: namnPa(x.av) + ' var ute med Kira', body: mening(x) + '.', tag: 'prom', url: './#g=ute'}); return; }
+    if (['bokning', 'vaccin', 'minne'].indexOf(x.t) < 0 && (!x.d || x.d < plusDagar(idag(), -1))) return;   // inte gamla saker som läggs in i efterhand
+    var lt = LARM[x.t]; if (lt && Date.now() - (larmT[lt] || 0) < 5000) return;               // gick redan som ett larm
+    var f = fras(x); if (!f) return;
+    var nu = Date.now(), av = x.av || Jag.vem;
+    if (!pass || nu - pass.sist > 10 * 60e3 || pass.av !== av) pass = {delar: [], av: av, tag: 'logg-' + av + '-' + nu.toString(36).slice(-6)};
+    pass.delar.push({i: x.i, f: f, h: tidStr()}); pass.sist = nu;
+    skickaPass();
+  }
+  function bort(id) {
+    if (!pass) return;
+    var f = pass.delar.length; pass.delar = pass.delar.filter(function (d) { return d.i !== id; });
+    if (pass.delar.length !== f) skickaPass();
+  }
+  function hem(x) { if (x && !x.x) Moln.notis({kat: 'prom', title: namnPa(x.av) + ' och Kira är hemma igen', body: mening(x) + '.', tag: 'prom', url: './#g=ute'}); }
+  function bilder(n) {
+    if (!n) return;
+    var nu = Date.now(); if (!bpass || nu - bpass.sist > 10 * 60e3) bpass = {n: 0, tag: 'bild-' + nu.toString(36).slice(-6)};
+    bpass.n += n; bpass.sist = nu;
+    Moln.notis({kat: 'bild', title: namnPa(Jag.vem) + ' lade in ' + (bpass.n === 1 ? 'en ny bild' : bpass.n + ' nya bilder') + ' på Kira', body: 'Tryck för att se ' + (bpass.n === 1 ? 'den' : 'dem') + ' i albumet.', tag: bpass.tag, url: './#g=minnen'});
+  }
+  function larm(n) { if (n && n.kat === 'larm' && n.tag) larmT[n.tag] = Date.now(); }
+  return {ny: ny, bort: bort, hem: hem, bilder: bilder, larm: larm, fras: fras, rubrik: rubrik};
+})();
+function loggarHar() { return App.klar && !App.start && Jag.vem && Jag.vem !== 'v'; }
+Moln.notis = (function (orig) { return function (n) { NotisLogg.larm(n); return orig.apply(this, arguments); }; })(Moln.notis);
+Lager.ny = (function (orig) {
+  return function (t, data, o) {
+    var x = orig.apply(this, arguments);
+    if (x && loggarHar() && !(o && o.tyst)) setTimeout(function () { try { NotisLogg.ny(Lager.en(x.i)); } catch (e) {} }, 0);   // efter larmet, som skickas direkt efter
+    return x;
+  };
+})(Lager.ny);
+Lager.andra = (function (orig) {
+  return function (id) {
+    var fore = Lager.en(id), lapp = arguments[1], x = orig.apply(this, arguments);
+    if (fore && fore.t === 'prom' && fore.pa && lapp && 'pa' in lapp && !lapp.pa && loggarHar()) setTimeout(function () { try { NotisLogg.hem(Lager.en(id)); } catch (e) {} }, 0);
+    return x;
+  };
+})(Lager.andra);
+Lager.tabort = (function (orig) { return function (id) { var x = orig.apply(this, arguments); try { NotisLogg.bort(id); } catch (e) {} return x; }; })(Lager.tabort);
+Album.laggTill = (function (orig) {
+  return function () { return orig.apply(this, arguments).then(function (r) { try { if (r && r.n && loggarHar()) NotisLogg.bilder(r.n); } catch (e) {} return r; }); };
+})(Album.laggTill);
+
+/* ---- Inställningarna: alla i familjen får allt från början, och mellanhanden får dem igen när koden är bytt ---- */
+if (Jag.villMig !== 1) { (function () { var w = Push.vill(); ['gav', 'prom', 'bild', 'logg'].forEach(function (k) { w[k] = 1; }); Jag.vill = w; Jag.villMig = 1; Jag.spara(); })(); }
+var villSkickar = false;
+function villIgen() {                       // skickar valen igen när mellanhanden har fått ny kod, så att de nya sorterna kommer med
+  var ki = Jag.ki || 0;
+  if (villSkickar || !Jag.pushPa || ki < 4 || Jag.villKi === ki || Moln.L.status !== 'ok' || Jag.vem === 'h') return;
+  villSkickar = true;
+  Moln.push({vill: Push.vill()}).then(function (s) { if (s && s.ok) { Jag.villKi = ki; Jag.spara(); } }, function () {}).then(function () { villSkickar = false; });
+}
+(function () { var n = 0; (function v() { if (App.klar) villIgen(); if (++n < 12) setTimeout(v, 15000); })(); })();
+Push.planSnart = (function (orig) { return function () { orig.apply(this, arguments); setTimeout(villIgen, 4000); }; })(Push.planSnart);
+Moln.push = (function (orig) {
+  return function () {
+    return orig.apply(this, arguments).then(function (s) { try { if (s && s.ok && s.j && Array.isArray(s.j.folk)) { Jag.pushFolk = s.j.folk.join(''); Jag.spara(); } } catch (e) {} return s; });
+  };
+})(Moln.push);
+function notisKod() {
+  if (!Jag.k || Jag.vem === 'h' || Moln.L.status !== 'ok' || (Jag.ki || 0) >= 5) return '';
+  return '<div class="ruta gul" style="margin-bottom:14px"><p>Notiser om nya bilder och allt annat som loggas kommer när koden i Cloudflare är bytt. Filip gör det en gång.</p><div style="margin-top:12px">' + kn('Visa hur', 'moln-hjalp', 'mork') + '</div></div>';
+}
+function notisFolk() {
+  if (Jag.pushFolk == null || Jag.vem === 'h' || !Jag.k) return '';
+  var folk = aktiva().filter(function (s) { return !GAST[s]; }), pa = folk.filter(function (s) { return Jag.pushFolk.indexOf(s) >= 0; }),
+    andra = folk.filter(function (s) { return Jag.pushFolk.indexOf(s) < 0 && s !== Jag.vem; });
+  return '<div class="ruta' + (andra.length ? ' gul' : '') + '" style="margin-bottom:14px"><p><b>' + (pa.length ? 'Får notiser: ' + esc(ochNamn(pa.map(function (s) { return s === Jag.vem ? 'du' : namnPa(s); }))) + '.' : 'Ingen har slagit på notiserna än.') + '</b>' +
+    (andra.length ? ' ' + esc(ochNamn(andra.map(namnPa))) + ' har inte slagit på dem. Be ' + (andra.length === 1 ? esc(namnPa(andra[0])) : 'dem') + ' öppna Kira från hemskärmen, gå till Mer → Notiser och slå på.' : '') + '</p></div>';
+}
+function ochNamn(l) { return l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + ' och ' + l[l.length - 1]; }
 
 /* ============================================================
    99. Uppstarten.

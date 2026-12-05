@@ -960,11 +960,11 @@ async function kiApi(request, env, ctx, url, json){
 //     NFC-brickorna: en egen nyckel (kira:nfc) som bara kan logga maten, nytt vatten och promenader via /kira/nfc, också
 //     med GET från iPhones Genvägar. Mellanhanden räknar ut vilket mål det gäller, så att ingen ger dubbelt.
 const KR_NYCKEL = "U8G4zEl4uc-cRoo2Itlycci1yFk4vYjq0nhZRrz8rw0";
-const KR_V = 4;
+const KR_V = 5;
 const KR_VEM = ["f", "m", "a", "b", "h"];
 const KR_TAK = 160;                                               // skrivningar per dygn och KV-nyckel
 const KR_MAX = {bas: 900, man: 1600, album: 3000}, KR_POST = 700, KR_ENHETER = 10, KR_FONSTER = 20;
-const KR_KAT = ["mat", "missad", "gav", "skotsel", "halsa", "andning", "lapp", "larm", "prom"];
+const KR_KAT = ["mat", "missad", "gav", "skotsel", "halsa", "andning", "lapp", "larm", "prom", "bild", "logg"];
 const KR_TZ = "Europe/Stockholm";
 const KR_BILD = {max: 6e6, tumme: 5e5, film: 24e6};             // största bild, största lilla bild och största film, i byte
 const KR_VAKT_LAS = new Set(["bas.mat", "bas.id", "bas.folk", "bas.vakt", "bas.mal", "bas.utseende", "bas.hos", "uppgift", "kontakt", "lop", "bokning", "runda",
@@ -1333,7 +1333,8 @@ async function kiraApi(request, env, ctx, url, json){
       const x = P.enh[enhet];
       test = await push(env, {endpoint: x.e, keys: {p256dh: x.k, auth: x.a}}, {title: "Kira säger hej", body: "Notiserna fungerar på den här mobilen.", url: "./", tag: "kira-test"}, 600).catch(() => 0);
     }
-    return json({ki: KR_V, h: P.plan ? P.plan.h : "", hos: P.lage ? P.lage.hos : "", pa: !!(enhet && P.enh[enhet]), antal: Object.keys(P.enh).length, test});
+    const folk = [...new Set(Object.values(P.enh).map(x => x.vem).filter(v => KR_VEM.indexOf(v) >= 0 && v !== "h"))];   // vilka i familjen som har notiser på
+    return json({ki: KR_V, h: P.plan ? P.plan.h : "", hos: P.lage ? P.lage.hos : "", pa: !!(enhet && P.enh[enhet]), antal: Object.keys(P.enh).length, folk, test});
   }
   return json({error: "okand"}, 404);
 }
