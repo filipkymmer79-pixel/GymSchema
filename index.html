@@ -10808,7 +10808,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "5 dec 18.30" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "5 dec 23.15" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -21546,6 +21546,43 @@ const SJ_DEC4 = "gymschema.skjut.dec4";   // "ja", "ok" (raden bortklickad), "ne
     store(SJ_DEC4, "ja");
   } catch(e){}
 })();
+// 5 dec 2026 sent (lr36h): lördagen 5 dec. Filip 23.05: "Måste fan tyvärr skjuta upp hela schemat en gång till, är sjuk idag, kör
+// imorgon igen". Lördagen blir en sjukdag och läggs in som extra vilodag – det knappen Sjuk i dag gör (skMark): Över · pass 1 blir söndag
+// och allt efter ligger en dag senare. En sjukdag har inga block i Atlet, bryter ingen serie och har tysta påminnelser, och dagen efter
+// frågar appen hur han mår. Görs en gång – lördag 5 dec eller söndag 6 dec (appens dag, som byter kl 04) – och bara om: ingen dag är
+// inlagd från lördagen och framåt (han har flyttat själv), lördagen inte redan är en sjukdag (han har tryckt själv), inget gympass är
+// sparat sedan lördagen och inget set är klart i dagens pass. På söndagen dessutom bara om söndagens pass inte är påbörjat och flytten
+// inte gömmer något som redan är bockat på söndagen. Går att ångra som varje sjukdag. Från måndag 7 dec gör den ingenting.
+const SJ_DEC5 = "gymschema.skjut.dec5";   // "ja", "nej", "sent", "ny"
+(function(){
+  try {
+    if (store(SJ_DEC5)) return;
+    if (/[?&]selftest\b/.test(location.search) && !/[?&]dec5\b/.test(location.search)) return;   // testerna kör den bara när de ber om det
+    let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
+    if (!prev){ store(SJ_DEC5, "ny"); return; }
+    const W = "2026-12-05", T2 = "2026-12-06", ti = iso(today());
+    if (ti < W) return;                                                // före lördagen (appens dag) – vänta
+    if (ti > T2){ store(SJ_DEC5, "sent"); return; }                    // måndag och senare: dagarna har redan gått på det gamla schemat
+    const L = sjLoad(), sk = skLoad(), ses = store("lyftloggen.sessions.v1"), d0 = store("lyftloggen.draft.v1");
+    const dr = d0 && !d0.late && d0.date === ti ? d0 : null;            // dagens utkast – ett från i går laddas aldrig mer
+    const begun = !!(dr && (Object.keys(dr.sets || {}).some(k => (dr.sets[k] || []).some(x => x && x.done)) || (dr.started && ti === T2)));
+    if (parseIso(W) < START || L.some(x => x >= W) || sk.d.indexOf(W) >= 0 || (Array.isArray(ses) && ses.some(x => x && x.date >= W)) || begun){ store(SJ_DEC5, "nej"); return; }
+    const L2 = sjNorm(L.concat([W]));
+    if (ti === T2){                                                    // söndag: gömmer flytten något som redan är bockat i dag?
+      let safe = true;
+      try { const d = parseIso(T2), a0 = atDayCount(atDay(d))[0]; sjL = L2; let a1; try { a1 = atDayCount(atDay(d))[0]; } finally { sjL = L; } safe = a1 >= a0; }
+      catch(e){ sjL = L; safe = false; }
+      if (!safe){ store(SJ_DEC5, "nej"); return; }
+    }
+    sjL = L2; sjStore(); sjTexts();
+    try { sjFlyttClean([W]); } catch(e){}
+    sk.d = sjNorm(sk.d.concat([W])); sk.s = sjNorm(sk.s.concat([W])); sk.ok = null; skStore();   // som knappen: sjukdag, inlagd som vilodag
+    sjDraftFix();
+    // raden efter fredagens engångsflytt stämmer inte längre (Ö1 ligger inte på lördagen) – sjukdagen säger resten
+    const f4 = store(SJ_DEC4); if (f4 === "ja" || f4 === "ok") store(SJ_DEC4, "dec5");
+    store(SJ_DEC5, "ja");
+  } catch(e){}
+})();
 // 4 dec 2026 (lr36c): raden efter engångsflytten av torsdagen 3 dec. Står kvar tills OK, som längst till 8 dec.
 sjBannerHTML = (f => function(){
   let h = f.apply(this, arguments);
@@ -21717,7 +21754,7 @@ document.addEventListener("click", e => {
   if (a === "nej"){ store(SJ_NEJ, b.dataset.d); if (view === "pass") renderPass(); return; }
   if (a === "undo"){ if (sjUndo(b.dataset.d)){ sjPaint(); toast(sjLoad().length ? "Ångrat – allt efter den dagen ligger en dag tidigare" : "Ångrat – dagarna ligger som förut"); } return; }
 });
-if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {sjState: () => ({d: sjLoad().slice(), shift: sjShift(), fresh: sjFresh, dec2: store(SJ_DEC2) || "", dec3: store(SJ_DEC3) || "", dec4: store(SJ_DEC4) || ""}), sjYestOk, sjYestMiss, sjDow, sjGym, sjRun, sjKey, sjTxt, sjGoal, sjLab, sjNowTxt, sjGymDays, sjPush, sjUndo, sjCand, sjExport, sjImport, sjAlla, sjMissed, sjResume,
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {sjState: () => ({d: sjLoad().slice(), shift: sjShift(), fresh: sjFresh, dec2: store(SJ_DEC2) || "", dec3: store(SJ_DEC3) || "", dec4: store(SJ_DEC4) || "", dec5: store(SJ_DEC5) || "", sk: (x => ({d: x.d.slice(), s: x.s.slice(), ok: x.ok}))(skLoad())}), sjYestOk, sjYestMiss, sjDow, sjGym, sjRun, sjKey, sjTxt, sjGoal, sjLab, sjNowTxt, sjGymDays, sjPush, sjUndo, sjCand, sjExport, sjImport, sjAlla, sjMissed, sjResume,
   // bara för testerna: vad appen visar en viss dag
   sjPlan: ds => { const d = parseIso(ds), a = atDay(ds); return {gym: gymOn(d) || null, run: !!sjRun(d), iv: !!a3IvDay(d), key: a.key, label: a.label, ids: a.blocks.map(x => x.id)}; },
   sjEvents: () => ntEvents().map(e => e.id + " | " + e.title), sjRunPlan: () => gmRunPlan().map(e => e.uid),
@@ -27410,7 +27447,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612051830, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612052315, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -27442,7 +27479,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "5 dec 18.30", BUILD_NOTE = "Copenhagen-plankan på bollen i stället för sidoplankan med västen";
+const BUILD = "5 dec 23.15", BUILD_NOTE = "Lördagen blev sjukdag – Ö1 på söndag, allt en dag framåt";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
