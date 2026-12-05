@@ -955,8 +955,12 @@ async function kiApi(request, env, ctx, url, json){
 //     Filmer till veterinären ligger som bilderna: en liten bild först och filmen sedan, med typ och mime i metadata.
 //     Hundvakten: en egen nyckel som familjen skapar (bara dess SHA-256 i kira:vakt, med ett slutdatum). Den gäller bara
 //     synk och push, som person h, och får bara se och skriva det en hundvakt behöver (KR_VAKT_LAS och KR_VAKT_SKRIV).
+//     Veterinärlänken: en egen nyckel med slutdatum (kira:vetlank) som bara kan läsa det veterinären behöver (KR_VET_LAS),
+//     ett år bakåt, och titta på filmerna. Den kan aldrig skriva något.
+//     NFC-brickorna: en egen nyckel (kira:nfc) som bara kan logga maten, nytt vatten och promenader via /kira/nfc, också
+//     med GET från iPhones Genvägar. Mellanhanden räknar ut vilket mål det gäller, så att ingen ger dubbelt.
 const KR_NYCKEL = "U8G4zEl4uc-cRoo2Itlycci1yFk4vYjq0nhZRrz8rw0";
-const KR_V = 3;
+const KR_V = 4;
 const KR_VEM = ["f", "m", "a", "b", "h"];
 const KR_TAK = 160;                                               // skrivningar per dygn och KV-nyckel
 const KR_MAX = {bas: 900, man: 1600, album: 3000}, KR_POST = 700, KR_ENHETER = 10, KR_FONSTER = 20;
@@ -968,13 +972,91 @@ const KR_VAKT_LAS = new Set(["bas.mat", "bas.id", "bas.folk", "bas.vakt", "bas.m
 const KR_VAKT_SKRIV = new Set(["mat", "godis", "vatten", "prom", "kiss", "bajs", "krak", "dag", "andning", "hand", "skotsel", "tran", "lapp", "puls", "temp", "tandkott", "klapp", "film", "vikt"]);
 const krVaktLas = x => !!x && typeof x.t === "string" && (KR_VAKT_LAS.has(x.t) || x.t.startsWith("bas.u.") || (x.t === "film" && (x.av === "h" || x.x === 1)));
 const krVaktOk = (V, nu) => !!V && typeof V.h === "string" && !(V.till && krDagar(V.till, krLokal(nu).dag) > 1);   // till och med dagen efter "till"
-// Vems nyckel det är: familjens, hundvaktens (så länge den gäller) eller ingens.
+const KR_VET_LAS = new Set(["bas.id", "bas.mat", "bas.folk", "andning", "puls", "temp", "tandkott", "vikt", "hand", "krak", "bajs", "dag", "mat", "godis", "prom", "vet", "vaccin", "film", "lop", "skotsel", "bokning"]);
+const krVetLas = x => !!x && typeof x.t === "string" && KR_VET_LAS.has(x.t);
+const krVetOk = (W, nu) => !!W && typeof W.h === "string" && !(W.till && krLokal(nu).dag > W.till);   // till och med sista dagen
+// Vems nyckel det är: familjens, hundvaktens eller veterinärens (så länge de gäller) eller ingens.
 async function krRoll(env, k){
   if (typeof k !== "string" || k.length < 20) return "";
   const hk = await sha(k);
   if (hk === KR_NYCKEL) return "familj";
-  const V = await krLas(env, "kira:vakt");
-  return V.h === hk && krVaktOk(V, Date.now()) ? "vakt" : "";
+  const [V, W] = await Promise.all([krLas(env, "kira:vakt"), krLas(env, "kira:vetlank")]);
+  if (V.h === hk && krVaktOk(V, Date.now())) return "vakt";
+  return W.h === hk && krVetOk(W, Date.now()) ? "vet" : "";
+}
+// ---- NFC-brickorna ----
+const krNyast = docs => { const m = new Map(); for (const d of docs) for (const x of (Array.isArray(d && d.p) ? d.p : [])){ const f = m.get(x.i); if (!f || x.ts > f.ts) m.set(x.i, x); } return m; };
+const krKlock = min => String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0");
+const krMal = min => min < 600 ? "frukosten" : min < 900 ? "lunchen" : min < 1200 ? "middagen" : "kvällsmaten";
+const krStor = t => t.charAt(0).toUpperCase() + t.slice(1);
+const krMin = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "");
+async function krNfc(env, b, ctx){                                // svar: [status, {ok, text, sub, ...}]
+  if (!b || typeof b.k !== "string" || b.k.length < 20) return [403, {error: "nyckel", text: "Brickan saknar sin nyckel"}];
+  const hk = await sha(b.k), N = hk === KR_NYCKEL ? {h: hk} : await krLas(env, "kira:nfc");
+  if (N.h !== hk) return [403, {error: "nyckel", text: "Brickan fungerar inte längre", sub: "Gör nya länkar i appen under Kira, NFC-brickor."}];
+  const nu = Date.now(), L = krLokal(nu), dag = L.dag, man = dag.slice(0, 7), fl = "m" + dag.slice(2, 4) + dag.slice(5, 7), tid = krKlock(L.min);
+  const [basD, manD, V] = await Promise.all([Promise.all(KR_VEM.map(v => krLas(env, "kira:d:" + v + ":bas"))), Promise.all(KR_VEM.map(v => krLas(env, "kira:d:" + v + ":" + man))), krLas(env, "kira:vakt")]);
+  const bas = krNyast(basD), poster = krNyast(manD), F = bas.get("b.folk") || {}, namn = {f: olText(F.f, 20) || "Filip", m: olText(F.m, 20) || "Mamma"};
+  if (F.a) namn.a = olText(F.a, 20); if (F.b) namn.b = olText(F.b, 20); if (F.h && krVaktOk(V, nu)) namn.h = olText(F.h, 20);
+  const vad = ["mat", "prom", "vatten", "angra", "namn"].indexOf(b.vad) >= 0 ? b.vad : "", vem = typeof b.vem === "string" && namn[b.vem] ? b.vem : "";
+  if (vad === "namn") return [200, {ok: true, folk: namn}];
+  if (!vad) return [400, {error: "vad", text: "Brickan vet inte vad den ska logga"}];
+  if (!vem) return [400, {error: "vem", folk: namn, text: "Vem är du?"}];
+  const vemN = namn[vem], bas0 = {d: dag, h: tid, ts: nu, av: vem, nfc: 1};
+  const nyId = () => fl + "n" + nu.toString(36) + Math.random().toString(36).slice(2, 5);
+  const lagg = async x => {                                        // posten i personens egen del för månaden, som en mobil till
+    const key = "kira:d:" + vem + ":" + man, D = await krLas(env, key), l = (Array.isArray(D.p) ? D.p : []).filter(y => y.i !== x.i);
+    l.push(x); if (l.length > KR_MAX.man) l.splice(0, l.length - KR_MAX.man);
+    return krSpara(env, key, {r: D.r || 0, n: D.n, p: l});
+  };
+  const skicka = (kat, title, body, tag) => {
+    const jobb = krLas(env, "kira:push").then(P => krSkicka(env, P, (id, x) => x.vem !== vem, [{kat, msg: krMsg({title, body, tag, url: "./#g=idag"})}])).catch(() => {});
+    if (ctx && ctx.waitUntil) ctx.waitUntil(jobb);
+  };
+  const svar = (o, f) => f ? [429, {error: f, text: "Det gick inte just nu", sub: "Försök igen om en stund."}] : [200, Object.assign({ok: true, folk: namn, tid}, o)];
+  if (vad === "mat"){
+    const m = bas.get("b.mat") || {}, tider = (Array.isArray(m.tider) && m.tider.length ? m.tider : ["17:00", "22:00"]).filter(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)).slice().sort();
+    const mal = tider.map((t, i) => { const n = i + 1, id = fl + "mat" + dag.slice(8, 10) + n, p = poster.get(id); return {n, id, t, min: Number(t.slice(0, 2)) * 60 + Number(t.slice(3)), p: p && p.x !== 1 ? p : null}; });
+    const dags = mal.filter(x => L.min >= x.min - 60), senast = dags[dags.length - 1], nasta = mal.find(x => !x.p && L.min < x.min - 60);
+    let val = senast && !senast.p ? senast : null;
+    if (!val && (b.ja === 1 || b.ja === "1") && nasta) val = nasta;
+    if (!val){
+      const g = senast && senast.p;
+      return svar({klar: 1, typ: "mat", text: g ? krStor(krMal(senast.min)) + " är redan given" : "Inget mål är dags än",
+        sub: (g ? (namn[g.av] || "Någon") + " gav den " + (g.h || "") + ". " : "") + (nasta ? "Nästa är " + krMal(nasta.min) + " klockan " + nasta.t + "." : "Inget mer i dag."),
+        fraga: nasta ? "Ge " + krMal(nasta.min) + " nu ändå" : ""});
+    }
+    const x = Object.assign({i: val.id, t: "mat"}, bas0, {n: val.n, k: "mat:" + dag + ":" + val.n}); if (m.gram > 0) x.g = m.gram;
+    const f = await lagg(x);
+    if (!f) skicka("gav", "Kira har fått " + krMal(val.min), vemN + " gav maten " + tid + ".", "gav" + val.n);
+    return svar({typ: "mat", id: x.i, text: "Kira har fått " + krMal(val.min), sub: vemN + ", " + tid + (m.gram > 0 ? ", " + m.gram + " g" : "")}, f);
+  }
+  if (vad === "prom"){
+    let pa = null;
+    for (const x of poster.values()) if (x.t === "prom" && x.pa && x.st && x.x !== 1 && nu - x.st < 4 * 3600e3 && (!pa || x.st > pa.st)) pa = x;
+    if (pa){
+      const min = Math.max(1, Math.round((nu - pa.st) / 60000)), x = Object.assign({}, pa, {ts: nu, min, nfc: 1}); delete x.pa;
+      return svar({typ: "promslut", id: x.i, text: "Promenaden är slut", sub: krMin(min) + ". Bra jobbat!"}, await lagg(x));
+    }
+    const x = Object.assign({i: nyId(), t: "prom"}, bas0, {sort: "vanlig", pa: 1, st: nu}), f = await lagg(x);
+    if (!f) skicka("prom", vemN + " är ute med Kira", "Promenad, startade " + tid + ".", "prom");
+    return svar({typ: "prom", id: x.i, text: "Promenaden har börjat", sub: "Klockan " + tid + ". Blippa igen när ni är hemma."}, f);
+  }
+  if (vad === "vatten"){
+    const x = Object.assign({i: nyId(), t: "vatten"}, bas0);
+    return svar({typ: "vatten", id: x.i, text: "Nytt vatten", sub: vemN + ", " + tid}, await lagg(x));
+  }
+  const D = await krLas(env, "kira:d:" + vem + ":" + man), x = (Array.isArray(D.p) ? D.p : []).find(y => y.i === b.id);   // ångra
+  if (!x || !x.nfc || x.x === 1 || nu - x.ts > 15 * 60e3) return [400, {error: "angra", text: "Det går inte att ångra längre"}];
+  let y;
+  if (x.t === "prom" && x.min && x.st){ y = Object.assign({}, x, {ts: nu, pa: 1}); delete y.min; }
+  else y = {i: x.i, t: x.t, d: x.d, ts: nu, x: 1};
+  return svar({typ: "angra", text: "Ångrat", sub: ""}, await lagg(y));
+}
+// Från Genvägar i iPhone: GET /kira/nfc?n=nyckel&vem=f&vad=mat svarar med en rad text, som genvägen kan visa som notis.
+async function krNfcLank(url, env, ctx){
+  const q = url.searchParams, r = await krNfc(env, {k: q.get("n") || "", vem: q.get("vem") || "", vad: q.get("vad") || "mat", ja: q.get("ja") || ""}, ctx);
+  return new Response(r[1].text ? r[1].text + (r[1].sub ? ". " + r[1].sub : "") : "Det gick inte", {status: r[0], headers: {"Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store"}});
 }
 const krDel = x => typeof x === "string" && /^(bas|album|20\d\d-(0[1-9]|1[0-2]))$/.test(x);
 const krHor = (id, del) => del === "bas" ? id[0] === "b" : del === "album" ? id[0] === "a" : id.slice(0, 5) === "m" + del.slice(2, 4) + del.slice(5, 7);
@@ -1124,18 +1206,20 @@ async function kiraApi(request, env, ctx, url, json){
   if (path === "/kira/bild/spara") return krBildSpara(request, env, json);
   let b = {};
   try { const t = await request.text(); if (t.length > 9e5) return json({error: "stor"}, 413); b = JSON.parse(t || "{}"); } catch(e){ return json({error: "json"}, 400); }
-  const roll = b ? await krRoll(env, b.k) : "", vakt = roll === "vakt";
+  if (path === "/kira/nfc"){ const r = await krNfc(env, b, ctx); return json(r[1], r[0]); }
+  const roll = b ? await krRoll(env, b.k) : "", vakt = roll === "vakt", vet = roll === "vet";
   if (!roll) return json({error: "nyckel", ki: KR_V}, 403);
-  const vem = vakt ? "h" : KR_VEM.indexOf(b.vem) >= 0 && b.vem !== "h" ? b.vem : "";
+  const vem = vakt ? "h" : vet ? "v" : KR_VEM.indexOf(b.vem) >= 0 && b.vem !== "h" ? b.vem : "";
   if (!vem) return json({error: "vem"}, 400);
   if (vakt && ["/kira/synk", "/kira/push", "/kira/bild/hamta", "/kira/bild/bort"].indexOf(path) < 0) return json({error: "vakt", ki: KR_V}, 403);
+  if (vet && ["/kira/synk", "/kira/bild/hamta"].indexOf(path) < 0) return json({error: "vet", ki: KR_V}, 403);   // veterinären läser bara
   const enhet = typeof b.d === "string" && /^[a-z0-9]{16,40}$/.test(b.d) ? (await sha("kira-enhet:" + b.d)).slice(0, 16) : "";
   const nu = Date.now();
 
   if (path === "/kira/bild/hamta"){                                // s: "t" = den lilla bilden, annars den stora
     if (!krBildId(b.id)) return json({error: "bild"}, 400);
     let v = null; try { v = await env.GS.getWithMetadata("kira:bild:" + b.id, {type: "arrayBuffer", cacheTtl: 86400}); } catch(e){}
-    if (!v || !v.value || (vakt && !(v.metadata && v.metadata.vem === "h"))) return json({error: "saknas"}, 404);   // hundvakten ser bara sina egna filmer
+    if (!v || !v.value || (vakt && !(v.metadata && v.metadata.vem === "h")) || (vet && !(v.metadata && v.metadata.typ === "film"))) return json({error: "saknas"}, 404);   // hundvakten ser bara sina egna filmer, veterinären bara filmerna
     const u = new Uint8Array(v.value), m = v.metadata || {}, tl = Number(m.tl) || 0, ok = tl > 0 && tl < u.length, liten = b.s === "t" && ok;
     return new Response(liten ? u.subarray(0, tl) : u.subarray(ok ? tl : 0),
       {headers: {"Access-Control-Allow-Origin": APP, "Vary": "Origin", "Content-Type": !liten && m.typ === "film" && m.mime ? m.mime : "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable"}});
@@ -1148,6 +1232,20 @@ async function kiraApi(request, env, ctx, url, json){
       if (!egen) return json({error: "vakt", ki: KR_V}, 403);
     }
     try { await env.GS.delete("kira:bild:" + b.id); } catch(e){}
+    return json({ok: true, ki: KR_V});
+  }
+  if (path === "/kira/vetlank"){                                   // familjen skapar eller stänger veterinärens länk
+    if (b.stopp){ try { await env.GS.delete("kira:vetlank"); } catch(e){} return json({ok: true, ki: KR_V}); }
+    const n = b.ny && typeof b.ny === "object" ? b.ny : {}, dag = krLokal(nu).dag;
+    if (typeof n.nyckel !== "string" || !/^[A-Za-z0-9_-]{20,64}$/.test(n.nyckel) || !/^20\d\d-\d\d-\d\d$/.test(n.till || "") || n.till < dag || krDagar(dag, n.till) > 31) return json({error: "vet"}, 400);
+    try { await env.GS.put("kira:vetlank", JSON.stringify({h: await sha(n.nyckel), namn: olText(n.namn, 40), till: n.till, av: vem, t: nu})); } catch(e){ return json({error: "snabbt"}, 429); }
+    return json({ok: true, ki: KR_V});
+  }
+  if (path === "/kira/nfc/nyckel"){                                // familjen skapar eller byter NFC-brickornas nyckel
+    if (b.stopp){ try { await env.GS.delete("kira:nfc"); } catch(e){} return json({ok: true, ki: KR_V}); }
+    const n = b.ny && typeof b.ny.nyckel === "string" && /^[A-Za-z0-9_-]{20,64}$/.test(b.ny.nyckel) ? b.ny.nyckel : "";
+    if (!n) return json({error: "nfc"}, 400);
+    try { await env.GS.put("kira:nfc", JSON.stringify({h: await sha(n), av: vem, t: nu})); } catch(e){ return json({error: "snabbt"}, 429); }
     return json({ok: true, ki: KR_V});
   }
   if (path === "/kira/vakt"){                                      // familjen skapar eller stänger hundvaktens nyckel
@@ -1163,16 +1261,19 @@ async function kiraApi(request, env, ctx, url, json){
     const slots = KR_VEM.filter(x => x === vem || (Array.isArray(b.slots) && b.slots.indexOf(x) >= 0));
     const forra = (() => { const d = new Date(Date.parse(krLokal(nu).dag.slice(0, 7) + "-15T12:00:00Z")); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
     const vaktDel = del => del === "bas" || (del !== "album" && del >= forra);   // hundvakten: basen, den här och förra månaden
-    const delar = b.delar && typeof b.delar === "object" ? Object.keys(b.delar).filter(krDel).filter(d => !vakt || vaktDel(d)).slice(0, 8) : [];
+    const tolv = (() => { const d = new Date(Date.parse(krLokal(nu).dag.slice(0, 7) + "-15T12:00:00Z")); d.setUTCMonth(d.getUTCMonth() - 12); return d.toISOString().slice(0, 7); })();
+    const vetDel = del => del === "bas" || (del !== "album" && del >= tolv);           // veterinären: basen och ett år bakåt
+    const delar = b.delar && typeof b.delar === "object" ? Object.keys(b.delar).filter(krDel).filter(d => (!vakt || vaktDel(d)) && (!vet || vetDel(d))).slice(0, 8) : [];
     let skrev = false;
     for (const del of delar){
       const q = b.delar[del] || {}, har = q.har && typeof q.har === "object" ? q.har : {}, max = KR_MAX[del] || KR_MAX.man;
       const docs = await Promise.all(slots.map(x => krLas(env, "kira:d:" + x + ":" + del)));
-      const egen = docs[slots.indexOf(vem)], fore = Array.isArray(egen.p) ? egen.p : [];
+      const egen = vet ? {p: []} : docs[slots.indexOf(vem)], fore = Array.isArray(egen.p) ? egen.p : [];
       const ren = l => (Array.isArray(l) ? l : []).map(x => krPost(x, del)).filter(x => x && (!vakt || (del !== "bas" && KR_VAKT_SKRIV.has(x.t))));
       const svar = {r: {}, docs: {}, ok: true};
       let S = fore, andrat = false;
-      if (Array.isArray(q.hel)){
+      if (vet){}                                                   // veterinären skriver aldrig
+      else if (Array.isArray(q.hel)){
         const m = new Map(); for (const x of ren(q.hel)){ const f = m.get(x.i); if (!f || x.ts >= f.ts) m.set(x.i, x); }
         S = [...m.values()]; andrat = krSumma(S) !== krSumma(fore);
       } else if ((Array.isArray(q.ny) && q.ny.length) || (Array.isArray(q.bort) && q.bort.length)){
@@ -1182,21 +1283,21 @@ async function kiraApi(request, env, ctx, url, json){
         S = [...m.values()];
       }
       if (S.length > max) S = S.sort((x, y) => x.ts - y.ts).slice(-max);
-      if (!Array.isArray(q.hel) && typeof q.sum === "string" && krSumma(S) !== q.sum){ svar.ok = false; svar.egen = {r: egen.r || 0, p: fore}; }
+      if (!vet && !Array.isArray(q.hel) && typeof q.sum === "string" && krSumma(S) !== q.sum){ svar.ok = false; svar.egen = {r: egen.r || 0, p: fore}; }
       else if (andrat){
         const d = {r: egen.r || 0, n: egen.n, p: S}, f = await krSpara(env, "kira:d:" + vem + ":" + del, d);
         if (f){ svar.ok = false; svar.fel = f; } else { egen.r = d.r; skrev = true; }
       }
       slots.forEach((x, i) => {
         svar.r[x] = docs[i].r || 0;
-        if (x !== vem && docs[i].r && docs[i].r !== har[x]) svar.docs[x] = {r: docs[i].r, p: (Array.isArray(docs[i].p) ? docs[i].p : []).filter(p => !vakt || krVaktLas(p))};
+        if (x !== vem && docs[i].r && docs[i].r !== har[x]) svar.docs[x] = {r: docs[i].r, p: (Array.isArray(docs[i].p) ? docs[i].p : []).filter(p => vakt ? krVaktLas(p) : vet ? krVetLas(p) : true)};
       });
       ut.delar[del] = svar;
     }
     if (b.lista){                                                  // alla delar, och hur nya de är per person (r)
       try {
         const l = await env.GS.list({prefix: "kira:d:"}), r = {};
-        for (const x of l.keys){ const [, , v, del] = x.name.split(":"); if (!krDel(del) || KR_VEM.indexOf(v) < 0 || (vakt && !vaktDel(del))) continue; (r[del] = r[del] || {})[v] = Number(x.metadata && x.metadata.r) || 0; }
+        for (const x of l.keys){ const [, , v, del] = x.name.split(":"); if (!krDel(del) || KR_VEM.indexOf(v) < 0 || (vakt && !vaktDel(del)) || (vet && !vetDel(del))) continue; (r[del] = r[del] || {})[v] = Number(x.metadata && x.metadata.r) || 0; }
         ut.lista = Object.keys(r); ut.rlista = r;
       } catch(e){ ut.lista = []; }
     }
@@ -1248,6 +1349,7 @@ export default {
     const json = (o, status) => new Response(JSON.stringify(o), {status: status || 200, headers: {...cors, "Content-Type": "application/json; charset=utf-8"}});
     if (request.method === "OPTIONS") return new Response(null, {status: 204, headers: cors});
     const url = new URL(request.url);
+    if (url.pathname === "/kira/nfc" && request.method === "GET" && env.GS) return krNfcLank(url, env, ctx).catch(() => new Response("Det gick inte", {status: 500}));   // NFC-brickan via Genvägar, utan Origin
     if (request.headers.get("Origin") !== APP) return json({message: "not allowed"}, 403);
     if (url.pathname.startsWith("/push/jm/")) return jmApi(request, env, url.pathname, json);
     if (url.pathname.startsWith("/push/")) return pushApi(request, env, url.pathname, json);

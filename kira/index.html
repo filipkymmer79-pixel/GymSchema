@@ -789,6 +789,216 @@ img.kira{display:block;height:auto}
 .vk-telrad span{font-weight:650}
 .vk-mal{font-family:var(--text);font-weight:650}
 
+/* ---------- NFC-brickans sida ---------- */
+.nfc-sida{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(18px + var(--upp)) 24px calc(22px + var(--ner));text-align:center;background:var(--sida);color:var(--pals)}
+.nfc-topp{display:flex;align-items:center;gap:8px;color:var(--dov);font-weight:650;font-size:14.5px}
+.nfc-topp .ik{width:20px;height:20px;color:var(--rod-text)}
+.nfc-mitt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:420px;gap:6px}
+.nfc-ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:var(--yta);color:var(--pals);margin-bottom:14px}
+.nfc-ring .ik{width:46px;height:46px}
+.nfc-ring.n-laddar{animation:nfc-andas 1.2s ease-in-out infinite}
+@keyframes nfc-andas{50%{transform:scale(.92);opacity:.7}}
+.nfc-ring.n-klar{background:var(--gras);color:#fff}
+.nfc-ring.n-klar svg{width:70px;height:70px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.nfc-ring.n-klar circle{stroke-opacity:.35;stroke-dasharray:151;stroke-dashoffset:151;animation:nfc-rita .5s ease-out forwards}
+.nfc-ring.n-klar path{stroke-dasharray:36;stroke-dashoffset:36;animation:nfc-rita .35s .35s ease-out forwards}
+@keyframes nfc-rita{to{stroke-dashoffset:0}}
+.nfc-ring.n-info{background:var(--gul-lj);color:var(--gul-text)}
+.nfc-ring.n-fel{background:var(--rod);color:#fff}
+.nfc-t{font:800 30px/1.1 var(--disp);letter-spacing:-.02em;max-width:340px}
+.nfc-u{color:var(--dov);font-size:17px;line-height:1.4;max-width:320px}
+.nfc-kira{width:150px;margin-top:8px}
+.nfc-vem{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:18px}
+.nfc-vem button{min-height:58px;border-radius:18px;background:var(--yta);font:750 19px/1 var(--text);color:var(--pals)}
+.nfc-vem button:active{background:var(--rod);color:#fff}
+.nfc-knappar{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:18px}
+.nfc-app{margin-top:10px}
+.nfc-fot{color:var(--svag);font-size:14px}
+.nfc-intro{display:flex;gap:12px;align-items:flex-start;background:var(--yta2);border-radius:18px;padding:14px 16px;margin-top:12px;line-height:1.45}
+.nfc-intro .ik{color:var(--rod-text);margin-top:2px}
+.nfc-kort{background:var(--yta2);border-radius:18px;padding:14px 16px;margin-top:10px}
+.nfc-kort-t{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.nfc-kort-t>.ik{width:38px;height:38px;padding:8px;border-radius:50%;background:var(--rod);color:#fff}
+.nfc-kort-t b{display:block;font-size:16.5px}
+.nfc-kort-t span span{display:block;color:var(--dov);font-size:14px;line-height:1.35}
+.nfc-kort .lanklada{font-size:12.5px;margin:0 0 10px;background:var(--yta)}
+.nfc-gv{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--linje);font-weight:650}
+
+/* ---------- Veterinärens sida ---------- */
+.vt-topp{background:var(--rod);color:#fff;border-radius:0 0 28px 28px;margin:0 0 14px;padding:calc(26px + var(--upp)) 22px 22px}
+#vy:has(.vt-topp){max-width:760px;margin:0 auto}
+.vt-namn{font:900 44px/1 var(--disp);letter-spacing:-.03em}
+.vt-u{font-weight:700;font-size:16.5px;margin-top:8px}
+.vt-u2{opacity:.82;font-size:14px;margin-top:6px}
+.vt-fakta{margin-top:0}
+.vt-sam{line-height:1.45;margin-bottom:10px}
+.vt-sam b{font:800 22px/1 var(--disp)}
+.vt-lista{margin-top:10px;border-top:1px solid var(--linje)}
+.vt-lista li{display:grid;grid-template-columns:minmax(118px,auto) auto 1fr;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--linje);font-size:15px}
+.vt-lista li span:first-child{color:var(--dov);font-variant-numeric:tabular-nums}
+.vt-lista b.hog{color:var(--rod-text)}
+.vt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.vt-chips span{background:var(--yta);border-radius:999px;padding:7px 12px;font-weight:650;font-size:14px}
+.vt-rapport{white-space:pre-wrap;font:500 14.5px/1.55 var(--text);background:var(--yta);border-radius:16px;padding:16px;margin-top:12px;overflow-wrap:anywhere}
+.vt-knappar{margin-top:12px}
+@media print{
+  #flikar,.vt-knappar,.seg,.toast,#lager{display:none !important}
+  .vt-topp{background:none;color:#000;border-bottom:2px solid #000;border-radius:0;margin:0 0 12px;padding:0 0 10px}
+  .vt-rapport{background:none;padding:0}
+  body{background:#fff}
+}
+
+/* ---------- Familjeligan ---------- */
+.liga{background:var(--yta);border-radius:24px;padding:34px 16px 14px}
+.liga-pall{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.liga-plats{flex:1;max-width:116px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.liga-plats>b{font-size:15px;line-height:1.2;margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liga-p{color:var(--dov);font-weight:650;font-size:13.5px;font-variant-numeric:tabular-nums}
+.liga-av{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--pals);color:var(--sida);font:800 21px/1 var(--disp)}
+.liga-plats.p1 .liga-av{width:62px;height:62px;background:var(--rod);color:#fff;font-size:25px}
+.liga-krona{position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-8deg);color:var(--gul)}
+.liga-krona .ik{width:30px;height:30px;stroke-width:2.2;fill:var(--gul);stroke:#9A6B00}
+.liga-stod{width:100%;margin-top:8px;border-radius:14px 14px 4px 4px;background:var(--yta2);display:flex;justify-content:center;padding-top:8px;transform-origin:bottom;animation:liga-upp .7s cubic-bezier(.2,.8,.2,1) both}
+.liga-plats.p1 .liga-stod{background:var(--rod-lj)}
+.liga-stod span{font:900 22px/1 var(--disp);color:var(--svag)}
+.liga-plats.p1 .liga-stod span{color:var(--rod-text)}
+@keyframes liga-upp{from{transform:scaleY(.15)}}
+.liga-rader{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.liga-rad{display:grid;grid-template-columns:20px minmax(70px,30%) 1fr auto;gap:10px;align-items:center}
+.liga-rad.jag .liga-namn b{color:var(--rod-text)}
+.liga-nr{font:800 15px/1 var(--disp);color:var(--svag)}
+.liga-namn{min-width:0;line-height:1.2}
+.liga-namn b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liga-namn span{display:block;font-size:12.5px;color:var(--dov)}
+.liga-stapel{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--yta2);gap:2px}
+.liga-stapel i.lg-tom{flex:1;background:transparent}
+.liga-tal{font:800 16px/1 var(--disp);font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.lg-prom{background:var(--gras)}.lg-mat{background:var(--rod)}.lg-vard{background:#3F7FD6}.lg-halsa{background:#D2468A}.lg-ovrigt{background:var(--gul)}
+.liga-nyckel{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:12.5px;color:var(--dov)}
+.liga-nyckel span{display:inline-flex;align-items:center;gap:5px}
+.liga-nyckel i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.liga-utmlista{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.liga-utm{display:flex;gap:10px;align-items:flex-start;background:var(--yta2);border-radius:16px;padding:11px 12px;line-height:1.3}
+.liga-utm>.ik{width:22px;height:22px;color:var(--rod-text);margin-top:1px}
+.liga-utm b{display:block;font-size:14px}
+.liga-utm span span{display:block;font-size:13px;color:var(--dov)}
+.ligarad{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:20px;padding:12px 16px;background:var(--yta);color:var(--pals)}
+.ligarad>.ik:first-child{width:38px;height:38px;padding:8px;border-radius:50%;background:var(--gul-lj);color:#9A6B00;fill:var(--gul)}
+.ligarad>span{flex:1;min-width:0}
+.ligarad b{display:block;font-size:15.5px}
+.ligarad span span{display:block;color:var(--dov);font-size:14px;margin-top:1px}
+.ligarad>.ik:last-child{color:var(--svag)}
+
+/* ---------- Kiras år ---------- */
+.ar-ingang{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;background:var(--rod);color:#fff;border-radius:24px;padding:16px 16px 16px 18px;overflow:hidden;position:relative}
+.ar-ingang::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.ar-ing-ar{font:900 34px/1 var(--disp);letter-spacing:-.04em}
+.ar-ing-t b{display:block;font:800 17px/1.2 var(--disp)}
+.ar-ing-t span{display:block;font-size:14px;line-height:1.35;opacity:.88;margin-top:3px}
+.ar-ing-spela{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--rod-djup);display:grid;place-items:center;position:relative;z-index:1}
+.ar-ing-spela .ik path{fill:currentColor}
+.ar-ingang.ny{box-shadow:0 0 0 3px var(--gul) inset}
+.ar-ing-t{min-width:0}
+@media (max-width:360px){.ar-ingang{gap:10px;padding:14px}.ar-ing-ar{font-size:25px}.ar-ing-t span{font-size:13px}.ar-ing-spela{width:40px;height:40px}}
+.blad.ar-blad{padding:0 !important;overflow:hidden;background:#000}
+.ar{position:absolute;inset:0;display:flex;flex-direction:column;color:#fff;overflow:hidden;transition:background .4s}
+.ar.bg-rod{background:#D4202C}.ar.bg-natt{background:#151B2A}.ar.bg-gras{background:#1E6E47}.ar.bg-rosa{background:#C93C6C}.ar.bg-svart{background:#101318}.ar.bg-guld{background:#B8860B}
+.ar-streck{position:absolute;left:12px;right:12px;top:calc(10px + var(--upp));display:flex;gap:4px;z-index:3}
+.ar-streck i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+.ar-streck i b{display:block;height:100%;width:0;background:#fff}
+.ar-streck i.ar-gjord b{width:100%}
+.ar-streck i.ar-nu b{animation:ar-fyll linear forwards}
+@keyframes ar-fyll{to{width:100%}}
+.ar-stang{position:absolute;right:10px;top:calc(22px + var(--upp));z-index:4;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ar-bak,.ar-fram{position:absolute;top:0;bottom:0;z-index:1}
+.ar-bak{left:0;width:30%}.ar-fram{right:0;width:70%}
+.ar-sida{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:calc(70px + var(--upp)) 26px calc(40px + var(--ner));pointer-events:none;animation:ar-in .5s cubic-bezier(.2,.8,.2,1) both}
+.ar-sida button,.ar-sida a{pointer-events:auto}
+@keyframes ar-in{from{opacity:0;transform:translateY(18px)}}
+.ar-liten{font:700 15px/1 var(--text);text-transform:none;opacity:.85;margin-bottom:10px}
+.ar-ar{font:900 min(25vw,128px)/.9 var(--disp);letter-spacing:-.05em}
+.ar-t{font:900 min(13vw,60px)/1 var(--disp);letter-spacing:-.03em}
+.ar-t2{font:800 min(8vw,34px)/1.1 var(--disp);letter-spacing:-.02em;margin-top:4px}
+.ar-tal{font:900 min(26vw,128px)/.9 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ar-t2 .ar-tal{font-size:inherit;letter-spacing:inherit}
+.ar-u{font-size:18px;line-height:1.4;margin-top:14px;max-width:360px;opacity:.92}
+.ar-vem{margin-top:18px;font-size:16.5px;background:rgba(255,255,255,.14);border-radius:999px;padding:10px 16px;align-self:flex-start}
+.ar-kira{width:min(70vw,300px);margin:6px 0 0 -10px}
+.ar-kira.ar-kira-liten{width:min(46vw,190px)}
+.ar-staplar{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:22px}
+.ar-staplar span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.ar-staplar i{width:100%;border-radius:5px 5px 2px 2px;background:#fff;transform-origin:bottom;animation:ar-stapel .8s cubic-bezier(.2,.8,.2,1) both}
+.ar-staplar b{font-size:11px;opacity:.75}
+@keyframes ar-stapel{from{transform:scaleY(0)}}
+.ar-hjartan{display:flex;gap:16px;margin-top:20px}
+.ar-hjartan .ik{width:44px;height:44px;fill:#fff;animation:ar-hjarta 1.1s ease-in-out infinite}
+.ar-hjartan .ik:nth-child(2){animation-delay:.2s}.ar-hjartan .ik:nth-child(3){animation-delay:.4s}
+@keyframes ar-hjarta{50%{transform:scale(1.18)}}
+.ar-rutor{display:grid;gap:10px;margin-top:6px}
+.ar-rutor div{background:rgba(255,255,255,.1);border-radius:20px;padding:16px 18px}
+.ar-rutor b{display:block;font:900 44px/1 var(--disp);letter-spacing:-.03em}
+.ar-rutor small{font-size:20px}
+.ar-rutor span{display:block;font-size:15px;opacity:.85;margin-top:6px;line-height:1.35}
+.ar-bilder{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+.ar-bilder span{aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.1);animation:ar-bild .6s cubic-bezier(.2,.8,.2,1) both}
+.ar-bilder img{width:100%;height:100%;object-fit:cover;animation:ar-zoom 7s ease-out both}
+@keyframes ar-bild{from{opacity:0;transform:scale(.8)}}
+@keyframes ar-zoom{from{transform:scale(1.15)}}
+.ar-man{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.ar-man span{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.ar-man span b{font:900 26px/1 var(--disp)}
+.ar-man img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-man em{position:absolute;left:6px;bottom:5px;font-style:normal;font-size:11.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ar-krona .ik{width:120px;height:120px;fill:#FFD54A;stroke:#7A5200;stroke-width:1.2;animation:ar-in .7s .1s both}
+.ar-knappar{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.ar-knappar .kn{background:#fff;color:var(--rod-djup)}
+.ar-knappar .kn.tyst2{background:rgba(255,255,255,.16);color:#fff}
+@media (prefers-reduced-motion:reduce){.ar-sida,.ar-staplar i,.ar-bilder span,.ar-bilder img,.ar-hjartan .ik,.liga-stod{animation:none}}
+
+/* ---------- Dagens tidslinje ---------- */
+.tl{position:relative;display:flex;flex-direction:column}
+.tl::before{content:"";position:absolute;left:69px;top:10px;bottom:10px;width:2px;background:var(--linje);border-radius:1px}
+.tl li{position:relative;display:grid;grid-template-columns:50px 40px 1fr;align-items:center;gap:0;min-height:52px}
+.tl-tid{font:650 14px/1 var(--text);color:var(--dov);font-variant-numeric:tabular-nums}
+.tl-prick{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yta);color:var(--pals);box-shadow:0 0 0 4px var(--sida)}
+.tl-prick .ik{width:19px;height:19px}
+.tl-prick.t-mat{background:var(--rod);color:#fff}.tl-prick.t-prom{background:var(--gras);color:#fff}.tl-prick.t-krak,.tl-prick.t-hand{background:var(--gul-lj);color:var(--gul-text)}
+.tl-text{display:block;text-align:left;padding:8px 0 8px 12px;min-width:0;color:var(--pals)}
+.tl-text b{display:block;font-weight:700;font-size:15.5px;line-height:1.25}
+.tl-text span{display:block;color:var(--dov);font-size:13.5px;line-height:1.3;margin-top:1px}
+.tl-kom{opacity:.62}
+.tl-kom .tl-prick{background:var(--sida);box-shadow:inset 0 0 0 2px var(--linje),0 0 0 4px var(--sida)}
+.tl-nu{min-height:34px !important}
+.tl-nu .tl-tid,.tl-nu .tl-text b{color:var(--rod-text)}
+.tl-nu .tl-prick{width:14px;height:14px;margin-left:10px;background:var(--rod);box-shadow:0 0 0 4px var(--sida),0 0 0 7px var(--rod-lj)}
+.tl-nu .tl-text{padding-top:4px;padding-bottom:4px}
+.rubknappar{display:inline-flex;gap:4px}
+
+/* ---------- Bästa tiden, sök och det appen har märkt ---------- */
+.basta{display:flex;gap:12px;align-items:center;background:var(--gras-lj);color:var(--pals);border-radius:20px;padding:14px 16px}
+.basta>.ik{width:40px;height:40px;padding:8px;border-radius:50%;background:var(--gras);color:#fff}
+.basta.dalig{background:var(--yta)}.basta.dalig>.ik{background:var(--svag)}
+.basta b{display:block;font-size:15.5px;line-height:1.25}
+.basta span span{display:block;color:var(--dov);font-size:14px;margin-top:2px}
+.sok-chips{margin:10px 0 6px}
+.sok-chips button{background:var(--yta2)}
+.insikter{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.insikter::-webkit-scrollbar{display:none}
+.insikt{flex:0 0 min(74%,300px);scroll-snap-align:start;background:var(--yta);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.insikt>.ik{width:26px;height:26px;color:var(--rod-text)}
+.insikt b{font-size:16px;line-height:1.3}
+.insikt span{color:var(--dov);font-size:13.5px;line-height:1.35;margin-top:auto}
+.insikt.varn{background:var(--gul-lj)}
+
+/* ---------- Mjuka byten mellan flikarna ---------- */
+#flikar{view-transition-name:flikar}
+::view-transition-group(flikar){animation:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root){animation-name:vt-ut}
+::view-transition-new(root){animation-name:vt-in}
+@keyframes vt-ut{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+
 </style>
 </head>
 <body>
@@ -848,13 +1058,15 @@ var Jag = (function () {
   return j;
 })();
 var FOLK_STD = {f: 'Filip', m: 'Mamma', a: '', b: ''};
+var GAST = {h: 1, v: 1};                                            // hundvakten och veterinären har egna länkar och ser bara en del
 var SLOTS = ['f', 'm', 'a', 'b'];
 
 /* Nyckeln kommer med länken (#k=...&v=m). Den sparas här och läggs tillbaka i adressen,
    så att den följer med när sidan läggs på hemskärmen. */
 function lasLank(text) {
-  var m = /[#&?]k=([A-Za-z0-9_-]{20,64})/.exec(text || ''), v = /[#&?]v=([fmabh])\b/.exec(text || ''), g = /[#&?]g=([a-z0-9.-]{1,40})/.exec(text || '');
-  return {k: m ? m[1] : '', v: v ? v[1] : '', g: g ? g[1] : ''};
+  var m = /[#&?]k=([A-Za-z0-9_-]{20,64})/.exec(text || ''), v = /[#&?]v=([fmabhv])\b/.exec(text || ''), g = /[#&?]g=([a-z0-9.-]{1,40})/.exec(text || '');
+  var n = /[#&?]n=([A-Za-z0-9_-]{20,64})/.exec(text || ''), f = /[#&?]nfc=(mat|prom|vatten)\b/.exec(text || '');   // NFC-brickorna
+  return {k: m ? m[1] : '', v: v ? v[1] : '', g: g ? g[1] : '', n: n ? n[1] : '', nfc: f ? f[1] : ''};
 }
 function minLank(vem) { return location.origin + location.pathname.replace(/index\.html$/, '') + '#k=' + Jag.k + '&v=' + (vem || Jag.vem || 'f'); }
 function laggNyckelIAdressen() {
@@ -1030,20 +1242,21 @@ var Moln = (function () {
     return {status: res.status, ok: res.ok, j: j || {}};
   }
   async function ettVarv() {
-    var nu = new Date(), man = dagStr(nu).slice(0, 7), delar = ['bas', man], D = Lager.D, ko = Jag.ko || [], vakt = Jag.vem === 'h';
-    var forra = plusDagar(man + '-01', -1).slice(0, 7), far = function (del) { return !vakt || del === 'bas' || del === man || del === forra; };   // hundvakten: basen, den här och förra månaden
-    if ((Jag.ki || 0) >= 2 && !vakt) delar.push('album');
+    var nu = new Date(), man = dagStr(nu).slice(0, 7), delar = ['bas', man], D = Lager.D, ko = Jag.ko || [], vakt = Jag.vem === 'h', vet = Jag.vem === 'v';
+    var forra = plusDagar(man + '-01', -1).slice(0, 7), tolv = plusDagar(man + '-01', -335).slice(0, 7);
+    var far = function (del) { return vet ? del === 'bas' || (del !== 'album' && del >= tolv) : !vakt || del === 'bas' || del === man || del === forra; };   // hundvakten: två månader, veterinären: ett år
+    if ((Jag.ki || 0) >= 2 && !vakt && !vet) delar.push('album');
     if (vakt || nu.getDate() <= 2) delar.push(forra);
     Object.keys(D).forEach(function (del) { if (far(del) && smutsig(D[del]) && delar.indexOf(del) < 0 && delar.length < 8) delar.push(del); });
     while (ko.length && delar.length < 7) { var q = ko.shift(); if (far(q) && delar.indexOf(q) < 0) delar.push(q); }
     /* Alla som har något hos delningen följer med, även den som har kommit in utan att någon bjöd in med namn, och hundvakten. */
     var slots = aktiva(); (Jag.kanda || []).forEach(function (s) { if (ALLA.indexOf(s) >= 0 && s !== Jag.vem && slots.indexOf(s) < 0) slots.push(s); });
-    if (!vakt && Lager.bas('vakt').nyckel && slots.indexOf('h') < 0) slots.push('h');
+    if (!vakt && (vet || Lager.bas('vakt').nyckel) && slots.indexOf('h') < 0) slots.push('h');
     var body = {k: Jag.k, vem: Jag.vem, d: Jag.enhet, slots: slots, delar: {}}, skickat = {}, skriver = false, rensat = false;
     /* Hundvakten skickar bara sådant hen får logga. Något annat (en inställning, en ändring i basen) tas bort i den här mobilen. */
-    if (vakt) delar.forEach(function (del) {
+    if (vakt || vet) delar.forEach(function (del) {                 // veterinären skickar aldrig något
       var p = Lager.part(del);
-      Object.keys(p.mine).forEach(function (i) { if (del === 'bas' || !VAKT_SKRIV[p.mine[i].t]) { delete p.mine[i]; delete p.smuts[i]; rensat = true; } });
+      Object.keys(p.mine).forEach(function (i) { if (vet || del === 'bas' || !VAKT_SKRIV[p.mine[i].t]) { delete p.mine[i]; delete p.smuts[i]; rensat = true; } });
     });
     if (rensat) { Lager.bygg(); Lager.hojt({moln: 1}); }
     delar.forEach(function (del) {
@@ -1684,6 +1897,8 @@ var Konst = (function () {
     puls: '<path d="M3 12.500h4l2.200-5.500 4.300 10.500 2.300-5H21"/>',
     flaska: '<path d="M9.500 3h5M10.500 3v4.300L7.700 11.200v8.300A1.500 1.500 0 0 0 9.200 21h5.600a1.500 1.500 0 0 0 1.500-1.500v-8.300l-2.800-3.900V3"/><path d="M7.700 14.500h8.600"/>',
     stopp: '<rect x="6.500" y="6.500" width="11" height="11" rx="2.200"/>',
+    nfc: '<path d="M8.300 6.300a8 8 0 0 1 0 11.400"/><path d="M11.800 3.800a11.500 11.500 0 0 1 0 16.400"/><path d="M4.900 9a4 4 0 0 1 0 6"/>',
+    krona: '<path d="M4 17.500 3 7.500l5 4 4-6.500 4 6.500 5-4-1 10Z"/><path d="M4.500 20.500h15"/>',
     sok: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
     hem: '<path d="M4 11.500 12 4.500l8 7V20h-5.500v-5.500h-5V20H4Z"/>',
     mer: '<circle cx="6" cy="12" r="1.300" fill="currentColor"/><circle cx="12" cy="12" r="1.300" fill="currentColor"/><circle cx="18" cy="12" r="1.300" fill="currentColor"/>',
@@ -2146,6 +2361,7 @@ var ritaSnart = (function () { var v = 0; return function () { if (v) return; v 
 function rita() {
   if (!App.klar) return;
   if (Jag.vem === 'h' && !VAKTFLIKAR.some(function (f) { return f[0] === App.flik; })) App.flik = 'idag';   // hundvakten har bara sina tre flikar
+  if (Jag.vem === 'v') App.flik = 'vet';                                                                      // veterinären har en enda sida
   var vy = $('vy'), delar = Vyer[App.flik]();
   if (vy.getAttribute('data-flik') !== App.flik) { vy.innerHTML = ''; vy.setAttribute('data-flik', App.flik); }
   var barn = Array.prototype.slice.call(vy.children);
@@ -2159,6 +2375,7 @@ function rita() {
   ritaFlikar();
 }
 function ritaFlikar() {
+  if (Jag.vem === 'v') { $('flikar').hidden = true; return; }
   var prick = {mat: Logik.maltider().some(function (m) { return m.status === 'dags' || m.status === 'sen'; }), halsa: Logik.andLage().niva === 3}, lista = Jag.vem === 'h' ? VAKTFLIKAR : FLIKAR;
   $('flikar').innerHTML = '<div' + (lista.length !== 5 ? ' style="grid-template-columns:repeat(' + lista.length + ',1fr)"' : '') + '>' + lista.map(function (f) {
     return '<button type="button" class="flik" data-a="flik" data-v="' + f[0] + '"' + (App.flik === f[0] ? ' aria-current="page"' : '') + '>' + ik(f[2]) + '<span>' + f[1] + '</span>' + (prick[f[0]] && App.flik !== f[0] ? '<i class="prick"></i>' : '') + '</button>';
@@ -2895,9 +3112,15 @@ var Vader = (function () {
     var v = Jag.vader;
     if (hamtar || (!tvinga && v && Date.now() - v.t < 30 * 60e3)) return;
     hamtar = true; var p = plats();
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon + '&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code&daily=sunrise,sunset&timezone=Europe%2FStockholm&forecast_days=2&wind_speed_unit=ms')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p.lat + '&longitude=' + p.lon + '&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m,is_day&daily=sunrise,sunset&timezone=Europe%2FStockholm&forecast_days=2&wind_speed_unit=ms')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { hamtar = false; if (!j || !j.current) return; Jag.vader = {t: Date.now(), c: j.current, sol: j.daily ? [j.daily.sunrise[0], j.daily.sunset[0]] : null}; Jag.spara(); if (App.flik === 'ute') ritaSnart(); }, function () { hamtar = false; });
+      .then(function (j) { hamtar = false; if (!j || !j.current) return; Jag.vader = {t: Date.now(), c: j.current, sol: j.daily ? [j.daily.sunrise[0], j.daily.sunset[0]] : null, tim: timmar(j.hourly)}; Jag.spara(); if (App.flik === 'ute') ritaSnart(); }, function () { hamtar = false; });
+  }
+  /* De kommande timmarna (för bästa promenadtiden): tid, känns som, risk för nederbörd, väder, vind och om det är ljust. */
+  function timmar(h) {
+    if (!h || !h.time) return null; var u = [];
+    h.time.forEach(function (t, i) { if (u.length < 40 && new Date(t).getTime() > Date.now() - 3600e3) u.push([t.slice(0, 16), h.apparent_temperature ? h.apparent_temperature[i] : h.temperature_2m[i], h.precipitation_probability ? h.precipitation_probability[i] || 0 : 0, h.weather_code ? h.weather_code[i] : 0, h.wind_speed_10m ? h.wind_speed_10m[i] || 0 : 0, h.is_day ? h.is_day[i] : 1]); });
+    return u;
   }
   function grad(n) { n = Math.round(n); return (n < 0 ? '\u2212' : '') + Math.abs(n); }
   function ord(k) { return k === 0 ? ['Klart', 'sol'] : k <= 3 ? ['Halvklart', 'moln'] : k <= 48 ? ['Dimma', 'moln'] : k <= 57 ? ['Duggregn', 'regn'] : k <= 67 ? ['Regn', 'regn'] : k <= 77 ? ['Snö', 'sno'] : k <= 82 ? ['Regnskurar', 'regn'] : k <= 86 ? ['Snöbyar', 'sno'] : ['Åska', 'regn']; }
@@ -2921,7 +3144,7 @@ var Vader = (function () {
     return '<div class="vader"><div class="grader">' + grad(c.temperature_2m) + '<small>°</small></div><div class="vad">' + ik(morkt && o[1] === 'sol' ? 'mane' : o[1]) + o[0] + ' i ' + esc(plats().namn) + '</div><div class="mer">Känns som ' + grad(c.apparent_temperature) + '°, vind ' + Math.round(c.wind_speed_10m) + ' m/s' + (ljus ? '. ' + ljus : '') + '</div>' +
       (rd.length ? '<div class="rad2">' + rd.map(esc).join('<br>') + '</div>' : '') + '<div class="kalla">Väder från Open-Meteo, hämtat ' + tidStr(new Date(v.t)) + '</div></div>';
   }
-  return {kort: kort, hamta: hamta, morkt: function () { var v = Jag.vader; if (!v || !v.sol) return false; var nu = Date.now(); return nu < new Date(v.sol[0]).getTime() || nu > new Date(v.sol[1]).getTime(); }, kallt: function () { return Jag.vader ? Jag.vader.c.apparent_temperature <= -8 : false; }};
+  return {kort: kort, hamta: hamta, ord: ord, grad: grad, morkt: function () { var v = Jag.vader; if (!v || !v.sol) return false; var nu = Date.now(); return nu < new Date(v.sol[0]).getTime() || nu > new Date(v.sol[1]).getTime(); }, kallt: function () { return Jag.vader ? Jag.vader.c.apparent_temperature <= -8 : false; }};
 })();
 
 Vyer.ute = function () {
@@ -4702,7 +4925,7 @@ Akt['film-ny'] = function (el) {
 /* ---- Att titta på en film, dela den med veterinären, ändra eller ta bort ---- */
 function filmVisa(id) {
   var x = Lager.en(id); if (!x) return;
-  var url = '', blob = null, t = Album.tumme(x.i), far = Jag.vem !== 'h' || x.av === 'h';
+  var url = '', blob = null, t = Album.tumme(x.i), far = Jag.vem === 'v' ? false : Jag.vem !== 'h' || x.av === 'h';
   var b = Blad.oppna(bladHuvud(filmVad(x.vad)) +
     '<p class="dov fv-nar">' + storBokstav(langtDatum(x.d)) + ' ' + x.d.slice(0, 4) + ' klockan ' + esc(x.h || '') + '. ' + (x.av === Jag.vem ? 'Du filmade.' : esc(namnPa(x.av)) + ' filmade.') + '</p>' +
     '<div class="fi-ruta spelar"><video id="fv-video" playsinline controls preload="metadata"' + (t ? ' poster="' + t + '"' : '') + '></video><span class="fi-stampel" id="fv-stampel">' + stampel(filmStart(x)) + '</span><p class="fi-besked" id="fv-besked">Hämtar filmen…</p></div>' +
@@ -4959,6 +5182,614 @@ startSkarm = (function (orig) {
 })(startSkarm);
 
 /* ============================================================
+   23. NFC-brickor. En bricka under matskålen, en vid kopplet och en vid vattenskålen. Blippar man med mobilen öppnas
+       en liten sida som loggar maten, promenaden eller vattnet direkt, och säger till om någon redan har gett maten.
+       Brickorna har en egen nyckel som bara kan logga (krNfc i workern), så det gör inget att de sitter framme.
+       Med Genvägar i iPhone går det att logga utan att något öppnas alls.
+   ============================================================ */
+var NFCVAD = [['mat', 'Maten', 'mat', 'Under matskålen eller på foderburken'], ['prom', 'Promenaden', 'ute', 'Vid kopplet i hallen. Första blippen startar, nästa avslutar.'], ['vatten', 'Vattnet', 'vatten', 'Vid vattenskålen']];
+var Nfc = (function () {
+  var l = null, svar = null, vantar = false, NYCKEL = 'kira-nfc-vem';
+  function vemNu() {
+    if (Jag.k && Jag.vem && !GAST[Jag.vem]) return Jag.vem;
+    try { return localStorage.getItem(NYCKEL) || ''; } catch (e) { return ''; }
+  }
+  function borja(lank) { l = lank; App.start = 'nfc'; visa(); skicka({}); window.addEventListener('hashchange', function () { location.reload(); }); }
+  function skicka(extra) {
+    var vem = extra.vem || vemNu(); vantar = true; om();
+    Moln.anropa('/kira/nfc', Object.assign({k: l.n, vem: vem, vad: l.nfc}, extra)).then(function (s) {
+      vantar = false; svar = s.j || {}; svar.status = s.status;
+      if (svar.ok && vem) { try { localStorage.setItem(NYCKEL, vem); } catch (e) {} }
+      om();
+      if (svar.ok && !svar.klar && svar.typ !== 'angra' && window.Effekt) { try { Effekt.konfetti(); } catch (e) {} }
+    }, function () { vantar = false; svar = {status: 0, text: 'Inget nät just nu', sub: 'Försök igen när mobilen har nät.'}; om(); });
+  }
+  function om() { var st = $('start'); if (st && App.start === 'nfc') st.innerHTML = skarm(); }
+  function skarm() {
+    var v = NFCVAD.filter(function (x) { return x[0] === (l && l.nfc); })[0] || NFCVAD[0], s = svar, h;
+    if (vantar || !s) h = '<div class="nfc-ring n-laddar">' + ik(v[2]) + '</div><h1 class="nfc-t">' + (l.nfc === 'prom' ? 'Promenaden…' : l.nfc === 'vatten' ? 'Vattnet…' : 'Maten…') + '</h1>';
+    else if (s.error === 'vem') h = '<div class="nfc-ring">' + ik('folk') + '</div><h1 class="nfc-t">Vem är du?</h1><p class="nfc-u">Mobilen kommer ihåg det till nästa gång.</p><div class="nfc-vem">' +
+      Object.keys(s.folk || {}).map(function (k) { return '<button type="button" data-a="nfc-vem" data-v="' + k + '">' + esc(s.folk[k]) + '</button>'; }).join('') + '</div>';
+    else if (s.ok && s.klar) {
+      h = '<div class="nfc-ring n-info">' + ik(v[2]) + '</div><h1 class="nfc-t">' + esc(s.text) + '</h1><p class="nfc-u">' + esc(s.sub || '') + '</p>' +
+        (s.fraga ? '<div class="nfc-knappar">' + kn(s.fraga, 'nfc-ja', 'stor') + kn('Nej, det är bra', 'nfc-klar', 'tyst2 stor') + '</div>' : '');
+    } else if (s.ok && s.typ === 'angra') h = '<div class="nfc-ring n-info">' + ik('angra') + '</div><h1 class="nfc-t">Ångrat</h1><p class="nfc-u">Inget är loggat.</p>';
+    else if (s.ok) {
+      h = '<div class="nfc-ring n-klar"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.500 7.500L38 19"/></svg></div><h1 class="nfc-t">' + esc(s.text) + '</h1><p class="nfc-u">' + esc(s.sub || '') + '</p>' +
+        '<div class="nfc-kira">' + Konst.sitter({paRod: 0, ogon: 'glada', mun: 'tunga', svans: 'vift', klass: 'in'}) + '</div>' +
+        '<div class="nfc-knappar">' + (s.id ? kn('Ångra', 'nfc-angra', 'tyst2') : '') + '</div>';
+    } else {
+      h = '<div class="nfc-ring n-fel">' + ik('varning') + '</div><h1 class="nfc-t">' + esc(s.text || 'Det gick inte') + '</h1><p class="nfc-u">' + esc(s.sub || 'Försök igen om en stund.') + '</p>' +
+        (s.status !== 403 ? '<div class="nfc-knappar">' + kn('Försök igen', 'nfc-igen', 'stor') + '</div>' : '');
+    }
+    return '<div class="nfc-sida"><div class="nfc-topp">' + ik('nfc') + '<span>Kiras bricka för ' + v[1].toLowerCase() + '</span></div><div class="nfc-mitt">' + h + '</div>' +
+      (Jag.k && Jag.vem && !GAST[Jag.vem] ? '<button type="button" class="lank nfc-app" data-a="nfc-app">Öppna appen</button>' : '<p class="nfc-fot">Du kan stänga den här sidan.</p>') + '</div>';
+  }
+  Akt['nfc-vem'] = function (el) { skicka({vem: el.getAttribute('data-v')}); };
+  Akt['nfc-ja'] = function () { skicka({ja: 1}); };
+  Akt['nfc-angra'] = function () { if (svar && svar.id) skicka({vad: 'angra', id: svar.id}); };
+  Akt['nfc-igen'] = function () { skicka({}); };
+  Akt['nfc-klar'] = function () { svar = {ok: true, klar: 1, typ: 'mat', text: 'Bra', sub: 'Inget mer behövs. Du kan stänga sidan.'}; om(); };
+  Akt['nfc-app'] = function () { location.replace(location.pathname); };
+  return {borja: borja, skarm: skarm};
+})();
+startSkarm = (function (orig) { return function () { return App.start === 'nfc' ? Nfc.skarm() : orig(); }; })(startSkarm);
+
+/* ---- Familjen: skapa brickornas länkar och se hur man skriver dem ---- */
+function nfcLank(vad, n) { return location.origin + location.pathname.replace(/index\.html$/, '') + '#n=' + n + '&nfc=' + vad; }
+function nfcGenvag(vad, n) { return Moln.BAS + '/kira/nfc?n=' + n + '&vem=' + Jag.vem + '&vad=' + vad; }
+function nfcBlad() {
+  var n = Lager.bas('nfc').nyckel, b;
+  function html() {
+    var h = bladHuvud('NFC-brickor') + '<p class="dov">Sätt en bricka under matskålen och en vid kopplet. Blippa med mobilen, så loggas maten eller promenaden direkt. Har någon redan gett maten säger appen det.</p>';
+    if (!n) return h + '<div class="nfc-intro">' + ik('nfc') + '<p>Brickorna får en egen nyckel som bara kan logga mat, promenader och vatten. Den kan inte läsa något i appen.</p></div>' +
+      ((Jag.ki || 0) < 4 && Jag.k ? '<p class="hjalp">Först behöver koden i Cloudflare bytas en gång. <button type="button" class="lank" data-a="moln-hjalp" style="padding:4px 0;margin:0">Visa hur</button></p>' : '') +
+      '<div class="fot">' + kn('Gör brickornas länkar', 'nfc-skapa', '', null, 'nfc') + '</div>';
+    return h + NFCVAD.map(function (v) {
+      return '<div class="nfc-kort"><div class="nfc-kort-t">' + ik(v[2]) + '<span><b>' + v[1] + '</b><span>' + v[3] + '</span></span></div><div class="lanklada">' + esc(nfcLank(v[0], n)) + '</div>' +
+        kn('Kopiera länken', 'nfc-kop', 'tyst2', {v: v[0]}) + '</div>';
+    }).join('') +
+      '<h3 class="ak-rub">Så skriver du en bricka</h3><ol class="ak-steg">' + ['Köp NFC-klistermärken av typen NTAG213 eller NTAG215. De finns på nätet för några kronor styck.', 'Ladda ner appen NFC Tools, den är gratis i App Store.',
+        'Tryck Write, sedan Add a record, URL och klistra in länken.', 'Tryck Write och håll mobilen mot brickan tills det säger klart.', 'Sätt brickan på plats. Blippa med upplåst mobil och tryck på rutan som kommer upp.'].map(function (t, i) { return '<li><b>' + (i + 1) + '</b><span>' + t + '</span></li>'; }).join('') + '</ol>' +
+      '<details class="ak-hlr"><summary>Logga utan att något öppnas (Genvägar)</summary><p class="hjalp" style="margin-top:10px">Med Genvägar i iPhone loggar brickan direkt och visar en notis. Det görs i varje mobil för sig, med din egen länk.</p>' +
+      '<ol class="ak-steg" style="margin-top:12px">' + ['Öppna Genvägar, välj Automatisering och tryck på plus.', 'Välj NFC, tryck Skanna och håll mobilen mot brickan. Välj Kör omedelbart.', 'Välj Ny tom genväg och lägg till Hämta innehållet i URL. Klistra in länken här under.', 'Lägg till Visa avisering och välj Innehållet i URL. Klart.'].map(function (t, i) { return '<li><b>' + (i + 1) + '</b><span>' + t + '</span></li>'; }).join('') + '</ol>' +
+      NFCVAD.map(function (v) { return '<div class="nfc-gv"><span>' + v[1] + ' (' + esc(namnPa(Jag.vem)) + ')</span>' + kn('Kopiera', 'nfc-gv-kop', 'tyst2 liten', {v: v[0]}) + '</div>'; }).join('') + '</details>' +
+      '<p class="hjalp" style="margin-top:16px">Har en bricka kommit bort? Gör nya länkar, så slutar de gamla brickorna fungera.</p><div class="fot">' + kn('Gör nya länkar', 'nfc-byt', 'tyst2') + '</div>';
+  }
+  b = Blad.oppna(html(), {namn: 'nfc', hel: true});
+  function skapa(knapp) {
+    var ny = slumpId(24); if (knapp) { knapp.disabled = true; knapp.textContent = 'Gör länkarna…'; }
+    Moln.anropa('/kira/nfc/nyckel', {k: Jag.k, vem: Jag.vem, d: Jag.enhet, ny: {nyckel: ny}}).then(function (s) {
+      if (!s.ok) throw s;
+      Lager.sattBas('nfc', {nyckel: ny, av: Jag.vem}); n = ny; b.innerHTML = html(); toast('Klart. Nu kan du skriva brickorna.');
+    }).catch(function (s) {
+      if (knapp) { knapp.disabled = false; knapp.textContent = 'Gör brickornas länkar'; }
+      if (s && (s.status === 404 || (s.j && s.j.ki && s.j.ki < 4))) { Blad.stang(); toast('Koden i Cloudflare behöver bytas först'); Akt['moln-hjalp'](); }
+      else toast('Det gick inte. Kolla nätet och försök igen.');
+    });
+  }
+  Akt['nfc-skapa'] = function (k) { skapa(k); };
+  Akt['nfc-byt'] = function () { fraga('Göra nya länkar?', 'Brickorna ni redan har slutar fungera och behöver skrivas om.', 'Gör nya', function () { skapa(null); }, true); };
+  Akt['nfc-kop'] = function (el) { kopiera(nfcLank(el.getAttribute('data-v'), n)); };
+  Akt['nfc-gv-kop'] = function (el) { kopiera(nfcGenvag(el.getAttribute('data-v'), n)); };
+}
+Akt.nfc = function () { nfcBlad(); };
+kiraInst = (function (orig) {
+  return function () {
+    var d = orig();
+    for (var i = 0; i < d.length; i++) if (d[i].h.indexOf('data-a="notiser"') >= 0) { d[i].h = d[i].h.replace('<div class="rader">', '<div class="rader">' + rad({ik: 'nfc', t: 'NFC-brickor', u: Lager.bas('nfc').nyckel ? 'Blippa för att logga mat och promenader' : 'Logga maten med en blipp', a: 'nfc', h: ik('pil')})); break; }
+    return d;
+  };
+})(kiraInst);
+
+/* ============================================================
+   24. Veterinärlänken. Familjen ger veterinären en länk som gäller i dag, en vecka eller en månad. Veterinären får en
+       enda sida med det viktiga: andningen i sömnen, vikten, det familjen har sett, filmerna och rapporten, ett år
+       bakåt. Mellanhanden släpper bara igenom det (KR_VET_LAS), och veterinären kan aldrig skriva något.
+   ============================================================ */
+var VetLank = {
+  info: function () { return Lager.bas('vetlank'); },
+  aktiv: function () { var v = Lager.bas('vetlank'); return !!(v.nyckel && v.aktiv && v.till && v.till >= idag()); },
+  lank: function (v) { v = v || Lager.bas('vetlank'); return location.origin + location.pathname.replace(/index\.html$/, '') + '#k=' + v.nyckel + '&v=v'; }
+};
+FOLK_STD.v = 'Veterinären';
+
+/* ---- Familjen: skapa, visa och stänga länken (under Hälsa, Journal) ---- */
+function vetLankKort() {
+  var v = VetLank.info();
+  if (VetLank.aktiv()) return '<h2>Veterinärlänken</h2><div class="ruta vk-kort"><div class="vk-topp"><span class="bricka klar">' + ik('lank') + '</span><span><b>' + esc(v.namn || 'Veterinären') + ' kan se journalen</b><span>' + (v.till === idag() ? 'I dag' : 'Till och med ' + langtDatum(v.till)) + '. Bara läsa, inget annat.</span></span></div>' +
+    '<div class="knrad" style="margin-top:12px">' + kn('Visa länken', 'vl-lank', 'tyst2', null, 'lank') + kn('Stäng länken', 'vl-stopp', 'tyst2') + '</div></div>';
+  return '<h2>Veterinärlänken</h2><div class="ruta vk-kort"><p><b>Visa allt för veterinären med en länk.</b> Andningen, pulsen, vikten, det ni har sett, filmerna och rapporten, ett år bakåt. Länken går bara att läsa och slutar gälla när ni vill.</p>' +
+    ((Jag.ki || 0) < 4 && Jag.k ? '<p class="hjalp">Först behöver koden i Cloudflare bytas en gång. <button type="button" class="lank" data-a="moln-hjalp" style="padding:4px 0;margin:0">Visa hur</button></p>' : '') +
+    '<div style="margin-top:12px">' + kn('Skapa en länk', 'vl-ny', 'stor', null, 'lank') + '</div></div>';
+}
+halsaJournal = (function (orig) { return function () { var d = orig(); d.unshift({k: 'vetlank', c: 'avs', h: vetLankKort()}); return d; }; })(halsaJournal);
+Akt['vl-ny'] = function () {
+  var dagar = 7, forslag = (Lager.typ('kontakt').filter(function (k) { return k.sort === 'vet' || k.sort === 'jour'; })[0] || {}).namn || '';
+  var b = Blad.oppna(bladHuvud('Länk till veterinären') + '<p class="dov">Veterinären ser en sida med andningen, pulsen, vikten, det ni har sett, filmerna och rapporten. Inget annat, och hen kan inte ändra något.</p>' +
+    '<div class="del"><label for="vl-n">Vem ska få den?</label><input class="falt" id="vl-n" name="namn" maxlength="40" autocomplete="off" value="' + esc(forslag) + '" placeholder="Till exempel Djurkliniken i Umeå"></div>' +
+    '<div class="del"><span class="et">Hur länge ska den gälla?</span>' + seg('vl-d', dagar, [[1, 'I dag'], [7, 'En vecka'], [30, 'En månad']]) + '</div>' +
+    '<div class="fot">' + kn('Skapa länken', 'vl-spara', '') + '</div>', {namn: 'vetlank'});
+  SegKrok['vl-d'] = function (v) { dagar = +v; };
+  Akt['vl-spara'] = function (knapp) {
+    var x = varden(b), nyckel = slumpId(24), till = plusDagar(idag(), dagar === 1 ? 0 : dagar);
+    knapp.disabled = true; knapp.textContent = 'Skapar länken…';
+    Moln.anropa('/kira/vetlank', {k: Jag.k, vem: Jag.vem, d: Jag.enhet, ny: {nyckel: nyckel, till: till, namn: x.namn || ''}}).then(function (s) {
+      if (!s.ok) throw s;
+      Lager.sattBas('vetlank', {nyckel: nyckel, till: till, namn: x.namn || null, aktiv: 1, av: Jag.vem}); Blad.stang(); vetLankBlad();
+    }).catch(function (s) {
+      knapp.disabled = false; knapp.textContent = 'Skapa länken';
+      if (s && (s.status === 404 || (s.j && s.j.ki && s.j.ki < 4))) { Blad.stang(); toast('Koden i Cloudflare behöver bytas först'); Akt['moln-hjalp'](); }
+      else toast('Det gick inte. Kolla nätet och försök igen.');
+    });
+  };
+};
+function vetLankBlad() {
+  var v = VetLank.info(), l = VetLank.lank(v), nar = v.till === idag() ? 'i dag' : 'till och med ' + langtDatum(v.till);
+  Blad.oppna(bladHuvud('Länken till veterinären') + '<p class="dov">Skicka den till ' + esc(v.namn || 'veterinären') + ' i ett mejl eller sms. Den gäller ' + nar + '.</p><div class="del lanklada">' + esc(l) + '</div>' +
+    '<div class="fot">' + kn('Kopiera', 'vl-kop', 'tyst2') + kn('Dela länken', 'vl-dela', '', null, 'dela') + '</div>', {namn: 'vetlanken'});
+  Akt['vl-kop'] = function () { kopiera(l); };
+  Akt['vl-dela'] = function () { dela('Här är Kiras journal från vår app: andningen, vikten, det vi har sett och filmerna. Länken gäller ' + nar + '.', l); };
+}
+Akt['vl-lank'] = function () { vetLankBlad(); };
+Akt['vl-stopp'] = function () {
+  fraga('Stänga länken?', 'Veterinären kan inte se journalen längre.', 'Stäng', function () {
+    Moln.anropa('/kira/vetlank', {k: Jag.k, vem: Jag.vem, d: Jag.enhet, stopp: 1}).then(function (s) {
+      if (!s.ok) throw s; Lager.sattBas('vetlank', {aktiv: 0}); toast('Länken är stängd');
+    }).catch(function () { toast('Det gick inte. Kolla nätet och försök igen.'); });
+  }, true);
+};
+
+/* ---- Veterinärens sida ---- */
+var vetDagar = 90;
+Vyer.vet = function () {
+  var id = Lager.bas('id'), al = Logik.alder(), v = Lager.senaste('vikt'), inst = Logik.matInst(), L = Logik.andLage(), d = [], folk = aktiva().map(namnPa).join(', ');
+  var laddar = !id.ras && !Lager.typ('andning').length && !Lager.typ('vikt').length && !Lager.typ('mat').length;
+  d.push({k: 'vt-topp', h: '<div class="vt-topp"><div class="vt-namn">KIRA K.</div><div class="vt-u">' + esc([id.ras || 'Cavapoo', al ? al.ar + ' år' : '', id.fodd ? 'född ' + id.fodd : ''].filter(Boolean).join(', ')) + '</div>' +
+    '<div class="vt-u2">Journal från familjens app. ' + (Moln.L.status === 'ok' ? 'Hämtad ' + tidStr(new Date(Moln.L.sist || Date.now())) + '.' : Moln.L.status === 'nyckel' ? 'Länken gäller inte.' : 'Hämtar…') + '</div></div>'});
+  if (laddar) { d.push({k: 'vt-laddar', c: 'avs', h: '<div class="ruta"><p>' + (Moln.L.status === 'nyckel' ? 'Länken fungerar inte. Be familjen om en ny.' : Moln.L.status === 'utan' ? 'Inget nät just nu.' : 'Hämtar Kiras journal…') + '</p></div>'}); return d; }
+  var fakta = [['Vikt', v ? tal(v.kg, 1) + ' kg, ' + narDag(v.d) : ''], ['Mat', inst.foder + ', ' + inst.tider.length + ' mål om dagen (' + inst.tider.join(', ') + ')' + (inst.gram ? ', ' + inst.gram + ' g per mål' : '')],
+    ['Viktigt', id.viktigt || ''], ['Chip', id.chip || ''], ['Försäkring', [id.fbolag, id.fnr].filter(Boolean).join(', ')], ['Familjen', folk]].filter(function (r) { return r[1]; });
+  d.push({k: 'vt-fakta', c: 'avs', h: '<dl class="ak-fakta vt-fakta">' + fakta.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>'});
+  var and = Logik.andning();
+  d.push({k: 'vt-and', c: 'avs', h: '<h2>Andning i sömnen</h2><div class="ruta">' + (and.length ? '<p class="vt-sam"><b>' + L.sista.rpm + '</b> andetag i minuten senast (' + narDag(L.sista.d) + (L.sista.h ? ' ' + L.sista.h : '') + ')' +
+    (L.vanlig ? '. Hon brukar ha ' + Math.round(L.vanlig) + '.' : '.') + (L.stiger ? ' Högre än vanligt.' : '') + '</p>' + (and.length >= 2 ? Diagram.linje(and.slice(-60).map(function (x) { return {y: x.rpm, etikett: kortDatum(x.d), hog: x.rpm > Logik.ANDGRANS}; }), {grans: Logik.ANDGRANS, alt: 'Andning i sömnen'}) : '') +
+    '<ul class="vt-lista">' + and.slice(-8).reverse().map(function (x) { return '<li><span>' + esc(x.d + ' ' + (x.h || '')) + '</span><b' + (x.rpm > Logik.ANDGRANS ? ' class="hog"' : '') + '>' + x.rpm + '</b><span>' + (x.somn === 0 ? 'vaken' : 'sov') + (x.txt ? ', ' + esc(x.txt) : '') + '</span></li>'; }).join('') + '</ul>' : '<p class="tomt">Inga räkningar.</p>') + '</div>'});
+  var fran = plusDagar(idag(), -90), hand = Lager.mellan('hand', fran, idag()), antal = {};
+  hand.forEach(function (x) { antal[x.sort] = (antal[x.sort] || 0) + 1; });
+  d.push({k: 'vt-sett', c: 'avs', h: '<h2>Det familjen har sett, 90 dagar</h2>' + (hand.length ? '<div class="vt-chips">' + Object.keys(antal).map(function (s) { return '<span>' + esc(HAND[s] || s) + ' <b>' + antal[s] + '</b></span>'; }).join('') + '</div><ul class="vt-lista">' +
+    hand.slice().reverse().slice(0, 20).map(function (x) { return '<li><span>' + esc(x.d + ' ' + (x.h || '')) + '</span><b>' + esc(HAND[x.sort] || x.sort || '') + '</b><span>' + esc((x.txt ? x.txt + '. ' : '') + namnPa(x.av)) + '</span></li>'; }).join('') + '</ul>' : '<p class="tomt">Inget särskilt.</p>')});
+  var filmer = Film.lista();
+  if (filmer.length) d.push({k: 'vt-film', c: 'avs', h: '<h2>Filmer</h2><div class="fi-lista">' + filmer.slice(0, 12).map(filmRuta).join('') + '</div>'});
+  var vikt = Lager.typ('vikt');
+  if (vikt.length >= 2) d.push({k: 'vt-vikt', c: 'avs', h: '<h2>Vikt</h2><div class="ruta">' + Diagram.linje(vikt.slice(-24).map(function (x) { return {y: x.kg, etikett: kortDatum(x.d)}; }), {dec: 1, alt: 'Vikt över tid'}) + '</div>'});
+  d.push({k: 'vt-rapp', c: 'avs', h: '<h2>Rapporten</h2>' + seg('vt-d', vetDagar, [[30, '30 dagar'], [90, '90 dagar'], [180, 'Ett halvår']]) + '<pre class="vt-rapport">' + rapportText(vetDagar).split('\n').map(function (r) { return RAPPRUBRIK.test(r) ? '<b>' + esc(r) + '</b>' : esc(r); }).join('\n') + '</pre>' +
+    '<div class="knrad vt-knappar">' + kn('Kopiera rapporten', 'vt-kop', 'tyst2') + kn('Skriv ut', 'vt-skriv', 'tyst2') + '</div><p class="liten dov" style="margin:16px 0 30px">Länken går bara att läsa. Familjen kan stänga den när som helst.</p>'});
+  return d;
+};
+SegKrok['vt-d'] = function (v) { vetDagar = +v; rita(); };
+Akt['vt-kop'] = function () { kopiera(rapportText(vetDagar)); };
+Akt['vt-skriv'] = function () { window.print(); };
+(function () {                                                      // veterinären skriver aldrig något
+  var andra = Lager.andra, tabort = Lager.tabort, sattBas = Lager.sattBas;
+  Lager.andra = function (id, lapp, o) { return Jag.vem === 'v' ? null : andra(id, lapp, o); };
+  Lager.tabort = function (id) { return Jag.vem === 'v' ? null : tabort(id); };
+  Lager.sattBas = function (namn, lapp) { return Jag.vem === 'v' ? null : sattBas(namn, lapp); };
+})();
+Moln.pa(function (L) {
+  if (Jag.vem !== 'v') return;
+  if (L.status === 'ok' && !Jag.vetOk) { Jag.vetOk = 1; Jag.spara(); }
+  if (!App.start) ritaSnart();
+  if (L.status === 'nyckel' && Jag.vetOk && App.start !== 'vetslut') { App.start = 'vetslut'; Blad.stang(true); visa(); }
+});
+startSkarm = (function (orig) {
+  return function () {
+    if (App.start !== 'vetslut') return orig();
+    return '<div class="valkommen"><div class="vnr" aria-hidden="true">' + esc(String(Logik.nummer())) + '</div><h1>Länken har gått ut</h1><p class="ing">Kiras journal går inte att se längre. Be familjen om en ny länk om du behöver den.</p>' +
+      Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', klass: 'in'}) + '<div class="lada">' + kn('Ta bort journalen från den här datorn', 'tom-allt', 'stor tyst2') + '</div></div>';
+  };
+})(startSkarm);
+
+/* ============================================================
+   25. Familjeligan. Allt man gör för Kira ger poäng: promenader (mer ju längre), mat, skötsel, mätningar, träning,
+       bilder och klappar. Veckan går måndag till söndag. Vinnaren syns i Familjen, i dag på första sidan och på
+       måndagen med konfetti. Utmärkelserna visar vem som har gjort mest av varje sak.
+   ============================================================ */
+var LIGA = {mat: [2, 4], skotsel: [5, 6], andning: [3, 2], puls: [2, 2], temp: [2, 2], tandkott: [2, 2], tran: [3, 3], vikt: [2, 1], vatten: [1, 3], kiss: [1, 4], bajs: [1, 4],
+  lapp: [1, 3], bild: [2, 5], film: [2, 3], dag: [2, 1]};                    // [poäng, högst så många gånger per dag och person]
+var LIGAGRUPP = [['prom', 'Promenader', 'prom'], ['mat', 'Mat', 'mat'], ['vard', 'Skötsel', 'borste'], ['halsa', 'Hälsa', 'hjarta'], ['ovrigt', 'Annat', 'stjarna']];
+var LIGAUTM = [['prommin', 'Promenadmästaren', 'ute', function (n) { return minTxt(n) + ' ute'; }], ['mat', 'Matansvarig', 'mat', function (n) { return n + ' mål'; }],
+  ['vard', 'Skötselproffset', 'borste', function (n) { return n + ' gånger'; }], ['klapp', 'Mest klappar', 'hjarta', function (n) { return n + ' klappar'; }], ['tidig', 'Morgonpigg', 'sol', function (n) { return 'ute ' + n; }]];
+function ligaGrupp(t) { return t === 'prom' ? 'prom' : t === 'mat' || t === 'vatten' ? 'mat' : t === 'skotsel' || t === 'tandkott' || t === 'vikt' ? 'vard' : t === 'andning' || t === 'puls' || t === 'temp' || t === 'dag' ? 'halsa' : 'ovrigt'; }
+function veckaStart(d) { var x = datum(d); return plusDagar(d, -((x.getDay() + 6) % 7)); }
+function veckaNr(d) { var x = datum(veckaStart(d)); x.setDate(x.getDate() + 3); var j = new Date(x.getFullYear(), 0, 4); return 1 + Math.round(((x - j) / 864e5 - 3 + (j.getDay() + 6) % 7) / 7); }
+var Liga = (function () {
+  var minne = {nyckel: '', v: null};
+  /* Alla veckor på en gång: {vecka: {vem: {p, g: {grupp: p}, n: {...}}}}. Räknas om när något ändras. */
+  function allt() {
+    var l = Lager.allt(), k = l.length + ':' + l.reduce(function (s, x) { return Math.max(s, x.ts || 0); }, 0) + ':' + idag();
+    if (minne.nyckel === k) return minne.v;
+    var V = {}, dagRak = {}, start = {};
+    l.forEach(function (x) {
+      if (x.x || !x.d || !x.av || x.av === 'v') return;
+      var p = 0, t = x.t;
+      if (t === 'prom') { if (x.pa) return; p = 2 + Math.min(10, Math.floor((x.min || 0) / 10)); }
+      else if (t === 'klapp') p = Math.min(3, Math.floor((x.n || 0) / 20));
+      else if (LIGA[t]) { var dk = x.d + x.av + t; dagRak[dk] = (dagRak[dk] || 0) + 1; if (dagRak[dk] > LIGA[t][1]) return; p = LIGA[t][0]; }
+      else return;
+      var w = start[x.d] || (start[x.d] = veckaStart(x.d)), vk = V[w] || (V[w] = {}), m = vk[x.av] || (vk[x.av] = {p: 0, g: {}, n: {prommin: 0, mat: 0, vard: 0, klapp: 0, tidig: '', dagar: {}}});
+      var g = ligaGrupp(t); m.p += p; m.g[g] = (m.g[g] || 0) + p;
+      if (t === 'prom') { m.n.prommin += x.min || 0; m.n.dagar[x.d] = 1; if (x.h && x.h < '08:00' && (!m.n.tidig || x.h < m.n.tidig)) m.n.tidig = x.h; }
+      if (t === 'mat') m.n.mat++;
+      if (g === 'vard') m.n.vard++;
+      if (t === 'klapp') m.n.klapp += x.n || 0;
+    });
+    minne = {nyckel: k, v: V};
+    return V;
+  }
+  function vecka(w) {
+    var vk = allt()[w] || {}, folk = aktiva().filter(function (s) { return s !== 'v'; });
+    Object.keys(vk).forEach(function (s) { if (folk.indexOf(s) < 0) folk.push(s); });
+    var lista = folk.map(function (s) { var m = vk[s] || {p: 0, g: {}, n: {prommin: 0, mat: 0, vard: 0, klapp: 0, tidig: '', dagar: {}}}; return {vem: s, p: m.p, g: m.g, n: m.n}; });
+    lista.sort(function (a, b) { return b.p - a.p || (a.vem < b.vem ? -1 : 1); });
+    return lista;
+  }
+  function vinnare(w) { var l = vecka(w); return l[0] && l[0].p > 0 && (!l[1] || l[0].p > l[1].p) ? l[0] : null; }
+  function aretsVinster(ar) {
+    var V = allt(), u = {};
+    Object.keys(V).forEach(function (w) { if (w.slice(0, 4) !== ar || w >= veckaStart(idag())) return; var v = vinnare(w); if (v) u[v.vem] = (u[v.vem] || 0) + 1; });
+    return u;
+  }
+  /* Hur många dagar i rad, fram till i dag eller i går, som personen har gått en promenad. */
+  function rad(vem) {
+    var n = 0, d = idag(), har = {};
+    Lager.mellan('prom', plusDagar(d, -60), d).forEach(function (x) { if (x.av === vem && !x.pa) har[x.d] = 1; });
+    if (!har[d]) d = plusDagar(d, -1);
+    while (har[d]) { n++; d = plusDagar(d, -1); }
+    return n;
+  }
+  return {vecka: vecka, vinnare: vinnare, aretsVinster: aretsVinster, rad: rad};
+})();
+function ligaBokstav(s) { return esc((namnPa(s) || '?').charAt(0).toUpperCase()); }
+function ligaKort() {
+  var w = veckaStart(idag()), l = Liga.vecka(w), max = Math.max(1, l[0] ? l[0].p : 1), forra = Liga.vinnare(plusDagar(w, -7)), ar = idag().slice(0, 4), vinster = Liga.aretsVinster(ar);
+  var topp = l.slice(0, 3), ordning = topp.length === 3 ? [topp[1], topp[0], topp[2]] : topp.length === 2 ? [topp[1], topp[0]] : topp;
+  var h = '<h2>Familjeligan<span class="liten dov" style="font-family:var(--text);font-weight:600">Vecka ' + veckaNr(idag()) + '</span></h2><div class="liga">';
+  h += '<div class="liga-pall">' + ordning.map(function (x) {
+    var plats = l.indexOf(x) + 1, hojd = 34 + Math.round(66 * x.p / max);
+    return '<div class="liga-plats p' + plats + (x.vem === Jag.vem ? ' jag' : '') + '"><div class="liga-av">' + (plats === 1 && x.p > 0 ? '<i class="liga-krona">' + ik('krona') + '</i>' : '') + '<span>' + ligaBokstav(x.vem) + '</span></div>' +
+      '<b>' + esc(namnPa(x.vem)) + '</b><span class="liga-p">' + x.p + ' p</span><div class="liga-stod" style="height:' + hojd + 'px"><span>' + plats + '</span></div></div>';
+  }).join('') + '</div>';
+  h += '<div class="liga-rader">' + l.map(function (x, i) {
+    var r = Liga.rad(x.vem);
+    return '<div class="liga-rad' + (x.vem === Jag.vem ? ' jag' : '') + '"><span class="liga-nr">' + (i + 1) + '</span><span class="liga-namn"><b>' + esc(namnPa(x.vem)) + '</b>' + (r >= 2 ? '<span>' + r + ' dagar i rad med promenad</span>' : '') + '</span>' +
+      '<span class="liga-stapel">' + LIGAGRUPP.map(function (g) { var p = x.g[g[0]] || 0; return p ? '<i class="lg-' + g[0] + '" style="flex:' + p + '" title="' + g[1] + ' ' + p + ' p"></i>' : ''; }).join('') + (x.p ? '' : '<i class="lg-tom"></i>') + '</span><span class="liga-tal">' + x.p + '</span></div>';
+  }).join('') + '</div><div class="liga-nyckel">' + LIGAGRUPP.map(function (g) { return '<span><i class="lg-' + g[0] + '"></i>' + g[1] + '</span>'; }).join('') + '</div>';
+  var utm = LIGAUTM.map(function (u) {
+    var bast = null; l.forEach(function (x) { var v = x.n[u[0]]; if (u[0] === 'tidig') { if (v && (!bast || v < bast.v)) bast = {vem: x.vem, v: v}; } else if (v > 0 && (!bast || v > bast.v)) bast = {vem: x.vem, v: v}; });
+    return bast ? '<div class="liga-utm">' + ik(u[2]) + '<span><b>' + u[1] + '</b><span>' + esc(namnPa(bast.vem)) + ', ' + u[3](bast.v) + '</span></span></div>' : '';
+  }).join('');
+  if (utm) h += '<h3 class="ak-rub">Veckans utmärkelser</h3><div class="liga-utmlista">' + utm + '</div>';
+  var vk = Object.keys(vinster).sort(function (a, b) { return vinster[b] - vinster[a]; });
+  h += '<p class="hjalp" style="margin-top:14px">' + (forra ? 'Förra veckan vann ' + esc(namnPa(forra.vem)) + ' med ' + forra.p + ' poäng. ' : '') + (vk.length ? 'Vinster i år: ' + vk.map(function (s) { return esc(namnPa(s)) + ' ' + vinster[s]; }).join(', ') + '. ' : '') + 'Veckan slutar söndag kväll.</p>' +
+    '<button type="button" class="lank" data-a="liga-regler" style="padding:6px 0">Så får man poäng</button></div>';
+  return h;
+}
+kiraFamiljen = (function (orig) {
+  return function () { var d = orig(), i = d.map(function (x) { return x.k; }).indexOf('folk'); d.splice(i < 0 ? 1 : i, 0, {k: 'liga', c: 'avs', h: ligaKort()}); return d; };
+})(kiraFamiljen);
+Akt['liga-regler'] = function () {
+  var r = [['Promenad', '2 poäng, och 1 till för varje tiotal minuter (högst 12)'], ['Ge mat', '2 poäng'], ['Skötsel som tänder, päls och klor', '5 poäng'], ['Räkna andetagen', '3 poäng'], ['Puls, temp och tandkött', '2 poäng'],
+    ['Träna trick', '3 poäng'], ['Väga henne', '2 poäng'], ['Dagskollen', '2 poäng'], ['En bild i albumet eller en film', '2 poäng'], ['Nytt vatten, kiss, bajs och lappar', '1 poäng'], ['Klappar', '1 poäng per 20 klappar, högst 3 om dagen']];
+  Blad.oppna(bladHuvud('Så får man poäng') + '<dl class="ak-fakta">' + r.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl><p class="hjalp" style="margin-top:12px">Det mesta räknas bara några gånger per dag, så att det inte går att samla poäng genom att trycka många gånger. Veckan går måndag till söndag.</p><div class="fot">' + kn('Okej', 'blad-stang', 'stor') + '</div>', {namn: 'ligaregler'});
+};
+MAL.liga = ['kira', 'familjen'];
+/* På första sidan: vem som leder, och på måndagen vem som vann förra veckan (en gång per vecka och mobil). */
+Vyer.idag = (function (orig) {
+  return function () {
+    var d = orig(); if (GAST[Jag.vem]) return d;
+    var w = veckaStart(idag()), l = Liga.vecka(w), jag = l.filter(function (x) { return x.vem === Jag.vem; })[0], f = l[0];
+    if (f && f.p > 0) {
+      var t = f.vem === Jag.vem ? (l[1] && l[1].p === f.p ? 'Du delar ledningen med ' + esc(namnPa(l[1].vem)) : 'Du leder med ' + f.p + ' p') : esc(namnPa(f.vem)) + ' leder med ' + f.p + ' p' + (jag ? ', du har ' + jag.p : '');
+      var i = d.map(function (x) { return x.k; }).indexOf('ringar');
+      d.splice(i < 0 ? 2 : i + 1, 0, {k: 'ligarad', c: 'avs', h: '<button type="button" class="ligarad" data-a="ga" data-v="liga">' + ik('krona') + '<span><b>Familjeligan, vecka ' + veckaNr(idag()) + '</b><span>' + t + '</span></span>' + ik('pil') + '</button>'});
+    }
+    if (Jag.ligaSett !== w && new Date().getHours() >= 6 && (!navigator.webdriver || Jag.ligaProva)) {   // inte i de automatiska proven, om de inte ber om det
+      var v = Liga.vinnare(plusDagar(w, -7));
+      Jag.ligaSett = w; Jag.spara();
+      if (v) setTimeout(function () { toast((v.vem === Jag.vem ? 'Du vann' : namnPa(v.vem) + ' vann') + ' förra veckans liga med ' + v.p + ' poäng!'); try { Effekt.konfetti(); } catch (e) {} }, 900);
+    }
+    return d;
+  };
+})(Vyer.idag);
+
+/* ============================================================
+   26. Kiras år. Året som en film i appen, som berättelser på Instagram: promenaderna, maten, klapparna, hälsan,
+       bilderna, månad för månad och årets mästare i familjeligan. Byter sida av sig själv, eller med ett tryck
+       (vänster bakåt, höger framåt). Sista sidan kan delas som en bild. I december och januari syns det på första sidan.
+   ============================================================ */
+function aretAr() { var d = idag(); return d.slice(5, 7) === '01' ? String(+d.slice(0, 4) - 1) : d.slice(0, 4); }
+function aretTal(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function aretTopp(l, vikt) {
+  var u = {}; l.forEach(function (x) { if (x.av && !GAST[x.av]) u[x.av] = (u[x.av] || 0) + (vikt ? vikt(x) : 1); });
+  var k = Object.keys(u).sort(function (a, b) { return u[b] - u[a]; })[0]; return k ? {vem: k, n: u[k]} : null;
+}
+function aretData(ar) {
+  var fran = ar + '-01-01', till = ar < idag().slice(0, 4) ? ar + '-12-31' : idag(), M = function (t) { return Lager.mellan(t, fran, till); };
+  var prom = M('prom').filter(function (x) { return !x.pa; }), klapp = M('klapp'), bild = Album.lista().filter(function (x) { return x.d >= fran && x.d <= till; });
+  var man = [], i; for (i = 0; i < 12; i++) man.push({p: 0, bild: null});
+  prom.forEach(function (x) { man[+x.d.slice(5, 7) - 1].p++; });
+  bild.slice().reverse().forEach(function (x) { var m = man[+x.d.slice(5, 7) - 1]; if (!m.bild || (x.fav && !m.bild.fav)) m.bild = x; });
+  var and = M('andning'), vikt = M('vikt'), id = Lager.bas('id');
+  return {ar: ar, prom: prom, pmin: prom.reduce(function (s, x) { return s + (x.min || 0); }, 0), langst: prom.reduce(function (b, x) { return !b || (x.min || 0) > (b.min || 0) ? x : b; }, null),
+    mat: M('mat'), godis: M('godis'), klappN: klapp.reduce(function (s, x) { return s + (x.n || 0); }, 0), klapp: klapp, bild: bild, film: M('film'), and: and, vikt: vikt, vet: M('vet'), tran: M('tran'), man: man,
+    andSnitt: and.length ? and.reduce(function (s, x) { return s + x.rpm; }, 0) / and.length : 0, hem: id.hem && id.hem <= till ? dagarMellan(id.hem, till) : 0, vinster: Liga.aretsVinster(ar)};
+}
+function aretSidor(ar) {
+  var D = aretData(ar), S = [], MB = 'JFMAMJJASOND';
+  S.push({k: 'intro', bg: 'rod', h: '<div class="ar-liten">Kira K.</div><div class="ar-ar">' + ar + '</div><div class="ar-t">Kiras år</div><div class="ar-kira">' + Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', nummer: String(Logik.nummer())}) + '</div>' +
+    '<div class="ar-u">' + (D.hem ? aretTal(D.hem) + ' dagar hos familjen' : 'Ett år med Kira') + '</div>'});
+  if (D.prom.length) {
+    var max = Math.max.apply(null, D.man.map(function (m) { return m.p; })) || 1, tp = aretTopp(D.prom);
+    S.push({k: 'prom', bg: 'natt', h: '<div class="ar-liten">Ni gick</div><div class="ar-tal" data-till="' + D.prom.length + '">' + aretTal(D.prom.length) + '</div><div class="ar-t2">promenader</div>' +
+      '<div class="ar-u">Det blir ' + minTxt(D.pmin) + ' ute.' + (D.langst && D.langst.min ? ' Längst: ' + minTxt(D.langst.min) + ', ' + langtDatum(D.langst.d) + '.' : '') + '</div>' +
+      '<div class="ar-staplar">' + D.man.map(function (m, j) { return '<span><i style="height:' + Math.max(3, Math.round(100 * m.p / max)) + '%;animation-delay:' + (j * 60) + 'ms"></i><b>' + MB[j] + '</b></span>'; }).join('') + '</div>' +
+      (tp ? '<div class="ar-vem">Flest promenader: <b>' + esc(namnPa(tp.vem)) + '</b>, ' + tp.n + '</div>' : '')});
+  }
+  if (D.mat.length) {
+    var tm = aretTopp(D.mat);
+    S.push({k: 'mat', bg: 'gras', h: '<div class="ar-liten">Hon fick</div><div class="ar-tal" data-till="' + D.mat.length + '">' + aretTal(D.mat.length) + '</div><div class="ar-t2">måltider</div>' +
+      '<div class="ar-u">' + (D.godis.length ? 'Och godis ' + aretTal(D.godis.length) + ' gånger.' : 'Varje en loggad.') + '</div>' + (tm ? '<div class="ar-vem">Gav mest mat: <b>' + esc(namnPa(tm.vem)) + '</b>, ' + tm.n + ' mål</div>' : '')});
+  }
+  if (D.klappN) {
+    var tk = aretTopp(D.klapp, function (x) { return x.n || 0; });
+    S.push({k: 'klapp', bg: 'rosa', h: '<div class="ar-liten">Hon fick</div><div class="ar-tal" data-till="' + D.klappN + '">' + aretTal(D.klappN) + '</div><div class="ar-t2">klappar</div>' +
+      '<div class="ar-hjartan" aria-hidden="true">' + ik('hjarta') + ik('hjarta') + ik('hjarta') + '</div>' + (tk ? '<div class="ar-vem">Klappade mest: <b>' + esc(namnPa(tk.vem)) + '</b></div>' : '')});
+  }
+  if (D.and.length || D.vikt.length || D.vet.length) {
+    var v0 = D.vikt[0], v1 = D.vikt[D.vikt.length - 1];
+    S.push({k: 'halsa', bg: 'natt', h: '<div class="ar-liten">Hälsan</div><div class="ar-rutor">' +
+      (D.and.length ? '<div><b>' + Math.round(D.andSnitt) + '</b><span>andetag i minuten i sömnen, i snitt av ' + D.and.length + ' räkningar</span></div>' : '') +
+      (v1 ? '<div><b>' + tal(v1.kg, 1) + '<small> kg</small></b><span>' + (v0 && v0 !== v1 ? 'från ' + tal(v0.kg, 1) + ' kg i ' + langtDatum(v0.d).replace(/^\S+ /, '') : 'senaste vägningen') + '</span></div>' : '') +
+      (D.vet.length ? '<div><b>' + D.vet.length + '</b><span>besök hos veterinären</span></div>' : '') + (D.film.length ? '<div><b>' + D.film.length + '</b><span>filmer till veterinären</span></div>' : '') + '</div>'});
+  }
+  if (D.bild.length) {
+    var val = D.bild.filter(function (x) { return x.fav; }).concat(D.bild.filter(function (x) { return !x.fav; })).slice(0, 9);
+    S.push({k: 'bilder', bg: 'svart', h: '<div class="ar-liten">Albumet</div><div class="ar-t2"><span class="ar-tal" data-till="' + D.bild.length + '">' + aretTal(D.bild.length) + '</span> bilder</div><div class="ar-bilder">' +
+      val.map(function (x, j) { var u = Album.tumme(x.i); return '<span style="animation-delay:' + (j * 90) + 'ms">' + (u ? '<img src="' + u + '" alt="">' : '') + '</span>'; }).join('') + '</div>'});
+  }
+  if (D.prom.length || D.bild.length) S.push({k: 'manad', bg: 'rod', h: '<div class="ar-liten">Månad för månad</div><div class="ar-man">' + D.man.map(function (m, j) {
+    var u = m.bild ? Album.tumme(m.bild.i) : ''; return '<span' + (u ? ' class="bild"' : '') + '>' + (u ? '<img src="' + u + '" alt="">' : '<b>' + m.p + '</b>') + '<em>' + MAN_KORT[j] + '</em></span>';
+  }).join('') + '</div><div class="ar-u">Siffrorna är promenader.</div>'});
+  var vk = Object.keys(D.vinster).sort(function (a, b) { return D.vinster[b] - D.vinster[a]; });
+  if (vk.length) S.push({k: 'liga', bg: 'guld', h: '<div class="ar-liten">Familjeligan</div><div class="ar-krona">' + ik('krona') + '</div><div class="ar-t2">' + esc(namnPa(vk[0])) + '</div><div class="ar-u">Årets mästare med ' + (D.vinster[vk[0]] === 1 ? 'en vunnen vecka' : D.vinster[vk[0]] + ' vunna veckor') + '.' +
+    (vk[1] ? ' Sedan ' + vk.slice(1).map(function (s) { return esc(namnPa(s)) + ' ' + D.vinster[s]; }).join(', ') + '.' : '') + '</div>'});
+  S.push({k: 'slut', bg: 'rod', h: '<div class="ar-t">Tack för ' + ar + '</div><div class="ar-u">Från Kira, till alla som tar hand om henne.</div><div class="ar-kira ar-kira-liten">' + Konst.sitter({paRod: 1, ogon: 'glada', mun: 'tunga', svans: 'vift', nummer: String(Logik.nummer())}) + '</div>' +
+    '<div class="ar-knappar">' + kn('Dela året', 'ar-dela', 'stor', null, 'dela') + kn('Se igen', 'ar-igen', 'tyst2 stor') + '</div>'});
+  return {S: S, D: D};
+}
+var Aret = (function () {
+  var S = [], D = null, i = 0, tim = 0, LANGD = 6500, raknar = 0;
+  function oppna(ar) {
+    Album.ladda(); var r = aretSidor(ar || aretAr()); S = r.S; D = r.D; i = 0;
+    var el = Blad.oppna('<div class="ar" id="ar"></div>', {hel: true, namn: 'aret', stangd: function () { clearTimeout(tim); cancelAnimationFrame(raknar); }});
+    el.classList.add('ar-blad'); Jag.aretSett = D.ar; Jag.spara(); visa(0);
+  }
+  function visa(n) {
+    var box = $('ar'); if (!box) return;
+    i = Math.max(0, Math.min(S.length - 1, n)); var s = S[i];
+    box.className = 'ar bg-' + s.bg;
+    box.innerHTML = '<div class="ar-streck">' + S.map(function (x, j) { return '<i class="' + (j < i ? 'ar-gjord' : j === i ? 'ar-nu' : '') + '"><b' + (j === i ? ' style="animation-duration:' + LANGD + 'ms"' : '') + '></b></i>'; }).join('') + '</div>' +
+      '<button type="button" class="ar-bak" data-a="ar-bak" aria-label="Förra"></button><button type="button" class="ar-fram" data-a="ar-fram" aria-label="Nästa"></button>' +
+      '<div class="ar-sida ar-' + s.k + '">' + s.h + '</div><button type="button" class="ar-stang" data-a="blad-stang" aria-label="Stäng">' + ik('kryss') + '</button>';
+    rakna(box); clearTimeout(tim);
+    if (i < S.length - 1) tim = setTimeout(function () { visa(i + 1); }, LANGD);
+  }
+  function rakna(box) {
+    var el = box.querySelector('.ar-tal[data-till]'); cancelAnimationFrame(raknar);
+    if (!el || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var mal = +el.getAttribute('data-till'), t0 = performance.now();
+    (function steg(t) { var a = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - a, 3); el.textContent = aretTal(mal * e); if (a < 1) raknar = requestAnimationFrame(steg); })(t0);
+  }
+  /* Delas som en bild i tröjans rött: året och siffrorna. */
+  async function bild() {
+    var c = document.createElement('canvas'), g, W = 1080, H = 1350, rader = [];
+    c.width = W; c.height = H; g = c.getContext('2d');
+    try { await Promise.all([document.fonts.load('900 300px Unbounded'), document.fonts.load('700 60px Figtree')]); } catch (e) {}
+    g.fillStyle = '#D4202C'; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.moveTo(0, H * .72); g.lineTo(W, H * .58); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    g.fillStyle = '#fff'; g.font = '900 64px Unbounded, sans-serif'; g.fillText('KIRA K.', 80, 140);
+    g.font = '900 330px Unbounded, sans-serif'; g.fillText(D.ar, 64, 470);
+    g.font = '700 54px Figtree, sans-serif'; g.fillText('Kiras år', 84, 560);
+    if (D.prom.length) rader.push([aretTal(D.prom.length), 'promenader, ' + minTxt(D.pmin)]);
+    if (D.mat.length) rader.push([aretTal(D.mat.length), 'måltider']);
+    if (D.klappN) rader.push([aretTal(D.klappN), 'klappar']);
+    if (D.bild.length) rader.push([aretTal(D.bild.length), 'bilder i albumet']);
+    rader.slice(0, 4).forEach(function (r, j) { var y = 760 + j * 130; g.font = '900 92px Unbounded, sans-serif'; g.fillText(r[0], 80, y); var w = g.measureText(r[0]).width; g.font = '700 46px Figtree, sans-serif'; g.fillText(r[1], 80 + w + 28, y - 8); });
+    return new Promise(function (ok) { c.toBlob(ok, 'image/png'); });
+  }
+  Akt['ar-fram'] = function () { if (i < S.length - 1) visa(i + 1); };
+  Akt['ar-bak'] = function () { visa(i - 1); };
+  Akt['ar-igen'] = function () { visa(0); };
+  Akt['ar-dela'] = function () {
+    bild().then(function (b) {
+      var f = new File([b], 'Kiras år ' + D.ar + '.png', {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [f]})) { navigator.share({files: [f]}).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast('Bilden laddas ner');
+    });
+  };
+  document.addEventListener('keydown', function (e) { if (!$('ar')) return; if (e.key === 'ArrowRight') Akt['ar-fram'](); else if (e.key === 'ArrowLeft') Akt['ar-bak'](); });
+  return {oppna: oppna, sidor: function () { return S; }, nu: function () { return i; }, bild: bild};
+})();
+Akt.aret = function () { Aret.oppna(); };
+gaTill = (function (orig) { return function (mal) { if (mal === 'aret') { if (App.flik !== 'kira') ga('kira', 'kira'); Aret.oppna(); return; } orig(mal); }; })(gaTill);
+function aretIngang() {
+  var ar = aretAr();
+  return '<button type="button" class="ar-ingang" data-a="aret"><span class="ar-ing-ar">' + ar + '</span><span class="ar-ing-t"><b>Kiras år</b><span>Året som en film: promenaderna, klapparna, bilderna och årets mästare</span></span><span class="ar-ing-spela">' + ik('spela') + '</span></button>';
+}
+kiraKort = (function (orig) {
+  return function () { var d = orig(), i = d.map(function (x) { return x.k; }).indexOf('sasong'); d.splice(i < 0 ? d.length : i, 0, {k: 'aret', c: 'avs', h: aretIngang()}); return d; };
+})(kiraKort);
+Vyer.idag = (function (orig) {
+  return function () {
+    var d = orig(), m = idag().slice(5, 7);
+    if (!GAST[Jag.vem] && (m === '12' || m === '01') && Jag.aretSett !== aretAr()) {
+      var i = d.map(function (x) { return x.k; }).indexOf('nu');
+      d.splice(i < 0 ? 1 : i + 1, 0, {k: 'aretnu', c: 'avs', h: aretIngang().replace('class="ar-ingang"', 'class="ar-ingang ny"').replace('Året som en film:', 'Nytt! Året som en film:')});
+    }
+    return d;
+  };
+})(Vyer.idag);
+
+/* ============================================================
+   27. Uppgraderingar. Dagens tidslinje (det som har hänt och det som kommer, med ett streck för nu), bästa tiden för
+       en promenad ur timprognosen, sök i allt som har loggats, det appen har märkt i loggen, och mjuka byten mellan
+       flikarna där mobilen klarar det.
+   ============================================================ */
+/* ---- Dagens tidslinje ---- */
+function kommande() {
+  var u = [], dags = {};
+  Logik.maltider().forEach(function (m) { if (m.status === 'senare' || m.status === 'snart') u.push({tid: m.tid, ik: 'mat', t: m.namn, s: m.status === 'snart' ? 'Om ' + minTxt(Math.max(1, m.om)) : 'Kommer'}); });
+  Logik.dagsNu().forEach(function (x) { if (!x.l.idag) dags[x.u.namn] = 1; });
+  var sk = Object.keys(dags); if (sk.length && nuMin() < 18 * 60 + 30) u.push({tid: '18:30', ik: 'borste', t: sk.length === 1 ? sk[0] : 'Skötsel', s: sk.length === 1 ? 'Dags i dag' : sk.join(', ')});
+  return u.sort(function (a, b) { return a.tid < b.tid ? 1 : -1; });
+}
+loggLista = (function (orig) {
+  return function (d) {
+    d = d || idag();
+    var l = Lager.dag(d, LOGGTYPER).reverse(), kom = d === idag() && !GAST[Jag.vem] ? kommande() : [];
+    if (!l.length && !kom.length) return orig(d);
+    var h = '<ol class="tl">' + kom.map(function (k) { return '<li class="tl-kom"><span class="tl-tid">' + k.tid + '</span><span class="tl-prick">' + ik(k.ik) + '</span><span class="tl-text"><b>' + esc(k.t) + '</b><span>' + esc(k.s) + '</span></span></li>'; }).join('') +
+      (d === idag() ? '<li class="tl-nu"><span class="tl-tid">' + tidStr() + '</span><span class="tl-prick"></span><span class="tl-text"><b>Nu</b></span></li>' : '') +
+      l.map(function (x) {
+        return '<li><span class="tl-tid">' + esc(x.h || '') + '</span><span class="tl-prick t-' + x.t + '">' + ik(postIk(x)) + '</span><button type="button" class="tl-text" data-a="post" data-id="' + x.i + '"><b>' + esc(mening(x)) + '</b><span>' + esc([namnPa(x.av), x.txt].filter(Boolean).join(', ')) + '</span></button></li>';
+      }).join('') + '</ol>';
+    return h + (l.length ? '' : '<p class="tomt">Inget loggat än i dag.</p>');
+  };
+})(loggLista);
+
+/* ---- Bästa tiden för en promenad, ur timprognosen: varmt nog, torrt, lite vind och helst ljust ---- */
+function bastaTid() {
+  var v = Jag.vader; if (!v || !v.tim || !v.tim.length) return null;
+  var nu = Date.now(), slut = nu + 13 * 3600e3, bast = null;
+  v.tim.forEach(function (r) {
+    var t = new Date(r[0]).getTime(), h = +r[0].slice(11, 13); if (t < nu - 50 * 60e3 || t > slut || h < 6 || h > 22) return;
+    var k = r[1], s = 100 - Math.max(0, -k) * 3 - Math.max(0, 6 - k) - Math.max(0, k - 20) * 5 - r[2] * .5 - r[4] * 1.5 + (r[5] ? 22 : 0) - (r[3] >= 95 ? 30 : 0);
+    if (!bast || s > bast.s + .5) bast = {s: s, t: t, k: k, kod: r[3], dag: r[5], h: h, nu: t <= nu};
+  });
+  return bast;
+}
+function bastaRuta() {
+  var b = bastaTid(); if (!b) return '';
+  var o = Vader.ord(b.kod), tid = b.nu ? 'nu' : nolla(b.h) + '–' + nolla((b.h + 1) % 24);
+  var text = b.s < 40 ? 'Ingen riktigt bra tid i dag. Korta rundor och lek inne i stället.' : 'Känns som ' + Vader.grad(b.k) + '°, ' + o[0].toLowerCase() + (b.dag ? ' och ljust' : '') + '.';
+  return '<div class="basta' + (b.s < 40 ? ' dalig' : '') + '">' + ik(b.dag ? (o[1] === 'sol' ? 'sol' : o[1]) : 'mane') + '<span><b>Bästa tiden för en promenad: ' + (b.s < 40 ? 'ingen i dag' : tid) + '</b><span>' + text + '</span></span></div>';
+}
+utePromenad = (function (orig) {
+  return function () { var d = orig(), i = d.map(function (x) { return x.k; }).indexOf('vader'), b = bastaRuta(); if (b && i >= 0) d.splice(i + 1, 0, {k: 'basta', c: 'avs', h: b}); return d; };
+})(utePromenad);
+
+/* ---- Sök i allt som har loggats ---- */
+var SOKTYPER = LOGGTYPER.concat(['vet', 'vaccin', 'vikt', 'bokning']);
+function sokText(x) {
+  if (x.t === 'vaccin') return 'Vaccin: ' + (x.namn || '');
+  if (x.t === 'bokning') return 'Bokad tid: ' + (x.vad || '');
+  return mening(x);
+}
+function sokTraffar(q) {
+  var ord = q.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!ord.length || q.trim().length < 2) return [];
+  return Lager.allt().filter(function (x) {
+    if (x.x || !x.d || SOKTYPER.indexOf(x.t) < 0) return false;
+    var t = (sokText(x) + ' ' + (x.txt || '') + ' ' + (x.orsak || '') + ' ' + namnPa(x.av) + ' ' + langtDatum(x.d) + ' ' + MANAD_LANG[+x.d.slice(5, 7) - 1] + ' ' + x.d).toLowerCase();
+    return ord.every(function (o) { return t.indexOf(o) >= 0; });
+  }).sort(function (a, b) { return (b.d + (b.h || '')) > (a.d + (a.h || '')) ? 1 : -1; }).slice(0, 80);
+}
+var MANAD_LANG = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+function sokLista(q) {
+  var l = sokTraffar(q), man = '';
+  if (!q.trim()) return '<p class="hjalp">Sök på till exempel kräktes, blod, klor, vaccin, en månad eller ett namn.</p>';
+  if (!l.length) return '<p class="tomt">Inget hittades på "' + esc(q.trim()) + '".</p>';
+  return '<p class="hjalp">' + (l.length === 80 ? 'De 80 senaste' : l.length + (l.length === 1 ? ' träff' : ' träffar')) + '</p>' + l.map(function (x) {
+    var m = x.d.slice(0, 7), rub = m !== man ? '<h3 class="ak-rub">' + storBokstav(MANAD_LANG[+m.slice(5) - 1]) + ' ' + m.slice(0, 4) + '</h3>' : ''; man = m;
+    return rub + rad({ik: postIk(x), t: sokText(x), u: storBokstav(langtDatum(x.d)) + (x.h ? ' ' + x.h : '') + ', ' + namnPa(x.av) + (x.txt ? '. ' + x.txt : ''), a: x.t === 'vaccin' ? 'vac-visa' : 'post', data: {id: x.i}, h: ik('pil')});
+  }).join('');
+}
+Akt.sok = function () {
+  var b = Blad.oppna(bladHuvud('Sök') + '<div class="sokfalt">' + ik('sok') + '<input class="falt" id="sok-q" type="search" inputmode="search" autocomplete="off" placeholder="Vad letar du efter?" data-i="sok" data-fokus></div>' +
+    '<div class="ak-chips sok-chips">' + ['Kräktes', 'Blod', 'Hosta', 'Klor', 'Duscha', 'Vaccin', 'Veterinär', 'Godis'].map(function (c) { return '<button type="button" data-a="sok-chip" data-v="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+    '<div id="sok-svar">' + sokLista('') + '</div>', {hel: true, namn: 'sok'});
+  Inm.sok = function (f) { var s = $('sok-svar'); if (s) s.innerHTML = sokLista(f.value); };
+  Akt['sok-chip'] = function (el) { var f = $('sok-q'); f.value = el.getAttribute('data-v').toLowerCase().replace('duscha', 'dusch').replace('kräktes', 'kräk'); Inm.sok(f); };
+  return b;
+};
+Vyer.idag = (function (orig) {
+  return function () {
+    var d = orig();
+    d.forEach(function (x) { if (x.k === 'logg') x.h = x.h.replace('<button type="button" class="lank" data-a="logg-dagar">Tidigare dagar</button>', '<span class="rubknappar"><button type="button" class="lank" data-a="sok">Sök</button><button type="button" class="lank" data-a="logg-dagar">Tidigare dagar</button></span>'); });
+    return d;
+  };
+})(Vyer.idag);
+
+/* ---- Det appen har märkt: små fakta ur loggen, bara när det finns nog att gå på ---- */
+function insikter() {
+  var d = idag(), u = [], f60 = plusDagar(d, -60), f14 = plusDagar(d, -13), i;
+  var bajs = Lager.mellan('bajs', f60, d).filter(function (x) { return x.h; });
+  if (bajs.length >= 8) {
+    var fack = {}; bajs.forEach(function (x) { var h = Math.floor(+x.h.slice(0, 2) / 2) * 2; fack[h] = (fack[h] || 0) + 1; });
+    var top = Object.keys(fack).sort(function (a, b) { return fack[b] - fack[a]; })[0];
+    if (fack[top] / bajs.length >= .3) u.push({ik: 'bajs', t: 'Hon bajsar oftast mellan ' + nolla(+top) + ' och ' + nolla(+top + 2) + '.', s: fack[top] + ' av ' + bajs.length + ' gånger de senaste två månaderna'});
+  }
+  var vecka = function (fran) { var l = Lager.mellan('prom', fran, plusDagar(fran, 6)).filter(function (x) { return !x.pa; }); return l.reduce(function (s, x) { return s + (x.min || 0); }, 0); };
+  var w = veckaStart(d), dagar = dagarMellan(w, d) + 1, nu = vecka(w), forr = vecka(plusDagar(w, -7));
+  if (nu && forr && dagar >= 2) { var snitt = nu / dagar, fs = forr / 7, pr = Math.round(100 * (snitt - fs) / fs); u.push({ik: 'prom', t: 'Promenaderna: ' + minTxt(Math.round(snitt)) + ' om dagen den här veckan.', s: Math.abs(pr) < 5 ? 'Ungefär som förra veckan' : (pr > 0 ? pr + ' % mer' : -pr + ' % mindre') + ' än förra veckan'}); }
+  var L = Logik.andLage();
+  if (L.vanlig && L.sista) u.push({ik: 'hjarta', t: L.stiger ? 'Andningen i sömnen har varit högre än hon brukar.' : 'Andningen i sömnen ligger stabilt runt ' + Math.round(L.vanlig) + '.', s: 'Senast ' + L.sista.rpm + ', ' + narDag(L.sista.d), varn: L.stiger});
+  var inst = Logik.matInst();
+  for (i = inst.tider.length; i >= 1; i--) {
+    var mal = Lager.mellan('mat', plusDagar(d, -29), d).filter(function (x) { return x.n === i && x.h; });
+    if (mal.length >= 5) { var snittMin = mal.reduce(function (s, x) { return s + minuter(x.h); }, 0) / mal.length; u.push({ik: 'mat', t: storBokstav(Logik.malBest(inst.tider[i - 1])) + ' kommer i snitt ' + nolla(Math.floor(snittMin / 60)) + ':' + nolla(Math.round(snittMin % 60)) + '.', s: 'Satt tid ' + inst.tider[i - 1] + ', av ' + mal.length + ' gånger'}); break; }
+  }
+  var godis = Lager.mellan('godis', f14, d);
+  if (godis.length >= 6) u.push({ik: 'godis', t: 'Godis: ' + tal(godis.length / 14, 1) + ' om dagen i snitt.', s: 'De senaste två veckorna'});
+  var kl = Lager.mellan('klapp', plusDagar(d, -55), d), vd = [0, 0, 0, 0, 0, 0, 0];
+  kl.forEach(function (x) { vd[datum(x.d).getDay()] += x.n || 0; });
+  var vmax = vd.indexOf(Math.max.apply(null, vd));
+  if (kl.length >= 10 && vd[vmax] > 0) u.push({ik: 'hjarta', t: 'Hon får flest klappar på ' + VECKODAG[vmax] + 'ar.', s: 'De senaste åtta veckorna'});
+  var pk = Lager.mellan('prom', f60, d).filter(function (x) { return !x.pa && x.min; });
+  if (pk.length >= 10) { var kiss = pk.filter(function (x) { return x.ki; }); if (kiss.length >= 5) u.push({ik: 'kiss', t: 'I snitt ' + tal(kiss.reduce(function (s, x) { return s + x.ki; }, 0) / kiss.length, 1) + ' kiss per promenad.', s: 'När kissen räknas'}); }
+  var vk = Lager.typ('vikt');
+  if (vk.length >= 2) { var a = vk[vk.length - 1], b = vk[vk.length - 2], diff = a.kg - b.kg; u.push({ik: 'vag', t: Math.abs(diff) < .1 ? 'Vikten håller sig på ' + tal(a.kg, 1) + ' kg.' : 'Vikten har gått ' + (diff > 0 ? 'upp' : 'ner') + ' ' + tal(Math.abs(diff), 1) + ' kg.', s: 'Sedan ' + narDag(b.d)}); }
+  var man = idag().slice(0, 7), tp = aretTopp(Lager.mellan('prom', man + '-01', d).filter(function (x) { return !x.pa; }));
+  if (tp && tp.n >= 3) u.push({ik: 'ute', t: 'Flest promenader i ' + MANAD_LANG[+man.slice(5) - 1] + ': ' + namnPa(tp.vem) + '.', s: tp.n + ' stycken hittills'});
+  return u;
+}
+kiraKort = (function (orig) {
+  return function () {
+    var d = orig(), l = insikter(); if (!l.length) return d;
+    var i = d.map(function (x) { return x.k; }).indexOf('sasong');
+    d.splice(i < 0 ? d.length : i + 1, 0, {k: 'insikter', c: 'avs', h: '<h2>Det appen har märkt</h2><div class="insikter">' + l.map(function (x) { return '<div class="insikt' + (x.varn ? ' varn' : '') + '">' + ik(x.ik) + '<b>' + esc(x.t) + '</b><span>' + esc(x.s) + '</span></div>'; }).join('') + '</div>'});
+    return d;
+  };
+})(kiraKort);
+kiraInst = (function (orig) {
+  return function () {
+    var d = orig();
+    for (var i = 0; i < d.length; i++) if (d[i].h.indexOf('data-a="notiser"') >= 0) { d[i].h = d[i].h.replace('<div class="rader">', '<div class="rader">' + rad({ik: 'sok', t: 'Sök i allt', u: 'Allt som har loggats, med datum', a: 'sok', h: ik('pil')})); break; }
+    return d;
+  };
+})(kiraInst);
+
+/* ---- Mjuka byten mellan flikarna (View Transitions), inte med minska rörelse ---- */
+ga = (function (orig) {
+  return function (f, u) {
+    var kan = document.startViewTransition && !navigator.webdriver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && App.klar && !App.start && f !== App.flik;
+    if (!kan) return orig(f, u);
+    var r; try { document.startViewTransition(function () { r = orig(f, u); }); } catch (e) { r = orig(f, u); }
+    return r;
+  };
+})(ga);
+
+/* ============================================================
    99. Uppstarten.
    ============================================================ */
 function tema() {
@@ -4973,16 +5804,18 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest ? e.target.closest('[data-a]') : null; if (!el) return;
   var f = Akt[el.getAttribute('data-a')]; if (f) f(el, e);
 });
+function gastText(v) { return v === 'v' ? 'Det där är veterinärens länk. Skicka den till veterinären.' : 'Det där är hundvaktens länk. Skicka den till hundvakten.'; }
 (async function () {
   tema();
   if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { tema(); farg(); }); } catch (e) {} }
-  var l = lasLank(location.hash), vaktLank = false;
+  var l = lasLank(location.hash), gastLank = '';
+  if (l.n && l.nfc) { Nfc.borja(l); return; }                      // NFC-brickan har en egen liten sida och rör inte appens nyckel
   if (l.k && l.k !== Jag.k) {
-    if (l.v === 'h' && Jag.k && Jag.vem && Jag.vem !== 'h') vaktLank = true;     // hundvaktens länk på familjens mobil: familjens nyckel ligger kvar
-    else { Jag.k = l.k; Jag.listad = 0; Jag.ko = []; if (l.v === 'h') Jag.vem = 'h'; else if (Jag.vem === 'h') Jag.vem = ''; }
+    if (GAST[l.v] && Jag.k && Jag.vem && !GAST[Jag.vem]) gastLank = l.v;     // hundvaktens eller veterinärens länk på familjens mobil: familjens nyckel ligger kvar
+    else { Jag.k = l.k; Jag.listad = 0; Jag.ko = []; if (GAST[l.v]) Jag.vem = l.v; else if (GAST[Jag.vem]) Jag.vem = ''; }
   }
-  if (l.v === 'h' && l.k === Jag.k) Jag.vem = 'h';
-  if (l.v && l.v !== 'h' && !Jag.vem) Jag.vem0 = l.v;
+  if (GAST[l.v] && l.k === Jag.k) Jag.vem = l.v;
+  if (l.v && !GAST[l.v] && !Jag.vem) Jag.vem0 = l.v;
   Jag.fristaende = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   Jag.spara();
   await Disk.oppna(); await Lager.ladda();
@@ -4998,13 +5831,14 @@ document.addEventListener('click', function (e) {
   Moln.pa(function () { if (!App.start && (App.flik === 'kira' || App.flik === 'lappen')) ritaSnart(); Push.planSnart(); });
   visa();
   if (!App.start) { Moln.borja(); if (l.g) gaTill(l.g); }
-  if (vaktLank) setTimeout(function () { laggNyckelIAdressen(); toast('Det där är hundvaktens länk. Skicka den till hundvakten.'); }, 600);
+  if (gastLank) setTimeout(function () { laggNyckelIAdressen(); toast(gastText(gastLank)); }, 600);
   setTimeout(function () { App.forsta = 0; }, 1600);
   window.addEventListener('hashchange', function () {
     var n = lasLank(location.hash);
+    if (n.n && n.nfc) { location.reload(); return; }                // en NFC-länk i samma flik: ladda om, så öppnas brickans sida
     if (n.k && n.k !== Jag.k) {
-      if (n.v === 'h' && Jag.vem && Jag.vem !== 'h') { laggNyckelIAdressen(); toast('Det där är hundvaktens länk. Skicka den till hundvakten.'); return; }
-      Jag.k = n.k; Jag.listad = 0; Jag.ko = []; if (n.v === 'h') Jag.vem = 'h'; else { if (Jag.vem === 'h') Jag.vem = ''; if (n.v && !Jag.vem) Jag.vem0 = n.v; } Jag.spara(); location.reload(); return;
+      if (GAST[n.v] && Jag.vem && !GAST[Jag.vem]) { laggNyckelIAdressen(); toast(gastText(n.v)); return; }
+      Jag.k = n.k; Jag.listad = 0; Jag.ko = []; if (GAST[n.v]) Jag.vem = n.v; else { if (GAST[Jag.vem]) Jag.vem = ''; if (n.v && !Jag.vem) Jag.vem0 = n.v; } Jag.spara(); location.reload(); return;
     }
     if (n.g && !App.start) { gaTill(n.g); laggNyckelIAdressen(); }
   });
