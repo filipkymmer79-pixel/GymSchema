@@ -1065,22 +1065,6 @@ img.kira{display:block;height:auto}
 .ligarad,.ar-ingang,.man-ingang{transition:transform .12s ease}
 .ligarad:active,.ar-ingang:active,.man-ingang:active{transform:scale(.985)}
 
-/* ---------- Kira i 3D ---------- */
-.k3-knappar{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
-.blad.k3-blad{padding:0 !important;max-width:none;background:radial-gradient(130% 75% at 50% 38%,var(--yta) 0%,var(--sida) 72%)}
-.k3{display:flex;flex-direction:column;height:100dvh;padding:calc(10px + var(--upp)) 0 calc(16px + var(--ner))}
-.k3-topp{display:flex;align-items:center;justify-content:space-between;padding:4px 18px 0}
-.k3-topp h2{font:800 22px/1.2 var(--disp);letter-spacing:-.01em}
-.k3-stang{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yta);color:var(--pals)}
-.k3-duk{flex:1;min-height:0;position:relative}
-.k3-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.k3-canvas:active{cursor:grabbing}
-.k3-laddar{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dov);padding:24px;font-weight:600}
-.k3-under{padding:0 18px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.k3-val{display:flex;gap:4px;background:var(--yta);border-radius:22px;padding:5px;width:100%;max-width:420px;box-shadow:0 1px 0 var(--linje) inset}
-.k3-val button{flex:1;border-radius:17px;padding:11px 6px;font-weight:700;font-size:15px;color:var(--dov)}
-.k3-val button[aria-pressed="true"]{background:var(--pals);color:var(--sida)}
-
 </style>
 </head>
 <body>
@@ -6158,47 +6142,6 @@ function notisFolk() {
     (andra.length ? ' ' + esc(ochNamn(andra.map(namnPa))) + ' har inte slagit på dem. Be ' + (andra.length === 1 ? esc(namnPa(andra[0])) : 'dem') + ' öppna Kira från hemskärmen, gå till Mer → Notiser och slå på.' : '') + '</p></div>';
 }
 function ochNamn(l) { return l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + ' och ' + l[l.length - 1]; }
-
-/* ============================================================
-   30. Kira i 3D. Ett eget blad med Kira byggd i 3D: dra för att vrida på henne, tryck på henne för att klappa
-       (det räknas som en klapp), och byt tröja. Själva 3D-delen ligger i kira3d.js och laddas först när bladet öppnas.
-   ============================================================ */
-var K3 = null;
-var PLAGG3 = [['', 'Ingen'], ['jul', 'Julknit'], ['match', 'Matchtröjan']];
-function plagg3Start() {
-  if (Jag.plagg3 != null && PLAGG3.some(function (p) { return p[0] === Jag.plagg3; })) return Jag.plagg3;
-  var p = valtPlagg() === 'auto' ? (plaggNu() || 'troja') : valtPlagg();
-  return idag().slice(5, 7) === '12' ? 'jul' : p === 'troja' ? 'match' : '';
-}
-Akt.kira3d = function () {
-  var vald = plagg3Start();
-  var el = Blad.oppna('<div class="k3"><div class="k3-topp"><h2>Kira i 3D</h2><button type="button" class="k3-stang" data-a="blad-stang" aria-label="Stäng">' + ik('kryss') + '</button></div>' +
-    '<div class="k3-duk"><p class="k3-laddar">Kira gör sig i ordning …</p></div>' +
-    '<div class="k3-under"><div class="k3-val" role="group" aria-label="Tröja">' + PLAGG3.map(function (p) { return '<button type="button" data-a="k3-plagg" data-v="' + p[0] + '" aria-pressed="' + (p[0] === vald) + '">' + p[1] + '</button>'; }).join('') + '</div>' +
-    '<p class="hjalp">Dra för att vrida på henne. Tryck på henne för att klappa.</p></div></div>', {hel: true, namn: 'kira3d', stangd: function () { if (K3) K3.stopp(); K3 = null; }});
-  el.classList.add('k3-blad');
-  var duk = el.querySelector('.k3-duk');
-  import('./kira3d.js').then(function (m) {
-    if (!duk.isConnected) return null;
-    return m.starta(duk, {plagg: vald, nummer: String(Logik.nummer()), klapp: function (x, y) { Klapp.en(); Effekt.hjartan(x, y, 8); }});
-  }).then(function (k) {
-    if (!k) return;
-    if (!duk.isConnected) { k.stopp(); return; }
-    K3 = k; var l = duk.querySelector('.k3-laddar'); if (l) l.remove();
-  }).catch(function () { duk.innerHTML = '<p class="k3-laddar">Den här mobilen kunde inte visa Kira i 3D. Uppdatera mobilen och prova igen.</p>'; });
-};
-Akt['k3-plagg'] = function (el) {
-  var v = el.getAttribute('data-v'); Jag.plagg3 = v; Jag.spara();
-  el.parentNode.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === el)); });
-  if (K3) K3.troja(v);
-};
-kiraKort = (function (orig) {
-  return function () {
-    var d = orig(), om = kn('Om Kira', 'profil', 'tyst', null, 'penna');
-    d.forEach(function (x) { if (x.k === 'kort') x.h = x.h.replace('<div style="margin-top:12px">' + om + '</div>', '<div class="k3-knappar">' + kn('Kira i 3D', 'kira3d', '', null, 'stjarna') + om + '</div>'); });
-    return d;
-  };
-})(kiraKort);
 
 /* ============================================================
    99. Uppstarten.
