@@ -6018,6 +6018,7 @@ svg.blf{width:100%;height:auto;display:block;border-radius:10px}
 .at-chip.kb-chip{border-style:dashed;border-color:var(--muted);color:var(--muted)}
 .kb-dpl{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:2px 0 4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kb-dpl .kb-badge{padding:5px 8px;font-size:11.5px}
+.kb-fl{display:inline-block;width:13px;height:13px;margin-right:3px;vertical-align:-1.5px;fill:var(--day,currentColor)}
 .kb-dpb{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0 2px;margin-top:2px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted)}
 .dp-row.kb-b .dp-n{box-shadow:none;border:2px dashed var(--off,var(--line))}
 .dp-row.kb-b.done .dp-n{border:0}
@@ -10848,7 +10849,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "7 dec 00.05" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "7 dec 00.25" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -12025,7 +12026,8 @@ const GU = [
     ["🏆", "Kärnan och nivåerna", "Varje dag har en kärna – det du ska göra – och bonus under, som du bara gör om du har tid och lust. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv.", "pass", "#kbLv", "#dpCard"],
     ["📋", "Dagens plan", "Allt du ska göra i dag i en lista direkt under den stora rutan på Idag – varje del i ordning, gympasset också, med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna.", "pass", "#dpCard"],
     ["🥊", "Snabba slag", "Snabbhetsronden – Bruce Lees snabbhet sist i Skuggboxning: 6 × 10 s så snabba slag du kan, 30 s vila, med timer och röst. Den byter ut rond 3 – Slag i rörelse finns kvar i Slåss.", "pass", "#atCard"],
-    ["👣", "Fotarbete i fem nivåer", "Rond 1 i Slåss och Skuggboxning har en nivå som appen kommer ihåg. Tryck på Gard och fotarbete och välj nivå 1–5 – gå upp en nivå när den känns lätt en hel rond.", "pass", "#atCard"],
+    ["🪢", "Hopprep som Ali", "Slåss börjar med en rond hopprep, 3 min – det som förut stod i texten. Knappen Hopprepet i blocket ger timer och röst: studsa på tårna, växla fötter och Ali-shuffle. Samma tid som förut.", "pass", "#atCard"],
+    ["👣", "Fotarbete i sex nivåer", "Rond 1 i Slåss och Skuggboxning har en nivå som appen kommer ihåg. Tryck på Gard och fotarbete och välj nivå 1–6 – gå upp en nivå när den känns lätt en hel rond. Nivå 6 är Som Ali: dansa, Ali-shuffle och luta dig bakåt undan jabben.", "pass", "#atCard"],
     ["🔵", "Plankan på bollen", "Copenhagen-plankan: sidoplankan med övre benet på pilatesbollen, sist i Mage och rygg med viktväst och utan väst. Den byter ut sidoplankan med västen – samma tid, 2 × 20–30 s per sida – och tränar sidan av magen och insidan av låret, som skyddar ljumsken när du sparkar.", "pass", "#atCard"],
     ["🧭", "Kapitelraden", "De långa flikarna – Pass, Vanor och Framsteg – har en rad med kapitel under rutorna. Den följer med överst när du rullar och visar var du är. Ett tryck hoppar dit. Trycker du på fliken du redan står i åker du högst upp.", "pass", "#kapBar"],
     ["✎", "Anteckna", "Tryck på datumet högst upp, i vilken flik som helst, och skriv en rad till dig själv. Den sparas med tid och flik, följer med i backupen och i texten till Coachen.", "pass", "#rgDate"],
@@ -20414,10 +20416,11 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["7 dec", "Mer Muhammad Ali: Slåss börjar med hopprepet som Ali – en rond på 3 min med timer och röst (studsa, växla fötter, Ali-shuffle) i stället för texten om hopprep. Fotarbetet har fått nivå 6, Som Ali: dansa, Ali-shuffle och luta dig bakåt undan jabben. Ingen extra tid – byt in, inte ovanpå.", ["Hopprep som Ali", "Fotarbete i sex nivåer"]],
   ["6 dec", "Kärnan och bonus: varje dag har en kärna – det du ska göra – och bonus under, som står kvar men bara om du har tid och lust. Dagen är klar när kärnan är klar. Dagarna är desamma. Kärnan är ca 12,5 timmar i veckan i stället för drygt 20. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman.", ["Kärnan och nivåerna", "Dagens plan"]],
   ["6 dec", "Sju nya övningar från videorna du skickade, med teckningar: fingrarna mellan tårna, tårna böjda under och sträckta och valvbron i Fötter och balans – och stående knälyft, sidliggande benlyft och magliggande benlyft i Rörlighet. Fötter och balans tar 24 min, Rörlighet 22 min", ["Fötter och balans", "Rörlighet"]],
   ["5 dec", "Copenhagen-plankan från i dag: i Mage och rygg med viktväst byter den ut sidoplankan med västen – övre benet på pilatesbollen, sist i blocket och utan väst. Samma tid, 2 × 20–30 s per sida, med teckning och video. Den tränar sidan av magen och insidan av låret", ["Plankan på bollen"]],
-  ["5 dec", "Mer Bruce Lee från 6 december: snabbhetsronden sist i Skuggboxning (6 × 10 s med timer och röst), fotarbete i fem nivåer som appen kommer ihåg, armhävningar på knogarna och fingertopparna i Underarmar, och chinstipset att försöka böja handtagen. Inget läggs ovanpå – det byter ut rond 3 i skuggboxningen och ett set handledscurl", ["Snabba slag", "Fotarbete i fem nivåer"]],
+  ["5 dec", "Mer Bruce Lee från 6 december: snabbhetsronden sist i Skuggboxning (6 × 10 s med timer och röst), fotarbete i fem nivåer som appen kommer ihåg, armhävningar på knogarna och fingertopparna i Underarmar, och chinstipset att försöka böja handtagen. Inget läggs ovanpå – det byter ut rond 3 i skuggboxningen och ett set handledscurl", ["Snabba slag", "Fotarbete i sex nivåer"]],
   ["5 dec", "Dagens plan överst på Idag: allt du ska göra i dag står i en lista direkt under den stora rutan – Bruce Lees stretch, skuggboxningen, magen, gympasset och resten, i ordning med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna", ["Dagens plan"]],
   ["4 dec", "Bruce Lee och Batman från 5 december: hans fem morgonstretchar, hans magrunda i stället för Mage två dagar i veckan, underarmar efter Slåss och skuggboxning med timern de dagar utan Slåss – med teckningar och videor. Under Mål: Batman-fysiken i fem delar och vikten mot målet. Kampsport på klubb lägger du in i Veckan när du börjar", ["Batman-fysiken", "Kampsport på klubb", "Skuggboxning: starta boxningen"]],
   ["3 dec", "I morgon ›: se hela morgondagen i förväg – gympasset med övningarna och vikterna som står på tur, och alla block. Knappen sitter bredvid ‹ Igår i veckorutan, och du kan trycka på en dag som kommer i veckoraden. Upp till sex dagar framåt, bara att titta på", ["I morgon"]],
@@ -27505,7 +27508,7 @@ bxLoop = function(){
   _bl2Loop.apply(this, arguments);
   try {
     // ronderna i Slåss och Skuggboxning: rond 1 säger din nivå i fotarbetet
-    if (!sn && BX && BX.cfg && BX.cfg.atlet && bl2On(BX.cfg.atlet) && BX.phase !== "done"){ const l = $("bxLvl"); if (l && /Gard och fotarbete$/.test(l.textContent)){ const n = fnN(); l.textContent += " · nivå " + n + ": " + FN[n - 1][0].toLowerCase(); } }
+    if (!sn && BX && BX.cfg && BX.cfg.atlet && bl2On(BX.cfg.atlet) && BX.phase !== "done"){ const l = $("bxLvl"); if (l && /Gard och fotarbete$/.test(l.textContent)){ const n = fnN(); l.textContent += " · nivå " + n + ": " + fnLow(FN[n - 1][0]); } }
     if (!sn || !BX || BX.phase === "done") return;
     const n = BX.cfg.rounds, l = $("bxLvl");
     if (l) l.textContent = BX.phase === "rest" ? "Vila – nästa: snabbhetsrond " + (BX.round + 1) + " av " + n : BX.phase === "round" ? "Snabbhetsrond " + BX.round + " av " + n : "Snabbhetsronden · 6 × 10 s";
@@ -27534,7 +27537,7 @@ function fnSet(n){ store(FN_KEY, {n: Math.max(1, Math.min(5, Math.round(+n) || 1
 // Raden: "Rond 1 · 3 min · nivå 2: in och ut" – bara dagar från 6 december (atlet.json och dagarna före är orörda)
 atRowHTML = (f => function(id, date, bid){
   let h = f.apply(this, arguments);
-  try { if (id === "gard_fot" && bl2On(date)){ const n = fnN(); h = h.replace(/(<small>[^<]*)(<\/small>)/, (m, a, b) => a + " · nivå " + n + ": " + esc(FN[n - 1][0].toLowerCase()) + b); } } catch(e){}
+  try { if (id === "gard_fot" && bl2On(date)){ const n = fnN(); h = h.replace(/(<small>[^<]*)(<\/small>)/, (m, a, b) => a + " · nivå " + n + ": " + esc(fnLow(FN[n - 1][0])) + b); } } catch(e){}
   return h;
 })(atRowHTML);
 atViewer = (f => function(id, date, list){
@@ -27543,14 +27546,14 @@ atViewer = (f => function(id, date, list){
     if (id === "gard_fot" && bl2On(date)){
       const vi = document.querySelector("#atOv .at-vi"), n = fnN(), lv = FN[n - 1];
       if (vi && !vi.querySelector(".fn-lv")){
-        const ds = vi.querySelector(".at-vdose"); if (ds) ds.textContent += " · nivå " + n + ": " + lv[0].toLowerCase();
+        const ds = vi.querySelector(".at-vdose"); if (ds) ds.textContent += " · nivå " + n + ": " + fnLow(lv[0]);
         const h = '<div class="fn-lv" role="group" aria-label="Nivå i fotarbetet"><span class="fn-t">Nivå</span>' + FN.map((l, k) => '<button type="button" class="fn-b' + (k + 1 === n ? " on" : "") + '" data-fn="' + (k + 1) + '" aria-pressed="' + (k + 1 === n) + '" aria-label="Nivå ' + (k + 1) + ': ' + esc(l[0]) + '">' + (k + 1) + '</button>').join("") + '</div>';
         const cu = vi.querySelector(".at-vcues");
         if (cu){
           // "Byt nivå" i grundtipset betyder höjden i garden – säg det så, så att det inte blandas ihop med nivåerna här
           cu.querySelectorAll("li").forEach(li => { if (li.textContent === "Byt nivå genom att böja knäna, inte ryggen.") li.textContent = "Gå lägre genom att böja knäna, inte ryggen."; });
-          cu.insertAdjacentHTML("afterbegin", '<li class="fn-cue">' + esc("Nivå " + n + " av 5, " + lv[0].toLowerCase() + ": " + lv[1]) + '</li>');
-          cu.insertAdjacentHTML("beforeend", '<li>' + esc(n < 5 ? "Går nivån lätt en hel rond – gå upp en nivå med knapparna här ovanför." : "Högsta nivån: gör stegen kortare och snabbare.") + '</li>');
+          cu.insertAdjacentHTML("afterbegin", '<li class="fn-cue">' + esc("Nivå " + n + " av " + FN.length + ", " + fnLow(lv[0]) + ": " + lv[1]) + '</li>');
+          cu.insertAdjacentHTML("beforeend", '<li>' + esc(n < FN.length ? "Går nivån lätt en hel rond – gå upp en nivå med knapparna här ovanför." : "Högsta nivån: gör stegen kortare och snabbare.") + '</li>');
           cu.insertAdjacentHTML("beforebegin", h);
         } else vi.insertAdjacentHTML("afterbegin", h);
       }
@@ -27575,7 +27578,7 @@ atCoachLines = (f => function(){
   const L = f.apply(this, arguments);
   try {
     const i = L.findIndex(l => /^ATLETPROGRAMMET/.test(l));
-    const add = "från 6 december snabbhetsronden sist i skuggboxningen (6 × 10 s full fart, 30 s vila – den byter ut rond 3), fotarbete i fem nivåer i rond 1 (nu nivå " + fnN() + ": " + FN[fnN() - 1][0].toLowerCase() + ") och armhävningar på knogarna och fingertopparna sist i underarmarna (handledscurlen två set)";
+    const add = "från 6 december snabbhetsronden sist i skuggboxningen (6 × 10 s full fart, 30 s vila – den byter ut rond 3), fotarbete i sex nivåer i rond 1 – nivå 6 är Som Ali (nu nivå " + fnN() + ": " + fnLow(FN[fnN() - 1][0]) + ") och armhävningar på knogarna och fingertopparna sist i underarmarna (handledscurlen två set)";
     if (i >= 0) L[i] = L[i].replace(/\.$/, "") + "; " + add + ".";
   } catch(e){}
   return L;
@@ -27643,6 +27646,101 @@ Object.keys(FV_STEG).forEach(id => {
 });
 if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {FV_STEG, fvAT: () => AT, fvReg: () => A3_REG, fvView: id => atViewer(id)});
 
+/* ---------- Mer Muhammad Ali: hopprepet i Slåss och fotarbete nivå 6 (7 dec 2026, lr36n) ---------- */
+// Filip 6 dec 22.32: "kan vi inkludera Muhammad Ali-träning … jag måste bli en superhuman nivå". Det Ali gjorde som inte fanns i appen:
+// hopprep i varje pass och hans fotarbete – dansa, Ali-shuffle och luta sig bakåt undan jabben. Byt in – lägg inte ovanpå: Slåss hade redan
+// "Värm upp med hopprep 2–3 min" i texten; nu är det en riktig rond på 3 min först i blocket, med timer och röst – samma 18 min. Fotarbetet
+// får nivå 6, Som Ali – en svårare nivå, ingen extra tid. Inte med: hans löpning (runt 10 km varje morgon – den bränner kalorierna Filip
+// behöver för att gå upp i vikt), sparring och speedboll (kräver klubb). Rörlighetstestet fanns redan (Månadens tester). Från 7 december.
+const ALI_FROM = "2026-12-07";
+const aliOn = ds => (ds || iso(today())) >= ALI_FROM;
+const ALI_OLD = AT.block.slass ? {ex: (AT.block.slass.ex || []).slice(), note: AT.block.slass.note} : null;
+AT.ovningar.ali_rep = {id: "ali_rep", klipp: null, bild: null, storlek: null, name: "Hopprep som Ali", dose: "1 rond · 3 min", svg: "ali_rep", src: "Teckning",
+  cues: ["Repet går från handlederna, inte armarna – armbågarna nära kroppen och blicken fram.",
+    "Minut 1: studsa lätt på tårna med båda fötterna. Hälarna nuddar knappt golvet.",
+    "Minut 2: växla fötter som när du joggar på stället – Ali-steget.",
+    "Minut 3: Ali-shuffle – fötterna byter snabbt fram och tillbaka några gånger, sedan studsa igen.",
+    "Fastnar repet: börja om direkt. Inget rep? Gör samma steg utan rep."]};
+AT.teckningar.ali_rep = {stor: "<svg class=\"popup\" viewBox=\"0 0 480 120\" role=\"img\" aria-label=\"Hopprep som Ali: studsa på tårna, växla fötter som när du joggar och Ali-shuffle med fötterna\"><rect x=\"6\" y=\"6\" width=\"148\" height=\"108\" rx=\"10\" fill=\"#B86E00\" opacity=\".16\"/><circle cx=\"80\" cy=\"22\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M80 31 L80 64\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M80 38 L71 50 L64 60 M80 38 L89 50 L96 60\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M80 64 L76 84 L76 101 L72 103 M80 64 L84 84 L84 101 L88 103\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M64 60 Q80 168 96 60\"/><path stroke=\"#D7263D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M64 60 L62 67 M96 60 L98 67\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M122 104 L122 90 M118.6 95.5 L122 90 L125.4 95.5\"/><path stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" stroke-opacity=\".3\" d=\"M70 111 L90 111\"/><rect x=\"166\" y=\"6\" width=\"148\" height=\"108\" rx=\"10\" fill=\"#B86E00\" opacity=\".16\"/><circle cx=\"240\" cy=\"22\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M240 31 L240 64\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M240 38 L231 50 L224 60 M240 38 L249 50 L256 60\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M240 64 L236 84 L236 103 L232 105 M240 64 L250 79 L247 95 L252 96\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M224 60 Q238 170 256 60\"/><path stroke=\"#D7263D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M224 60 L222 67 M256 60 L258 67\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M220 90 L220 103 M216.6 99.6 L220 103 L223.4 99.6\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M264 104 L264 91 M260.6 94.4 L264 91 L267.4 94.4\"/><rect x=\"326\" y=\"6\" width=\"148\" height=\"108\" rx=\"10\" fill=\"#B86E00\" opacity=\".16\"/><circle cx=\"400\" cy=\"22\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M400 31 L400 64\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M400 38 L391 50 L384 60 M400 38 L409 50 L416 60\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M400 64 L392 84 L388 103 L384 105 M400 64 L408 84 L412 101 L416 103\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M384 60 C372 -10 428 -10 416 60\"/><path stroke=\"#D7263D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M384 60 L382 67 M416 60 L418 67\"/><path stroke=\"#D7263D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M378 111 L394 111 M381 108 L378 111 L381 114 M391 108 L394 111 L391 114\"/><path stroke=\"#D7263D\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M406 111 L422 111 M409 108 L406 111 L409 114 M419 108 L422 111 L419 114\"/></svg>", liten: "<svg class=\"popup\" viewBox=\"0 0 160 120\" role=\"img\" aria-label=\"Hopprep som Ali\"><rect x=\"6\" y=\"6\" width=\"148\" height=\"108\" rx=\"10\" fill=\"#B86E00\" opacity=\".16\"/><circle cx=\"80\" cy=\"22\" r=\"8\" fill=\"currentColor\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M80 31 L80 64\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M80 38 L71 50 L64 60 M80 38 L89 50 L96 60\"/><path stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M80 64 L76 84 L76 101 L72 103 M80 64 L84 84 L84 101 L88 103\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M64 60 Q80 168 96 60\"/><path stroke=\"#D7263D\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M64 60 L62 67 M96 60 L98 67\"/><path stroke=\"#D7263D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" d=\"M122 104 L122 90 M118.6 95.5 L122 90 L125.4 95.5\"/><path stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" stroke-opacity=\".3\" d=\"M70 111 L90 111\"/></svg>", steg: ["1 Studsa på tårna", "2 Växla fötter", "3 Ali-shuffle"]};
+if (AT.block.slass && ALI_OLD) Object.assign(AT.block.slass, {ex: ["ali_rep"].concat(ALI_OLD.ex),
+  note: "Först hopprepet som Ali, 3 min – knappen ger timer och röst. Sedan 3 ronder à 3 min, 1 min vila med boxningstimern. Sist sparkarna."});
+if (aliOn()) (AT.grupper || []).forEach(g => { if (g && Array.isArray(g.ids) && g.ids.indexOf("gard_fot") >= 0 && g.ids.indexOf("ali_rep") < 0) g.ids.unshift("ali_rep"); });
+// Dagarna före 7 december: Slåss som förut
+atDay = (f => function(date){
+  const r = f.apply(this, arguments);
+  try {
+    if (!r || !r.date || aliOn(r.date) || !ALI_OLD || !Array.isArray(r.blocks) || !r.blocks.some(b => b && b.id === "slass")) return r;
+    return Object.assign({}, r, {blocks: r.blocks.map(b => b && b.id === "slass" ? Object.assign({}, b, {ex: ALI_OLD.ex.slice(), note: ALI_OLD.note}) : b)});
+  } catch(e){ return r; }
+})(atDay);
+// Knappen i Slåss: hopprepet på boxningstimern – en rond på 3 min, röst och steg i stället för kombinationer, bocken när ronden är klar
+atBlockHTML = (f => function(b, i, day){
+  let h = f.apply(this, arguments);
+  try {
+    if (b && b.id === "slass" && day && day.date && aliOn(day.date) && !readOnly)
+      h = h.replace(/<button type="button" class="btn sm at-box" data-at="box" data-d="([^"]+)">/, (m, d) => '<button type="button" class="btn sm ghost at-box" data-ali="rep" data-d="' + d + '">▶ Hopprepet · 3 min</button>' + m);
+  } catch(e){}
+  return h;
+})(atBlockHTML);
+function aliRep(date){
+  const keep = boxCfg;
+  boxCfg = Object.assign({}, boxCfg, {rounds: 1, round: 180, rest: 60, atlet: null, snabb: null, rep: date});
+  go("boxning"); bxStart(); boxCfg = keep;
+  renderBox();
+}
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-ali]") : null; if (!b || readOnly) return;
+  aliRep(b.dataset.d || iso(today()));
+});
+const ALI_MIN = [["Studsa lätt på tårna", "Studsa på tårna."], ["Växla fötter – Ali-steget", "Växla fötter. Ali-steget."], ["Ali-shuffle – och studsa igen", "Ali-shuffle. Snabba fötter."]];
+const _aliLoop = bxLoop;
+bxLoop = function(){
+  const rep = !!(BX && BX.cfg && BX.cfg.rep && BX.phase !== "done");
+  if (rep) BX.nextCall = Infinity;   // inga kombinationer under hopprepet
+  _aliLoop.apply(this, arguments);
+  try {
+    if (!rep || !BX || BX.phase === "done") return;
+    const l = $("bxLvl"); if (l) l.textContent = "Hopprep som Ali";
+    if (BX.phase === "round"){
+      const el = Date.now() - BX.roundStart, k = el < 60000 ? 0 : el < 120000 ? 1 : 2;
+      $("bxNums").textContent = "Minut " + (k + 1); $("bxNames").textContent = ALI_MIN[k][0];
+      if (k && !BX.said["ali" + k]){ BX.said["ali" + k] = 1; say(ALI_MIN[k][1]); }
+    } else if (BX.phase === "prep") $("bxNames").textContent = "Repet i händerna, lätt på tårna";
+  } catch(e){}
+};
+const _aliFin = bxFinish;
+bxFinish = function(early){
+  const c = BX && BX.cfg, d = c && c.rep, n = BX ? BX.done : 0, len = boxLog.length;
+  _aliFin.apply(this, arguments);
+  try {
+    if (!d) return;
+    if (boxLog.length > len){ boxLog = boxLog.slice(0, len); store("gymschema.boxing.v1", boxLog); }   // hopprepet är inga boxningsronder
+    if (n >= 1){ atSet(d, "ali_rep", true); if (typeof ntSoon === "function") ntSoon(); }
+    $("bxRound").textContent = n ? "Hopprepet klart" : "Avslutat"; $("bxTime").textContent = n ? "3:00" : "–";
+    $("bxNums").textContent = ""; $("bxNames").textContent = n ? "Bra. Nu ronderna: tryck Klar och sedan Starta boxningen." : "Ingen hel rond – inget bockat.";
+    if (n && !early) setTimeout(() => { try { speechSynthesis.cancel(); } catch(e){} say("Bra. Hopprepet är klart. Nu ronderna."); }, 1650);
+  } catch(e){}
+};
+// Fotarbetet: nivå 6, Som Ali
+function fnLow(t){ return String(t).toLowerCase().replace(/\bali\b/g, "Ali"); }   // "nivå 6: som Ali"
+FN.push(["Som Ali", "Dansa runt på tårna och byt riktning hela tiden. Ali-shuffle: fötterna byter snabbt fram och tillbaka på stället. Se jabben komma – luta överkroppen bakåt med vikten på bakre foten och ögonen kvar – och kom in med jab–rak. Ut igen direkt."]);
+fnN = function(){ const v = store(FN_KEY), n = v ? +v.n : 1; return n >= 1 && n <= FN.length ? n : 1; };
+fnSet = function(n){ store(FN_KEY, {n: Math.max(1, Math.min(FN.length, Math.round(+n) || 1)), ts: Date.now()}); };
+// Grundtipset
+[["slass", {id: "k_rep", t: "Hopprep som Ali", x: "Ali hoppade rep i varje pass: lätta fötter, rytm och kondition på en gång. Tre minuter före ronderna räcker – det är uppvärmningen, inte ett eget pass. Repet går från handlederna.", star: 1}]
+].forEach(([aid, t]) => { try { const a = GT.areas.find(x => x.id === aid); if (a && !GT_BY[t.id]){ a.tips.push(t); GT_BY[t.id] = {a, t}; } } catch(e){} });
+atCoachLines = (f => function(){
+  const L = f.apply(this, arguments);
+  try { L.push("MUHAMMAD ALI (från 7 december 2026): Slåss börjar med hopprepet som Ali – en rond på 3 min med timer och röst (studsa, växla fötter, Ali-shuffle) – i stället för texten om hopprep; samma 18 min. Fotarbetet i rond 1 har nivå 6, Som Ali. Inte med: hans löpning (kalorierna – Filip ska gå upp i vikt), sparring och speedboll (klubb)."); } catch(e){}
+  return L;
+})(atCoachLines);
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {
+  aliSlass: ds => { const d = atDay(ds), b = d && (d.blocks || []).find(x => x && x.id === "slass"); return b ? {ex: b.ex.slice(), note: b.note, min: b.min, bonus: !!b.bonus} : null; },
+  aliFn: () => ({n: fnN(), len: FN.length, last: FN[FN.length - 1][0]}), aliFnSet: n => fnSet(n), aliRep,
+  aliBx: () => BX ? {phase: BX.phase, rep: BX.cfg.rep || null, rounds: BX.cfg.rounds, round: BX.cfg.round, lvl: ($("bxLvl") || {}).textContent, nums: ($("bxNums") || {}).textContent, names: ($("bxNames") || {}).textContent} : null,
+  aliFinish: () => { if (BX){ BX.done = 1; bxFinish(false); } }, aliBoxLog: () => boxLog.length,
+  aliSim: ms => { if (BX){ BX.phase = "round"; BX.roundStart = Date.now() - ms; BX.end = Date.now() + (180000 - ms); bxLoop(); } }});
+
 /* ---------- Kärnan och bonus, och nivåerna (6 dec 2026, lr36m) ---------- */
 // Filip 6 dec 22.50: "blir det överväldigande med alla dessa övningar?" Appens egna minuter för veckan 7–13 december var 185, 160, 212,
 // 185, 160, 127 och 188 – drygt 20 timmar, och även vilodagen över 2 timmar. Gympassen själva är ca 3 timmar av det. Förslaget: varje dag
@@ -27653,6 +27751,8 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // 23.24: "okej kan vi justera till perfektion". Dagarna i schemat är desamma – det enda som ändras är vad som räknas. Från 6 december
 // (efter midnatt är appens dag fortfarande söndagen); dagarna före ändras inte.
 const KB_FROM = "2026-12-06", KB_KEY = "gymschema.niva.v1", KB_RUN = 28;
+// Dagarna i rad: en liten flamma ritad som de andra ikonerna – appen har inga emoji i texten (designregeln)
+const KB_FLAME = '<svg class="kb-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.7 3.3-1.6 4.9-1.6 7.6 0 1.3.9 2.3 2.1 2.3 1.4 0 2.1-1.2 1.9-2.8 2.3 1.7 3.5 4.1 3.5 6.5 0 3.5-2.8 6-6.5 6s-6.5-2.5-6.5-6c0-4.7 4.4-7.2 7.1-13.6z"/></svg>';
 const KB_FOOT = "Kärnan först – dagen är klar när den är klar. Bonusen under gör du bara om du har tid och lust, och den räknas inte.";
 const KB_NIVA = [null,
   {name: "Kärnan", add: "Gympassen med magen, Slåss, hållningen, morgonsträcken, Bruce Lees stretch och kvällsvilan varje dag, intervallerna med rörligheten, spänsten med viktvästen och fötterna på vilodagen."},
@@ -27733,14 +27833,14 @@ const kbDays = n => n + (n === 1 ? " dag" : " dagar");
 function kbChipHTML(day){ const n = day && day.kb ? day.blocks.filter(b => b.bonus).length : 0; return n ? '<span class="at-chip kb-chip">+ ' + n + ' bonus</span>' : ''; }
 function kbRunTxt(st){
   if (!st.run) return "Klara kärnan i dag, så börjar räkningen";
-  return "🔥 " + kbDays(st.run) + " i rad" + (st.lv >= 4 ? " · högsta nivån" : st.open ? " · nivå " + (st.lv + 1) + " är upplåst" : " · " + Math.max(0, KB_RUN - st.run) + " kvar till nivå " + (st.lv + 1));
+  return kbDays(st.run) + " i rad" + (st.lv >= 4 ? " · högsta nivån" : st.open ? " · nivå " + (st.lv + 1) + " är upplåst" : " · " + Math.max(0, KB_RUN - st.run) + " kvar till nivå " + (st.lv + 1));
 }
 // Rutan överst i Atlet idag: nivån, dagarna i rad, knappen när nästa nivå är upplåst och – utfällt – alla nivåerna
 function kbBoxHTML(){
   const ti = iso(today()); if (ti < KB_FROM) return "";
   const st = kbState(), N = KB_NIVA[st.lv];
   let h = '<div class="kb-lv" id="kbLv"><button type="button" class="kb-lvb" data-kb="tog" aria-expanded="' + kbOpen + '"><span class="kb-badge num">Nivå ' + st.lv + '</span>' +
-    '<span class="kb-lt"><b>' + esc(N.name) + '</b><small>' + esc(kbRunTxt(st)) + '</small></span><span class="kb-chev" aria-hidden="true">›</span></button>';
+    '<span class="kb-lt"><b>' + esc(N.name) + '</b><small>' + (st.run ? KB_FLAME : '') + esc(kbRunTxt(st)) + '</small></span><span class="kb-chev" aria-hidden="true">›</span></button>';
   if (st.lv < 4 && !st.open && !st.nx) h += '<span class="at-bar" role="img" aria-label="' + st.run + ' av ' + KB_RUN + ' dagar"><i style="width:' + Math.min(100, Math.round(st.run / KB_RUN * 100)) + '%"></i></span>';
   if (st.nx) h += '<div class="kb-row"><span>Nivå ' + st.nx.n + ' · ' + esc(KB_NIVA[st.nx.n].name) + ' börjar i morgon.</span>' + (readOnly ? '' : '<button type="button" class="a3-mvb" data-kb="undo">Ångra</button>') + '</div>';
   else if (st.open && !readOnly){
@@ -27790,7 +27890,7 @@ atWeekHTML = (f => function(){
 function kbDpLineHTML(){
   const st = kbState();
   return '<button type="button" class="kb-dpl" data-kb="go" aria-label="Nivå ' + st.lv + ', ' + esc(KB_NIVA[st.lv].name) + '. ' + esc(kbRunTxt(st)) + '"><span class="kb-badge num">Nivå ' + st.lv + '</span><span>' + esc(KB_NIVA[st.lv].name) +
-    (st.run ? ' · 🔥 ' + kbDays(st.run) + ' i rad' : '') + (st.open ? ' · nivå ' + (st.lv + 1) + ' upplåst' : '') + '</span></button>';
+    (st.run ? ' · ' + KB_FLAME + kbDays(st.run) + ' i rad' : '') + (st.open ? ' · nivå ' + (st.lv + 1) + ' upplåst' : '') + '</span></button>';
 }
 dpHTML = (f => function(){
   const day = dpDay(); if (!day || !day.kb) return f.apply(this, arguments);
@@ -27808,7 +27908,7 @@ dpHTML = (f => function(){
   const rows = core.map((b, i) => row(b, i, false)).join(""), brows = bon.map((b, i) => row(b, i, true)).join("");
   const all = core.length > 0 && nDone >= core.length;
   return '<section class="bt-t wide dp-card" id="dpCard" aria-label="Dagens plan"><div class="dp-hd"><span class="bt-l">Dagens plan</span><span class="dp-sum num">' +
-    (all ? 'Kärnan klar ✓' : nDone + ' av ' + core.length + ' i kärnan') + (min ? ' · ca ' + min + ' min' : '') + '</span></div>' + kbDpLineHTML() +
+    (all ? 'Kärnan klar' : nDone + ' av ' + core.length + ' i kärnan') + (min ? ' · ca ' + min + ' min' : '') + '</span></div>' + kbDpLineHTML() +
     '<ol class="dp-list">' + rows + '</ol>' +
     (bon.length ? '<div class="kb-dpb"><span>Bonus · om du har tid och lust</span><span class="num">ca ' + bmin + ' min</span></div><ol class="dp-list">' + brows + '</ol>' : '') + '</section>';
 })(dpHTML);
@@ -27883,7 +27983,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612070005, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612070025, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -27915,7 +28015,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "7 dec 00.05", BUILD_NOTE = "Kärnan och bonus – dagen är klar när kärnan är klar, och nivåer upp till Superhuman";
+const BUILD = "7 dec 00.25", BUILD_NOTE = "Hopprepet som Ali först i Slåss, och fotarbete nivå 6: Som Ali";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
