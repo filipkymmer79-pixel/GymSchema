@@ -6023,6 +6023,20 @@ svg.blf{width:100%;height:auto;display:block;border-radius:10px}
 .dp-row.kb-b .dp-n{box-shadow:none;border:2px dashed var(--off,var(--line))}
 .dp-row.kb-b.done .dp-n{border:0}
 .dp-row.kb-b .dp-t{font-weight:600}
+/* Logga med ett tryck (7 dec 2026, lr36o): cirkeln i Dagens plan är en egen knapp */
+.dp-list.kb-dl li{display:flex;align-items:center}
+.dp-list.kb-dl li + li{border-top:1px solid var(--line)}
+.dp-list.kb-dl li .dp-row{flex:1;min-width:0;border-top:0}
+.kb-ck{flex:none;position:relative;margin:0 12px 0 0;padding:0;border:0;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.kb-ck::after{content:"";position:absolute;inset:-9px}
+.kb-ck.now{background:var(--day);box-shadow:none;color:var(--on-day)}
+.kb-ck.done{background:var(--ink);box-shadow:none;color:var(--surface)}
+.kb-ck.kb-b:not(.done){box-shadow:none;border:2px dashed var(--off,var(--line))}
+.kb-ck:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.kb-all{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 0 6px;border-top:1px solid var(--line)}
+.kb-all span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.dg-sum + .kb-all{border-top:0;padding:2px 0 8px}
+.kb-undo{border:0;background:none;padding:6px 0;margin:0;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 
 <div class="app">
@@ -10849,7 +10863,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "7 dec 00.25" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "7 dec 00.35" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -12023,7 +12037,7 @@ const GU = [
     ["‹", "Igår", "Se hela gårdagen igen – gympasset, alla block med övningarna och vanorna – och bocka av det du gör i efterhand; det räknas på den dagen. Ta med till i dag lägger blocken överst på Idag som ett stort extra-block, bara den dagen. Välj dag i raden överst, upp till sex dagar bakåt. Dagen byter kl 04, så det du gör efter midnatt räknas på kvällen.", "pass", "#strip .dg-btn", "", "Knappen ‹ Igår sitter i veckorutan på Idag."],
     ["›", "I morgon", "Se hela morgondagen i förväg – gympasset med övningarna och vikterna som står på tur, och alla block med övningarna. Välj dag i raden överst, upp till sex dagar framåt, eller tryck på en dag som kommer i veckoraden. Bara att titta på: du bockar när dagen är här. Tillbaka till idag tar dig tillbaka.", "pass", "#strip .fw-btn", "", "Knappen I morgon › sitter bredvid ‹ Igår i veckorutan på Idag."],
     ["🎯", "Rutorna högst upp", "Den stora rutan är dagens pass i passets färg, och den runda knappen startar Kör passet. Under den: hur mycket som är klart, nästa set, Atlet i dag och hur länge passet tar. Varje flik har sina egna rutor.", "pass", "#rgHero"],
-    ["🏆", "Kärnan och nivåerna", "Varje dag har en kärna – det du ska göra – och bonus under, som du bara gör om du har tid och lust. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv.", "pass", "#kbLv", "#dpCard"],
+    ["🏆", "Kärnan och nivåerna", "Varje dag har en kärna – det du ska göra – och bonus under, som du bara gör om du har tid och lust. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv. Bocka snabbt: tryck på cirkeln i Dagens plan så bockas hela blocket, eller Bocka hela kärnan – också i efterhand under I går.", "pass", "#kbLv", "#dpCard"],
     ["📋", "Dagens plan", "Allt du ska göra i dag i en lista direkt under den stora rutan på Idag – varje del i ordning, gympasset också, med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna.", "pass", "#dpCard"],
     ["🥊", "Snabba slag", "Snabbhetsronden – Bruce Lees snabbhet sist i Skuggboxning: 6 × 10 s så snabba slag du kan, 30 s vila, med timer och röst. Den byter ut rond 3 – Slag i rörelse finns kvar i Slåss.", "pass", "#atCard"],
     ["🪢", "Hopprep som Ali", "Slåss börjar med en rond hopprep, 3 min – det som förut stod i texten. Knappen Hopprepet i blocket ger timer och röst: studsa på tårna, växla fötter och Ali-shuffle. Samma tid som förut.", "pass", "#atCard"],
@@ -20416,6 +20430,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["7 dec", "Logga med ett tryck: tryck på cirkeln på en rad i Dagens plan så bockas hela blocket – tryck igen så tas bocken bort. Bocka hela kärnan bockar allt i kärnan på en gång, med Ångra. Samma knapp finns under I går, så en dag som varit går att logga i efterhand. Dagarna i rad räknas på bockarna.", ["Kärnan och nivåerna", "Dagens plan"]],
   ["7 dec", "Mer Muhammad Ali: Slåss börjar med hopprepet som Ali – en rond på 3 min med timer och röst (studsa, växla fötter, Ali-shuffle) i stället för texten om hopprep. Fotarbetet har fått nivå 6, Som Ali: dansa, Ali-shuffle och luta dig bakåt undan jabben. Ingen extra tid – byt in, inte ovanpå.", ["Hopprep som Ali", "Fotarbete i sex nivåer"]],
   ["6 dec", "Kärnan och bonus: varje dag har en kärna – det du ska göra – och bonus under, som står kvar men bara om du har tid och lust. Dagen är klar när kärnan är klar. Dagarna är desamma. Kärnan är ca 12,5 timmar i veckan i stället för drygt 20. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman.", ["Kärnan och nivåerna", "Dagens plan"]],
   ["6 dec", "Sju nya övningar från videorna du skickade, med teckningar: fingrarna mellan tårna, tårna böjda under och sträckta och valvbron i Fötter och balans – och stående knälyft, sidliggande benlyft och magliggande benlyft i Rörlighet. Fötter och balans tar 24 min, Rörlighet 22 min", ["Fötter och balans", "Rörlighet"]],
@@ -27902,16 +27917,99 @@ dpHTML = (f => function(){
     if (bonus) bmin += +b.min || 0; else { if (done) nDone++; min += +b.min || 0; }
     const right = part ? c[0] + "/" + c[1] : b.min ? b.min + " min" : "";
     const lab = (bonus ? "Bonus: " : "") + b.name + (b.min ? ", " + b.min + " min" : "") + (done ? ", klart" : part ? ", " + c[0] + " av " + c[1] + " klara" : k === "now" ? ", står på tur" : "");
-    return '<li><button type="button" class="dp-row' + (k ? " " + k : "") + (bonus ? " kb-b" : "") + '" data-dp="' + esc(b.id) + '" aria-label="' + esc(lab) + '">' +
-      '<span class="dp-n num" aria-hidden="true">' + (done ? "✓" : bonus ? "+" : i + 1) + '</span><span class="dp-t">' + esc(b.name) + '</span>' + (right ? '<span class="dp-m num">' + right + '</span>' : '') + '</button></li>';
+    const cls = "kb-ck dp-n num" + (k ? " " + k : "") + (bonus ? " kb-b" : ""), sym = done ? "✓" : bonus ? "+" : i + 1;
+    // Cirkeln: tryck = hela blocket bockat (igen = bocken bort). Ett block som blir klart av sig självt (passet sparat, klockan) är bara en ring.
+    const ck = kbCanTick(b, day.date) ? '<button type="button" class="' + cls + '" data-kbk="' + esc(b.id) + '" aria-pressed="' + done + '" aria-label="' + esc((done ? "Ta bort bocken: " : "Bocka hela ") + b.name) + '">' + sym + '</button>'
+      : '<span class="' + cls + '" aria-hidden="true">' + sym + '</span>';
+    return '<li>' + ck + '<button type="button" class="dp-row' + (k ? " " + k : "") + (bonus ? " kb-b" : "") + '" data-dp="' + esc(b.id) + '" aria-label="' + esc(lab) + '">' +
+      '<span class="dp-t">' + esc(b.name) + '</span>' + (right ? '<span class="dp-m num">' + right + '</span>' : '') + '</button></li>';
   };
   const rows = core.map((b, i) => row(b, i, false)).join(""), brows = bon.map((b, i) => row(b, i, true)).join("");
   const all = core.length > 0 && nDone >= core.length;
   return '<section class="bt-t wide dp-card" id="dpCard" aria-label="Dagens plan"><div class="dp-hd"><span class="bt-l">Dagens plan</span><span class="dp-sum num">' +
     (all ? 'Kärnan klar' : nDone + ' av ' + core.length + ' i kärnan') + (min ? ' · ca ' + min + ' min' : '') + '</span></div>' + kbDpLineHTML() +
-    '<ol class="dp-list">' + rows + '</ol>' +
-    (bon.length ? '<div class="kb-dpb"><span>Bonus · om du har tid och lust</span><span class="num">ca ' + bmin + ' min</span></div><ol class="dp-list">' + brows + '</ol>' : '') + '</section>';
+    '<ol class="dp-list kb-dl">' + rows + '</ol>' + kbAllHTML(day) +
+    (bon.length ? '<div class="kb-dpb"><span>Bonus · om du har tid och lust</span><span class="num">ca ' + bmin + ' min</span></div><ol class="dp-list kb-dl">' + brows + '</ol>' : '') + '</section>';
 })(dpHTML);
+/* ---------- Logga med ett tryck (7 dec 2026, lr36o) ---------- */
+// Filip 7 dec 00.16: "har gjort allt hemma osv men har inte orkat logga skiten". Dagarna i rad räknas på bockarna, så det ska gå fort:
+// cirkeln i Dagens plan bockar hela blocket, och Bocka hela kärnan bockar allt i kärnan på en gång (Ångra så länge appen är öppen).
+// I går-sidan har samma knapp – en dag som varit går att logga i efterhand.
+// Kan blocket bockas här? Hållningen ja; block med övningar om någon övning bockas; annars bocken "blk:" – men inte ett block som blivit
+// klart av sig självt (passet sparat, klockan), den bocken går inte att ta bort härifrån.
+function kbCanTick(b, d){
+  if (!b || readOnly) return false;
+  if (b.id === "hallning") return true;
+  if (b.ex) return atExIds(b).length > 0;
+  return !atBlkAuto(b, d) || !!atDn(d)["blk:" + b.id];
+}
+function kbTick(d, b, on){
+  if (b.id === "hallning"){
+    const day = habits[d] || (habits[d] = {});
+    if (on) day.hall = true; else delete day.hall;
+    atHallG().forEach(g => { if (atDn(d)["hall:" + g.key]) atSet(d, "hall:" + g.key, false); });
+    if (!Object.keys(day).length) delete habits[d];
+    store("lyftloggen.habits.v1", habits);
+    return;
+  }
+  const ids = b.ex ? atExIds(b) : [];
+  if (ids.length) ids.forEach(id => atSet(d, id, on)); else atSet(d, "blk:" + b.id, on);
+}
+const kbFull = (b, d) => (c => c[1] > 0 && c[0] >= c[1])(atBlkCount(b, d));
+function kbToggle(d, id){
+  const day = atDay(d), b = day && (day.blocks || []).find(x => x.id === id); if (!b || !kbCanTick(b, d)) return;
+  const was = kbFull(b, d);
+  kbTick(d, b, !was); kbMemo = null;
+  if (kbFull(b, d) === was){ toast("Bocka det här blocket i Atlet idag"); try { dpGo(id); } catch(e){} return; }
+  toast(was ? "Bocken borttagen: " + b.name : "Klart: " + b.name);
+  atRefresh(); if (typeof ntSoon === "function") ntSoon();
+}
+let kbSnap = null;   // Ångra: dagen som den var före Bocka hela kärnan (bara så länge appen är öppen)
+function kbAll(d){
+  const day = atDay(d); if (!day || !day.kb || readOnly) return;
+  const todo = day.blocks.filter(b => !b.bonus && kbCanTick(b, d) && !kbFull(b, d)); if (!todo.length) return;
+  kbSnap = {d, done: JSON.parse(JSON.stringify(atl.done[d] || {})), hab: habits[d] ? JSON.parse(JSON.stringify(habits[d])) : null};
+  todo.forEach(b => kbTick(d, b, true)); kbMemo = null;
+  const c = atDayCount(atDay(d));
+  toast(c[1] > 0 && c[0] >= c[1] ? "Kärnan klar – " + todo.length + " block bockade" : "Bockat – resten bockar du i Atlet idag");
+  atRefresh(); if (typeof ntSoon === "function") ntSoon();
+}
+function kbAllUndo(d){
+  if (!kbSnap || kbSnap.d !== d || readOnly) return;
+  const x = kbSnap; kbSnap = null;
+  if (Object.keys(x.done).length) atl.done[d] = x.done; else delete atl.done[d];
+  atSave();
+  if (x.hab) habits[d] = x.hab; else delete habits[d];
+  store("lyftloggen.habits.v1", habits);
+  kbMemo = null; toast("Bockarna är ångrade"); atRefresh(); if (typeof ntSoon === "function") ntSoon();
+}
+function kbAllHTML(day){
+  if (readOnly || !day || !day.kb) return "";
+  const c = atDayCount(day), all = c[1] > 0 && c[0] >= c[1];
+  if (all) return kbSnap && kbSnap.d === day.date ? '<div class="kb-all"><button type="button" class="kb-undo" data-kba="undo" data-d="' + day.date + '">Ångra bockarna</button></div>' : '';
+  if (!day.blocks.some(b => !b.bonus && kbCanTick(b, day.date) && !kbFull(b, day.date))) return "";
+  return '<div class="kb-all"><button type="button" class="btn sm kb-allb" data-kba="all" data-d="' + day.date + '">Bocka hela kärnan</button><span>Har du gjort allt? Ett tryck.</span></div>';
+}
+// I går och dagarna före: samma knapp under raden med hur mycket som är klart
+dgHTML = (f => function(ds){
+  const h = f.apply(this, arguments);
+  try {
+    if (!ds || readOnly || ds >= iso(today()) || ds < KB_FROM) return h;
+    const day = atDay(ds); if (!day || !day.kb) return h;
+    const x = kbAllHTML(day); if (!x) return h;
+    const i = h.indexOf('<div class="dg-sum">'), j = i >= 0 ? h.indexOf("</div>", i) : -1;
+    return j >= 0 ? h.slice(0, j + 6) + x + h.slice(j + 6) : h;
+  } catch(e){ return h; }
+})(dgHTML);
+document.addEventListener("click", e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const k = t.closest("[data-kbk]"); if (k){ kbToggle(iso(today()), k.dataset.kbk); return; }
+  const a = t.closest("[data-kba]"); if (!a) return;
+  const d = a.dataset.d || iso(today());
+  if (a.dataset.kba === "all") kbAll(d); else if (a.dataset.kba === "undo") kbAllUndo(d);
+});
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {kbToggle, kbAll, kbAllUndo,
+  kbCan: ds => { const d = atDay(ds); return (d.blocks || []).filter(b => kbCanTick(b, ds)).map(b => b.id); }});
 function kbGo(){
   const ny = typeof NY !== "undefined" && NY && typeof nyTab === "function";
   try { const el0 = $("kbLv"); if (ny && el0) nyReveal(el0); } catch(e){}
@@ -27983,7 +28081,7 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612070025, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612070035, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -28015,7 +28113,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "7 dec 00.25", BUILD_NOTE = "Hopprepet som Ali först i Slåss, och fotarbete nivå 6: Som Ali";
+const BUILD = "7 dec 00.35", BUILD_NOTE = "Logga med ett tryck: cirkeln bockar hela blocket, och Bocka hela kärnan";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
