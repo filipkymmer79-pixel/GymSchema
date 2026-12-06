@@ -528,6 +528,49 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 .rk.min{background:var(--tint)}
 .msg.harreak .msgk .tid{margin-top:4px}
 .sett{align-self:flex-end;display:flex;align-items:center;gap:5px;margin:2px 44px 0 6px;font:650 11.5px/1.2 var(--font);color:var(--svag)}
+
+/* Vem får notiser: raden under mitt meddelande, remsan för den som själv saknar notiser, pricken i huvudet och hjälpen */
+.notisinfo{display:grid;gap:6px;margin:10px 0 2px}
+.notisrad{display:flex;align-items:center;gap:11px;width:100%;padding:10px 14px 10px 10px;border-radius:18px;background:var(--yta);text-align:left;box-shadow:0 1px 1px rgba(0,0,0,.04);transition:transform .1s}
+.notisrad:active{transform:scale(.98)}
+.notisrad>span:nth-child(2){flex:1;min-width:0}
+.notisrad b{display:block;font:750 14px/1.25 var(--font)}
+.notisrad small{display:block;font:550 12.5px/1.3 var(--font);color:var(--svag);margin-top:2px}
+.notisrad i{font:800 13px/1 var(--font);font-style:normal;color:var(--accent);flex:none}
+.nik{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;background:#FDE4E1;color:var(--rod)}
+.nik svg{width:18px;height:18px;stroke-width:2.2}
+.vet .nik{background:var(--yta3);color:var(--svag)}
+.pa .nik{background:#DDF3E6;color:var(--ok)}
+.minnotis{display:flex;align-items:center;gap:2px;margin:0 0 8px;padding:4px;border-radius:18px;background:var(--yta);box-shadow:inset 0 0 0 1.5px #F6C9C4}
+.minnotisk{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:3px 8px 3px 3px;border-radius:14px;text-align:left}
+.minnotisk>span:nth-child(2){flex:1;min-width:0}
+.minnotisk b{display:block;font:750 14px/1.2 var(--font)}
+.minnotisk small{display:block;font:550 12.5px/1.3 var(--font);color:var(--svag);margin-top:1px}
+.minnotisk i{font:800 13px/1 var(--font);font-style:normal;color:var(--accent);flex:none}
+.minnotis .nik{width:32px;height:32px;border-radius:10px}
+.minnotis .nik svg{width:17px;height:17px}
+.minnotisx{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--svag);flex:none}
+.minnotisx svg{width:16px;height:16px}
+button.trio{border-radius:99px}
+.tava{position:relative;display:inline-flex;border-radius:50%}
+.trio .tava+.tava{margin-left:-8px}
+.tava.tyst::after{content:"";position:absolute;left:50%;bottom:-4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--rod);box-shadow:0 0 0 2px var(--bg);z-index:2}
+.nstatus{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:var(--yta);margin-top:4px}
+.nstatus>div{flex:1;min-width:0}
+.nstatus b{display:block;font:900 19px/1.15 var(--font);letter-spacing:-.01em}
+.nstatus small{display:block;font:550 13.5px/1.35 var(--font);color:var(--svag);margin-top:4px}
+.nstatus .kollat{font-size:12px;color:var(--svagare);margin-top:6px}
+.nstatus .nik{width:42px;height:42px;border-radius:14px}
+.nstatus .nik svg{width:21px;height:21px}
+.nsteg{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:n}
+.nsteg li{counter-increment:n;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:18px;background:var(--yta);font:600 15px/1.4 var(--font)}
+.nsteg li::before{content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--svart);color:#fff;display:grid;place-items:center;font:800 13px/1 var(--font)}
+.nchip{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:#FDE4E1;color:var(--rod)}
+.nchip.pa{background:#DDF3E6;color:var(--ok)}
+.nchip.vet{background:var(--yta3);color:var(--svag)}
+.nchip svg{width:16px;height:16px}
+.rik.rod{background:var(--rod)}
+.rik.gra{background:var(--svagare)}
 .sett svg{width:13px;height:13px;stroke-width:3;color:var(--ok)}
 .skriver .bub{display:flex;gap:5px;align-items:center;padding:14px 16px;background:var(--yta)}
 .skriver .bub i{width:8px;height:8px;border-radius:50%;background:var(--svagare);animation:prick 1.2s infinite}
@@ -747,7 +790,7 @@ details.mer[open]>summary svg{transform:rotate(180deg)}
 <script>
 (() => {
 'use strict';
-const VERSION = '3.0', FRO = '9mZt0Xm67SEwGyiUAxL8adhsLNh4t8xllHi_c1gGDcc9hxJw9vIRxdfklhWVLuc7NNAVJFDOzIBadsaVFioCYeLU6WHUuWevfoVd6C6KyZWhnADwaNi2PAdqFTRMTePOfixSdrgV1M4cKGnhgT9oGSbfQn1pd8Tpt2QS9Qy6yGwJAxNZRrsrGZfPJDfjARrTqZEPvFh7SAgueVuE6rc2pjIZGzC6CH2E5oCOSchl_BuUR0xSe89oWVfDf6UKjJgU5Pe4RqMa8Y1Imz8OiUSFcNnLKkGRkEYTNh6SiIu5xJRUDg-4DCxkCibkYdS6Qar_4eQjkjxLj9V4EPT2kfrwTX2RH9w8qDHqkJAMulnjKxJcb42LJBe0LaVHK78C1af3N796AFgwLtHtbf7hiFARJhJ8UhK1aoxyD2P4oiMhMbVwtm8G34d-agMMBKMnqU13ahN1uFxPfXDzJto25W9tPeUW31nqzzKvHXBtpw1b9tQwXTKutRvRw3bVb1wMlu-Cf-S13adtyky5ByS0DIZW5_600KidFDCPYgLvS2ygIxHZyf98wz3nu4Gs09Xo3vyYebxqukstJoZlodiRzMp-n48m7ag_rANeCSO7JphNozTmuYfagY7Qtc8BVyirBczvwZVfrkiMSc_sFVzHuyLZrJ_qs1K83uvepXhpzFOBf4hmQRobozb5iC3lGqGcywyK9MY29lASBM5Y-vcBdfmgC-gQL-reTxq555addAVUTIR2iGiK85pdvQnhqhWRPn9CW0X6CLLqPtynxTlHPgnhubEngRgxmqyEHAFuE0-aMVDxRb8kKlhkH4YiPJpsnHdbwvfZQTjH7bjbVfO0ebzI_S8YXGQFd0iqytirtdYihF9MrvZU_-KlnWRd8P0QBto4ppHjgqrHD60Tge9-TIIIteVPPdjahB9sEfUTmOOpjAvVs-5Efl_vjELjR62im4KV3b8VselqhC5D9LpXvGcnTVqIX_nLvbD_ZEn9-d7lGN9Mp2spD8CuX6W24GARm48YTokGCwPZ0gHE3ppAjX-b27s5om_gsaFM8omXRvfZeOKs3E7xQFdt8UCfT8iRvxdLkY04iI0ujZhh70J9FGFzqKWh7nO0JrYUNZbK6azZA3bzuJK2Ge6jfxPIele3bPRaemlGnMFJ01xMYYKFbidMiT0OrCPEIrXNncLvM4Qsr4pS9pLuP8jd1RAKM1ZmcXDPiXzR5tVxlKjwxM5lbTqKMX5edP8x-Ykk2yrDH37R4FDjgp-Vk6bwe5gRPOvAHw2XQC6LTxCPtWxvFzUtzFfEcQh118_RFSQS2KdHiytJiJRQ0yvWy3Zpyx5jg-qnn0-BeXDdumvadYBk1Vx_lMqeThbOvgU-UeWiQ_xeOeaDPhxpCduPAhn1TrPoRYcMSu1ErnWDJtokSOg01ygYL8O6Jm5AqaqG4E5KJMxXMNnpmcIMa6hBEkxM8_5KJYwemNK-IFMzvf4lRMsskFowPHI-lavNV1NsRiXoWp1eRBWlqHK4gWVFJf-GZwC7Gxn4xGkwcP-JS_qINPxu36QZ1RLJopJl860fFirdZ90oVHDv6ZVcNN0i22OjOwtE9T7_5XxIApfebZdnU-aTvztdUShoU9Y9FwGxvvoKk4kfk0mU-4p_6EFJbMPR-jSMWvR3Ap5HeNXbYFwF_Q6WtezuNMPxg_rGVbfvwG-8ors9Mt-uFDtbIAVWaKKO1npt4oy86AJFe3YNXzG6yfNG2oc0NmGB7Bul_eafXg1KD4iPZyLH3cVXsfwsmH7h4YEQSJKDaYMgH7szQXJhFGMJKHV4vd15mNaXNpb7Hq9CurL4sCQDRPHbLU_bZlKfoito0lGjByQIJaONEl87R2nDMwCPV2SXW59P_byyHGfV6JKDE9R_8qpCJDgdvU_3GknteUDAEjTS3Sp0vQ3A4fr3Mb6NgQLkDq9HoKVCDdurP-5ENROBqZ1smMluWnZUaRNew4XZY7gr82F14T208Drpz4MnARpotRYdjkvBxQhDUJfgefAaFDkd9IK9_-OHv-vrn2i9FITgGOx6ZuTfXsvv2odN2pmOt12TXSONI5myZ0_k9UzObos6YWCeW34IX4-dtTPbrwU1rLlzJO3Z2uiIvWZuFc8KomCpl2iMAKEjndXESNtRexCgaX99xBKNCJX5c9pGWQ3ZTXvLovgy18md9djirpoolLmOWfe0Y8Wn-EXF76xGKzqbD8_9q9wFHOrOQIHOBpgVcIt9aIV7T8a2CRSMB-XNs_pz8FpcYR8_oW7hVPa5bfq_h7ZZAqPvgI-RsFalplv870Okp4yYF18PZNpJAfoFMQQ90hUQd8ewClriUwAj7Uluwb9eKxv7zMSOV52TFWG2u5x3ngsWGkpHZ2O3gHfcFD_ivX8gUaqVCOEe_xFn1OzADlNi_SlQUfGrPxppDw01XSysnLZM7VUhqQYCqnibXIJobiOFLKedgCE3zGB7x_3rVVcvyEKiVX5n2auGQMQmaLXCqaWsHQYlVp1Mb3E3Tfy4Hn_wNM3D3vB1tZVp-N9CErAobd8Jupx-5tnb63QJnfC6QGs14kCP4_yFZ6J4hm3OfzHKM2dcgjB5TYJ1cyd2M2MNRzwHSWGAo3tsA5QIjmpKdkg3474gfRNvre-ihsfdWZD8OTIMbiP2KUgP9UfxK8lBntSkxBPiziLSnxGYrw', FRO_SLUT = 1798915420240;
+const VERSION = '3.1', FRO = '9mZt0Xm67SEwGyiUAxL8adhsLNh4t8xllHi_c1gGDcc9hxJw9vIRxdfklhWVLuc7NNAVJFDOzIBadsaVFioCYeLU6WHUuWevfoVd6C6KyZWhnADwaNi2PAdqFTRMTePOfixSdrgV1M4cKGnhgT9oGSbfQn1pd8Tpt2QS9Qy6yGwJAxNZRrsrGZfPJDfjARrTqZEPvFh7SAgueVuE6rc2pjIZGzC6CH2E5oCOSchl_BuUR0xSe89oWVfDf6UKjJgU5Pe4RqMa8Y1Imz8OiUSFcNnLKkGRkEYTNh6SiIu5xJRUDg-4DCxkCibkYdS6Qar_4eQjkjxLj9V4EPT2kfrwTX2RH9w8qDHqkJAMulnjKxJcb42LJBe0LaVHK78C1af3N796AFgwLtHtbf7hiFARJhJ8UhK1aoxyD2P4oiMhMbVwtm8G34d-agMMBKMnqU13ahN1uFxPfXDzJto25W9tPeUW31nqzzKvHXBtpw1b9tQwXTKutRvRw3bVb1wMlu-Cf-S13adtyky5ByS0DIZW5_600KidFDCPYgLvS2ygIxHZyf98wz3nu4Gs09Xo3vyYebxqukstJoZlodiRzMp-n48m7ag_rANeCSO7JphNozTmuYfagY7Qtc8BVyirBczvwZVfrkiMSc_sFVzHuyLZrJ_qs1K83uvepXhpzFOBf4hmQRobozb5iC3lGqGcywyK9MY29lASBM5Y-vcBdfmgC-gQL-reTxq555addAVUTIR2iGiK85pdvQnhqhWRPn9CW0X6CLLqPtynxTlHPgnhubEngRgxmqyEHAFuE0-aMVDxRb8kKlhkH4YiPJpsnHdbwvfZQTjH7bjbVfO0ebzI_S8YXGQFd0iqytirtdYihF9MrvZU_-KlnWRd8P0QBto4ppHjgqrHD60Tge9-TIIIteVPPdjahB9sEfUTmOOpjAvVs-5Efl_vjELjR62im4KV3b8VselqhC5D9LpXvGcnTVqIX_nLvbD_ZEn9-d7lGN9Mp2spD8CuX6W24GARm48YTokGCwPZ0gHE3ppAjX-b27s5om_gsaFM8omXRvfZeOKs3E7xQFdt8UCfT8iRvxdLkY04iI0ujZhh70J9FGFzqKWh7nO0JrYUNZbK6azZA3bzuJK2Ge6jfxPIele3bPRaemlGnMFJ01xMYYKFbidMiT0OrCPEIrXNncLvM4Qsr4pS9pLuP8jd1RAKM1ZmcXDPiXzR5tVxlKjwxM5lbTqKMX5edP8x-Ykk2yrDH37R4FDjgp-Vk6bwe5gRPOvAHw2XQC6LTxCPtWxvFzUtzFfEcQh118_RFSQS2KdHiytJiJRQ0yvWy3Zpyx5jg-qnn0-BeXDdumvadYBk1Vx_lMqeThbOvgU-UeWiQ_xeOeaDPhxpCduPAhn1TrPoRYcMSu1ErnWDJtokSOg01ygYL8O6Jm5AqaqG4E5KJMxXMNnpmcIMa6hBEkxM8_5KJYwemNK-IFMzvf4lRMsskFowPHI-lavNV1NsRiXoWp1eRBWlqHK4gWVFJf-GZwC7Gxn4xGkwcP-JS_qINPxu36QZ1RLJopJl860fFirdZ90oVHDv6ZVcNN0i22OjOwtE9T7_5XxIApfebZdnU-aTvztdUShoU9Y9FwGxvvoKk4kfk0mU-4p_6EFJbMPR-jSMWvR3Ap5HeNXbYFwF_Q6WtezuNMPxg_rGVbfvwG-8ors9Mt-uFDtbIAVWaKKO1npt4oy86AJFe3YNXzG6yfNG2oc0NmGB7Bul_eafXg1KD4iPZyLH3cVXsfwsmH7h4YEQSJKDaYMgH7szQXJhFGMJKHV4vd15mNaXNpb7Hq9CurL4sCQDRPHbLU_bZlKfoito0lGjByQIJaONEl87R2nDMwCPV2SXW59P_byyHGfV6JKDE9R_8qpCJDgdvU_3GknteUDAEjTS3Sp0vQ3A4fr3Mb6NgQLkDq9HoKVCDdurP-5ENROBqZ1smMluWnZUaRNew4XZY7gr82F14T208Drpz4MnARpotRYdjkvBxQhDUJfgefAaFDkd9IK9_-OHv-vrn2i9FITgGOx6ZuTfXsvv2odN2pmOt12TXSONI5myZ0_k9UzObos6YWCeW34IX4-dtTPbrwU1rLlzJO3Z2uiIvWZuFc8KomCpl2iMAKEjndXESNtRexCgaX99xBKNCJX5c9pGWQ3ZTXvLovgy18md9djirpoolLmOWfe0Y8Wn-EXF76xGKzqbD8_9q9wFHOrOQIHOBpgVcIt9aIV7T8a2CRSMB-XNs_pz8FpcYR8_oW7hVPa5bfq_h7ZZAqPvgI-RsFalplv870Okp4yYF18PZNpJAfoFMQQ90hUQd8ewClriUwAj7Uluwb9eKxv7zMSOV52TFWG2u5x3ngsWGkpHZ2O3gHfcFD_ivX8gUaqVCOEe_xFn1OzADlNi_SlQUfGrPxppDw01XSysnLZM7VUhqQYCqnibXIJobiOFLKedgCE3zGB7x_3rVVcvyEKiVX5n2auGQMQmaLXCqaWsHQYlVp1Mb3E3Tfy4Hn_wNM3D3vB1tZVp-N9CErAobd8Jupx-5tnb63QJnfC6QGs14kCP4_yFZ6J4hm3OfzHKM2dcgjB5TYJ1cyd2M2MNRzwHSWGAo3tsA5QIjmpKdkg3474gfRNvre-ihsfdWZD8OTIMbiP2KUgP9UfxK8lBntSkxBPiziLSnxGYrw', FRO_SLUT = 1798915420240;
 /* ---------- Hjälp ---------- */
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -828,6 +871,7 @@ const IK = {
   klocka: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   plats: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
   bjallra: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+  tyst: '<path d="M13.7 21a2 2 0 0 1-3.4 0M18.6 13A18 18 0 0 1 18 8M6.3 6.3A5.9 5.9 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.3-5M2 2l20 20"/>',
   knuff: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0M2 6.5A9 9 0 0 1 5 2.6M22 6.5a9 9 0 0 0-3-3.9"/>',
   penna: '<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
   soptunna: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
@@ -1029,10 +1073,11 @@ let MOLN = las('moln', {slots: {}, rev: {}});
 let MITT = las('mitt', {}), SMUTS = new Set(las('smuts', [])), BORT = las('bort', []), NOTISKO = las('notisko', []);
 let SKEV = las('skev', 0);
 const KLART = new Map();
-let LAPPAR = [], LOGG = [], SUMMA = {}, BILDER = {}, CHATT = {m: [], las: {}, skriver: {}, reakt: {}}, CHATT_VANTAR = [];
+let LAPPAR = [], LOGG = [], SUMMA = {}, BILDER = {}, CHATT = {m: [], las: {}, skriver: {}, reakt: {}}, CHATT_VANTAR = [], ENHETER = {};
 const sparaMitt = () => { spara('mitt', MITT); spara('smuts', Array.from(SMUTS)); spara('bort', BORT); spara('notisko', NOTISKO); };
 // b-f: Filips profilbild, c-f: det Filip har skrivit i chatten och när han senast läste den. Var och en skriver bara sina egna.
-const postTyp = i => i.indexOf('~') > 0 ? 'sido' : i.startsWith('s-') ? 'logg' : i.startsWith('z-') ? 'summa' : i.startsWith('b-') ? 'bild' : i.startsWith('c-') ? 'chatt' : 'lapp';
+// n-m-<mobil>: hur det står till med notiserna i en av mammas mobiler (se "Vem får notiser").
+const postTyp = i => i.indexOf('~') > 0 ? 'sido' : i.startsWith('s-') ? 'logg' : i.startsWith('z-') ? 'summa' : i.startsWith('b-') ? 'bild' : i.startsWith('c-') ? 'chatt' : i.startsWith('n-') ? 'enhet' : 'lapp';
 const nyttId = () => 'l' + slump(9);
 const nuStampel = minst => Math.max(Date.now() + SKEV, (minst || 0) + 1);
 
@@ -1078,10 +1123,11 @@ function berakna(l) {
 async function bygg() {
   const alla = Array.from(vinnare().values()), nu = Date.now();
   await Promise.all(alla.map(innehall));
-  const lappar = [], logg = [], summa = {}, sido = {}, bilder = {}, chatt = {m: [], las: {}, skriver: {}, reakt: {}};
+  const lappar = [], logg = [], summa = {}, sido = {}, bilder = {}, chatt = {m: [], las: {}, skriver: {}, reakt: {}}, enheter = {};
   for (const p of alla) {
     const o = p.x ? null : KLART.get(p.c), typ = postTyp(p.i);
     if (typ === 'sido') { if (o) { const a = p.i.split('~'); (sido[a[0]] || (sido[a[0]] = {}))[a[1]] = o; } }
+    else if (typ === 'enhet') { const b = p.i.split('-')[1]; if (o && FACK[b] && o.b === b && !(p.e && p.e < nu)) (enheter[b] || (enheter[b] = [])).push(Object.assign({}, o, {id: p.i})); }
     else if (typ === 'bild') { const b = p.i.slice(2); if (o && FACK[b] && typeof o.b === 'string' && /^[A-Za-z0-9+/=]+$/.test(o.b)) bilder[b] = 'data:image/jpeg;base64,' + o.b; }
     else if (typ === 'chatt') { const b = p.i.slice(2); if (o && FACK[b]) {
       chatt.las[b] = +o.l || 0; chatt.skriver[b] = +o.s || 0;
@@ -1098,7 +1144,7 @@ async function bygg() {
   }
   for (const l of lappar) { l.sido = sido[l.id] || {}; berakna(l); }
   lappar.sort((a, b) => (a.x.da || '9') < (b.x.da || '9') ? -1 : (a.x.da || '9') > (b.x.da || '9') ? 1 : (a.x.kl || '') < (b.x.kl || '') ? -1 : (a.x.kl || '') > (b.x.kl || '') ? 1 : (a.x.sk || 0) - (b.x.sk || 0));
-  LAPPAR = lappar; LOGG = logg.sort((a, b) => (b.kt || 0) - (a.kt || 0)); SUMMA = summa; BILDER = bilder;
+  LAPPAR = lappar; LOGG = logg.sort((a, b) => (b.kt || 0) - (a.kt || 0)); SUMMA = summa; BILDER = bilder; ENHETER = enheter;
   chatt.m.sort((a, b) => a.t - b.t); CHATT = chatt;
 }
 const synliga = () => { const nu = Date.now(); return LAPPAR.filter(l => !l.faller || l.faller > nu); };
@@ -1407,7 +1453,7 @@ function takt() {
   if (document.hidden || !NYCKEL) return;
   pollT = setTimeout(async () => { await hamta(); takt(); }, chattOppen() ? 2500 : Date.now() < snabbTill ? 7000 : 30000);   // med chatten öppen: var 2,5 sekund
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(pollT); else if (NYCKEL) { hamta(); takt(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(pollT); else if (NYCKEL) { hamta().then(() => rapportera(true)); takt(); } });
 window.addEventListener('online', () => { if (NYCKEL) hamta(); });
 window.addEventListener('offline', () => { UPPE = false; visaLampa(); });
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.ki === 'notis' && NYCKEL) { snabbTill = Date.now() + 60e3; hamta(); takt(); } });
@@ -1655,6 +1701,9 @@ function tradHtml(lage) {
     const st = sett.length ? sett.map(b => ava(b, 'mini')).join('') + 'Sett av ' + sett.map(namnI).join(' och ')
       : LAGE !== 'ok' ? 'Skickas när delningen är igång' : CHATT_VANTAR.indexOf(sista.i) >= 0 ? 'Skickas …' : ik('bock') + 'Skickat';
     h += '<div class="sett">' + st + '</div>';
+    // De som inte har sett det och inte får någon notis om det
+    const utan = LAGE === 'ok' ? ['f', 'm', 'p'].filter(b => b !== jag && sett.indexOf(b) < 0).map(b => [b, notisLage(b, 'komm')]).filter(x => x[1].k !== 'pa') : [];
+    if (utan.length) h += '<div class="notisinfo">' + utan.map(x => notisRadHtml(x[0], x[1])).join('') + '</div>';
   }
   for (const b of skriverNu()) h += '<div class="msg sist skriver"><span>' + ava(b, 'liten') + '</span><div class="msgk"><small class="vem2">' + esc(VILKA[b]) + ' skriver …</small><div class="bub"><i></i><i></i><i></i></div></div></div>';
   return h;
@@ -1705,11 +1754,21 @@ function chattArk() {
     const sedda = las('effekter', []), nu = Date.now();
     for (const q of CHATT.m.slice(-6)) { if (q.av === jag || nu - q.t > 10 * 60e3 || sedda.indexOf(q.i) >= 0) continue; const e = effektFor(q); if (e) { effektSedd(q.i); effekt(e); break; } }
   };
+  // Huvudet: de tre, med en liten prick hos den som inte får notiser. Ett tryck visar vem som får notiser.
+  const trioLagen = () => ['f', 'm', 'p'].map(b => b === jag ? 'pa' : notisLage(b, 'komm').k);
+  const trioHtml = () => { const K = trioLagen();
+    return '<button type="button" class="trio liten" data-akt="familj" data-k="' + K.join(',') + '" aria-label="Vem får notiser?">' + ['f', 'm', 'p'].map((b, i) => '<span class="tava' + (K[i] && K[i] !== 'pa' ? ' tyst' : '') + '">' + ava(b, 'mini2') + '</span>').join('') + '</button>'; };
+  const ritaRemsor = () => {
+    const t = $('#arkKnappar .trio'); if (t && t.dataset.k !== trioLagen().join(',')) t.outerHTML = trioHtml();
+    const m = $('#minNotis'), mh = minNotisHtml(); if (m && remsaH !== mh) { remsaH = mh; m.innerHTML = mh; }
+  };
+  let remsaH = '';
   return {typ: 'chatt', levande: true,
     bygg() {
-      return {titel: 'Chatten', knappar: '<span class="trio liten" aria-label="Filip, mamma och pappa">' + ['f', 'm', 'p'].map(b => ava(b, 'mini2')).join('') + '</span>',
+      remsaH = minNotisHtml();
+      return {titel: 'Chatten', knappar: trioHtml(),
         html: '<div class="trad" id="trad">' + tradHtml(lage) + '</div>',
-        botten: '<div class="chattover" id="chattOver">' + overHtml() + '</div><form class="skriv" autocomplete="off"><div class="svarrad" id="svarRad" hidden></div>' +
+        botten: '<div id="minNotis">' + remsaH + '</div><div class="chattover" id="chattOver">' + overHtml() + '</div><form class="skriv" autocomplete="off"><div class="svarrad" id="svarRad" hidden></div>' +
           '<div class="skrivrad"><button type="button" class="skrivknapp" data-akt="emoji" aria-label="Emojier" aria-pressed="false">' + IGLAD + '</button><button type="button" class="skrivknapp" data-akt="tider" aria-label="Skicka en tid" aria-pressed="false">' + IKAL2 + '</button>' +
           '<textarea class="in" id="chattText" rows="1" maxlength="500" enterkeyhint="send" placeholder="Meddelande" aria-label="Meddelande till ' + esc(andraTva()) + '"></textarea><button class="skicka" type="submit" aria-label="Skicka">' + ISKICKA + '</button></div></form>'};
     },
@@ -1719,7 +1778,7 @@ function chattArk() {
       hamta(); takt();
       clearInterval(tick); tick = setInterval(() => { if (!chattOppen()) { clearInterval(tick); takt(); return; } ritaTrad(false); }, 2000);
     },
-    uppdatera() { ritaTrad(false); if (lage.panel === 'tider' || lage.valt) ritaOver(); markeraChattLast(); kollaEffekter(); },
+    uppdatera() { ritaTrad(false); ritaRemsor(); if (lage.panel === 'tider' || lage.valt) ritaOver(); markeraChattLast(); kollaEffekter(); },
     submit() { skicka(); },
     keydown(e) { if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'chattText' && !matchMedia('(pointer:coarse)').matches) { e.preventDefault(); skicka(); } },
     input(e) { if (e.target.id === 'chattText') { vax(e.target); if (e.target.value.trim()) jagSkriver(); if (lage.panel === 'emoji' && document.activeElement === e.target) { lage.panel = ''; ritaOver(); } } },
@@ -1731,8 +1790,12 @@ function chattArk() {
       if ((n = q('[data-flik]'))) { lage.flik = +n.dataset.flik; ritaOver(); return; }
       if ((n = q('[data-dela]'))) { const l = hitta(n.dataset.dela); if (l) skicka('', {tid: Object.assign({i: l.id, ka: l.x.ka || 'annat'}, kortOm(l.x))}); return; }
       if ((n = q('[data-oppna]'))) { if (!oppnaLapp(n.dataset.oppna)) toast('Den tiden finns inte kvar.'); return; }
+      if ((n = q('[data-notishjalp]'))) { visaArk(notisHjalpArk(n.dataset.notishjalp)); return; }
       if ((n = q('[data-akt]'))) {
         const a = n.dataset.akt, valt = CHATT.m.find(x => x.i === lage.valt);
+        if (a === 'familj') { visaArk(familjArk()); return; }
+        if (a === 'minnotis') { minNotisTryck(); return; }
+        if (a === 'minnotisinte') { spara('minNotisInte', Date.now() + 7 * 864e5); ritaRemsor(); return; }
         if (a === 'emoji' || a === 'tider') { lage.panel = lage.panel === a ? '' : a; lage.valt = ''; if (lage.panel) { const t = $('#chattText'); if (t) t.blur(); } ritaOver(); }
         else if (a === 'svara' && valt) { lage.svar = valt.i; lage.valt = ''; ritaOver(); $('#chattText').focus(); }
         else if (a === 'kopiera' && valt) { kopiera(valt.x, () => toast('Kopierat.'), () => toast('Det gick inte att kopiera.')); lage.valt = ''; ritaOver(); }
@@ -2248,7 +2311,7 @@ function ritaKort() {
   }
   const mobil = arIos() || arAndroid();
   if (jag && mobil && !fristaende() && Date.now() > las('hemInte', 0)) kort.push('<div class="kort"><h2>Lägg Kom ihåg på hemskärmen</h2><p>Då öppnas den som en vanlig app' + (arIos() ? ', och det är först då notiserna går att slå på i en iPhone' : ' och är lätt att hitta') + '.</p><div class="rad"><button class="knapp liten" type="button" data-gor="guide">Visa hur</button><button class="knapp lugn liten" type="button" data-gor="hemInte">Inte nu</button></div></div>');
-  else if (jag && LAGE === 'ok' && notisGar() && !las('notisPa', 0) && Date.now() > las('notisInte', 0)) kort.push('<div class="kort"><h2>Få en notis inför tiderna</h2><p>Kvällen innan, på morgonen och en timme före. Och när någon lägger till eller ändrar något.</p><div class="rad"><button class="knapp liten" type="button" data-gor="notisPa">' + ik('bjallra') + 'Slå på notiser</button><button class="knapp lugn liten" type="button" data-gor="notisInte">Inte nu</button></div></div>');
+  else if (jag && LAGE === 'ok' && notisGar() && !notisPaNu() && Date.now() > las('notisInte', 0)) kort.push('<div class="kort"><h2>Få en notis inför tiderna</h2><p>Kvällen innan, på morgonen och en timme före. Och när någon skriver i chatten eller ändrar något.</p><div class="rad"><button class="knapp liten" type="button" data-gor="notisPa">' + ik('bjallra') + 'Slå på notiser</button><button class="knapp lugn liten" type="button" data-gor="notisInte">Inte nu</button></div></div>');
   const html = VY === 'lappar' ? kort.slice(0, 2).join('') : '';
   if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; }
 }
@@ -2369,7 +2432,7 @@ function lappVy(l, lage) {
   if (l.klar || l.varit) h += '<h3>Hur gick det?</h3><form data-form="utfall"><textarea class="in" data-behall="utfall" maxlength="500" placeholder="Vad sa de? Vad händer nu?" aria-label="Hur gick det">' + esc(l.utfall ? l.utfall.x : '') + '</textarea><div class="snabb"><button class="knapp lugn liten" type="submit">Spara</button><button class="knapp lugn liten" type="button" data-gor="uppfoljning">' + ik('plus') + 'Uppföljning</button></div></form>';
   // Påminnelserna, i ord
   const pm = (x.pm || []).filter(p => PAMINN[p] && (x.kl || !/^\d+$/.test(p))).map(p => PAMINN[p]);
-  if (x.da) h += '<h3>Påminner</h3><p class="stycke">' + (pm.length ? esc(pm.join(' · ')) : 'Inga notiser för den här.') + (las('notisPa', 0) ? '' : ' <button class="lank" type="button" data-gor="notiser">Notiserna är av i den här mobilen.</button>') + '</p>';
+  if (x.da) h += '<h3>Påminner</h3><p class="stycke">' + (pm.length ? esc(pm.join(' · ')) : 'Inga notiser för den här.') + (notisPaNu() ? '' : ' <button class="lank" type="button" data-gor="notiser">Notiserna är av i den här mobilen.</button>') + '</p>';
   h += '<h3 id="pratRubrik">Kommentarer</h3><div class="prat">' + l.komm.map(c => '<div class="bubbla' + (c.av === jag ? ' jag' : '') + '" data-av="' + esc(c.av) + '"><small>' + ava(c.av, 'mini') + esc(VILKA[c.av]) + ' · ' + esc(sedan(c.t)) + (c.av === jag && nu - c.t < 10 * 60e3 ? ' · <button class="lank" type="button" data-bortkomm="' + esc(c.i) + '">ta bort</button>' : '') + '</small>' + lanka(c.x) + '</div>').join('') +
     l.knuffar.slice(-3).map(k => '<div class="bubbla knuff' + (k.av === jag ? ' jag' : '') + '"><small>' + esc(sedan(k.t)) + '</small>' + esc(VILKA[k.av]) + ' påminde</div>').join('') + '</div>' +
     '<form class="laggtill" data-form="komm"><input class="in" data-behall="komm" type="text" maxlength="400" placeholder="Skriv en kommentar" aria-label="Skriv en kommentar" enterkeyhint="send"><button class="knapp" type="submit" aria-label="Skicka">' + ik('skicka') + '</button></form>' +
@@ -2413,7 +2476,7 @@ function lappArk(id) {
       const sv = e.target.closest('[data-svar]'); if (sv) { kommentera(l, sv.dataset.svar); ljud('klick'); return; }
       const bk = e.target.closest('[data-bortkomm]'); if (bk) { taBortKommentar(l, bk.dataset.bortkomm); return; }
       const sz = e.target.closest('[data-snooze]');
-      if (sz) { const t = +sz.dataset.snooze; lage.paminn = false; andraLapp(l, Object.assign({}, l.x, {sn: (l.x.sn || []).filter(v => v > Date.now()).concat([t]).slice(-4)})).then(() => toast('Du får en påminnelse ' + narOchKl(t) + '.' + (LAGE === 'ok' && !las('notisPa', 0) ? ' Slå på notiser under Mer.' : LAGE !== 'ok' ? ' (Notisen kommer när delningen är igång.)' : ''))); return; }
+      if (sz) { const t = +sz.dataset.snooze; lage.paminn = false; andraLapp(l, Object.assign({}, l.x, {sn: (l.x.sn || []).filter(v => v > Date.now()).concat([t]).slice(-4)})).then(() => toast('Du får en påminnelse ' + narOchKl(t) + '.' + (LAGE === 'ok' && !notisPaNu() ? ' Slå på notiser under Mer.' : LAGE !== 'ok' ? ' (Notisen kommer när delningen är igång.)' : ''))); return; }
       const sk = e.target.closest('[data-skjut]');
       if (sk) { const n = +sk.dataset.skjut, bas = l.x.da && l.x.da > idag() ? l.x.da : idag(); lage.skjut = false; flytta(l, n ? plusDagar(bas, n) : ''); return; }
       const g = e.target.closest('[data-gor]'); if (!g) return;
@@ -2743,37 +2806,194 @@ const NOTISTYPER = [['over', 'Översikter', 'Kvällen innan, på morgonen och s�
   ['ny', 'Nytt', 'När någon annan lägger till något'], ['andrad', 'Ändrat och borttaget', 'När något byter tid eller tas bort'], ['klar', 'Avbockat', 'När någon bockar av något'],
   ['komm', 'Chatten och kommentarer', 'När någon skriver i chatten eller på en påminnelse'], ['knuff', 'Påminnelser från de andra', 'När någon påminner dig med ett tryck']];
 const notisNej = () => las('notisNej', []), notisMina = () => las('notisMina', 0);
+const notisLov = () => 'Notification' in window ? Notification.permission : '';
+// Påslaget på riktigt: valt här, tillåtet i mobilen och mobilen gick att anmäla senast det provades.
+// (notisFel = 'sub' betyder att mobilen inte längre gav någon adress för notiser, t.ex. för att iPhone har glömt den.)
+const notisPaNu = () => !!las('notisPa', 0) && notisGar() && notisLov() === 'granted' && las('notisFel', '') !== 'sub';
 async function notisAnmal(tyst) {
   if (!notisGar() || !jag || LAGE !== 'ok') return false;
   try {
     if (!PUSHNYCKEL) await hamta({p: 1});
     if (!PUSHNYCKEL) return false;
     const reg = await navigator.serviceWorker.ready;
-    let sub = await reg.pushManager.getSubscription();
-    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: unb64u(PUSHNYCKEL)});
+    let sub = null;
+    try { sub = await reg.pushManager.getSubscription(); if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: unb64u(PUSHNYCKEL)}); } catch (e) { sub = null; }
+    if (!sub) { spara('notisFel', 'sub'); return false; }
     const j = await anropa('/komihag/push', {vem: FACK[jag], d: enhet(), sub: sub.toJSON(), nej: notisNej(), mina: notisMina() ? 1 : 0});
-    if (j._s === 200 && j.ok) { spara('notisPa', 1); return true; }
+    if (j._s === 200 && j.ok) { spara('notisPa', 1); spara('notisFel', ''); return true; }
   } catch (e) {}
   return false;
 }
 async function notisPa() {
   if (!notisGar()) { toast(arIos() && !fristaende() ? 'I en iPhone går notiser först när appen ligger på hemskärmen.' : 'Den här webbläsaren kan inte ta emot notiser.'); return false; }
   if (LAGE !== 'ok') { toast('Notiserna kommer när delningen är igång.'); return false; }
-  let lov = Notification.permission;
+  let lov = notisLov();
   if (lov === 'default') { try { lov = await Notification.requestPermission(); } catch (e) {} }
-  if (lov !== 'granted') { toast('Notiser är avstängda för Kom ihåg i mobilens inställningar.'); return false; }
+  if (lov !== 'granted') { toast(arIos() ? 'Notiserna är avstängda i mobilen. Slå på dem i Inställningar → Notiser → Kom ihåg.' : 'Notiserna är avstängda för Kom ihåg i mobilens inställningar.'); rapportera(true); return false; }
   nyckelTillNotiser();
   const ok = await notisAnmal();
   toast(ok ? 'Notiserna är på i den här mobilen.' : 'Det gick inte att slå på notiserna just nu. Prova igen om en stund.');
-  ritaKort(); return ok;
+  ritaKort(); rapportera(true); return ok;
 }
 async function notisAv() {
   spara('notisPa', 0);
   try { await anropa('/komihag/push', {vem: FACK[jag], d: enhet(), av: true}); } catch (e) {}
   try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
-  toast('Notiserna är av i den här mobilen.'); ritaKort();
+  toast('Notiserna är av i den här mobilen.'); ritaKort(); rapportera(true);
 }
-async function notisVal() { if (las('notisPa', 0)) { try { await anropa('/komihag/push', {vem: FACK[jag], d: enhet(), nej: notisNej(), mina: notisMina() ? 1 : 0}); } catch (e) {} } }
+async function notisVal() { if (las('notisPa', 0)) { try { await anropa('/komihag/push', {vem: FACK[jag], d: enhet(), nej: notisNej(), mina: notisMina() ? 1 : 0}); } catch (e) {} } rapportera(true); }
+
+/* ---------- Vem får notiser? ---------- */
+// Varje mobil lägger en liten låst post, n-<vem>-<mobil>, om hur det står till med notiserna i just den mobilen:
+// påslagna, tillåtna i mobilen, om appen ligger på hemskärmen och när den senaste notisen kom fram. Då ser de andra
+// det, till exempel under ett meddelande i chatten, och kan hjälpa till. Posten skrivs när något har ändrats och annars
+// högst var tredje timme medan appen används, och försvinner av sig själv efter tre veckor.
+const ENHET_ID = () => 'n-' + jag + '-' + enhet().slice(0, 8);
+const osNamn = () => arIos() ? 'ios' : arAndroid() ? 'android' : 'dator';
+const iosVersion = () => { const m = /OS (\d+)[_.](\d+)/.exec(UA); return arIos() && m ? m[1] + '.' + m[2] : ''; };
+const iosForGammal = iv => { const a = String(iv || '').split('.').map(Number); return !!a[0] && (a[0] < 16 || (a[0] === 16 && (a[1] || 0) < 4)); };
+async function sistaNotis() { try { const c = await caches.open('ki-nyckel'), r = await c.match('ki-sist'); return r ? +(await r.text()) || 0 : 0; } catch (e) { return 0; } }
+function enhetNu() {
+  const s = {b: jag, pa: notisPaNu() ? 1 : 0, lov: notisLov(), kan: notisGar() ? 1 : 0, hem: fristaende() ? 1 : 0, os: osNamn(), v: VERSION};
+  const iv = iosVersion(); if (iv) s.iv = iv;
+  if (las('notisPa', 0) && las('notisFel', '') === 'sub') s.fel = 1;
+  const nej = notisNej(); if (nej.length) s.nej = nej.slice(0, 8);
+  return s;
+}
+let rapportT = 0, rapportPagar = false;
+async function rapportera(tvinga) {
+  if (!jag || !NYCKEL || LAGE !== 'ok' || rapportPagar) return;
+  if (!tvinga && Date.now() - rapportT < 60e3) return;
+  rapportT = Date.now(); rapportPagar = true;
+  try {
+    const s = enhetNu(), sn = await sistaNotis(), id = ENHET_ID(), fore = las('rapport', null), nu = Date.now(), k = JSON.stringify(s);
+    if (sn) s.sn = sn;
+    const finns = vinnare().get(id);
+    if (fore && fore.id === id && fore.k === k && sn <= (fore.sn || 0) && nu - fore.t < 3 * 3600e3 && finns && !finns.x) return;
+    await gor(async () => {
+      if (fore && fore.id && fore.id !== id) taBortPost(fore.id);        // mobilen har bytt person: den gamla posten ska bort
+      await sparaEnkel(id, Object.assign({t: nu + SKEV}, s), nu + 21 * 864e5);
+    });
+    spara('rapport', {id, k, t: nu, sn});
+  } catch (e) {} finally { rapportPagar = false; }
+}
+// Hur det står till hos b. k: pa, av, lov (avstängt i mobilens inställningar), hem (iPhone utan appen på hemskärmen),
+// gammal (för gammal iOS), kan (webbläsaren kan inte), fel (har slutat fungera), typ (påslaget men inte för just den
+// sorten, t.ex. chatten) eller '' (vet inte än: ingen mobil har berättat något). För mig själv gäller den här mobilen.
+function lageAvPost(s, typ) {
+  const k = s.lov === 'denied' ? 'lov' : s.fel ? 'fel' : s.os === 'ios' && !s.hem ? 'hem' : !s.kan ? (iosForGammal(s.iv) ? 'gammal' : 'kan') : !s.pa ? 'av' : typ && Array.isArray(s.nej) && s.nej.indexOf(typ) >= 0 ? 'typ' : 'pa';
+  return k;
+}
+function notisLage(b, typ) {
+  if (b === jag) { const s = Object.assign(enhetNu(), {t: Date.now()}); return {k: lageAvPost(s, typ), s, n: 1}; }
+  const nu = Date.now(), L = (ENHETER[b] || []).filter(s => nu - (s.t || 0) < 21 * 864e5).sort((x, y) => (y.t || 0) - (x.t || 0));
+  if (!L.length) return {k: '', s: null, n: 0};
+  const pa = L.find(s => lageAvPost(s, typ) === 'pa');
+  if (pa) return {k: 'pa', s: pa, n: L.length};
+  const s = L.find(s => s.pa) || L[0];
+  return {k: lageAvPost(s, typ), s, n: L.length};
+}
+const hanHon = b => b === 'm' ? 'hon' : 'han';
+function notisRubrik(b, l) {
+  if (b === jag) return l.k === 'pa' ? 'Du får notiser' : 'Du får inga notiser' + (l.k === 'typ' ? ' från chatten' : '');
+  return l.k === 'pa' ? VILKA[b] + ' får notiser' : !l.k ? 'Vet inte om ' + namnI(b) + ' får notiser' : VILKA[b] + ' får inga notiser' + (l.k === 'typ' ? ' från chatten' : '');
+}
+function notisSkal(b, l) {
+  const s = l.s || {}, du = b === jag;
+  if (l.k === 'pa') return 'Påslagna' + (s.sn ? '. Den senaste kom fram ' + sedan(s.sn) + '.' : '.');
+  if (l.k === 'av') return du ? 'Du har inte slagit på dem i den här mobilen.' : stor(hanHon(b)) + ' har inte slagit på dem i appen.';
+  if (l.k === 'lov') return du ? 'Notiserna är avstängda i mobilens inställningar.' : 'Notiserna är avstängda i inställningarna i ' + namnI(b) + 's mobil.';
+  if (l.k === 'hem') return (du ? 'Du öppnar' : stor(hanHon(b)) + ' öppnar') + ' appen i Safari. En iPhone får bara notiser när appen ligger på hemskärmen.';
+  if (l.k === 'gammal') return 'iPhonen har iOS ' + s.iv + '. Notiser kräver iOS 16.4 eller nyare.';
+  if (l.k === 'kan') return 'Webbläsaren kan inte ta emot notiser.';
+  if (l.k === 'fel') return 'Notiserna har slutat fungera i ' + (du ? 'den här mobilen' : namnI(b) + 's mobil') + '. De behöver slås av och på igen.';
+  if (l.k === 'typ') return 'Notiserna för chatten är avslagna under Mer.';
+  return 'Det syns här när ' + hanHon(b) + ' har öppnat appen.';
+}
+// Stegen som löser det, som de står i hjälpen och i sms:et. lank: länken behövs (för att lägga appen på hemskärmen).
+function notisSteg(b, l) {
+  const s = l.s || {}, os = s.os || 'ios', N = VILKA[b];
+  const merPa = 'Tryck på Mer och slå på Notiser i den här mobilen. Tryck Tillåt.', test = 'Tryck på Skicka en testnotis hit. Kommer den, så fungerar det.';
+  if (l.k === 'pa') return {steg: [os === 'ios' ? 'Kolla att Fokus (månen) är av.' : 'Kolla att Stör ej är av.', os === 'ios' ? 'Öppna Inställningar → Notiser → Kom ihåg och se att Tillåt notiser är på.' : 'Kolla att notiserna för Kom ihåg är på i mobilens inställningar.', 'Öppna Kom ihåg, tryck på Mer och sedan på Skicka en testnotis hit.'], lank: false};
+  if (l.k === 'av') return {steg: [os === 'ios' ? 'Öppna Kom ihåg från ikonen på hemskärmen.' : 'Öppna Kom ihåg.', merPa, test], lank: false};
+  if (l.k === 'typ') return {steg: ['Öppna Kom ihåg och tryck på Mer.', 'Slå på Chatten och kommentarer under Notiser.'], lank: false};
+  if (l.k === 'fel') return {steg: [os === 'ios' ? 'Öppna Kom ihåg från ikonen på hemskärmen.' : 'Öppna Kom ihåg.', 'Tryck på Mer. Slå av Notiser i den här mobilen och sedan på igen.', test], lank: false};
+  if (l.k === 'lov') return os === 'ios' ? {steg: ['Öppna Inställningar i mobilen.', 'Tryck på Notiser och sedan på Kom ihåg.', 'Slå på Tillåt notiser.', 'Öppna Kom ihåg, tryck på Mer och sedan på Skicka en testnotis hit.'], lank: false}
+    : {steg: ['Håll fingret på ikonen för Kom ihåg och tryck på Appinfo.', 'Tryck på Notiser och slå på dem.', 'Öppna Kom ihåg, tryck på Mer och sedan på Skicka en testnotis hit.'], lank: false};
+  if (l.k === 'gammal') return {steg: ['Öppna Inställningar → Allmänt → Programuppdatering.', 'Uppdatera till iOS 16.4 eller nyare.', 'Öppna Kom ihåg från hemskärmen. ' + merPa], lank: false, not: 'Går det inte att uppdatera är iPhonen för gammal för notiser från appen.'};
+  if (l.k === 'kan') return {steg: ['Öppna länken i Chrome.', merPa, test], lank: true};
+  // hem, eller vet inte: hela vägen från länken
+  return {steg: ['Öppna länken i Safari.', 'Tryck på dela-knappen och välj Lägg till på hemskärmen. Tryck Lägg till.', 'Öppna Kom ihåg från den nya ikonen och välj ' + N + '.', merPa], lank: true,
+    not: l.k ? '' : 'Ligger Kom ihåg redan på hemskärmen? Då räcker det att öppna den därifrån och göra det sista steget.'};
+}
+function stegText(b, l) {
+  const H = notisSteg(b, l), hej = 'Hej ' + (b === 'f' ? 'Filip' : namnI(b)) + '!';
+  const intro = l.k === 'pa' ? ' Kommer notiserna från Kom ihåg inte fram? Prova det här:' : ' Gör så här så får du en notis när någon skriver i Kom ihåg:';
+  return hej + intro + '\n\n' + H.steg.map((t, i) => (i + 1) + '. ' + t).join('\n') + (H.not ? '\n\n' + H.not : '') + (H.lank ? '\n\n' + applank() + '&g=notiser' : '');
+}
+function skickaSteg(b) {
+  const text = stegText(b, notisLage(b, 'komm'));
+  if (navigator.share) { navigator.share({text}).catch(() => {}); return; }
+  kopiera(text, () => toast('Stegen är kopierade. Klistra in dem i ett sms till ' + namnI(b) + '.'), () => toast('Det gick inte att kopiera.'));
+}
+const NKLASS = {pa: 'pa', '': 'vet'};
+function notisHjalpArk(b) {
+  return {typ: 'notishjalp', levande: true,
+    bygg() {
+      const l = notisLage(b, 'komm'), s = l.s, H = notisSteg(b, l), kl = NKLASS[l.k] || 'av';
+      let h = '<div class="nstatus ' + kl + '">' + ava(b, 'mellan') + '<div><b>' + esc(notisRubrik(b, l)) + '</b><small>' + esc(notisSkal(b, l)) + '</small>' +
+        (s && s.t ? '<small class="kollat">' + esc((l.n > 1 ? l.n + ' mobiler · ' : '') + 'Kollat ' + sedan(s.t)) + '</small>' : '') + '</div><span class="nik">' + ik(l.k === 'pa' ? 'bjallra' : 'tyst') + '</span></div>';
+      h += '<h3>' + esc(l.k === 'pa' ? 'Kommer de ändå inte fram?' : 'Så här gör ' + (b === jag ? 'du' : namnI(b))) + '</h3><ol class="nsteg">' + H.steg.map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>';
+      if (H.not) h += '<p class="aitext" style="margin:10px 6px 0">' + esc(H.not) + '</p>';
+      if (s && s.os) h += '<p class="aitext" style="margin:16px 6px 0">' + esc((s.os === 'ios' ? 'iPhone' + (s.iv && +s.iv.split('.')[0] < 18 ? ' med iOS ' + s.iv : '') : s.os === 'android' ? 'Android' : 'Dator') + (s.os === 'ios' ? (s.hem ? ', öppnad från hemskärmen' : ', öppnad i Safari') : '') + '. Kom ihåg ' + (s.v || '') + '.') + '</p>';
+      const botten = b !== jag ? '<button class="knapp" type="button" data-gor="skickasteg">' + ik('dela') + 'Skicka stegen till ' + esc(namnI(b)) + '</button>'
+        : l.k === 'hem' ? '<button class="knapp" type="button" data-gor="guide">' + ik('mobil') + 'Visa hur</button>' : l.k === 'av' || l.k === 'fel' ? '<button class="knapp" type="button" data-gor="slapa">' + ik('bjallra') + 'Slå på notiser</button>' : '';
+      return {titel: 'Notiser', html: h, botten};
+    },
+    click(e) {
+      const n = e.target.closest('[data-gor]'); if (!n) return;
+      if (n.dataset.gor === 'skickasteg') skickaSteg(b);
+      else if (n.dataset.gor === 'guide') visaArk(guideArk());
+      else if (n.dataset.gor === 'slapa') notisPa().then(() => uppdatera());
+    }};
+}
+const notisKort = l => l.k === 'pa' ? 'Får notiser' : !l.k ? 'Vet inte än' : l.k === 'typ' ? 'Inga notiser från chatten' : 'Får inga notiser';
+function familjArk() {
+  return {typ: 'familj', levande: true,
+    bygg() {
+      const rad = b => { const l = notisLage(b, 'komm'), kl = NKLASS[l.k] || 'av';
+        return '<button class="radknapp nrad" type="button" data-notisvem="' + b + '">' + ava(b, 'liten') + '<span><b>' + esc(VILKA[b] + (b === jag ? ' (du)' : '')) + '</b><small>' + esc(notisKort(l) + (b !== jag && l.s && l.s.t ? ' · kollat ' + sedan(l.s.t) : '')) + '</small></span><span class="nchip ' + kl + '">' + ik(l.k === 'pa' ? 'bjallra' : 'tyst') + '</span>' + ik('hoger') + '</button>'; };
+      return {titel: 'Vem får notiser?', html: '<p class="stycke" style="margin:2px 4px 4px">Varje mobil berättar själv hur det står till med notiserna. Det uppdateras när någon öppnar appen.</p>' + ['f', 'm', 'p'].map(rad).join('')};
+    },
+    click(e) { const n = e.target.closest('[data-notisvem]'); if (!n) return; const b = n.dataset.notisvem; visaArk(b === jag ? merArk('notiser') : notisHjalpArk(b)); }};
+}
+// Raden under mitt senaste meddelande i chatten: vem som inte får någon notis om det
+function notisRadHtml(b, l) {
+  return '<button class="notisrad ' + (l.k ? 'av' : 'vet') + '" type="button" data-notishjalp="' + b + '"><span class="nik">' + ik('tyst') + '</span><span><b>' + esc(l.k ? VILKA[b] + ' får ingen notis' : 'Vet inte om ' + namnI(b) + ' får en notis') + '</b><small>' + esc(notisSkal(b, l)) + '</small></span><i>Hjälp</i></button>';
+}
+// Remsan i chatten för den som själv inte får notiser
+function minNotisHtml() {
+  if (!jag || LAGE !== 'ok' || Date.now() < las('minNotisInte', 0)) return '';
+  const l = notisLage(jag, 'komm');
+  if (l.k === 'pa') return '';
+  const knapp = l.k === 'hem' ? 'Visa hur' : l.k === 'lov' || l.k === 'gammal' || l.k === 'kan' ? 'Läs mer' : 'Slå på';
+  return '<div class="minnotis"><button class="minnotisk" type="button" data-akt="minnotis"><span class="nik">' + ik('tyst') + '</span><span><b>Du får inga notiser' + (l.k === 'typ' ? ' från chatten' : '') + '</b><small>när ' + esc(andraTva()) + ' skriver här</small></span><i>' + knapp + '</i></button>' +
+    '<button class="minnotisx" type="button" data-akt="minnotisinte" aria-label="Inte nu">' + ik('kryss') + '</button></div>';
+}
+// Länken i sms:et med stegen (…#k=…&g=notiser) öppnar rätt ställe direkt: hemskärmsguiden i Safari, annars notiserna under Mer
+let NOTIS_MAL = false;
+function visaNotisMal() {
+  NOTIS_MAL = false;
+  if (notisPaNu()) return;
+  if (arIos() && !fristaende()) visaArk(guideArk()); else visaArk(merArk('notiser'));
+}
+function minNotisTryck() {
+  const l = notisLage(jag, 'komm');
+  if (l.k === 'hem') visaArk(guideArk());
+  else if (l.k === 'typ') { spara('notisNej', notisNej().filter(t => t !== 'komm')); notisVal(); toast('Nu får du notiser från chatten.'); uppdatera(); }
+  else if (l.k === 'lov' || l.k === 'gammal' || l.k === 'kan') visaArk(notisHjalpArk(jag));
+  else notisPa().then(() => uppdatera());
+}
 
 /* ---------- Vem är du? ---------- */
 function vemArk(forsta) {
@@ -2786,7 +3006,7 @@ function vemArk(forsta) {
       const fore = jag; jag = b.dataset.vem; spara('vem', jag); ljud('klick');
       if (fore && fore !== jag && las('notisPa', 0)) notisAnmal(true);
       forsona(); stangArk();
-      uppdatera().then(() => { toast('Hej ' + VILKA[jag] + '!'); hamta(); });
+      uppdatera().then(() => { toast('Hej ' + VILKA[jag] + '!'); hamta().then(() => rapportera(true)); if (NOTIS_MAL) visaNotisMal(); });
     }};
 }
 
@@ -2805,7 +3025,7 @@ function merArk(fokus) {
   return {typ: 'mer',
     change(e) { const f = e.target.closest('input[data-bild]'); if (f && f.files && f.files[0]) valjBild(f.files[0]).then(() => { if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); }); },
     bygg() {
-      const pa = !!las('notisPa', 0), nej = notisNej(), accent = las('accent', ''), stil = las('stil', jag === 'f' ? 'md' : 'dm');
+      const pa = notisPaNu(), minK = notisLage(jag).k, nej = notisNej(), accent = las('accent', ''), stil = las('stil', jag === 'f' ? 'md' : 'dm');
       const andra = ['f', 'm', 'p'].filter(b => b !== jag), fil = '<input type="file" accept="image/*" data-bild hidden>';
       let h = '<div class="profil"><label class="profilbild" aria-label="' + (BILDER[jag] ? 'Byt bild' : 'Lägg till en bild') + '">' + ava(jag, 'stor') + '<span class="kamera">' + ik('kamera') + '</span>' + fil + '</label>' +
         '<div class="profiltext"><b>' + VILKA[jag] + '</b><small>Det här är din mobil</small><div class="profilknappar"><label class="knapp liten">' + ik('kamera') + (BILDER[jag] ? 'Byt bild' : 'Lägg till bild') + fil + '</label>' +
@@ -2816,11 +3036,16 @@ function merArk(fokus) {
       h += '<h3 id="merNotiser">Notiser</h3>';
       if (!notisGar()) h += '<p class="stycke">' + (arIos() && !fristaende() ? 'I en iPhone går notiser först när Kom ihåg ligger på hemskärmen och öppnas därifrån.' : 'Den här webbläsaren kan inte ta emot notiser.') + '</p>' + (arIos() ? '<button class="knapp lugn liten" type="button" data-gor="guide" style="margin-top:10px">Visa hur man lägger den på hemskärmen</button>' : '');
       else {
-        h += '<div class="grupp"><div class="reglage"><div><b>Notiser i den här mobilen</b><small>' + (LAGE === 'ok' ? 'Inför tiderna och när någon gör något' : 'Kommer igång när delningen är på') + '</small></div>' + brytare('notis', pa, 'Notiser i den här mobilen') + '</div>';
+        h += '<div class="grupp"><div class="reglage"><div><b>Notiser i den här mobilen</b><small>' + (LAGE !== 'ok' ? 'Kommer igång när delningen är på' : minK === 'lov' ? 'Avstängda i mobilen: Inställningar → Notiser → Kom ihåg' : minK === 'fel' ? 'Har slutat fungera. Slå på dem igen.' : 'Inför tiderna och när någon gör något') + '</small></div>' + brytare('notis', pa, 'Notiser i den här mobilen') + '</div>';
         if (pa) h += NOTISTYPER.map(t => '<div class="reglage"><div><b>' + t[1] + '</b><small>' + t[2] + '</small></div>' + brytare('typ:' + t[0], nej.indexOf(t[0]) < 0, t[1]) + '</div>').join('') +
           '<div class="reglage"><div><b>Bara det som gäller mig</b><small>Gäller påminnelserna inför tiderna</small></div>' + brytare('mina', !!notisMina(), 'Bara det som gäller mig') + '</div>';
         if ('setAppBadge' in navigator) h += '<div class="reglage"><div><b>Siffra på appikonen</b><small>Det som är kvar i dag och det olästa i chatten</small></div>' + brytare('ikonSiffra', !!las('ikonSiffra', 1), 'Siffra på appikonen') + '</div>';
         h += '</div>' + (pa ? '<button class="knapp lugn liten" type="button" data-gor="test" style="margin-top:12px">' + ik('bjallra') + 'Skicka en testnotis hit</button>' : '');
+      }
+      if (LAGE === 'ok') {
+        const andra2 = ['f', 'm', 'p'].filter(b => b !== jag), L2 = andra2.map(b => notisLage(b, 'komm')), alla = L2.every(l => l.k === 'pa');
+        h += '<button class="radknapp" type="button" data-gor="familj" style="margin-top:12px"><span class="rik ' + (alla ? '' : L2.some(l => l.k && l.k !== 'pa') ? 'rod' : 'gra') + '">' + ik(alla ? 'bjallra' : 'tyst') + '</span><span><b>Vem får notiser?</b><small>' +
+          esc(andra2.map((b, i) => VILKA[b] + ': ' + notisKort(L2[i]).toLowerCase()).join(' · ')) + '</small></span>' + ik('hoger') + '</button>';
       }
       if (egnaMallar().length) h += '<h3>Mina mallar</h3><div class="grupp">' + egnaMallar().map((m, i) => '<div class="reglage"><div><b>' + esc(m.namn) + '</b><small>Finns först när du lägger till något</small></div><button class="knapp lugn liten" type="button" data-tabortmall="' + i + '">Ta bort</button></div>').join('') + '</div>';
       h += '<h3>Färg</h3><div class="fargval">' + ACCENTER.map(a => '<button type="button" data-accent="' + a[0] + '" aria-pressed="' + (accent === a[0] ? 'true' : 'false') + '" aria-label="Färg: ' + a[1] + '" style="--c:' + a[2] + '"></button>').join('') + '</div>' +
@@ -2852,6 +3077,7 @@ function merArk(fokus) {
       if (!(n = q('[data-gor]'))) return;
       const g = n.dataset.gor;
       if (g === 'vem') visaArk(vemArk(false));
+      else if (g === 'familj') visaArk(familjArk());
       else if (g === 'bildBort') taBortBild().then(() => { toast('Bilden är borttagen.'); if (arkTopp() && arkTopp().typ === 'mer') ritaArk(false); });
       else if (g === 'klart') { stangArk(); bytVy('burk'); }
       else if (g === 'kalalla') { const i0 = idag(); tillKalendern(synliga().filter(l => l.x.da && l.x.da >= i0 && !l.klar), 'kom-ihag'); }
@@ -3047,15 +3273,17 @@ async function startaApp(mal) {
   ritaAllt();
   if (!jag) visaArk(vemArk(true));
   else if (mal) oppnaLapp(mal);
-  hamta().then(() => { if (las('notisPa', 0)) notisAnmal(true); if (mal && !ARK.oppet && jag) oppnaLapp(mal); });
+  else if (NOTIS_MAL) visaNotisMal();
+  hamta().then(() => { if (las('notisPa', 0)) notisAnmal(true).then(() => rapportera(true)); else rapportera(true); if (mal && !ARK.oppet && jag) oppnaLapp(mal); });
   takt(); hamtaVader();
   setInterval(tickKlocka, 1000);
-  setInterval(() => { if (!document.hidden) { nyDag(); hamtaVader(); if (VY === 'lappar') { ritaLista(); ritaNuKort(); } $('#idagText').textContent = halsning(); } }, 60e3);
+  setInterval(() => { if (!document.hidden) { nyDag(); hamtaVader(); rapportera(); if (VY === 'lappar') { ritaLista(); ritaNuKort(); } $('#idagText').textContent = halsning(); } }, 60e3);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 (async () => {
   sattUtseende();
   const h = location.hash || '', m = /[#&]k=([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/.exec(h), lm = /[#&]lapp-([a-z0-9-]{1,40})/.exec(h);
+  NOTIS_MAL = /[#&]g=notiser(?![a-z])/.test(h);
   let ok = false;
   if (m) ok = await provaNyckel(m[1]);
   if (!ok && las('k', '')) ok = await provaNyckel(las('k', ''));
@@ -3064,6 +3292,7 @@ async function startaApp(mal) {
 })();
 window.addEventListener('hashchange', () => {
   const lm = /[#&]lapp-([a-z0-9-]{1,40})/.exec(location.hash || '');
+  if (NYCKEL && /[#&]g=notiser(?![a-z])/.test(location.hash || '')) { NOTIS_MAL = true; if (jag) visaNotisMal(); }
   if (NYCKEL) { sattAdress(); if (lm && jag) { if (!oppnaLapp(lm[1])) hamta().then(() => oppnaLapp(lm[1])); } }
 });
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.ki === 'oppna' && e.data.id && NYCKEL && jag) { if (!oppnaLapp(e.data.id)) hamta().then(() => oppnaLapp(e.data.id)); } });
@@ -3107,7 +3336,7 @@ aktivera($('#app'), e => {
 });
 $('#app').addEventListener('input', e => { if (e.target.id === 'sok') { SOK = e.target.value.trim(); ritaLista(); } });
 // Bara när appen provkörs på den egna datorn: en lucka in till proven
-if (location.hostname === 'localhost') window.__ki = {hamta, skicka, ics: lista => icsFor(lista || synliga()), ny: lista => nyLappar(lista), lappar: () => LAPPAR, synliga, mitt: () => MITT, lage: () => LAGE, logg: () => LOGG, smuts: () => Array.from(SMUTS), ko: () => NOTISKO, summa: () => SUMMA, vantar};
+if (location.hostname === 'localhost') window.__ki = {hamta, skicka, ics: lista => icsFor(lista || synliga()), ny: lista => nyLappar(lista), lappar: () => LAPPAR, synliga, mitt: () => MITT, lage: () => LAGE, logg: () => LOGG, smuts: () => Array.from(SMUTS), ko: () => NOTISKO, summa: () => SUMMA, vantar, rapportera: t => rapportera(t), notisLage: (b, t) => notisLage(b, t), enheter: () => ENHETER};
 
 })();
 </script>

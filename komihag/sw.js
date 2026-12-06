@@ -2,7 +2,8 @@
 // 1) Sparar appen i mobilen, så att den öppnas utan nät. Sidan hämtas alltid färsk när det går, så nya versioner
 //    kommer av sig själva.
 // 2) Tar emot notiserna. Texten kommer låst från mellanhanden och låses upp här, med nyckeln som appen har lagt i
-//    cachen ki-nyckel. Går den inte att låsa upp visas bara att det finns en påminnelse.
+//    cachen ki-nyckel. Går den inte att låsa upp visas bara att det finns en påminnelse. Tiden för den senaste
+//    notisen sparas där också (ki-sist), så att appen kan visa de andra att notiserna kommer fram.
 const C = 'komihag-5';
 const SKAL = ['./', 'index.html', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'badge-96.png',
   'fonts/archivo.woff2'];
@@ -85,6 +86,8 @@ self.addEventListener('push', e => {
     let o = {title: 'Kom ihåg', body: 'Du har en påminnelse. Öppna appen för att se.'};
     try { if (d && d.ki === 1) o = await komponera(d); else if (d && d.title) o = {title: String(d.title), body: String(d.body || '')}; } catch (x) {}
     await self.registration.showNotification(o.title, {body: o.body, tag: d.tag || 'ki', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png', lang: 'sv', data: {url: d.url || './'}});
+    // När den senaste notisen kom fram. Appen berättar det för de andra (under Vem får notiser?).
+    try { const c = await caches.open('ki-nyckel'); await c.put('ki-sist', new Response(String(Date.now()))); } catch (x) {}
     // Siffran på appikonen räknas upp tills appen öppnas och sätter den rätt (om den inte är avstängd i appen)
     if (d && d.ki === 1 && !d.test && self.navigator && 'setAppBadge' in self.navigator) {
       try { const c = await caches.open('ki-nyckel'), r = await c.match('ki-siffra'), t = r ? await r.text() : '0'; if (t !== 'av') { const n = (parseInt(t, 10) || 0) + 1; await c.put('ki-siffra', new Response(String(n))); await self.navigator.setAppBadge(n); } } catch (x) {}
