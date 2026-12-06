@@ -5983,6 +5983,45 @@ svg.blf{width:100%;height:auto;display:block;border-radius:10px}
 .bl-week{margin:0 0 8px;padding-left:18px;font-size:13.5px;line-height:1.45}
 .bl-week li{margin:3px 0}
 .bl-rule{margin-top:8px}
+/* Kärnan och bonus, och nivåerna (6 dec 2026, lr36m) */
+.kb-lv{display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border-radius:var(--r);padding:12px 14px}
+:where(:root[data-theme="dark"]) .kb-lv{background:var(--tile)}
+.kb-lvb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:44px;border:0;background:none;padding:0;margin:0;text-align:left;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kb-lvb:focus-visible,.kb-dpl:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:10px}
+.kb-badge{display:inline-block;font-size:12.5px;font-weight:800;line-height:1;padding:7px 10px;border-radius:999px;background:#111214;color:#FFFFFF;white-space:nowrap}
+:where(:root[data-theme="dark"]) .kb-badge{background:var(--k);color:var(--on-k)}
+.kb-lt{min-width:0}
+.kb-lt b{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.kb-lt small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--muted)}
+.kb-chev{font-size:22px;line-height:1;color:var(--muted);transition:transform .2s}
+.kb-lvb[aria-expanded="true"] .kb-chev{transform:rotate(90deg)}
+.kb-lv .at-bar{margin:0}
+.kb-msg{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0;font-size:14px;line-height:1.45}
+.kb-msg b{font-size:15px}
+.kb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.kb-info{display:flex;flex-direction:column;gap:10px}
+.kb-info p{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.kb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kb-list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.kb-list li.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.kb-ln{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;box-shadow:inset 0 0 0 2px var(--off,var(--line));color:var(--muted)}
+.kb-list li.on .kb-ln,.kb-list li.past .kb-ln{background:#111214;box-shadow:none;color:#FFFFFF}
+:where(:root[data-theme="dark"]) .kb-list li.on .kb-ln,:where(:root[data-theme="dark"]) .kb-list li.past .kb-ln{background:var(--k);color:var(--on-k)}
+.kb-list b{display:block;font-size:15px;line-height:1.3}
+.kb-list small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--muted)}
+.kb-down{align-self:flex-start;border:0;background:none;padding:6px 0;margin:0;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kb-bhd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 4px 0}
+.kb-bhd b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.kb-bhd span{font-size:12.5px;font-weight:600;line-height:1.35;color:var(--muted);text-align:right}
+.at-card .at-blocks.kb-bon .at-blk:not(.alldone) .at-num{background:transparent;box-shadow:none;border:2px dashed var(--off,var(--line));color:var(--muted);font-size:0}
+.at-card .at-blocks.kb-bon .at-blk:not(.alldone) .at-num::after{content:"+";font-size:17px;font-weight:800;line-height:1}
+.at-chip.kb-chip{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.kb-dpl{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:2px 0 4px;padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kb-dpl .kb-badge{padding:5px 8px;font-size:11.5px}
+.kb-dpb{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0 2px;margin-top:2px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted)}
+.dp-row.kb-b .dp-n{box-shadow:none;border:2px dashed var(--off,var(--line))}
+.dp-row.kb-b.done .dp-n{border:0}
+.dp-row.kb-b .dp-t{font-weight:600}
 </style>
 
 <div class="app">
@@ -7222,6 +7261,7 @@ class LocalDB {
     n += f24Import(data.fem);   // 23 nov: sockersuget och orden under vilan (fem24.js)
     n += skImport(data.sjuk);   // 22 nov: sjukdagarna (sjuk22.js)
     n += sjImport(data.skjut);   // 22 nov: schemat framflyttat (skjut21.js)
+    n += kbImport(data.niva);   // 6 dec: kärnan och nivåerna (lr36m)
     n += egImport(data.egna);   // 21 nov: egna övningar (egna20.js)
     n += q19Import(data.ar);   // 21 nov: årets plan (sist19.js)
     n += q17Import(data.anteckningar);   // 21 nov: anteckningarna (mer17.js)
@@ -7265,7 +7305,7 @@ function initDb(){
 
 /* ---------- Backup ---------- */
 function backupBlob(){
-  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export()};
+  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport()};
   return new Blob([JSON.stringify(data, null, 1)], {type: "application/json"});
 }
 async function exportBackup(){
@@ -10808,7 +10848,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "6 dec 22.30" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "7 dec 00.05" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -11982,6 +12022,7 @@ const GU = [
     ["‹", "Igår", "Se hela gårdagen igen – gympasset, alla block med övningarna och vanorna – och bocka av det du gör i efterhand; det räknas på den dagen. Ta med till i dag lägger blocken överst på Idag som ett stort extra-block, bara den dagen. Välj dag i raden överst, upp till sex dagar bakåt. Dagen byter kl 04, så det du gör efter midnatt räknas på kvällen.", "pass", "#strip .dg-btn", "", "Knappen ‹ Igår sitter i veckorutan på Idag."],
     ["›", "I morgon", "Se hela morgondagen i förväg – gympasset med övningarna och vikterna som står på tur, och alla block med övningarna. Välj dag i raden överst, upp till sex dagar framåt, eller tryck på en dag som kommer i veckoraden. Bara att titta på: du bockar när dagen är här. Tillbaka till idag tar dig tillbaka.", "pass", "#strip .fw-btn", "", "Knappen I morgon › sitter bredvid ‹ Igår i veckorutan på Idag."],
     ["🎯", "Rutorna högst upp", "Den stora rutan är dagens pass i passets färg, och den runda knappen startar Kör passet. Under den: hur mycket som är klart, nästa set, Atlet i dag och hur länge passet tar. Varje flik har sina egna rutor.", "pass", "#rgHero"],
+    ["🏆", "Kärnan och nivåerna", "Varje dag har en kärna – det du ska göra – och bonus under, som du bara gör om du har tid och lust. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv.", "pass", "#kbLv", "#dpCard"],
     ["📋", "Dagens plan", "Allt du ska göra i dag i en lista direkt under den stora rutan på Idag – varje del i ordning, gympasset också, med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna.", "pass", "#dpCard"],
     ["🥊", "Snabba slag", "Snabbhetsronden – Bruce Lees snabbhet sist i Skuggboxning: 6 × 10 s så snabba slag du kan, 30 s vila, med timer och röst. Den byter ut rond 3 – Slag i rörelse finns kvar i Slåss.", "pass", "#atCard"],
     ["👣", "Fotarbete i fem nivåer", "Rond 1 i Slåss och Skuggboxning har en nivå som appen kommer ihåg. Tryck på Gard och fotarbete och välj nivå 1–5 – gå upp en nivå när den känns lätt en hel rond.", "pass", "#atCard"],
@@ -12269,8 +12310,8 @@ function atBlkCount(b, date){
   if (b.id === "hallning"){ const ks = atHallG().map(g => g.key); if (ks.length) return [atHallAll(date) ? ks.length : ks.filter(k => dn["hall:" + k]).length, ks.length]; }
   return [dn["blk:" + b.id] || atBlkAuto(b, date) ? 1 : 0, 1];
 }
-function atDayCount(day){ let a = 0, n = 0; day.blocks.forEach(b => { const c = atBlkCount(b, day.date); a += c[0]; n += c[1]; }); return [a, n]; }
-const atDayMin = day => day.blocks.reduce((s, b) => s + b.min, 0);
+function atDayCount(day){ let a = 0, n = 0; day.blocks.forEach(b => { if (b.bonus) return; const c = atBlkCount(b, day.date); a += c[0]; n += c[1]; }); return [a, n]; }   // 6 dec 2026: bonusen räknas inte – dagen är klar när kärnan är klar (lr36m)
+const atDayMin = day => day.blocks.reduce((s, b) => s + (b.bonus ? 0 : b.min), 0);   // 6 dec 2026: bara kärnans minuter
 function atSet(date, key, on){
   const d = atl.done[date] || (atl.done[date] = {});
   if (on) d[key] = 1; else delete d[key];
@@ -12487,13 +12528,13 @@ const atJoin = l => l.length > 1 ? l.slice(0, -1).join(", ") + " och " + l[l.len
 // Gymdagens notis: vad som ligger före och efter passet i gymmet
 function atPushGym(d){
   const day = atDay(d), i = day.blocks.findIndex(b => AT_GYMB.indexOf(b.id) >= 0); if (i < 0) return "";
-  const names = l => l.filter(b => b.ex && b.place.indexOf("Gymmet") === 0).map(b => b.name), pre = names(day.blocks.slice(0, i)), post = names(day.blocks.slice(i + 1));
+  const names = l => l.filter(b => !b.bonus && b.ex && b.place.indexOf("Gymmet") === 0).map(b => b.name), pre = names(day.blocks.slice(0, i)), post = names(day.blocks.slice(i + 1));
   return (atTestDue(d) ? " Testdag: upphopp och längdhopp före benpasset." : "") + (pre.length ? " Före passet: " + atJoin(pre) + "." : "") + (post.length ? " Efter passet: " + atJoin(post) + "." : "");
 }
 // Hållningsnotisen på kvällen: dagens hemmablock som inte är klara
 function atPushHome(d){
   const day = atDay(d), ds = iso(d), isT = ds === iso(today());
-  const l = day.blocks.filter(b => { if (!b.ex || b.place.indexOf("Hemma") !== 0) return false; const c = atBlkCount(b, ds); return !(isT && c[0] >= c[1]); }).map(b => b.name);
+  const l = day.blocks.filter(b => { if (b.bonus || !b.ex || b.place.indexOf("Hemma") !== 0) return false; const c = atBlkCount(b, ds); return !(isT && c[0] >= c[1]); }).map(b => b.name);
   return l.length ? " Atlet i dag: " + atJoin(l) + "." : "";
 }
 function atCoachLines(){
@@ -12557,7 +12598,7 @@ function atWeekHTML(){
   const t = today(), ws = weekStart(t), ti = iso(t);
   if (!atSel || atSel < iso(ws) || atSel > iso(addDays(ws, 6))) atSel = ti;
   const rows = Array.from({length: 7}, (_, i) => { const d = addDays(ws, i), day = atDay(d), c = atDayCount(day);
-    return '<button type="button" class="at-wrow' + (day.date === ti ? " today" : "") + '" data-at="day" data-d="' + day.date + '" aria-pressed="' + (day.date === atSel) + '"><span class="at-wd">' + MENY_DS[i] + '</span><span><span class="at-wl">' + esc(day.label) + '</span><span class="at-chips">' + day.blocks.map(b => '<span class="at-chip" style="--c:var(--at-' + b.cat + ')">' + esc(b.name) + '</span>').join("") + '</span></span><span class="at-wr num">ca ' + atDayMin(day) + ' min<br>' + c[0] + '/' + c[1] + ' klart</span></button>'; }).join("");
+    return '<button type="button" class="at-wrow' + (day.date === ti ? " today" : "") + '" data-at="day" data-d="' + day.date + '" aria-pressed="' + (day.date === atSel) + '"><span class="at-wd">' + MENY_DS[i] + '</span><span><span class="at-wl">' + esc(day.label) + '</span><span class="at-chips">' + day.blocks.filter(b => !b.bonus).map(b => '<span class="at-chip" style="--c:var(--at-' + b.cat + ')">' + esc(b.name) + '</span>').join("") + kbChipHTML(day) + '</span></span><span class="at-wr num">ca ' + atDayMin(day) + ' min<br>' + c[0] + '/' + c[1] + ' klart</span></button>'; }).join("");
   const day = atDay(atSel), m = atHeadMeta(day), d = parseIso(atSel);
   return '<h3 class="at-h2">Veckan</h3><p class="lead">Samma dagar som i GymSchema. Tryck på en dag för att se exakt vad du gör.</p><div class="at-week">' + rows + '</div>' +
     '<div class="card at-card at-daycard" id="atDay"><div class="at-top"><div><div class="lead">' + d.getDate() + ' ' + MON[d.getMonth()] + (atSel === ti ? " · idag" : "") + '</div><h3 class="at-h">' + esc(day.wd) + ' · ' + esc(day.label) + '</h3></div><div class="at-sum num">ca ' + atDayMin(day) + ' min<br>klart ' + m.c[0] + ' av ' + m.c[1] + '</div></div><span class="at-bar"><i style="width:' + m.pct + '%"></i></span>' +
@@ -12760,7 +12801,7 @@ function gtFocus(a, date, off){
   const n = a.tips.length, o = gtOcc(a, date), rot = a.tips.map((_, i) => a.tips[(o + i) % n]), pool = rot.filter(t => !gtSits(t.id));
   return pool.length ? pool[(off || 0) % pool.length] : rot[(off || 0) % n];   // alla sitter: då blir det repetition
 }
-const gtOff = (a, b, day) => Math.max(0, day.blocks.filter(x => a.blocks.indexOf(x.id) >= 0).findIndex(x => x.id === b.id));
+const gtOff = (a, b, day) => Math.max(0, (day.kbAll || day.blocks).filter(x => a.blocks.indexOf(x.id) >= 0).findIndex(x => x.id === b.id));
 
 /* ---------- bitarna ---------- */
 const gtFigHTML = t => !t.fig ? "" : t.fig === "popup"
@@ -13486,10 +13527,10 @@ const btGrid = tiles => { const t = tiles.filter(Boolean); return t.length ? '<d
 function btAtBars(day){
   if (!day || !day.blocks.length) return "";
   let cur = false;
-  return '<div class="bt-bars" aria-hidden="true">' + day.blocks.map(b => { const c = atBlkCount(b, day.date), done = c[1] > 0 && c[0] >= c[1]; let k = done ? "on" : ""; if (!done && !cur){ cur = true; k = "now"; } return '<i class="' + k + '"></i>'; }).join("") + '</div>';
+  return '<div class="bt-bars" aria-hidden="true">' + day.blocks.filter(b => !b.bonus).map(b => { const c = atBlkCount(b, day.date), done = c[1] > 0 && c[0] >= c[1]; let k = done ? "on" : ""; if (!done && !cur){ cur = true; k = "now"; } return '<i class="' + k + '"></i>'; }).join("") + '</div>';
 }
 // Näst på tur i Atlet: hållningen räknas inte här – den har en egen ruta
-const btAtNext = day => day ? day.blocks.find(b => { if (b.id === "hallning" || b.noOpen) return false; const c = atBlkCount(b, day.date); return !(c[1] > 0 && c[0] >= c[1]); }) || null : null;
+const btAtNext = day => day ? day.blocks.find(b => { if (b.bonus || b.id === "hallning" || b.noOpen) return false; const c = atBlkCount(b, day.date); return !(c[1] > 0 && c[0] >= c[1]); }) || null : null;
 
 /* ----- Pass ----- */
 function rgPassState(){
@@ -14803,7 +14844,7 @@ function a3WeekMin(ws){
   for (let i = 0; i < 7; i++){
     const d = addDays(ws, i); if (d < START) continue;
     const day = atDay(d);
-    day.blocks.forEach(b => { const c = a3CatOf(b); if (!r[c]) return; const n = atBlkCount(b, day.date); r[c][1] += b.min; if (n[1]) r[c][0] += b.min * Math.min(1, n[0] / n[1]); });
+    day.blocks.forEach(b => { const c = a3CatOf(b); if (!r[c]) return; const n = atBlkCount(b, day.date); r[c][1] += b.bonus ? 0 : b.min; if (n[1]) r[c][0] += b.min * Math.min(1, n[0] / n[1]); });
   }
   A3_CATS.forEach(c => { r[c[0]][0] = Math.round(r[c[0]][0]); });
   return r;
@@ -19443,7 +19484,7 @@ function d14CalPlan(){
   // 29 nov 2026 (lr35): kalendern utgår från kalenderdagen – efter midnatt är appens dag (today()) fortfarande gårdagen
   const t = todayCal(), ti = iso(t), now = new Date().getHours() * 60 + new Date().getMinutes(), out = [];
   for (let i = 0; i < d14CalDays; i++){
-    const d = addDays(t, i), ds = iso(d), k = gymOn(d); let blocks = []; try { blocks = atDay(d).blocks || []; } catch(e){}
+    const d = addDays(t, i), ds = iso(d), k = gymOn(d); let blocks = []; try { blocks = (atDay(d).blocks || []).filter(b => !b.bonus); } catch(e){}
     const gymDay = !!(k && PROGRAM[k]);   // 26 nov 2026 (lr11): en dag utan gympass (tisdagens Spänst) står gymblocken med i Atlet-händelsen
     const atGym = blocks.filter(b => /^Gymmet/.test(b.place || "")), rest = blocks.filter(b => !gymDay || !/^Gymmet/.test(b.place || ""));
     if (k && PROGRAM[k]){
@@ -20373,6 +20414,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["6 dec", "Kärnan och bonus: varje dag har en kärna – det du ska göra – och bonus under, som står kvar men bara om du har tid och lust. Dagen är klar när kärnan är klar. Dagarna är desamma. Kärnan är ca 12,5 timmar i veckan i stället för drygt 20. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman.", ["Kärnan och nivåerna", "Dagens plan"]],
   ["6 dec", "Sju nya övningar från videorna du skickade, med teckningar: fingrarna mellan tårna, tårna böjda under och sträckta och valvbron i Fötter och balans – och stående knälyft, sidliggande benlyft och magliggande benlyft i Rörlighet. Fötter och balans tar 24 min, Rörlighet 22 min", ["Fötter och balans", "Rörlighet"]],
   ["5 dec", "Copenhagen-plankan från i dag: i Mage och rygg med viktväst byter den ut sidoplankan med västen – övre benet på pilatesbollen, sist i blocket och utan väst. Samma tid, 2 × 20–30 s per sida, med teckning och video. Den tränar sidan av magen och insidan av låret", ["Plankan på bollen"]],
   ["5 dec", "Mer Bruce Lee från 6 december: snabbhetsronden sist i Skuggboxning (6 × 10 s med timer och röst), fotarbete i fem nivåer som appen kommer ihåg, armhävningar på knogarna och fingertopparna i Underarmar, och chinstipset att försöka böja handtagen. Inget läggs ovanpå – det byter ut rond 3 i skuggboxningen och ett set handledscurl", ["Snabba slag", "Fotarbete i fem nivåer"]],
@@ -24874,9 +24916,9 @@ function aiContext(){
   // Atlet i dag och vanorna
   try {
     const day = atDay(t);
-    if (day && day.blocks.length) L.push("", "ATLET I DAG (" + day.label + "; block-id: namn – minuter – klart): " + day.blocks.map(b => { const c = atBlkCount(b, td); return b.id + ": " + b.name + " – " + (b.min || 0) + " min – " + (c[1] && c[0] >= c[1] ? "klart" : c[0] ? c[0] + " av " + c[1] : "inte gjort"); }).join("; ") + ".");
+    if (day && day.blocks.length) L.push("", "ATLET I DAG (" + day.label + "; block-id: namn – minuter – klart): " + day.blocks.map(b => { const c = atBlkCount(b, td); return b.id + ": " + b.name + (b.bonus ? " (bonus)" : "") + " – " + (b.min || 0) + " min – " + (c[1] && c[0] >= c[1] ? "klart" : c[0] ? c[0] + " av " + c[1] : "inte gjort"); }).join("; ") + ".");
     const yd = addDays(t, -1), yds = iso(yd), yday = yd >= START ? atDay(yd) : null;
-    if (yday && yday.blocks.length) L.push("ATLET IGÅR (" + yds + ", " + yday.label + "; bocka med mark_block och date " + yds + "): " + yday.blocks.map(b => { const c = atBlkCount(b, yds); return b.id + ": " + b.name + " – " + (c[1] && c[0] >= c[1] ? "klart" : c[0] ? c[0] + " av " + c[1] : "inte gjort"); }).join("; ") + ".");
+    if (yday && yday.blocks.length) L.push("ATLET IGÅR (" + yds + ", " + yday.label + "; bocka med mark_block och date " + yds + "): " + yday.blocks.map(b => { const c = atBlkCount(b, yds); return b.id + ": " + b.name + (b.bonus ? " (bonus)" : "") + " – " + (c[1] && c[0] >= c[1] ? "klart" : c[0] ? c[0] + " av " + c[1] : "inte gjort"); }).join("; ") + ".");
   } catch(e){}
   try {
     L.push("VANOR I DAG (nyckel: namn – klar): " + HABITS.filter(hb => hb.ai !== 0 && habitOn(td, hb)).map(hb => hb.k + ": " + (hb.auto ? "Dagens träning" : hb.n) + " – " + (habitDone(td, hb) ? "ja" : "nej")).join("; ") + ".");
@@ -25583,7 +25625,7 @@ let dgPick = null, dgPickFor = null;   // valda block i vyn (id:n) och för vilk
 function dgPickInit(ds){
   if (dgPickFor === ds && dgPick) return;
   const x = dgEx();
-  dgPick = x && x.from === ds ? x.b.slice() : dgTakeBlocks(ds).map(b => b.id); dgPickFor = ds;
+  dgPick = x && x.from === ds ? x.b.slice() : dgTakeBlocks(ds).filter(b => !b.bonus).map(b => b.id); dgPickFor = ds;
 }
 function dgTakeHTML(ds){
   const x = dgEx(), mine = !!(x && x.from === ds), list = dgTakeBlocks(ds);
@@ -27601,11 +27643,247 @@ Object.keys(FV_STEG).forEach(id => {
 });
 if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {FV_STEG, fvAT: () => AT, fvReg: () => A3_REG, fvView: id => atViewer(id)});
 
+/* ---------- Kärnan och bonus, och nivåerna (6 dec 2026, lr36m) ---------- */
+// Filip 6 dec 22.50: "blir det överväldigande med alla dessa övningar?" Appens egna minuter för veckan 7–13 december var 185, 160, 212,
+// 185, 160, 127 och 188 – drygt 20 timmar, och även vilodagen över 2 timmar. Gympassen själva är ca 3 timmar av det. Förslaget: varje dag
+// får en kärna – det han ska göra – och bonus – allt annat står kvar under kärnan, men bara om han har tid och lust, och räknas inte.
+// Dagen är klar när kärnan är klar. 23.02: "men jag vill nå superhuman, då kanske jag behöver träna så här mycket" – svaret: år, inte
+// timmar, och med kärnan förlorar han inget. Nivåerna: klarar han kärnan 28 dagar i rad låses en knapp upp – han trycker själv, appen
+// ändrar aldrig av sig själv – och mer flyttas från bonusen in i kärnan: Kärnan, Atlet, Bruce Lee och Superhuman (= allt, som förut).
+// 23.24: "okej kan vi justera till perfektion". Dagarna i schemat är desamma – det enda som ändras är vad som räknas. Från 6 december
+// (efter midnatt är appens dag fortfarande söndagen); dagarna före ändras inte.
+const KB_FROM = "2026-12-06", KB_KEY = "gymschema.niva.v1", KB_RUN = 28;
+const KB_FOOT = "Kärnan först – dagen är klar när den är klar. Bonusen under gör du bara om du har tid och lust, och den räknas inte.";
+const KB_NIVA = [null,
+  {name: "Kärnan", add: "Gympassen med magen, Slåss, hållningen, morgonsträcken, Bruce Lees stretch och kvällsvilan varje dag, intervallerna med rörligheten, spänsten med viktvästen och fötterna på vilodagen."},
+  {name: "Atlet", add: "Shaolin, yoga, kalistenik, isometriskt och underarmarna.", inn: "Shaolin, yoga, kalistenik, isometriskt och underarmarna"},
+  {name: "Bruce Lee", add: "Skuggboxningen, Bruce Lees mage, viktvästen de andra dagarna, surf på land, starka ben och Mage hemma.", inn: "skuggboxningen, Bruce Lees mage, viktvästen de andra dagarna, surf på land, starka ben och Mage hemma"},
+  {name: "Superhuman", add: "Allt: fötterna varje dag, stretchen på gymmet, hoppen varje dag, Stå rak och promenaden.", inn: "allt det andra – fötterna varje dag, stretchen på gymmet, hoppen varje dag, Stå rak och promenaden –"}];
+// Från vilken nivå ett block är kärna. Block som inte står här – också nya som kommer senare – är bonus tills Superhuman.
+const KB_LV = {morgon: 1, hallning: 1, kvall: 1, bl_stretch: 1, over: 1, over4: 1, ben_over: 1, ben: 1, uppv_ben: 1, hopp_ben: 1, mage: 1, mage_ben: 1, slass: 1, bl_klubb: 1,
+  vo2: 1, rorlighet: 1, spanst_a: 1, spanst_b: 1, lopning: 1, tis_jogg: 1, tis_hem: 1, backe: 1,
+  shaolin: 2, yoga: 2, kalistenik: 2, iso: 2, bl_underarm: 2,
+  bl_skugga: 3, bl_mage: 3, viktvast: 3, surf: 3, starka_ben: 3, mage_hem: 3};
+// Samma block kan vara kärna en dag och bonus en annan: fötterna är vilodagens kärna och viktvästen spänstdagens (dagarnas nycklar i AT.dagar)
+const KB_DAY = {man: {fotter: 1}, tis: {viktvast: 1}};
+// Ett block som flyttats hit från i går (Flytta till i morgon) är kärna: bara kärnan kan flyttas
+const kbLvOf = (b, key) => b.movedIn ? 1 : (KB_DAY[key] && KB_DAY[key][b.id]) || KB_LV[b.id] || 4;
+const kbOkD = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
+function kbLoad(){
+  const v = store(KB_KEY), o = v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const steg = (Array.isArray(o.steg) ? o.steg : []).filter(x => x && kbOkD(x.d) && [1, 2, 3, 4].indexOf(x.n) >= 0).map(x => ({d: x.d, n: x.n}));
+  steg.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  return {steg, upp: [1, 2, 3].indexOf(o.upp) >= 0 ? o.upp : 0};
+}
+let kbS = kbLoad(), kbOpen = false, kbMemo = null;
+const kbSave = () => { kbMemo = null; store(KB_KEY, {v: 1, steg: kbS.steg, upp: kbS.upp}); };
+// Nivån en dag: det senaste steget fram till den dagen. Ett steg gäller från sitt datum – upp från i morgon, ner från i dag.
+function kbLevelOn(ds){ let n = 1; kbS.steg.forEach(x => { if (x.d <= ds) n = x.n; }); return n; }
+function kbLevelFrom(ds){ let f = KB_FROM; kbS.steg.forEach(x => { if (x.d <= ds) f = x.d > KB_FROM ? x.d : KB_FROM; }); return f; }
+const kbNext = () => { const ti = iso(today()); return kbS.steg.find(x => x.d > ti) || null; };
+function kbSplit(r){
+  const lv = kbLevelOn(r.date), all = r.blocks;
+  const blocks = all.map(b => { if (!b || typeof b !== "object") return b; const L = kbLvOf(b, r.key); return Object.assign({}, b, {kbLv: L, bonus: L > lv}); });
+  return Object.assign({}, r, {blocks, kb: lv});
+}
+// Ytterst: efter alla andra lager (flyttade block, löpningen, spänsten, Bruce Lee, Copenhagen, de inlagda dagarna)
+atDay = (f => function(date){
+  const r = f.apply(this, arguments);
+  try { if (r && r.date && r.date >= KB_FROM && Array.isArray(r.blocks)) return kbSplit(r); } catch(e){}
+  return r;
+})(atDay);
+// Kärnan klar en dag (en dag utan kärna räknas som klar)
+function kbDone(ds){ const c = atDayCount(atDay(ds)); return c[1] === 0 || c[0] >= c[1]; }
+// Dagar i rad med kärnan klar, bakåt från i dag – i dag räknas när den är klar och bryter inte annars. En sjukdag hoppas över
+// (bryter inte, räknas inte). Räkningen börjar om när nivån byts.
+function kbRun(){
+  const t = today(), from = kbLevelFrom(iso(t));
+  let n = 0;
+  for (let i = 0; i < 400; i++){
+    const d = addDays(t, -i), ds = iso(d);
+    if (ds < from || d < START) break;
+    let sick = false; try { sick = typeof skIs === "function" && skIs(d); } catch(e){}
+    if (sick) continue;
+    if (kbDone(ds)) n++; else if (i > 0) break;
+  }
+  return n;
+}
+// 28 dagar i rad låser upp nästa nivå – och den är upplåst tills han trycker, även om en dag missas efteråt
+function kbState(){
+  const ti = iso(today());
+  if (kbMemo && kbMemo.ti === ti && Date.now() - kbMemo.at < 400) return kbMemo.st;
+  const lv = kbLevelOn(ti), nx = kbNext(), run = kbRun();
+  if (lv < 4 && run >= KB_RUN && kbS.upp !== lv && !nx){ kbS.upp = lv; kbSave(); }
+  const st = {lv, nx, run, open: lv < 4 && kbS.upp === lv && !nx};
+  kbMemo = {ti, at: Date.now(), st};
+  return st;
+}
+// Minuter i veckan (sju dagar från i dag) på varje nivå: allt som är kärna på den nivån
+function kbWeekMin(){
+  const t = today(), m = [0, 0, 0, 0, 0];
+  for (let i = 0; i < 7; i++){
+    let day = null; try { day = atDay(addDays(t, i)); } catch(e){}
+    if (!day || !day.kb) continue;
+    day.blocks.forEach(b => { for (let L = 1; L <= 4; L++) if ((b.kbLv || 4) <= L) m[L] += +b.min || 0; });
+  }
+  return m;
+}
+const kbH = m => "ca " + fmt(Math.round(m / 30) / 2, 1) + " h i veckan";
+const kbDays = n => n + (n === 1 ? " dag" : " dagar");
+function kbChipHTML(day){ const n = day && day.kb ? day.blocks.filter(b => b.bonus).length : 0; return n ? '<span class="at-chip kb-chip">+ ' + n + ' bonus</span>' : ''; }
+function kbRunTxt(st){
+  if (!st.run) return "Klara kärnan i dag, så börjar räkningen";
+  return "🔥 " + kbDays(st.run) + " i rad" + (st.lv >= 4 ? " · högsta nivån" : st.open ? " · nivå " + (st.lv + 1) + " är upplåst" : " · " + Math.max(0, KB_RUN - st.run) + " kvar till nivå " + (st.lv + 1));
+}
+// Rutan överst i Atlet idag: nivån, dagarna i rad, knappen när nästa nivå är upplåst och – utfällt – alla nivåerna
+function kbBoxHTML(){
+  const ti = iso(today()); if (ti < KB_FROM) return "";
+  const st = kbState(), N = KB_NIVA[st.lv];
+  let h = '<div class="kb-lv" id="kbLv"><button type="button" class="kb-lvb" data-kb="tog" aria-expanded="' + kbOpen + '"><span class="kb-badge num">Nivå ' + st.lv + '</span>' +
+    '<span class="kb-lt"><b>' + esc(N.name) + '</b><small>' + esc(kbRunTxt(st)) + '</small></span><span class="kb-chev" aria-hidden="true">›</span></button>';
+  if (st.lv < 4 && !st.open && !st.nx) h += '<span class="at-bar" role="img" aria-label="' + st.run + ' av ' + KB_RUN + ' dagar"><i style="width:' + Math.min(100, Math.round(st.run / KB_RUN * 100)) + '%"></i></span>';
+  if (st.nx) h += '<div class="kb-row"><span>Nivå ' + st.nx.n + ' · ' + esc(KB_NIVA[st.nx.n].name) + ' börjar i morgon.</span>' + (readOnly ? '' : '<button type="button" class="a3-mvb" data-kb="undo">Ångra</button>') + '</div>';
+  else if (st.open && !readOnly){
+    const m = kbWeekMin(), more = m[st.lv + 1] - m[st.lv];
+    h += '<div class="kb-msg"><b>Du har klarat kärnan ' + KB_RUN + ' dagar i rad.</b><span>Nivå ' + (st.lv + 1) + ' · ' + esc(KB_NIVA[st.lv + 1].name) + ' flyttar in ' + esc(KB_NIVA[st.lv + 1].inn) +
+      ' i kärnan' + (more > 0 ? ', ' + kbH(more).replace(" i veckan", "") + ' mer i veckan' : '') + '. Den börjar i morgon – om du vill. Du väljer själv.</span>' +
+      '<button type="button" class="btn" data-kb="up">Gå upp till nivå ' + (st.lv + 1) + ' · ' + esc(KB_NIVA[st.lv + 1].name) + '</button></div>';
+  }
+  if (kbOpen){
+    const m = kbWeekMin();
+    h += '<div class="kb-info"><p>Kärnan är det du ska göra – dagen är klar när den är klar. Bonusen står kvar under kärnan, men bara om du har tid och lust, och den räknas inte. ' +
+      'Klarar du kärnan ' + KB_RUN + ' dagar i rad kan du gå upp en nivå. En sjukdag bryter inte räkningen. Det är du som trycker – appen ändrar aldrig nivån själv.</p><ol class="kb-list">' +
+      [1, 2, 3, 4].map(n => '<li class="' + (n === st.lv ? "on" : n < st.lv ? "past" : "") + '"><span class="kb-ln num" aria-hidden="true">' + (n < st.lv ? "✓" : n) + '</span><span><b>Nivå ' + n + ' · ' + esc(KB_NIVA[n].name) + (m[n] ? ' · ' + kbH(m[n]) : '') + (n === st.lv ? ' · du är här' : '') + '</b>' +
+        '<small>' + (n === 1 ? '' : n === 4 ? '' : '+ ') + esc(KB_NIVA[n].add) + '</small></span></li>').join("") + '</ol>' +
+      (st.lv > 1 && !readOnly ? '<button type="button" class="kb-down" data-kb="down">För mycket? Gå ner till nivå ' + (st.lv - 1) + ' från i dag</button>' : '') + '</div>';
+  }
+  return h + '</div>';
+}
+// Atlet idag: kärnan i en lista, bonusen i en egen lista under. Utan kärnan och bonusen (dagarna före 6 december) som förut.
+atBlocksHTML = (f => function(day, where){
+  if (!day || !day.kb || !Array.isArray(day.blocks)) return f.apply(this, arguments);
+  const core = day.blocks.filter(b => !b.bonus), bon = day.blocks.filter(b => b.bonus);
+  const h = f.call(this, Object.assign({}, day, {blocks: core, kbAll: day.blocks}), where);
+  if (!bon.length) return h;
+  const hb = f.call(this, Object.assign({}, day, {blocks: bon, kbAll: day.blocks, movedOut: null}), where);
+  const min = bon.reduce((s, b) => s + (+b.min || 0), 0);
+  return h + '<div class="kb-bhd"><b>Bonus</b><span>Om du har tid och lust · räknas inte · ca ' + min + ' min</span></div>' + hb.replace('<ol class="at-blocks">', '<ol class="at-blocks kb-bon" aria-label="Bonus">');
+})(atBlocksHTML);
+// Bonus behöver inte flyttas till i morgon – den är inte missad
+a3CanMove = (f => function(b, day){ if (b && b.bonus) return false; return f.apply(this, arguments); })(a3CanMove);
+atCardHTML = (f => function(){
+  let h = f.apply(this, arguments);
+  try {
+    if (!h || iso(today()) < KB_FROM || h.indexOf("sk-at") >= 0) return h;   // sjukdag: Atlet vilar
+    const box = kbBoxHTML(), i = h.indexOf('<span class="at-bar">'), j = i >= 0 ? h.indexOf("</span>", i) : -1;
+    if (box && j >= 0) h = h.slice(0, j + 7) + box + h.slice(j + 7);
+    h = h.replace(esc(AT.texter.hinnerDuInteAllt), esc(KB_FOOT));
+  } catch(e){}
+  return h;
+})(atCardHTML);
+atWeekHTML = (f => function(){
+  let h = f.apply(this, arguments);
+  try { if (atSel && atSel >= KB_FROM) h = h.replace(esc(AT.texter.hinnerDuInteAllt), esc(KB_FOOT)); } catch(e){}
+  return h;
+})(atWeekHTML);
+// Dagens plan högst upp på Idag: kärnan numrerad, nivån och dagarna i rad, och bonusen under med +
+function kbDpLineHTML(){
+  const st = kbState();
+  return '<button type="button" class="kb-dpl" data-kb="go" aria-label="Nivå ' + st.lv + ', ' + esc(KB_NIVA[st.lv].name) + '. ' + esc(kbRunTxt(st)) + '"><span class="kb-badge num">Nivå ' + st.lv + '</span><span>' + esc(KB_NIVA[st.lv].name) +
+    (st.run ? ' · 🔥 ' + kbDays(st.run) + ' i rad' : '') + (st.open ? ' · nivå ' + (st.lv + 1) + ' upplåst' : '') + '</span></button>';
+}
+dpHTML = (f => function(){
+  const day = dpDay(); if (!day || !day.kb) return f.apply(this, arguments);
+  let cur = false, nDone = 0, min = 0, bmin = 0;
+  const core = day.blocks.filter(b => !b.bonus), bon = day.blocks.filter(b => b.bonus);
+  const row = (b, i, bonus) => {
+    const c = atBlkCount(b, day.date), done = c[1] > 0 && c[0] >= c[1], part = !done && c[0] > 0;
+    let k = done ? "done" : ""; if (!bonus && !done && !cur){ cur = true; k = "now"; }
+    if (bonus) bmin += +b.min || 0; else { if (done) nDone++; min += +b.min || 0; }
+    const right = part ? c[0] + "/" + c[1] : b.min ? b.min + " min" : "";
+    const lab = (bonus ? "Bonus: " : "") + b.name + (b.min ? ", " + b.min + " min" : "") + (done ? ", klart" : part ? ", " + c[0] + " av " + c[1] + " klara" : k === "now" ? ", står på tur" : "");
+    return '<li><button type="button" class="dp-row' + (k ? " " + k : "") + (bonus ? " kb-b" : "") + '" data-dp="' + esc(b.id) + '" aria-label="' + esc(lab) + '">' +
+      '<span class="dp-n num" aria-hidden="true">' + (done ? "✓" : bonus ? "+" : i + 1) + '</span><span class="dp-t">' + esc(b.name) + '</span>' + (right ? '<span class="dp-m num">' + right + '</span>' : '') + '</button></li>';
+  };
+  const rows = core.map((b, i) => row(b, i, false)).join(""), brows = bon.map((b, i) => row(b, i, true)).join("");
+  const all = core.length > 0 && nDone >= core.length;
+  return '<section class="bt-t wide dp-card" id="dpCard" aria-label="Dagens plan"><div class="dp-hd"><span class="bt-l">Dagens plan</span><span class="dp-sum num">' +
+    (all ? 'Kärnan klar ✓' : nDone + ' av ' + core.length + ' i kärnan') + (min ? ' · ca ' + min + ' min' : '') + '</span></div>' + kbDpLineHTML() +
+    '<ol class="dp-list">' + rows + '</ol>' +
+    (bon.length ? '<div class="kb-dpb"><span>Bonus · om du har tid och lust</span><span class="num">ca ' + bmin + ' min</span></div><ol class="dp-list">' + brows + '</ol>' : '') + '</section>';
+})(dpHTML);
+function kbGo(){
+  const ny = typeof NY !== "undefined" && NY && typeof nyTab === "function";
+  try { const el0 = $("kbLv"); if (ny && el0) nyReveal(el0); } catch(e){}
+  kbOpen = true; try { atRefresh(); } catch(e){}
+  const el = $("kbLv"); if (el){ try { dpScroll(el); } catch(e){ el.scrollIntoView({block: "start"}); } }
+}
+function kbUp(){
+  const st = kbState(); if (!st.open || readOnly) return;
+  const tm = iso(addDays(today(), 1)), n = st.lv + 1;
+  kbS.steg = kbS.steg.filter(x => x.d < tm).concat([{d: tm, n}]); kbSave();
+  toast("Nivå " + n + " · " + KB_NIVA[n].name + " börjar i morgon");
+  atRefresh();
+}
+function kbUndo(){
+  const ti = iso(today()); if (!kbNext() || readOnly) return;
+  kbS.steg = kbS.steg.filter(x => x.d <= ti); kbSave();
+  toast("Du stannar på nivå " + kbLevelOn(ti) + " · " + KB_NIVA[kbLevelOn(ti)].name);
+  atRefresh();
+}
+function kbDown(){
+  const ti = iso(today()), lv = kbLevelOn(ti); if (lv <= 1 || readOnly) return;
+  kbS.steg = kbS.steg.filter(x => x.d < ti).concat([{d: ti, n: lv - 1}]); kbSave();
+  toast("Nivå " + (lv - 1) + " · " + KB_NIVA[lv - 1].name + " från i dag");
+  atRefresh();
+}
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-kb]") : null; if (!b) return;
+  const a = b.dataset.kb;
+  if (a === "tog"){ kbOpen = !kbOpen; atRefresh(); }
+  else if (a === "go") kbGo();
+  else if (a === "up") kbUp();
+  else if (a === "undo") kbUndo();
+  else if (a === "down") kbDown();
+});
+// Backupen: stegen läggs till dem som redan finns
+function kbExport(){ return {v: 1, steg: kbS.steg.map(x => ({d: x.d, n: x.n})), upp: kbS.upp}; }
+function kbImport(x){
+  try {
+    if (!x || !Array.isArray(x.steg)) return 0;
+    let n = 0;
+    x.steg.forEach(y => { if (!y || !kbOkD(y.d) || [1, 2, 3, 4].indexOf(y.n) < 0 || kbS.steg.some(z => z.d === y.d)) return; kbS.steg.push({d: y.d, n: y.n}); n++; });
+    if ([1, 2, 3].indexOf(x.upp) >= 0 && !kbS.upp){ kbS.upp = x.upp; n++; }
+    if (!n) return 0;
+    kbS.steg.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); kbSave(); return 1;
+  } catch(e){ return 0; }
+}
+// Coachen får veta vad kärnan och bonusen är, nivån och dagarna i rad
+atCoachLines = (f => function(){
+  const L = f.apply(this, arguments);
+  try {
+    const ti = iso(today()); if (ti < KB_FROM) return L;
+    const st = kbState(), day = atDay(ti), bon = day && day.kb ? day.blocks.filter(b => b.bonus).map(b => b.name) : [];
+    L.push("KÄRNAN OCH BONUS (från 6 december 2026): varje dag har en kärna – det Filip ska göra – och bonus: resten av blocken, som står kvar men bara görs om han har tid och lust och inte räknas. Dagen är klar när kärnan är klar. Dagarna i schemat är desamma. " +
+      "Nivå " + st.lv + " av 4 (" + KB_NIVA[st.lv].name + "); kärnan klar " + kbDays(st.run) + " i rad; " + (st.lv >= 4 ? "högsta nivån." : st.open ? "nästa nivå är upplåst – han trycker själv på knappen i Atlet idag." : KB_RUN + " dagar i rad låser upp nästa nivå, och han trycker själv.") +
+      " Nivåerna: " + [1, 2, 3, 4].map(n => n + " " + KB_NIVA[n].name).join(", ") + ". Lägg inte mer träning ovanpå kärnan – byt in i stället." + (bon.length ? " Bonus i dag: " + bon.join(", ") + "." : ""));
+  } catch(e){}
+  return L;
+})(atCoachLines);
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {
+  kbState: () => { kbMemo = null; const s = kbState(); return {lv: s.lv, run: s.run, open: s.open, nx: s.nx ? {d: s.nx.d, n: s.nx.n} : null, steg: kbS.steg.map(x => ({d: x.d, n: x.n})), upp: kbS.upp}; },
+  kbDay: ds => { const d = atDay(ds), bl = d.blocks || []; return {kb: d.kb || 0, label: d.label, core: bl.filter(b => !b.bonus).map(b => b.id), bonus: bl.filter(b => b.bonus).map(b => b.id), min: atDayMin(d), all: bl.reduce((s, b) => s + (+b.min || 0), 0), c: atDayCount(d)}; },
+  kbWeekMin, kbReload: () => { kbS = kbLoad(); kbMemo = null; }, kbExport, kbImport, kbPaint: () => { kbMemo = null; atRefresh(); },
+  // testerna: bocka allt i kärnan (och bonusen) en dag
+  kbDoCore: (ds, bonus) => { const d = atDay(ds); (d.blocks || []).forEach(b => { if (b.bonus && !bonus) return;
+    if (b.id === "hallning"){ atHallG().forEach(g => atSet(ds, "hall:" + g.key, true)); return; }
+    const ids = b.ex ? atExIds(b) : []; if (ids.length) ids.forEach(id => atSet(ds, id, true)); else atSet(ds, "blk:" + b.id, true); }); kbMemo = null; }});
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612062230, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612070005, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -27637,7 +27915,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "6 dec 22.30", BUILD_NOTE = "Schemat en dag framåt – Över · pass 1 i morgon";
+const BUILD = "7 dec 00.05", BUILD_NOTE = "Kärnan och bonus – dagen är klar när kärnan är klar, och nivåer upp till Superhuman";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
