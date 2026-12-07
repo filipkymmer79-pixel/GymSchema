@@ -6462,6 +6462,20 @@ var Levande = (function () {
     });
     if (nagon && !S.loop) S.loop = requestAnimationFrame(loop);
   }
+  /* Hon gör saker av sig själv: hälsar när appen öppnas (eller efter tio minuter borta) och blir glad ibland. */
+  var SJALV = {nasta: 0, borta: 0, halsat: false};
+  function sjalv(nu) {
+    var H = VAKEN;
+    if (lugn || H.lage !== 'vila' || !H.cur || H.cur._k !== 'vila' || H.fade || (H.plan && H.plan.fran < 0) || !H.park || !redo(H.park)) return;
+    if (!SJALV.nasta) SJALV.nasta = nu + 90000 + Math.random() * 150000;
+    if ((!SJALV.halsat && ruta(H.cur) > 18) || nu > SJALV.nasta) {
+      SJALV.halsat = true; SJALV.nasta = nu + 90000 + Math.random() * 150000;
+      if (glad(H)) H.mer = nu + 400;
+    }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) SJALV.borta = Date.now(); else if (SJALV.borta && Date.now() - SJALV.borta > 10 * 60e3) SJALV.halsat = false;
+  });
   function loop(nu) {
     S.loop = 0;
     var vis = Object.keys(VYER).map(function (n) { return VYER[n]; }).filter(aktiv);
@@ -6469,6 +6483,7 @@ var Levande = (function () {
     S.loop = requestAnimationFrame(loop);
     nu = nu || performance.now();
     [VAKEN, SOV].forEach(function (H) { if (H.syns) { steg(H, nu); [H.cur, H.fade && H.fade.b].forEach(function (v) { if (v) spelaEl(v); }); } });
+    if (VAKEN.syns) sjalv(nu);
     vis.forEach(function (V) { ritaVy(V, nu); });
   }
   document.addEventListener('visibilitychange', spela);
@@ -6537,6 +6552,8 @@ var Levande = (function () {
 rita = (function (orig) { return function () { if (App.klar) try { Levande.starta(); } catch (e) {} orig(); if (App.klar) try { Levande.montera(); } catch (e) {} }; })(rita);
 Akt.klappa = (function (orig) { return function (el, ev) { orig(el, ev); Levande.klappad(el); }; })(Akt.klappa);
 Akt['klappa-kort'] = (function (orig) { return function (el, ev) { orig(el, ev); Levande.klappad(el); }; })(Akt['klappa-kort']);
+/* Hon blir glad när någon ger mat eller godis eller går ut med henne. */
+Lager.ny = (function (orig) { return function (typ, o, x) { var r = orig.apply(this, arguments); if (!(x && x.tyst) && (typ === 'mat' || typ === 'godis' || (typ === 'prom' && o && o.pa))) setTimeout(function () { try { Levande.glad(); } catch (e) {} }, 350); return r; }; })(Lager.ny);
 /* Ansiktet uppe i hörnet på flikarna blir riktiga Kira. */
 topp = (function (orig) { return function (t, s, k) { var lk = typeof k === 'string' && k.indexOf('class="kira') >= 0 ? Levande.html('topp') : ''; return orig(t, s, lk || k); }; })(topp);
 
