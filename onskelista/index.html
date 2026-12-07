@@ -791,6 +791,21 @@ fieldset.falt{border:0;padding:0;margin-left:0;margin-right:0;min-width:0}
 @keyframes wh-puff{0%,30%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 .wh-puff{opacity:0}
 .skopa .wh-skopa{animation:wh-upp 1.3s ease-in-out}.skopa .wh-puff{animation:wh-puff 1.3s ease-out}
+/* magnesiumet: locket lyfter och en kapsel hoppar */
+@keyframes mg-lock{0%,100%{transform:translateY(0)}30%,60%{transform:translateY(-16px) rotate(-6deg)}}
+@keyframes mg-hopp{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(20px,-52px) rotate(-30deg)}70%{transform:translate(58px,-20px) rotate(-70deg);opacity:1}92%{transform:translate(70px,88px) rotate(-90deg);opacity:0}100%{transform:translate(0,0);opacity:0}}
+.mg-hopp{transform-origin:160px 76px}
+.mg-lock{transform-origin:160px 70px}
+.kapsel .mg-lock{animation:mg-lock 1.2s ease-in-out}.kapsel .mg-hopp{animation:mg-hopp 1.2s ease-in-out}
+/* handkrämen: tuben kläms och klicken växer */
+@keyframes hk-tub{0%,100%{transform:scaleY(1)}35%,55%{transform:scaleY(.84)}}
+@keyframes hk-klick{0%{transform:scale(.4);opacity:.2}45%{transform:scale(1.15);opacity:1}70%,100%{transform:scale(1);opacity:1}}
+.hk-tub{transform-origin:190px 131px}.hk-klick{transform-origin:80px 150px}
+.klick .hk-tub{animation:hk-tub 1.1s ease-in-out}.klick .hk-klick{animation:hk-klick 1.1s ease-out}
+/* måttsatsen: måtten gungar på ringen */
+@keyframes mt-gung{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}50%{transform:rotate(-7deg)}75%{transform:rotate(4deg)}}
+.mt-a,.mt-b,.mt-c,.mt-d{transform-origin:160px 44px}
+.svanga .mt-a{animation:mt-gung 1.5s ease-in-out}.svanga .mt-b{animation:mt-gung 1.5s .08s ease-in-out}.svanga .mt-c{animation:mt-gung 1.5s .16s ease-in-out}.svanga .mt-d{animation:mt-gung 1.5s .24s ease-in-out}
 </style>
 </head>
 <body>
@@ -1182,7 +1197,20 @@ var SAKER=[
   url:'https://halsokosten.se/traning/protein/whey-100-naturell-1kg-4894',
   fakta:'Proteinpulver av vassleproteinisolat utan smak och utan sötningsmedel, med upp till 87\u00a0% protein och väldigt lite fett, socker och laktos. En påse räcker till 27 portioner och kostar 549\u00a0kr, så tre påsar blir 1\u00a0647\u00a0kr.',
   lapp:'Tre påsar, tack.',
-  rim:'En skopa i shakern, en skopa till –\nnu växer musklerna precis som du vill.'}
+  rim:'En skopa i shakern, en skopa till –\nnu växer musklerna precis som du vill.'},
+ {id:'magnesium',t:1,namn:'Better You Magnesiumglycinat, 90 kapslar',hos:'Better You, hos Svenskt Kosttillskott',butik:'Svenskt Kosttillskott',pris:188,
+  url:'https://www.svensktkosttillskott.se/better-you-magnesiumglycinat',
+  fakta:'Magnesiumbisglycinat i växtbaserade kapslar, med 90\u00a0mg magnesium i varje kapsel. Man tar en till tre kapslar om dagen till mat, så burken räcker i en till tre månader.',
+  rim:'En liten kapsel till frukosten varje dag –\nnittio stycken räcker långt, det säger jag.'},
+ {id:'handkram',t:3,namn:'Bioderma Atoderm Mains & Ongles, handkräm 50\u00a0ml',hos:'Bioderma, hos Apotea',butik:'Apotea',pris:79,
+  url:'https://www.apotea.se/bioderma-atoderm-ultra-nourishing-hand-cream-50-ml',
+  fakta:'Handkrämen som kom högst i Råd & Röns stora laboratorietest 2026, där tjugo personer smorde in händerna två gånger om dagen i två veckor. Den drar in snabbt utan att lämna en fet hinna och stärker naglarna på sikt.',
+  rim:'Vinden är kall och luften är torr –\nmen här får händerna omsorg så stor.'},
+ {id:'matt',t:2,namn:'Vargen & Thor Frost måttsats, 7 delar i stål',hos:'Vargen & Thor, hos Bagaren och Kocken',butik:'Bagaren och Kocken',pris:504,
+  url:'https://www.bagarenochkocken.se/p/vargen-thor-frost-maattsats-7-delar-silver_67861/',
+  fakta:'Sju mått i rostfritt stål, helt utan plast och utan fogar: 1\u00a0dl, 1\u00a0msk, 1\u00a0tsk, 1\u00a0krm, ett kaffemått och en hel och en halv kopp. Måtten är ingraverade, så de nöts aldrig bort, handtagen är hamrade, och två ringar håller ihop dem. Allt tål maskindisk.',
+  lapp:'Den i silver.',
+  rim:'Ett mått för mjölet och ett för salt –\nhelt utan plast, i stål är allt.'}
 ];
 
 /* ---------- Adventsluckorna: små förslag, inget måste ---------- */
@@ -1263,7 +1291,7 @@ var FORSLAG=[
 var RIM_EGEN='Hårt eller mjukt, det säger jag ej –\nmen tomten vet att det passar dig.';
 var TINTER=['#F2F6FA','#FBEED2','#FADCD9','#D9E8F5'];
 var ORD=['noll','en','två','tre','fyra','fem','sex','sju','åtta','nio','tio','elva','tolv','tretton','fjorton','femton','sexton','sjutton','arton','nitton','tjugo','tjugoen','tjugotvå','tjugotre','tjugofyra','tjugofem','tjugosex','tjugosju','tjugoåtta','tjugonio','trettio','trettioen','trettiotvå','trettiotre','trettiofyra','trettiofem','trettiosex','trettiosju','trettioåtta','trettionio','fyrtio'];
-var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',vakuum:'Vakuumpump',vakuumlador:'Matlådor i glas',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',blackroll:'Kort massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',tights:'Löpartights',viktvast:'Viktväst',grepp:'Handgrepp',parfym:'Parfym',whey:'Proteinpulver',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
+var BILDNAMN={paket:'Ett paket',matta:'Yogamatta',shorts:'Shorts',airpods:'Hörlurar',tofflor:'Tofflor',satoro:'Tröja',panna:'Stekpanna',stekspade:'Stekspade',vakuum:'Vakuumpump',vakuumlador:'Matlådor i glas',hantel:'Hantel',italki:'Lektion',vinyl:'Skiva',tungskrapa:'Koppar',icebug:'Skor',hoodie:'Hoodie',dorr:'Dörr',hopprep:'Hopprep',shaker:'Shaker',tang:'Tång',glas:'Glas',borste:'Borste',bio:'Biljett',ljuslist:'Ljuslist',halsduk:'Halsduk',balans:'Balansbräda',foamroller:'Massagerulle',blackroll:'Kort massagerulle',hantelset:'Hantelställ',massagebollar:'Massagebollar',gymgolv:'Gymgolv',boxer:'Kalsonger',tights:'Löpartights',viktvast:'Viktväst',grepp:'Handgrepp',parfym:'Parfym',whey:'Proteinpulver',magnesium:'Magnesium',handkram:'Handkräm',matt:'Måttsats',gluteband:'Träningsband',maghjul:'Maghjul',rivjarn:'Rivjärn',skarbrada:'Skärbräda',kamera:'Kamera',fickor:'Skivfickor',uttag:'Smart kontakt',mugg:'Mugg'};
 /* ---------- Bilderna ---------- */
 function toffel(dx,dy,cls){return '<g class="'+cls+'"><g transform="translate('+dx+' '+dy+')"><rect class="fi o" x="4" y="64" width="174" height="16" rx="8"/><path class="fn o" d="M10 66V50a10 10 0 0 1 16-8a10 10 0 0 1 18 2a12 12 0 0 1 20-12a13 13 0 0 1 24-6a14 14 0 0 1 26 2a14 14 0 0 1 24 8a13 13 0 0 1 20 10a12 12 0 0 1 14 20Z"/><ellipse class="fs o" cx="34" cy="43" rx="17" ry="6"/><path d="M60 52q5-5 10 0M88 44q5-5 10 0M116 48q5-5 10 0M76 60q5-5 10 0M106 60q5-5 10 0M136 56q5-5 10 0M152 62q4-4 8 0" fill="none" stroke="#A9C7E3" stroke-width="2.5" stroke-linecap="round"/></g></g>';}
 function skivor(){var s='';for(var k=0;k<5;k++){s+='<rect class="h-p" data-k="'+k+'" x="'+(104-k*15)+'" y="58" width="12" height="84" rx="4"/><rect class="h-p" data-k="'+k+'" x="'+(204+k*15)+'" y="58" width="12" height="84" rx="4"/>';}return s;}
@@ -1405,6 +1433,24 @@ KONST.whey='<path class="l t" d="M30 186H290" opacity=".3"/>'+
   '<g class="wh-skopa"><path class="o" d="M146 66h28v16q0 10-14 10t-14-10Z" fill="#fff"/><path class="l" d="M174 72h16"/></g>'+
   '<g><path class="o" d="M128 60H192L198 176Q198 184 190 184H130Q122 184 122 176Z" fill="#fff"/><path d="M134 70H186" stroke="#A9C7E3" stroke-width="3" stroke-linecap="round"/><rect class="fn" x="134" y="96" width="52" height="50" rx="4"/><path d="M142 134H178" stroke="#A9C7E3" stroke-width="3" stroke-linecap="round"/><text x="160" y="122" text-anchor="middle" font-size="15" font-weight="800" style="fill:#fff">WHEY</text></g>'+
   '<text class="matt" x="160" y="198" text-anchor="middle" font-size="13">3 påsar à 1 kg</text>';
+KONST.magnesium='<path class="l t" d="M40 186H280" opacity=".3"/>'+
+  '<g class="mg-hopp"><rect class="o" x="144" y="68" width="32" height="16" rx="8" fill="#fff"/><rect x="160" y="70" width="14" height="12" rx="6" fill="#A9C7E3"/></g>'+
+  '<g class="mg-lock"><rect class="fn o" x="122" y="58" width="76" height="22" rx="5"/><path d="M132 64v10M142 64v10M152 64v10M162 64v10M172 64v10M182 64v10" stroke="#24426E" stroke-width="2.5" stroke-linecap="round"/></g>'+
+  '<rect class="o" x="116" y="78" width="88" height="106" rx="12" fill="#fff"/><rect x="124" y="104" width="72" height="54" rx="4" fill="#A9C7E3"/>'+
+  '<text x="160" y="128" text-anchor="middle" font-size="15" font-weight="800" style="fill:#102544">Mg</text><path d="M140 142H180" stroke="#102544" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>'+
+  '<g transform="rotate(14 246 172)"><rect class="o" x="230" y="164" width="32" height="16" rx="8" fill="#fff"/><rect x="246" y="166" width="14" height="12" rx="6" fill="#A9C7E3"/></g>'+
+  '<g transform="rotate(-10 80 174)"><rect class="o" x="64" y="166" width="32" height="16" rx="8" fill="#fff"/><rect x="80" y="168" width="14" height="12" rx="6" fill="#A9C7E3"/></g>';
+KONST.handkram='<path class="l t" d="M30 186H290" opacity=".3"/>'+
+  '<g class="hk-klick"><path class="o" d="M58 150q0-18 16-24q6-10 16-2q14 2 12 18q8 8-2 14H64q-10-2-6-6Z" fill="#fff"/><path d="M78 136q6-4 12 0" stroke="#A9C7E3" stroke-width="3" stroke-linecap="round" fill="none"/></g>'+
+  '<g class="hk-tub"><path class="o" d="M118 112L238 96Q252 96 258 110L262 150Q258 166 244 166L118 152Z" fill="#fff"/><path class="fn o" d="M262 110l22-2v46l-22-2Z"/>'+
+  '<rect class="fn o" x="100" y="110" width="20" height="44" rx="4"/><path d="M150 116l82-10v42l-82-8Z" fill="#A9C7E3"/>'+
+  '<path d="M164 128h48" stroke="#102544" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M164 138h30" stroke="#102544" stroke-width="3" stroke-linecap="round" opacity=".4"/></g>';
+KONST.matt='<path class="l t" d="M30 186H290" opacity=".3"/>'+
+  '<circle class="l t" cx="160" cy="40" r="12"/>'+
+  '<g class="mt-a"><path class="o" d="M152 50L96 124" stroke-width="9" stroke-linecap="round"/><path d="M152 50L96 124" stroke="#C8D3DF" stroke-width="5" stroke-linecap="round"/><ellipse class="o" cx="84" cy="144" rx="30" ry="22" fill="#C8D3DF"/><ellipse cx="84" cy="140" rx="22" ry="13" fill="#fff"/><text x="84" y="183" text-anchor="middle" font-size="12" font-weight="700" style="fill:#102544">1 dl</text></g>'+
+  '<g class="mt-b"><path class="o" d="M156 52L134 140" stroke-width="8" stroke-linecap="round"/><path d="M156 52L134 140" stroke="#C8D3DF" stroke-width="4" stroke-linecap="round"/><ellipse class="o" cx="130" cy="156" rx="18" ry="14" fill="#C8D3DF"/><ellipse cx="130" cy="153" rx="12" ry="8" fill="#fff"/><text x="130" y="182" text-anchor="middle" font-size="12" font-weight="700" style="fill:#102544">msk</text></g>'+
+  '<g class="mt-c"><path class="o" d="M164 52L184 138" stroke-width="7" stroke-linecap="round"/><path d="M164 52L184 138" stroke="#C8D3DF" stroke-width="3.5" stroke-linecap="round"/><ellipse class="o" cx="188" cy="152" rx="14" ry="11" fill="#C8D3DF"/><ellipse cx="188" cy="150" rx="9" ry="6" fill="#fff"/><text x="188" y="180" text-anchor="middle" font-size="12" font-weight="700" style="fill:#102544">tsk</text></g>'+
+  '<g class="mt-d"><path class="o" d="M168 48L226 124" stroke-width="6" stroke-linecap="round"/><path d="M168 48L226 124" stroke="#C8D3DF" stroke-width="3" stroke-linecap="round"/><ellipse class="o" cx="234" cy="136" rx="10" ry="8" fill="#C8D3DF"/><ellipse cx="234" cy="134" rx="6" ry="4" fill="#fff"/><text x="236" y="162" text-anchor="middle" font-size="12" font-weight="700" style="fill:#102544">krm</text></g>';
 KONST.tights='<path class="l t" d="M58 34v16M51 38l14 8M51 46l14-8M262 58v16M255 62l14 8M255 70l14-8M238 132v12M233 135l10 6M233 141l10-6" opacity=".55"/>'+
   '<g class="bx-vind"><path class="l t" d="M14 76q16-8 32 0t32 0M8 106q18-8 36 0t36 0M18 136q14-7 28 0t28 0"/></g>'+
   '<g class="bx"><path class="fn o" d="M118 34L112 62L122 128L128 184H146L150 128L158 86H162L170 128L174 184H192L198 128L208 62L202 34Z"/>'+
@@ -2460,6 +2506,9 @@ var SPEL={
   grepp:function(el){kor(el,'klam',1900);},
   parfym:function(el){kor(el,'spraya',1500);},
   whey:function(el){kor(el,'skopa',1400);},
+  magnesium:function(el){kor(el,'kapsel',1400);},
+  handkram:function(el){kor(el,'klick',1300);},
+  matt:function(el){kor(el,'svanga',1700);},
   gluteband:function(el){kor(el,'toj',800);},
   maghjul:function(el){kor(el,'rullut',1050);},
   rivjarn:function(el){kor(el,'riv',1100);},
