@@ -1055,3 +1055,29 @@ Klartexten är JSON: `v`, `ctx` (raderna om märket) och `tasks`, där varje upp
 Kontrollerat i Chromium som iPhone på 320 och 390 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bockar och Ångra, nästa steg, bladet (anteckningar, datum, Fråga Claude), nya och borttagna uppgifter, filtren, att skjuta fram planen, kalenderfilen (rader högst 75 byte), planen som text, foton och rena filer, helskärm, byta nummer och ångra, ta bort och ångra, flera foton på en gång, räknaren med decimalkomma, säkerhetskopian ut, *Börja om* och kopian in igen (samma uppgifter och alla bilder), firandet, start utan nät och att inget hämtas utifrån.
 
 **Inte provat:** en riktig iPhone – särskilt delningsmenyn (Skicka till Claude, kalendern och kopian), att nyckeln följer med till hemskärmen och om claude.ai fyller i frågan av sig själv.
+
+## Allt bra
+
+Allt som är bra att göra, äta och köpa på ett ställe: https://filipkymmer79-pixel.github.io/GymSchema/bra/ – den öppnas med länken från Claude, som slutar på en nyckel efter `#`. Öppna länken i Safari och välj *Dela → Lägg till på hemskärmen* innan något bockas av, så följer nyckeln med appen. Appen på hemskärmen har ett eget minne, så det som bockas i Safari följer inte med dit.
+
+- **Burken** är det som håller ihop appen. Allt som bockas av, var som helst i appen, blir en rund sak som flyger iväg och ramlar ner i dagens burk. Tryck på en sak i burken för att se vad den var, eller på glaset för att skaka om. Varje dag får en egen burk, och dagen byts klockan fyra på natten. Appen visar bara hur många saker som ligger i, aldrig rader av dagar i följd eller vad som saknas.
+- **Idag**: *Nu* visar en sak i taget, och listan under visar det som är på väg. Resten av dagen ligger bakom *Visa hela dagen*. *En dålig dag* byter ut allt mot fyra saker. Under finns ett litet steg om dagen, veckans räknare, en kortlek med bra saker att göra och egna saker, för en dag eller varje dag. Efter 21.30 blir sidan mörkblå och säger att det är dags att lägga bort telefonen.
+- **Mat**: dagens middag, veckans middagar, 70 rätter med bild, sök, filter och hjärtan, och ett hjul som väljer. Mängderna räknas om efter antal personer. *Laga nu* lägger delarna i tidsordning så att allt blir klart samtidigt, med timrar, och säger till när nästa del ska börja. *Kan jag äta …?* svarar efter en egen lista.
+- **Köp**: listan till mataffären räknas ut av de middagar som är valda och sorteras efter var i butiken varan står. Under *Saker* ligger det som ska köpas nu, det som ska köpas om det saknas, det som ska vänta och det som finns hemma.
+- **Allt**: alla avsnitt, sök över hela innehållet, övningar med bilder och timer, och ett bokverktyg som frågar vad man minns dagen efter och en vecka senare.
+- **Jag**: hyllan med alla burkar, vision board med egna bilder, mål, journal, *Läget* (det som styr vad appen visar), utseende, ljud, påminnelser som kalenderfil (`.ics`) och en kopia av allt att spara och läsa in.
+- **Lugn** nås med ett tryck från Idag och räknar ingenting.
+
+Allt sparas bara på telefonen: det mesta i `bra.v1`, nyckeln i `bra.k` och egna bilder i IndexedDB (`bra`, `vis`), förminskade till högst 900 px. Sidan har en innehållspolicy som bara släpper fram filer från samma adress, så ingenting skickas någon annanstans.
+
+Mappen är fristående: `index.html` (utseende och kod i samma fil), `sw.js` (sidan hämtas från nätet först och annars ur minnet, resten ur minnet först; bara appens egna `bra-`-cacher städas), `manifest.webmanifest`, `manifest-ios.webmanifest` (utan `start_url`, så att nyckeln följer med till hemskärmen, som i Prime), ikonerna och typsnitten Caprasimo och Figtree (`bra/fonts/`, SIL OFL, licenserna ligger bredvid).
+
+### Innehållet ligger låst
+
+Som i Prime och Soato: repot är öppet för alla, så inget av innehållet står i klartext här, varken texterna, listorna eller bilderna. De ligger i tre låsta filer: `data.enc` (texterna som JSON), `s.enc` (små bilder) och `l.enc` (stora bilder, hämtas efteråt). Varje fil är IV (12 byte) + AES-128-GCM (chiffertext + tagg). Bildpaketen börjar med längden på ett register (uint32, little endian), sedan registret som JSON (`namn: [plats, längd]`) och sedan alla webp-filer efter varandra. Nyckeln är 16 slumpade byte (base64url, 22 tecken) och står bara efter `#k=` i Filips länk och i hans privata Claude-artifact *Schema 17–19 nov* (`meta/bra`). Den finns inte i repot. Byt inte nyckel, för då slutar länken att fungera.
+
+För att ändra innehållet: öppna filerna med nyckeln, ändra JSON eller bilder, och lås igen med `BRA_K=… python3 bra/tools/las.py innehall.json bilder/s bilder/l bra/`. Höj sedan `?v=` för de filer som har ändrats, både i `FIL` i `index.html` och i `LAST` i `sw.js`, annars visar telefonen den gamla versionen.
+
+Kontrollerat i Chromium med iPhone-mått på 320 och 390 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ångra, veckans räknare, dagsbytet klockan fyra, alla 70 recept och deras tidsordning, laga med timrar, hjulet, listan till mataffären och delningen, köp och ångra, sök, alla avsnitt, böckerna och frågorna dagen efter, övningarna, andningen, egna bilder, kalenderfilen (rader högst 75 byte), kopian ut, *Börja om* och kopian in igen, bakåtknappen, att allt öppnas utan nät, att inget går utanför skärmen och att ingenting hämtas utifrån.
+
+**Inte provat:** en riktig iPhone – särskilt att nyckeln följer med till hemskärmen, delningsmenyn, ljudet och att skärmen hålls tänd under matlagningen.
