@@ -277,7 +277,22 @@ img.kira{display:block;height:auto}
 .lappar .kryss{width:26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--svag);flex:none;display:grid;place-items:center;color:#fff;margin-top:1px}
 .lappar .kryss[aria-pressed="true"]{background:var(--gras);box-shadow:none}
 .lappar .kryss .ik{width:18px;height:18px}
-.lappar .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.lappar .txt{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;font:inherit;color:inherit;background:none;padding:0}
+.lapp-pm{display:inline-flex;align-items:center;gap:3px;margin-left:6px}
+.lapp-pm .ik{width:13px;height:13px}
+.lapp-stor{font:600 19px/1.35 var(--text);margin:4px 0 10px;overflow-wrap:anywhere}
+.lapp-nar{display:none}
+.del:has([data-val="pm"] [data-v="gang"][aria-pressed="true"]) .lapp-nar{display:grid}
+/* Nyheten om NFC-brickorna */
+.ny-nfc{display:flex;flex-direction:column;min-height:100%;padding-bottom:calc(var(--ner) + 8px)}
+.ny-bild{display:block;width:min(260px,72%);height:auto;margin:8px auto 4px;color:var(--pals)}
+.ny-t{font:800 27px/1.1 var(--disp);text-align:center;margin:6px 0 10px}
+.ny-ingress{text-align:center;font-size:16.5px;line-height:1.45;color:var(--dov);margin:0 auto 14px;max-width:34ch}
+.ny-rader .rad{align-items:flex-start}
+.ny-ruta{display:flex;gap:12px;align-items:flex-start;background:var(--gras-lj);color:inherit;border-radius:16px;padding:13px 14px;margin:14px 0 4px;line-height:1.4}
+.ny-ruta .ik{width:22px;height:22px;flex:none;color:var(--gras);margin-top:1px}
+.ny-hur{margin-top:12px}
+.ny-nfc .fot{margin-top:auto;padding-top:14px}
 .lappar li.klar .txt{color:var(--svag);text-decoration:line-through}
 
 /* ---------- Mat och mage ---------- */
@@ -1104,11 +1119,57 @@ img.kira{display:block;height:auto}
 /* Klippen spelas i små osynliga videorutor; det som syns är WebGL-ytorna. */
 .lk-videor{position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
 .lk-videor video{display:block;width:2px;height:2px}
+
+/* Scenen: medan hon gör något som inte ryms på hennes plats (springer, hoppar mot skärmen, lägger sig på rygg)
+   flyttas hennes yta hit, ovanpå sidan men under flikarna och bladen. */
+.lk-scen{position:absolute;left:0;top:0;width:0;height:0;z-index:25;pointer-events:none}
+.lk-duk.lk-pa-scen{position:absolute;right:auto;bottom:auto;opacity:1;transition:none;pointer-events:none}
+.lk-duk.lk-studs{animation:lk-studs .36s cubic-bezier(.3,1.3,.5,1)}
+@keyframes lk-studs{0%{transform:none}30%{transform:scale(1.05,.93)}65%{transform:scale(.98,1.05)}100%{transform:none}}
+/* Hela appen skakar till när hon slår i skärmen */
+#app.lk-skak{animation:lk-skak .62s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes lk-skak{0%{transform:none}9%{transform:translate3d(-10px,5px,0) rotate(-1deg)}20%{transform:translate3d(9px,-6px,0) rotate(.9deg)}
+  33%{transform:translate3d(-7px,3px,0) rotate(-.6deg)}48%{transform:translate3d(5px,-2px,0) rotate(.35deg)}66%{transform:translate3d(-2px,1px,0) rotate(-.1deg)}100%{transform:none}}
+/* Avtrycken på glaset efter tassarna och nosen */
+.lk-avtryck{position:absolute;display:block;pointer-events:none;animation:lk-avt-in .16s ease-out both}
+.lk-avtryck svg{display:block;width:100%;height:100%;fill:rgba(255,255,255,.34);stroke:rgba(70,30,30,.12);stroke-width:.8;filter:blur(.9px)}
+.lk-avtryck-nos svg{fill:rgba(255,255,255,.26)}
+.lk-avtryck-nos svg .n{fill:rgba(255,255,255,.1);stroke:none}
+.lk-avtryck.ut{animation:lk-avt-ut 2.4s ease-in forwards}
+@keyframes lk-avt-in{from{opacity:0}}
+@keyframes lk-avt-ut{to{opacity:0}}
+/* Hon rycker till i sömnen */
+.lk.ryck{animation:lk-ryck .55s ease-out}
+@keyframes lk-ryck{18%{transform:translate(1px,-2px) rotate(-.8deg)}36%{transform:translate(-1px,1px) rotate(.6deg)}60%{transform:translate(0,-1px) rotate(-.2deg)}to{transform:none}}
+/* Natten på tröjan: släckt lampa (eller natt) gör det mörkt med stjärnor */
+.hero-natt{position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(180deg,#0B1230 0%,#171C3D 58%,#2E1430 100%);overflow:hidden;pointer-events:none}
+.hero-natt::before,.hero-natt::after{content:"";position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;left:0;top:0}
+.hero-natt::before{box-shadow:38px 70px 0 0 rgba(255,255,255,.9),96px 118px 0 0 rgba(255,255,255,.55),150px 54px 0 1px rgba(255,255,255,.8),212px 136px 0 0 rgba(255,255,255,.6),
+  262px 82px 0 0 rgba(255,255,255,.9),318px 44px 0 0 rgba(255,255,255,.5),352px 150px 0 1px rgba(255,255,255,.7),70px 200px 0 0 rgba(255,255,255,.45),
+  300px 226px 0 0 rgba(255,255,255,.55),190px 22px 0 0 rgba(255,255,255,.65),120px 262px 0 0 rgba(255,255,255,.4),400px 96px 0 0 rgba(255,255,255,.8),
+  440px 190px 0 0 rgba(255,255,255,.5),500px 60px 0 1px rgba(255,255,255,.7),24px 300px 0 0 rgba(255,255,255,.35);animation:lk-blink 4.5s ease-in-out infinite}
+.hero-natt::after{box-shadow:60px 32px 0 0 rgba(255,255,255,.7),130px 160px 0 0 rgba(255,255,255,.5),236px 30px 0 0 rgba(255,255,255,.75),284px 178px 0 1px rgba(255,255,255,.6),
+  338px 104px 0 0 rgba(255,255,255,.55),176px 210px 0 0 rgba(255,255,255,.4),462px 132px 0 0 rgba(255,255,255,.6),530px 210px 0 0 rgba(255,255,255,.45);animation:lk-blink 6s ease-in-out 1.5s infinite}
+.hero-natt.in{animation:lk-mork 1.4s ease-out both}
+.hero-natt.ut{animation:lk-ljus 1.4s ease-in both}
+@keyframes lk-mork{from{opacity:0}}
+@keyframes lk-ljus{to{opacity:0}}
+@keyframes lk-blink{50%{opacity:.45}}
+.hero-morkt .hero-nr{opacity:.35}
+.hero-morkt .bubbla{background:#ECEAF7;color:#1E2342;box-shadow:0 10px 24px -10px rgba(0,0,20,.7)}
+.hero-morkt .hero-kira .lk-duk,.hero-morkt .hero-kira .lk-bild{filter:brightness(.78) saturate(.85)}
+/* Lampan (och ljudet när hon sover) längst ned till höger på tröjan */
+.hero-knappar2{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;z-index:2}
+.hero-knapp{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;font:700 13.5px/1 var(--text);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero-knapp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-knapp.rund{width:40px;padding:0}
+.hero-knapp[aria-pressed="true"]{background:rgba(255,255,255,.26)}
+.hero-knapp:active{transform:scale(.96)}
 @media (max-width:350px){
   .lk-hero.lk-vila{height:262px;width:calc(262px * var(--lk-f))}.lk-hero.lk-sover{width:262px;height:calc(262px / var(--lk-f))}
   .lk-kort.lk-vila{height:272px;width:calc(272px * var(--lk-f))}.lk-topp{width:74px;height:74px}.lk-sov{width:150px;height:calc(150px / var(--lk-f))}
 }
-@media (prefers-reduced-motion:reduce){.lk.tryck,.hero-kira.in .lk-plats,.lk-z b{animation:none}}
+@media (prefers-reduced-motion:reduce){.lk.tryck,.hero-kira.in .lk-plats,.lk-z b,#app.lk-skak,.lk.ryck,.lk-duk.lk-studs,.hero-natt::before,.hero-natt::after,.hero-natt.in,.hero-natt.ut{animation:none}}
 
 </style>
 </head>
@@ -2153,6 +2214,13 @@ var REPLIKER = {
   klapp: ['Mer. Lite till vänster.', 'Precis där. Sluta aldrig.', 'Jag visste att du tycker om mig.', 'Okej, en till. Sedan vill jag ha en godis.'],
   jul: ['Luvan kliar men jag är söt i den.', 'Jag har varit snäll i år. Nästan hela tiden.'],
   julLk: ['Jag har varit snäll i år. Nästan hela tiden.', 'Jag har skrivit en önskelista. Det står ost på alla rader.'],
+  godnatt: ['Godnatt. Nu sover jag.', 'Äntligen mörkt. Jag lägger mig här.', 'Sov gott. Jag drömmer om ost.'],
+  vaknat: ['Vem tände? Jag sov så gott.', 'Jag var vaken hela tiden. Nästan.', 'God morgon! Eller vad klockan nu är.'],
+  lkTass: ['Här. En tass. Nu vill jag ha godis.', 'Tass! Jag har övat.', 'Vill du skaka tass? Det kostar en godis.'],
+  lkSvans: ['Var tog svansen vägen?', 'Snurr, snurr, snurr!', 'Jag är så glad att jag måste snurra.'],
+  lkHopp: ['HEJ! Jag ser dig där inne!', 'Släpp in mig i mobilen!', 'Hej hej hej! Du var borta jättelänge.'],
+  lkRygg: ['Magen. Klia magen. Nu.', 'Jag ligger på rygg. Du vet vad det betyder.', 'Lite till. Precis där.'],
+  lkSpring: ['Zoomies! Ingen kan stoppa mig!', 'Fånga mig om du kan!', 'Jag springer bara för att jag kan.'],
   fodelsedag: ['Jag fyller år i dag! Var är tårtan?', 'Ett år äldre. Fortfarande minst i soffan.'],
   strumpa: ['Jag hittade den här. Den är min nu.', 'Ingen såg något. Eller hur?'],
   kall: ['Det är kallt. Jag går ut, kissar och går in.', 'Minusgrader. Jag föreslår lek inne.'],
@@ -2716,13 +2784,15 @@ function replik(lage) {
 Vyer.idag = function () {
   var d = idag(), L = kiraLage(), nr = String(Logik.nummer()), hos = Logik.hos(), delar = [];
   var lage = App.klappad ? 'klapp' : L.lage, lk = typeof Levande === 'object' ? Levande.plats(L.lage) : null;   // riktiga Kira när klippen finns
+  var natt = !!lk && typeof Natt === 'object', morkt = natt && Natt.morkt(), farsk = natt && Natt.farsk();   // lampan: se 32-natt.js
+  var rk = lk && lage !== 'klapp' ? (lk.lage === 'sover' ? (farsk && morkt ? 'godnatt' : 'natt') : farsk && !morkt ? 'vaknat' : lage === 'jul' ? 'julLk' : lage) : lage;
   /* --- tröjan --- */
-  delar.push({k: 'hero', h: '<div class="hero"><div class="hero-nr" aria-hidden="true"><span' + (nr.length > 1 ? ' class="tva"' : '') + '>' + esc(nr) + '</span></div>' +
+  delar.push({k: 'hero', h: '<div class="hero' + (morkt ? ' hero-morkt' : '') + '">' + (natt ? Natt.lager() : '') + '<div class="hero-nr" aria-hidden="true"><span' + (nr.length > 1 ? ' class="tva"' : '') + '>' + esc(nr) + '</span></div>' +
     '<div class="hero-topp' + (Jag.vem === 'h' ? '' : ' tva') + '"><span class="hero-dag"><span class="hd-lang">' + storBokstav(langtDatum(d)) + '</span><span class="hd-kort">' + storBokstav(VECKODAG[datum(d).getDay()].slice(0, 3) + ' ' + kortDatum(d)) + '</span></span><span class="hero-knappar"><button type="button" class="akutknapp" data-a="akut" aria-label="Akut">' + ik('akut') + '<span>Akut</span></button>' +
     (Jag.vem === 'h' ? '' : '<button type="button" class="hos" data-a="hos">' + ik('hem') + 'Hos ' + esc(namnPa(hos)) + '</button>') + '</span></div>' +
     '<h1 class="hero-namn">KIRA K.</h1>' +
     '<button type="button" class="hero-kira' + (App.forsta ? ' in' : '') + (lk ? ' lk-pa lk-' + lk.lage : '') + '" data-a="klappa" aria-label="Klappa Kira">' + (lk ? lk.html : Konst.sitter(Object.assign({paRod: 1}, L.o))) + '</button>' +
-    '<div class="bubbla" aria-live="polite">' + esc(replik(lk && lage !== 'klapp' ? (lk.lage === 'sover' ? 'natt' : lage === 'jul' ? 'julLk' : lage) : lage)) + '</div></div>'});
+    '<div class="bubbla" aria-live="polite">' + esc(replik(rk)) + '</div>' + (natt ? Natt.knappar(lk.lage) : '') + '</div>'});
   /* --- det som är närmast --- */
   delar.push({k: 'nu', h: nuRuta()});
   /* --- dagens lista --- */
@@ -2745,6 +2815,12 @@ Vyer.idag = function () {
   });
   var dk = Lager.en('m' + d.slice(2, 4) + d.slice(5, 7) + 'dag' + d.slice(8, 10));
   rader += rad({ik: dk ? 'bock' : 'hjarta', bricka: dk ? 'klar' : '', t: 'Hur mår Kira i dag?', u: dk ? storBokstav([TRE.mage[dk.mage], TRE.apt[dk.apt], TRE.ork[dk.ork]].filter(Boolean).join(', ')) : 'Mage, aptit och ork', h: kn(dk ? 'Ändra' : 'Fyll i', 'dagskoll', 'tyst liten')});
+  /* Dagens bild: en påminnelse om att lägga in bilder i Minnen (se 33-nyheter.js) */
+  if (Jag.vem !== 'h' && typeof Nyheter === 'object') {
+    var bi = Nyheter.bilderIdag();
+    rader += rad({ik: bi ? 'bock' : 'kamera', bricka: bi ? 'klar' : '', t: 'Dagens bild på Kira', u: bi ? (bi === 1 ? 'En ny bild i Minnen i dag' : bi + ' nya bilder i Minnen i dag') : 'Lägg in en bild i Minnen, så finns den kvar för alltid.',
+      h: '<label class="kn ' + (bi ? 'tyst' : '') + ' liten" style="cursor:pointer">' + (bi ? 'Fler' : 'Lägg in') + '<input type="file" accept="image/*" multiple data-i="album-filer" class="visa-ej"></label>'});
+  }
   var n = Lager.bas('notis'), ad = n.andDagar == null ? 7 : n.andDagar, sistaAnd = Lager.senaste('andning');
   if (ad > 0 && nuMin() >= 1140 && (!sistaAnd || dagarMellan(sistaAnd.d, d) >= ad) && dagarMellan(Logik.start(), d) >= 1)
     rader += rad({ik: 'hjarta', t: 'Räkna andetagen i kväll', u: 'När hon sover. Det tar en halv minut.', h: kn('Räkna', 'and-borja', 'tyst liten')});
@@ -2763,7 +2839,8 @@ Vyer.idag = function () {
   /* --- lappar --- */
   var lappar = Lager.typ('lapp').filter(function (l) { return !l.klar || dagarMellan(l.klarD || l.d, d) < 1; }).slice(-12).reverse();
   delar.push({k: 'lappar', c: 'avs', h: '<h2>Lappar<button type="button" class="lank" data-a="lapp-ny">Skriv en lapp</button></h2>' + (lappar.length ? '<ul class="lappar rader">' + lappar.map(function (l) {
-    return '<li class="' + (l.klar ? 'klar' : '') + '"><button type="button" class="kryss" data-a="lapp-klar" data-id="' + l.i + '" aria-pressed="' + !!l.klar + '" aria-label="Klar">' + (l.klar ? ik('bock') : '') + '</button><span class="txt">' + esc(l.txt) + '<span class="liten dov" style="display:block">' + esc(namnPa(l.av)) + ', ' + narDag(l.d) + '</span></span><button type="button" class="dov" data-a="lapp-bort" data-id="' + l.i + '" aria-label="Ta bort lappen">' + ik('kryss') + '</button></li>';
+    var pm = typeof Nyheter === 'object' ? Nyheter.pmText(l) : '';   // påminnelsen, se 33-nyheter.js
+    return '<li class="' + (l.klar ? 'klar' : '') + '"><button type="button" class="kryss" data-a="lapp-klar" data-id="' + l.i + '" aria-pressed="' + !!l.klar + '" aria-label="Klar">' + (l.klar ? ik('bock') : '') + '</button><button type="button" class="txt" data-a="lapp-visa" data-id="' + l.i + '">' + esc(l.txt) + '<span class="liten dov" style="display:block">' + esc(namnPa(l.av)) + ', ' + narDag(l.d) + (pm ? '<span class="lapp-pm">' + ik('klocka') + esc(pm) + '</span>' : '') + '</span></button><button type="button" class="dov" data-a="lapp-bort" data-id="' + l.i + '" aria-label="Ta bort lappen">' + ik('kryss') + '</button></li>';
   }).join('') + '</ul>' : '<p class="tomt">' + (Jag.vem === 'h' ? 'Skriv något till familjen, till exempel hur promenaden gick.' : 'Skriv något till ' + esc(Jag.vem === 'm' ? namnPa('f') : namnPa('m')) + ', till exempel att fodret snart är slut.') + '</p>')});
   /* --- dagens logg --- */
   delar.push({k: 'logg', c: 'avs', h: '<h2>Dagens logg<button type="button" class="lank" data-a="logg-dagar">Tidigare dagar</button></h2>' + loggLista(d) + '<div style="height:10px"></div>'});
@@ -2831,14 +2908,6 @@ Akt.hos = function () {
     Lager.sattBas('hos', {vem: v}); Push.lage();
     Moln.notis({kat: 'lapp', title: 'Kira är hos ' + namnPa(v) + ' nu', body: namnPa(Jag.vem) + ' ändrade det.', tag: 'hos', url: './#g=idag'});
     toast('Kira är hos ' + namnPa(v));
-  };
-};
-Akt['lapp-ny'] = function () {
-  var el = Blad.oppna(bladHuvud('Ny lapp') + '<textarea class="falt" name="txt" maxlength="200" data-fokus placeholder="Till exempel: fodret räcker till fredag"></textarea><div class="fot">' + kn('Sätt upp lappen', 'lapp-spara', '') + '</div>', {namn: 'lapp'});
-  Akt['lapp-spara'] = function () {
-    var t = varden(el).txt; if (!t) { toast('Skriv något först'); return; }
-    Lager.ny('lapp', {txt: t}); Blad.stang();
-    Moln.notis({kat: 'lapp', title: 'Lapp från ' + namnPa(Jag.vem), body: t, tag: 'lapp', url: './#g=idag'});
   };
 };
 Akt['lapp-klar'] = function (el) { var x = Lager.en(el.getAttribute('data-id')); if (x) Lager.andra(x.i, {klar: x.klar ? undefined : 1, klarD: x.klar ? undefined : idag()}); };
@@ -3643,9 +3712,9 @@ var Push = (function () {
     ['skotsel', 'Skötsel', 'En notis på kvällen med det som är dags, till exempel pälsen och tänderna.'],
     ['andning', 'Räkna andetagen', 'En påminnelse på kvällen när det är dags att räkna.'],
     ['larm', 'Viktigt om hälsan', 'När den andra loggar kräkning, blod eller snabb andning.'],
-    ['lapp', 'Lappar', 'När den andra skriver en lapp eller ändrar var Kira är.'],
+    ['lapp', 'Lappar', 'När någon skriver en lapp eller ändrar var Kira är, och varje morgon för lappar som inte är bockade.'],
     ['prom', 'Promenader', 'När någon annan går ut med Kira och när de är hemma igen.'],
-    ['bild', 'Nya bilder', 'När någon lägger in bilder på Kira.'],
+    ['bild', 'Bilder', 'När någon lägger in bilder på Kira, och en påminnelse på kvällen när ingen har gjort det på två dagar.'],
     ['logg', 'Allt annat som loggas', 'Kiss, bajs, godis, vatten, vikt, skötsel, träning, puls och annat. Det som loggas inom tio minuter kommer i samma notis.'],
     ['halsa', 'Bokade tider och annat', 'Veterinären i morgon, vaccination, fodret tar slut och födelsedagen.']
   ];
@@ -3698,7 +3767,8 @@ Akt.notiser = function () {
       });
       var n = Lager.bas('notis');
       if (vakt) return h + '<div class="fot">' + kn('Skicka en testnotis', 'notis-test', 'tyst2') + kn('Klar', 'notis-klar', '') + '</div>';
-      h += '<div class="del"><span class="et">Klockslag</span><div class="faltrad"><label class="liten dov">Skötsel<input class="falt" type="time" name="skTid" value="' + (n.skTid || '18:30') + '"></label><label class="liten dov">Andetagen<input class="falt" type="time" name="andTid" value="' + (n.andTid || '21:30') + '"></label></div></div>';
+      h += '<div class="del"><span class="et">Klockslag</span><div class="faltrad"><label class="liten dov">Skötsel<input class="falt" type="time" name="skTid" value="' + (n.skTid || '18:30') + '"></label><label class="liten dov">Andetagen<input class="falt" type="time" name="andTid" value="' + (n.andTid || '21:30') + '"></label></div>' +
+        '<div class="faltrad" style="margin-top:10px"><label class="liten dov">Lapparna<input class="falt" type="time" name="lappTid" value="' + (n.lappTid || '09:12') + '"></label><label class="liten dov">Bilderna<input class="falt" type="time" name="bildTid" value="' + (n.bildTid || '19:23') + '"></label></div></div>';
       h += '<div class="del"><span class="et">Hur ofta ska ni räkna andetagen?</span>' + val('andDagar', String(n.andDagar == null ? 7 : n.andDagar), [['1', 'Varje dag'], ['2', 'Varannan dag'], ['7', 'Varje vecka'], ['0', 'Ingen påminnelse']]) + '<p class="hjalp">Fråga veterinären vad som passar Kira.</p></div>';
       h += '<div class="fot">' + kn('Skicka en testnotis', 'notis-test', 'tyst2') + kn('Klar', 'notis-klar', '') + '</div>';
     } else h += '<p class="hjalp" style="margin-top:12px">Du får bara de notiser du väljer. Från början kommer mat och skötsel bara när Kira är hos dig.</p>';
@@ -3716,8 +3786,8 @@ Akt.notiser = function () {
   Akt['notis-val'] = function (b) { Push.sattVill(b.parentNode.getAttribute('data-val').slice(2), +b.getAttribute('data-v')); };
   Akt['notis-test'] = function () { Push.test().then(function (s) { toast(s.ok && s.j.test >= 200 && s.j.test < 300 ? 'Skickad. Den kommer om några sekunder.' : 'Det gick inte att skicka'); }, function () { toast('Inget nät just nu'); }); };
   Akt['notis-klar'] = function () {
-    var v = varden(el), n = Lager.bas('notis'), ny = {skTid: v.skTid || '18:30', andTid: v.andTid || '21:30', andDagar: +v.andDagar};
-    if (ny.skTid !== (n.skTid || '18:30') || ny.andTid !== (n.andTid || '21:30') || ny.andDagar !== (n.andDagar == null ? 7 : n.andDagar)) Lager.sattBas('notis', ny);
+    var v = varden(el), n = Lager.bas('notis'), ny = {skTid: v.skTid || '18:30', andTid: v.andTid || '21:30', andDagar: +v.andDagar, lappTid: v.lappTid || '09:12', bildTid: v.bildTid || '19:23'};
+    if (ny.skTid !== (n.skTid || '18:30') || ny.andTid !== (n.andTid || '21:30') || ny.andDagar !== (n.andDagar == null ? 7 : n.andDagar) || ny.lappTid !== (n.lappTid || '09:12') || ny.bildTid !== (n.bildTid || '19:23')) { Lager.sattBas('notis', ny); Push.planSnart(); }
     Blad.stang();
   };
 };
@@ -6190,7 +6260,7 @@ function notisFolk() {
 function ochNamn(l) { return l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + ' och ' + l[l.length - 1]; }
 
 /* Levande Kira: klippen ligger krypterade med familjenyckeln, så bara familjens mobiler kan visa dem. Skrivs av kryptera.py. */
-var LK_FILER = {"vila":{"fil":"levande/vila-8b3d25761d.bin","typ":"video/mp4","w":560,"h":800,"rutor":240,"fps":24,"tass":790,"hopp":[[3,39,2.46],[4,39,2.49],[5,39,2.53],[6,38,2.52],[7,37,2.46],[8,38,2.43],[9,39,2.55],[10,40,2.86],[11,41,3.3],[33,3,2.85],[34,4,2.82],[35,5,2.71],[36,6,2.56],[37,7,2.46],[38,8,2.43],[39,3,2.46],[40,3,2.5],[41,3,2.67],[42,3,3.22],[74,106,3.21],[75,106,2.92],[76,106,2.7],[77,107,2.55],[78,108,2.63],[93,187,3.24],[94,187,3.22],[95,187,3.24],[96,187,3.28],[99,187,3.28],[100,187,3.18],[101,187,3.03],[102,187,2.88],[103,187,2.77],[104,187,2.71],[105,187,2.68],[106,187,2.65],[107,187,2.51],[108,188,2.26],[109,188,2.3],[110,189,3.11],[129,227,3.17],[130,227,3.0],[131,228,2.85],[132,228,2.68],[133,228,2.52],[134,228,2.38],[135,228,2.28],[136,229,2.22],[137,229,2.2],[138,230,2.24],[139,234,2.17],[140,235,2.08],[141,236,1.98],[142,236,1.92],[143,236,2.02],[144,236,2.56],[145,204,2.65],[146,205,2.8],[151,198,3.29],[152,198,3.24],[153,198,3.18],[154,197,3.14],[155,197,3.1],[156,197,3.05],[157,197,2.97],[158,197,2.89],[159,196,2.77],[160,196,2.7],[161,196,2.65],[162,196,2.59],[163,196,2.54],[164,196,2.52],[165,196,2.52],[166,196,2.53],[167,197,2.69],[168,198,3.12],[174,109,3.29],[175,109,3.2],[176,109,3.13],[177,109,3.05],[178,109,2.99],[179,109,2.91],[180,109,2.84],[181,109,2.76],[182,109,2.73],[183,109,2.71],[184,108,2.66],[185,108,2.53],[186,108,2.39],[187,108,2.29],[188,108,2.26],[189,109,2.3],[190,109,2.48],[191,109,2.7],[192,162,2.83],[193,163,2.72],[194,164,2.63],[195,165,2.53],[196,164,2.52],[197,164,2.61],[198,164,2.94],[203,145,3.18],[204,145,2.65],[205,145,2.77],[206,146,3.0],[210,144,3.1],[211,144,2.97],[212,144,3.05],[213,144,3.21],[221,136,3.27],[222,135,3.13],[223,135,2.96],[224,135,2.8],[225,135,2.64],[226,136,2.47],[227,136,2.33],[228,136,2.23],[229,137,2.2],[230,137,2.23],[231,138,2.26],[232,138,2.26],[233,141,2.19],[234,142,2.08],[235,142,1.97],[236,142,1.92]],"huvud":[0.2143,0.0312,0.5893,0.4125]},"glad":{"fil":"levande/glad-5b9de6cf9e.bin","typ":"video/mp4","w":560,"h":800,"rutor":240,"fps":24,"start":21,"igen":[[153,122,2.56],[154,123,2.23],[155,124,1.97],[156,125,1.89],[157,126,2.01],[158,127,2.24],[159,128,2.51],[160,129,2.72],[166,29,2.71],[167,29,2.57],[168,29,2.49],[169,29,2.51],[170,29,2.61],[171,29,2.7],[172,29,2.75],[173,29,2.8]],"ut":[[178,51,11.32],[179,51,11.3],[180,51,11.28],[181,51,11.27],[182,51,11.29],[183,51,11.32],[192,75,11.31],[193,75,11.28],[194,75,11.27],[195,75,11.26],[196,75,11.25],[197,75,11.26],[198,75,11.28],[199,76,11.3],[200,76,11.32],[203,76,11.31],[204,107,11.29],[205,107,11.28],[206,188,11.24],[207,188,11.23],[208,188,11.23],[209,188,11.24],[210,188,11.25],[211,188,11.26],[212,188,11.27],[213,188,11.28],[214,188,11.29],[215,188,11.29],[216,188,11.3],[217,107,11.31],[218,107,11.31],[219,107,11.31],[220,107,11.31],[221,188,11.29],[222,188,11.27],[223,188,11.24],[224,188,11.23],[225,188,11.23],[226,188,11.22],[227,188,11.24],[228,188,11.26],[229,188,11.29],[230,188,11.31]],"huvud":[0.2143,0.0312,0.5893,0.4125]},"sover":{"fil":"levande/sover-887cb50205.bin","typ":"video/mp4","w":704,"h":432,"rutor":240,"fps":24,"hopp":[[3,82,1.1],[4,82,1.09],[5,82,1.08],[6,82,1.07],[7,82,1.05],[8,82,1.03],[9,82,1.02],[10,82,1.0],[11,82,0.98],[12,82,0.97],[13,83,0.96],[14,84,0.94],[15,84,0.93],[16,84,0.91],[17,85,0.9],[18,86,0.88],[19,87,0.87],[20,88,0.87],[21,89,0.86],[22,90,0.85],[23,91,0.85],[24,92,0.85],[25,57,0.84],[26,56,0.84],[27,57,0.85],[28,100,0.87],[29,101,0.86],[30,102,0.85],[31,103,0.84],[32,104,0.83],[33,105,0.82],[34,106,0.8],[35,106,0.79],[36,107,0.78],[37,107,0.76],[38,107,0.76],[39,107,0.77],[40,107,0.77],[41,107,0.75],[42,107,0.72],[43,107,0.67],[44,107,0.62],[45,106,0.58],[46,106,0.54],[47,105,0.55],[48,104,0.53],[49,103,0.52],[50,102,0.51],[51,101,0.53],[52,100,0.53],[53,99,0.53],[54,99,0.52],[55,99,0.54],[56,95,0.52],[57,95,0.49],[58,94,0.47],[59,93,0.48],[60,92,0.46],[61,91,0.45],[62,92,0.44],[63,93,0.48],[64,94,0.53],[65,95,0.61],[66,96,0.69],[67,97,0.8],[68,98,0.92],[69,19,0.96],[70,19,0.96],[71,19,0.97],[72,19,0.97],[73,19,0.97],[74,18,0.96],[75,18,0.97],[76,18,0.96],[77,17,0.96],[78,17,0.96],[79,17,0.95],[80,17,0.95],[81,17,0.94],[82,18,0.93],[83,17,0.92],[84,18,0.9],[85,19,0.89],[86,19,0.88],[87,57,0.77],[88,58,0.66],[89,59,0.57],[90,60,0.5],[91,61,0.45],[92,62,0.44],[93,61,0.47],[94,58,0.47],[95,58,0.48],[96,58,0.49],[97,58,0.52],[98,54,0.52],[99,54,0.52],[100,52,0.53],[101,50,0.52],[102,50,0.51],[103,50,0.51],[104,48,0.53],[105,48,0.54],[106,46,0.54],[107,46,0.56],[108,46,0.68],[109,46,1.27],[151,209,1.48],[152,210,1.31],[153,211,1.15],[154,212,1.03],[155,213,0.96],[156,214,0.93],[157,215,0.91],[158,215,0.9],[159,216,0.88],[160,217,0.86],[161,217,0.83],[162,218,0.8],[163,218,0.8],[164,218,0.81],[165,224,0.83],[166,236,0.8],[167,236,0.8],[168,236,0.83],[169,236,0.88],[170,204,0.88],[171,203,0.82],[172,203,0.76],[173,203,0.69],[174,204,0.66],[175,205,0.68],[176,206,0.72],[177,207,0.78],[178,208,0.84],[179,209,0.91],[180,210,1.0],[181,211,1.08],[182,212,1.18],[183,213,1.26],[184,214,1.33],[185,215,1.4],[186,216,1.46],[187,155,1.49],[188,155,1.5],[189,155,1.52],[190,155,1.54],[191,155,1.58],[196,166,1.57],[197,167,1.43],[198,168,1.3],[199,169,1.16],[200,170,1.02],[201,171,0.9],[202,172,0.78],[203,173,0.69],[204,174,0.66],[205,175,0.68],[206,176,0.72],[207,177,0.78],[208,176,0.83],[209,174,0.87],[210,174,0.91],[211,156,0.94],[212,162,0.92],[213,162,0.89],[214,162,0.86],[215,162,0.83],[216,162,0.82],[217,163,0.8],[218,163,0.8],[219,163,0.8],[220,163,0.81],[221,163,0.81],[222,164,0.82],[223,164,0.81],[224,164,0.82],[225,165,0.84],[226,165,0.86],[227,165,0.87],[228,166,0.87],[229,166,0.87],[230,166,0.86],[231,166,0.85],[232,166,0.84],[233,166,0.84],[234,166,0.83],[235,166,0.82],[236,167,0.8]],"huvud":[0.0852,0.3241,0.3693,0.6019]},"vilab":{"fil":"levande/vilab-aea8594ca8.bin","typ":"image/webp"},"soverb":{"fil":"levande/soverb-747b0629e8.bin","typ":"image/webp"}};
+var LK_FILER = {"vila":{"fil":"levande/vila-8b3d25761d.bin","typ":"video/mp4","w":560,"h":800,"rutor":240,"fps":24,"tass":790,"hopp":[[3,39,2.46],[4,39,2.49],[5,39,2.53],[6,38,2.52],[7,37,2.46],[8,38,2.43],[9,39,2.55],[10,40,2.86],[11,41,3.3],[33,3,2.85],[34,4,2.82],[35,5,2.71],[36,6,2.56],[37,7,2.46],[38,8,2.43],[39,3,2.46],[40,3,2.5],[41,3,2.67],[42,3,3.22],[74,106,3.21],[75,106,2.92],[76,106,2.7],[77,107,2.55],[78,108,2.63],[93,187,3.24],[94,187,3.22],[95,187,3.24],[96,187,3.28],[99,187,3.28],[100,187,3.18],[101,187,3.03],[102,187,2.88],[103,187,2.77],[104,187,2.71],[105,187,2.68],[106,187,2.65],[107,187,2.51],[108,188,2.26],[109,188,2.3],[110,189,3.11],[129,227,3.17],[130,227,3.0],[131,228,2.85],[132,228,2.68],[133,228,2.52],[134,228,2.38],[135,228,2.28],[136,229,2.22],[137,229,2.2],[138,230,2.24],[139,234,2.17],[140,235,2.08],[141,236,1.98],[142,236,1.92],[143,236,2.02],[144,236,2.56],[145,204,2.65],[146,205,2.8],[151,198,3.29],[152,198,3.24],[153,198,3.18],[154,197,3.14],[155,197,3.1],[156,197,3.05],[157,197,2.97],[158,197,2.89],[159,196,2.77],[160,196,2.7],[161,196,2.65],[162,196,2.59],[163,196,2.54],[164,196,2.52],[165,196,2.52],[166,196,2.53],[167,197,2.69],[168,198,3.12],[174,109,3.29],[175,109,3.2],[176,109,3.13],[177,109,3.05],[178,109,2.99],[179,109,2.91],[180,109,2.84],[181,109,2.76],[182,109,2.73],[183,109,2.71],[184,108,2.66],[185,108,2.53],[186,108,2.39],[187,108,2.29],[188,108,2.26],[189,109,2.3],[190,109,2.48],[191,109,2.7],[192,162,2.83],[193,163,2.72],[194,164,2.63],[195,165,2.53],[196,164,2.52],[197,164,2.61],[198,164,2.94],[203,145,3.18],[204,145,2.65],[205,145,2.77],[206,146,3.0],[210,144,3.1],[211,144,2.97],[212,144,3.05],[213,144,3.21],[221,136,3.27],[222,135,3.13],[223,135,2.96],[224,135,2.8],[225,135,2.64],[226,136,2.47],[227,136,2.33],[228,136,2.23],[229,137,2.2],[230,137,2.23],[231,138,2.26],[232,138,2.26],[233,141,2.19],[234,142,2.08],[235,142,1.97],[236,142,1.92]],"huvud":[0.2143,0.0312,0.5893,0.4125]},"glad":{"fil":"levande/glad-5b9de6cf9e.bin","typ":"video/mp4","w":560,"h":800,"rutor":240,"fps":24,"start":21,"igen":[[153,122,2.56],[154,123,2.23],[155,124,1.97],[156,125,1.89],[157,126,2.01],[158,127,2.24],[159,128,2.51],[160,129,2.72],[166,29,2.71],[167,29,2.57],[168,29,2.49],[169,29,2.51],[170,29,2.61],[171,29,2.7],[172,29,2.75],[173,29,2.8]],"ut":[[178,51,11.32],[179,51,11.3],[180,51,11.28],[181,51,11.27],[182,51,11.29],[183,51,11.32],[192,75,11.31],[193,75,11.28],[194,75,11.27],[195,75,11.26],[196,75,11.25],[197,75,11.26],[198,75,11.28],[199,76,11.3],[200,76,11.32],[203,76,11.31],[204,107,11.29],[205,107,11.28],[206,188,11.24],[207,188,11.23],[208,188,11.23],[209,188,11.24],[210,188,11.25],[211,188,11.26],[212,188,11.27],[213,188,11.28],[214,188,11.29],[215,188,11.29],[216,188,11.3],[217,107,11.31],[218,107,11.31],[219,107,11.31],[220,107,11.31],[221,188,11.29],[222,188,11.27],[223,188,11.24],[224,188,11.23],[225,188,11.23],[226,188,11.22],[227,188,11.24],[228,188,11.26],[229,188,11.29],[230,188,11.31]],"huvud":[0.2143,0.0312,0.5893,0.4125],"tidigt":[[3,30,10.29],[4,30,10.27],[5,30,10.25],[6,30,10.23],[7,30,10.22],[8,30,10.21],[9,30,10.21],[10,30,10.22],[11,31,10.23],[12,31,10.24],[13,31,10.25],[14,31,10.27],[15,31,10.3],[16,31,10.33],[17,31,10.36],[18,31,10.38],[19,31,10.39],[20,31,10.37],[21,31,10.35],[22,31,10.34],[23,210,10.2]]},"sover":{"fil":"levande/sover-887cb50205.bin","typ":"video/mp4","w":704,"h":432,"rutor":240,"fps":24,"hopp":[[3,82,1.1],[4,82,1.09],[5,82,1.08],[6,82,1.07],[7,82,1.05],[8,82,1.03],[9,82,1.02],[10,82,1.0],[11,82,0.98],[12,82,0.97],[13,83,0.96],[14,84,0.94],[15,84,0.93],[16,84,0.91],[17,85,0.9],[18,86,0.88],[19,87,0.87],[20,88,0.87],[21,89,0.86],[22,90,0.85],[23,91,0.85],[24,92,0.85],[25,57,0.84],[26,56,0.84],[27,57,0.85],[28,100,0.87],[29,101,0.86],[30,102,0.85],[31,103,0.84],[32,104,0.83],[33,105,0.82],[34,106,0.8],[35,106,0.79],[36,107,0.78],[37,107,0.76],[38,107,0.76],[39,107,0.77],[40,107,0.77],[41,107,0.75],[42,107,0.72],[43,107,0.67],[44,107,0.62],[45,106,0.58],[46,106,0.54],[47,105,0.55],[48,104,0.53],[49,103,0.52],[50,102,0.51],[51,101,0.53],[52,100,0.53],[53,99,0.53],[54,99,0.52],[55,99,0.54],[56,95,0.52],[57,95,0.49],[58,94,0.47],[59,93,0.48],[60,92,0.46],[61,91,0.45],[62,92,0.44],[63,93,0.48],[64,94,0.53],[65,95,0.61],[66,96,0.69],[67,97,0.8],[68,98,0.92],[69,19,0.96],[70,19,0.96],[71,19,0.97],[72,19,0.97],[73,19,0.97],[74,18,0.96],[75,18,0.97],[76,18,0.96],[77,17,0.96],[78,17,0.96],[79,17,0.95],[80,17,0.95],[81,17,0.94],[82,18,0.93],[83,17,0.92],[84,18,0.9],[85,19,0.89],[86,19,0.88],[87,57,0.77],[88,58,0.66],[89,59,0.57],[90,60,0.5],[91,61,0.45],[92,62,0.44],[93,61,0.47],[94,58,0.47],[95,58,0.48],[96,58,0.49],[97,58,0.52],[98,54,0.52],[99,54,0.52],[100,52,0.53],[101,50,0.52],[102,50,0.51],[103,50,0.51],[104,48,0.53],[105,48,0.54],[106,46,0.54],[107,46,0.56],[108,46,0.68],[109,46,1.27],[151,209,1.48],[152,210,1.31],[153,211,1.15],[154,212,1.03],[155,213,0.96],[156,214,0.93],[157,215,0.91],[158,215,0.9],[159,216,0.88],[160,217,0.86],[161,217,0.83],[162,218,0.8],[163,218,0.8],[164,218,0.81],[165,224,0.83],[166,236,0.8],[167,236,0.8],[168,236,0.83],[169,236,0.88],[170,204,0.88],[171,203,0.82],[172,203,0.76],[173,203,0.69],[174,204,0.66],[175,205,0.68],[176,206,0.72],[177,207,0.78],[178,208,0.84],[179,209,0.91],[180,210,1.0],[181,211,1.08],[182,212,1.18],[183,213,1.26],[184,214,1.33],[185,215,1.4],[186,216,1.46],[187,155,1.49],[188,155,1.5],[189,155,1.52],[190,155,1.54],[191,155,1.58],[196,166,1.57],[197,167,1.43],[198,168,1.3],[199,169,1.16],[200,170,1.02],[201,171,0.9],[202,172,0.78],[203,173,0.69],[204,174,0.66],[205,175,0.68],[206,176,0.72],[207,177,0.78],[208,176,0.83],[209,174,0.87],[210,174,0.91],[211,156,0.94],[212,162,0.92],[213,162,0.89],[214,162,0.86],[215,162,0.83],[216,162,0.82],[217,163,0.8],[218,163,0.8],[219,163,0.8],[220,163,0.81],[221,163,0.81],[222,164,0.82],[223,164,0.81],[224,164,0.82],[225,165,0.84],[226,165,0.86],[227,165,0.87],[228,166,0.87],[229,166,0.87],[230,166,0.86],[231,166,0.85],[232,166,0.84],[233,166,0.84],[234,166,0.83],[235,166,0.82],[236,167,0.8]],"huvud":[0.0852,0.3241,0.3693,0.6019]},"vilab":{"fil":"levande/vilab-aea8594ca8.bin","typ":"image/webp"},"soverb":{"fil":"levande/soverb-747b0629e8.bin","typ":"image/webp"},"snark":{"fil":"levande/snark-9abe982be5.bin","typ":"audio/mp4","bitar":[["snark",0.0,0.42],["snark",0.57,2.15],["snark",2.3,3.9],["snark",4.05,6.35],["snark",6.5,8.98],["snark",9.13,11.43],["snark",11.58,13.52],["snark",13.67,14.19],["snark",14.34,17.44],["snark",17.59,19.53],["gny",19.68,21.68]]},"tass":{"fil":"levande/tass-e0777e898d.bin","typ":"video/mp4","w":480,"h":648,"rutor":240,"fps":24,"ruta":[-0.07159,-0.06813,1.14286,1.08],"start":3,"klar":112,"ut":[[112,236,7.78,"glad"],[113,236,7.73,"glad"],[140,99,12.24,"vila"],[141,99,12.13,"vila"],[142,99,12.02,"vila"],[142,15,8.27,"glad"],[143,99,11.96,"vila"],[143,6,8.19,"glad"],[144,99,11.98,"vila"],[144,34,8.18,"glad"],[145,99,12.05,"vila"],[145,34,8.12,"glad"],[146,99,12.15,"vila"],[146,34,8.13,"glad"],[147,99,12.22,"vila"],[147,34,8.16,"glad"],[148,99,12.25,"vila"],[148,34,8.23,"glad"],[149,99,12.24,"vila"],[149,34,8.29,"glad"],[150,99,12.21,"vila"],[151,99,12.21,"vila"],[152,99,12.25,"vila"],[203,15,8.12,"glad"],[204,15,7.86,"glad"],[205,15,7.7,"glad"],[206,99,12.2,"vila"],[206,15,7.67,"glad"],[207,99,12.19,"vila"],[207,15,7.73,"glad"],[208,99,12.21,"vila"],[208,15,7.79,"glad"],[209,99,12.23,"vila"],[209,15,7.8,"glad"],[210,99,12.23,"vila"],[210,15,7.73,"glad"],[211,99,12.2,"vila"],[211,15,7.57,"glad"],[212,99,12.15,"vila"],[212,15,7.38,"glad"],[213,99,12.11,"vila"],[213,15,7.19,"glad"],[214,99,12.07,"vila"],[214,15,7.06,"glad"],[215,99,12.05,"vila"],[215,15,7.01,"glad"],[216,99,12.04,"vila"],[216,15,7.05,"glad"],[217,99,12.04,"vila"],[217,15,7.16,"glad"],[218,99,12.04,"vila"],[218,15,7.28,"glad"],[219,99,12.01,"vila"],[219,15,7.29,"glad"],[220,99,11.99,"vila"],[220,15,7.15,"glad"],[221,99,11.96,"vila"],[221,15,6.9,"glad"],[222,99,11.92,"vila"],[222,15,6.63,"glad"],[223,99,11.89,"vila"],[223,15,6.46,"glad"],[224,99,11.88,"vila"],[224,15,6.47,"glad"],[225,99,11.89,"vila"],[225,15,6.63,"glad"],[226,99,11.93,"vila"],[226,15,6.86,"glad"],[227,99,11.99,"vila"],[227,15,7.07,"glad"],[228,99,12.03,"vila"],[228,15,7.18,"glad"],[229,99,12.01,"vila"],[229,15,7.08,"glad"],[230,99,11.98,"vila"],[230,15,6.76,"glad"],[231,27,11.98,"vila"],[231,15,6.18,"glad"],[232,27,11.7,"vila"],[232,15,5.39,"glad"],[233,28,11.46,"vila"],[233,15,4.67,"glad"],[234,29,11.3,"vila"],[234,15,4.15,"glad"],[235,30,11.23,"vila"],[235,16,3.85,"glad"],[236,30,11.2,"vila"],[236,16,3.69,"glad"]],"hand":[[58,"tass"]],"igen":[[70,57,2.13],[71,58,2.1],[72,59,2.07],[73,60,2.08],[74,61,2.12],[75,62,2.19],[76,63,2.2],[77,64,2.14],[78,65,2.0],[79,66,1.84],[80,67,1.71],[81,68,1.64],[82,69,1.63],[83,70,1.66],[84,71,1.69],[85,72,1.73],[86,73,1.77],[87,74,1.79],[88,75,1.78],[89,76,1.73],[90,77,1.65],[91,78,1.6],[92,79,1.59],[93,80,1.66],[94,81,1.76],[95,82,1.87],[96,83,1.99],[97,84,2.18],[98,85,2.46]]},"svans":{"fil":"levande/svans-1726b9cb7d.bin","typ":"video/mp4","w":480,"h":680,"rutor":240,"fps":24,"ruta":[-0.07114,-0.11122,1.14286,1.13333],"start":7,"klar":132,"ut":[[150,188,11.47,"vila"],[150,224,6.74,"glad"],[151,188,11.22,"vila"],[151,222,6.72,"glad"],[152,188,11.18,"vila"],[152,236,6.87,"glad"],[153,107,11.23,"vila"],[154,107,11.32,"vila"],[155,107,11.42,"vila"],[156,99,11.48,"vila"],[157,99,11.51,"vila"],[158,99,11.52,"vila"],[159,99,11.51,"vila"],[160,99,11.55,"vila"],[161,107,11.66,"vila"],[161,236,7.02,"glad"],[162,107,11.81,"vila"],[162,236,7.04,"glad"],[195,6,6.88,"glad"],[196,6,6.86,"glad"],[197,6,7.04,"glad"],[201,6,7.05,"glad"],[202,6,6.76,"glad"],[203,26,11.79,"vila"],[203,6,6.6,"glad"],[204,26,11.81,"vila"],[204,6,6.69,"glad"],[205,6,6.99,"glad"],[211,25,11.71,"vila"],[211,6,6.94,"glad"],[212,24,11.64,"vila"],[212,6,6.84,"glad"],[213,25,11.68,"vila"],[213,6,6.89,"glad"],[214,25,11.78,"vila"],[214,6,7.03,"glad"],[217,6,6.97,"glad"],[218,26,11.66,"vila"],[218,6,6.63,"glad"],[219,26,11.47,"vila"],[219,6,6.2,"glad"],[220,26,11.32,"vila"],[220,6,5.83,"glad"],[221,26,11.25,"vila"],[221,6,5.61,"glad"],[222,26,11.28,"vila"],[222,6,5.57,"glad"],[223,26,11.35,"vila"],[223,6,5.65,"glad"],[224,26,11.39,"vila"],[224,6,5.69,"glad"],[225,27,11.35,"vila"],[225,6,5.56,"glad"],[226,27,11.23,"vila"],[226,6,5.3,"glad"],[227,27,11.09,"vila"],[227,6,4.99,"glad"],[228,27,11.01,"vila"],[228,6,4.79,"glad"],[229,27,11.03,"vila"],[229,6,4.79,"glad"],[230,27,11.09,"vila"],[230,6,4.92,"glad"],[231,27,11.14,"vila"],[231,6,5.02,"glad"],[232,27,11.07,"vila"],[232,6,4.91,"glad"],[233,28,10.89,"vila"],[233,7,4.7,"glad"],[234,29,10.72,"vila"],[234,7,4.55,"glad"],[235,30,10.6,"vila"],[235,3,4.43,"glad"],[236,30,10.55,"vila"],[236,4,4.36,"glad"]],"hand":[]},"hopp":{"fil":"levande/hopp-63f032a29c.bin","typ":"video/mp4","w":512,"h":872,"rutor":240,"fps":24,"ruta":[-0.07159,-0.3415,1.14286,1.3625],"start":1,"klar":180,"ut":[[186,146,11.54,"vila"],[187,147,10.99,"vila"],[187,25,7.59,"glad"],[188,152,10.88,"vila"],[188,20,7.16,"glad"],[189,152,11.07,"vila"],[189,15,7.16,"glad"],[190,188,11.3,"vila"],[190,15,7.43,"glad"],[191,188,11.47,"vila"],[191,15,7.88,"glad"],[192,236,8.06,"glad"],[193,236,7.96,"glad"],[194,236,7.97,"glad"],[195,236,8.06,"glad"],[223,24,11.47,"vila"],[224,24,11.28,"vila"],[225,36,11.06,"vila"],[226,37,10.84,"vila"],[226,7,8.14,"glad"],[227,36,10.7,"vila"],[227,6,7.87,"glad"],[228,24,10.61,"vila"],[228,6,7.58,"glad"],[229,24,10.48,"vila"],[229,6,7.24,"glad"],[230,25,10.34,"vila"],[230,6,6.84,"glad"],[231,25,10.17,"vila"],[231,7,6.45,"glad"],[232,36,10.02,"vila"],[232,7,6.13,"glad"],[233,36,9.92,"vila"],[233,7,5.92,"glad"],[234,36,9.92,"vila"],[234,7,5.78,"glad"],[235,35,9.97,"vila"],[235,6,5.65,"glad"],[236,35,10.0,"vila"],[236,6,5.44,"glad"]],"hand":[[61,"skak"],[78,"nos"],[95,"ner"]],"igen":[[77,64,2.03],[78,65,1.94],[79,66,1.76],[80,67,1.58],[81,68,1.41],[82,69,1.25],[83,70,1.16],[84,71,1.19],[85,72,1.33],[86,72,1.59]]},"rygg":{"fil":"levande/rygg-a8f5ac6b9d.bin","typ":"video/mp4","w":480,"h":624,"rutor":240,"fps":24,"ruta":[-0.0714,-0.02803,1.14286,1.04],"start":1,"klar":202,"ut":[[225,205,12.11,"vila"],[225,19,6.26,"glad"],[226,205,11.97,"vila"],[226,19,6.09,"glad"],[227,206,11.91,"vila"],[227,19,5.99,"glad"],[228,30,11.89,"vila"],[228,16,5.96,"glad"],[229,28,11.82,"vila"],[229,6,5.92,"glad"],[230,28,11.75,"vila"],[230,6,5.9,"glad"],[231,28,11.71,"vila"],[231,6,5.89,"glad"],[232,28,11.68,"vila"],[232,6,5.86,"glad"],[233,28,11.66,"vila"],[233,7,5.82,"glad"],[234,28,11.64,"vila"],[234,6,5.77,"glad"],[235,28,11.6,"vila"],[235,6,5.7,"glad"],[236,29,11.57,"vila"],[236,6,5.64,"glad"]],"hand":[[62,"mage"]],"igen":[[84,71,2.23],[85,72,1.88],[86,73,1.74],[87,74,1.77],[88,74,1.89],[89,73,2.0],[90,73,2.08],[91,73,2.15],[92,73,2.22],[93,72,2.27],[94,72,2.3],[95,72,2.32],[96,83,2.31],[97,84,2.17],[98,85,2.03],[99,86,1.95],[100,87,2.02],[101,88,2.24],[102,89,2.59],[116,99,2.6],[125,112,2.54],[126,113,2.31],[127,114,2.01],[128,115,1.68],[129,116,1.39],[130,117,1.25],[131,118,1.29],[132,117,1.51],[133,115,1.72],[134,112,1.85],[135,111,1.83],[136,110,1.78],[137,110,1.72],[138,110,1.67],[139,110,1.64],[140,111,1.65],[141,111,1.67],[142,111,1.73],[143,111,1.78],[144,111,1.8],[145,111,1.81],[146,111,1.8],[147,134,1.74],[148,135,1.42],[149,136,1.26],[150,137,1.21],[151,138,1.22],[152,139,1.17],[153,140,1.03],[154,141,0.9],[155,142,0.87],[156,143,0.98],[157,143,1.23],[158,143,1.53],[159,142,1.89],[160,142,2.24],[161,143,2.59]]},"spring":{"fil":"levande/spring-85839d2941.bin","typ":"video/mp4","w":752,"h":480,"rutor":220,"fps":24,"ruta":[-0.66557,0.0,2.2381,1.0],"start":5,"klar":132,"ut":[[159,24,20.85,"glad"],[160,24,20.85,"glad"],[179,22,20.83,"glad"],[180,23,20.82,"glad"],[181,23,20.83,"glad"],[182,23,20.85,"glad"],[184,23,20.84,"glad"],[185,21,20.81,"glad"],[186,22,20.79,"glad"],[187,23,20.78,"glad"],[188,23,20.8,"glad"],[189,23,20.84,"glad"],[190,23,20.85,"glad"],[192,23,20.84,"glad"],[193,22,20.82,"glad"],[194,23,20.81,"glad"],[195,23,20.83,"glad"],[196,23,20.85,"glad"],[199,21,20.83,"glad"],[200,21,20.8,"glad"],[201,22,20.8,"glad"],[202,23,20.83,"glad"],[206,20,20.82,"glad"],[207,21,20.78,"glad"],[208,22,20.77,"glad"],[209,23,20.8,"glad"],[210,23,20.84,"glad"],[212,20,20.84,"glad"],[213,20,20.81,"glad"],[214,21,20.79,"glad"],[215,21,20.81,"glad"]],"hand":[]}};
 
 /* ============================================================
    31. Levande Kira. Riktiga Kira, utan bakgrund, på tröjan, på spelarkortet, som ett runt ansikte
@@ -6199,6 +6269,11 @@ var LK_FILER = {"vila":{"fil":"levande/vila-8b3d25761d.bin","typ":"video/mp4","w
          i förväg), så hon gör aldrig samma sak två gånger i rad och inget börjar om.
        - När fingret nuddar henne blir hon glad direkt. Så länge man klappar, håller kvar eller stryker
          fortsätter hon vifta; slutar man lugnar hon sig och glider tillbaka till vilan.
+       - Hon kan mycket mer: ge tass (tryck på tassarna), hoppa upp mot skärmen så att hela appen skakar och
+         tassarna lämnar avtryck på glaset (dubbeltryck), lägga sig på rygg för magkli (stryk henne länge),
+         springa runt (svep snabbt åt sidan) och snurra efter svansen. Hon gör sådant av sig själv också, när
+         hon hälsar, när någon ger mat eller godis och när en promenad börjar eller slutar.
+         Då ritas hon på en större yta ovanpå sidan (scenen), så att hon kan röra sig utanför sin plats.
        - På natten sover hon.
        Klippen ligger krypterade med familjenyckeln, så bara familjens mobiler kan visa dem. Varje klipp har
        färgen överst och genomskinligheten underst; varje plats har en egen WebGL-yta som sätter ihop dem.
@@ -6207,13 +6282,17 @@ var LK_FILER = {"vila":{"fil":"levande/vila-8b3d25761d.bin","typ":"video/mp4","w
    ============================================================ */
 var Levande = (function () {
   var GAP = 16, CACHE = 'levande-kira', LEDIG = 14;          // LEDIG: så många rutor i förväg planeras ett hopp, så klippet hinner spolas fram
+  var BET = ['hopp', 'tass', 'svans', 'rygg', 'spring'];     // det hon gör utöver att vila, vara glad och sova (laddas sist, hoppet först: det är hälsningen)
+  /* Ställen i klippen, i vilans enheter (0–1 från vänster och uppifrån): där ansiktet och tassarna är när hon
+     slår i skärmen, nosen när hon trycker den mot glaset, och tassen hon ger. */
+  var PUNKT = {ansikte: [.52, .22], tassar: [[.12, .47], [.88, .47]], nos: [.53, .3], tass: [.36, .31]};
   var VS = 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
   var FS = 'precision mediump float;varying vec2 u;uniform sampler2D A;uniform sampler2D B;uniform vec2 kA;uniform vec2 kB;uniform vec4 cA;uniform vec4 cB;uniform float t;' +
     'vec4 ta(sampler2D s,vec2 k,vec4 c){vec2 p=c.xy+u*c.zw;if(p.x<0.||p.x>1.||p.y<0.||p.y>1.)return vec4(0.);' +
     'vec3 f=texture2D(s,vec2(p.x,p.y*k.x)).rgb;float a=texture2D(s,vec2(p.x,k.y+p.y*k.x)).r;' +
     'float b=clamp((a-.03)/.97,0.,1.);return vec4(min(f,vec3(a))*(a>.004?b/a:0.),b);}' +
     'void main(){gl_FragColor=mix(ta(A,kA,cA),ta(B,kB,cB),t);}';
-  var S = {status: '', url: {}, loop: 0, blockad: false, drag: null, ner: 0, hopp: 0};
+  var S = {status: '', url: {}, loop: 0, blockad: false, drag: null, ner: 0, hopp: 0, tryck: null, onska: null, gjort: {}, skak: 0};
   var lugn = false;
   try { var mq = matchMedia('(prefers-reduced-motion: reduce)'); lugn = mq.matches; mq.addEventListener('change', function () { lugn = mq.matches; spela(); }); } catch (e) {}
 
@@ -6240,11 +6319,13 @@ var Levande = (function () {
       });
     });
   }
-  function oppna(namn, nyck) {
-    var f = LK_FILER[namn];
-    return Promise.all([hamta(f.fil), nyck]).then(function (v) {
+  function ra(namn, nyck) {
+    return Promise.all([hamta(LK_FILER[namn].fil), nyck || S.nyck]).then(function (v) {
       return crypto.subtle.decrypt({name: 'AES-GCM', iv: new Uint8Array(v[0], 0, 12), additionalData: enc('kira-levande-1')}, v[1], new Uint8Array(v[0], 12));
-    }).then(function (data) { S.url[namn] = URL.createObjectURL(new Blob([data], {type: f.typ})); });
+    });
+  }
+  function oppna(namn, nyck) {
+    return ra(namn, nyck).then(function (data) { S.url[namn] = URL.createObjectURL(new Blob([data], {type: LK_FILER[namn].typ})); });
   }
   /* Gamla klipp (från en tidigare version) tas bort ur cachen. */
   function stada() {
@@ -6262,11 +6343,15 @@ var Levande = (function () {
     /* Blad och hallskärmen öppnas och stängs utanför ritningen: då flyttas platserna dit de syns. */
     var lager = document.getElementById('lager'), tim = 0;
     if (lager && window.MutationObserver) new MutationObserver(function () { if (!tim) tim = requestAnimationFrame(function () { tim = 0; montera(); }); }).observe(lager, {childList: true, subtree: true});
-    var nyck = nyckel(Jag.k), natt = sover(kiraLage().lage);
+    var nyck = S.nyck = nyckel(Jag.k), natt = sover(kiraLage().lage);
+    function enEfterEn(lista) { return lista.reduce(function (p, n) { return p.then(function () { return oppna(n, nyck).then(function () { montera(); }); }); }, Promise.resolve()); }
     Promise.all(['vilab', 'soverb'].map(function (n) { return oppna(n, nyck); })).then(function () {
       S.status = 'klar'; if (!Jag.lkVet) { Jag.lkVet = 1; Jag.spara(); }
       montera(); ritaSnart();
-      return (natt ? ['sover', 'vila', 'glad'] : ['vila', 'glad', 'sover']).reduce(function (p, n) { return p.then(function () { return oppna(n, nyck).then(function () { montera(); }); }); }, Promise.resolve());
+      return enEfterEn(natt ? ['sover', 'vila', 'glad'] : ['vila', 'glad', 'sover']);
+    }).then(function () {
+      /* Det hon gör: ett i taget i bakgrunden. Går ett inte att öppna gör hon resten ändå. */
+      return BET.filter(function (n) { return LK_FILER[n]; }).reduce(function (p, n) { return p.then(function () { return oppna(n, nyck).catch(function () {}); }); }, Promise.resolve());
     }).then(stada).catch(function () {
       if (S.status === 'klar') return;                          // bilderna gick bra men inte ett klipp: hon sitter still
       S.status = 'av'; if (Jag.lkVet) { Jag.lkVet = 0; Jag.spara(); }
@@ -6275,6 +6360,8 @@ var Levande = (function () {
   }
 
   /* ---------- Klippen ---------- */
+  function arBet(k) { return BET.indexOf(k) >= 0; }
+  function rect(k) { return (LK_FILER[k] && LK_FILER[k].ruta) || [0, 0, 1, 1]; }
   function hallare() {
     var h = document.querySelector('.lk-videor');
     if (!h) { h = document.createElement('div'); h.className = 'lk-videor'; h.setAttribute('aria-hidden', 'true'); document.body.appendChild(h); }
@@ -6290,9 +6377,22 @@ var Levande = (function () {
     hallare().appendChild(v); l[n] = v;
     return v;
   }
-  function alla(H) { var u = []; Object.keys(H.el).forEach(function (k) { u = u.concat(H.el[k]); }); return u; }
-  function upptagen(H, v) { return v === H.cur || v === H.park || (H.fade && (H.fade.a === v || H.fade.b === v)) || (H.plan && H.plan.el === v); }
-  function ledig(H, k) { for (var n = 0; n < 2; n++) { var v = video(H, k, n); if (!upptagen(H, v)) return v; } return null; }
+  /* Ett beteende som är klart lämnar ifrån sig sin spelare och sina bilder i grafikkortet, så att mobilen inte håller
+     på många filmer i onödan. Nästa gång skapas en ny (det tar bara ett ögonblick, filen finns redan i minnet). */
+  function slappEl(H, v) {
+    if (upptagen(H, v)) return;
+    var l = H.el[v._k] || [], n = l.indexOf(v); if (n < 0) return;
+    l[n] = null;
+    Object.keys(VYER).forEach(function (vn) { var vt = v._vt[vn]; if (vt) try { VYER[vn].gl.deleteTexture(vt.tex); } catch (e) {} });
+    v._vt = {};
+    try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {}
+    v.remove();
+  }
+  function alla(H) { var u = []; Object.keys(H.el).forEach(function (k) { H.el[k].forEach(function (v) { if (v) u.push(v); }); }); return u; }
+  function parkerad(H, v) { for (var k in H.parker) if (H.parker[k] === v) return true; return false; }
+  function upptagen(H, v) { return v === H.cur || parkerad(H, v) || (H.fade && (H.fade.a === v || H.fade.b === v)) || (H.plan && H.plan.el === v); }
+  /* Ett beteende behöver bara en spelare (två om hon kan stanna kvar i det medan man håller fingret). */
+  function ledig(H, k) { var max = arBet(k) && !LK_FILER[k].igen ? 1 : 2; for (var n = 0; n < max; n++) { var v = video(H, k, n); if (!upptagen(H, v)) return v; } return null; }
   function ruta(v) { return Math.floor(v.currentTime * LK_FILER[v._k].fps + 1e-3); }
   function stall(v, i) { try { v.pause(); } catch (e) {} try { v.currentTime = Math.max(0, i) / LK_FILER[v._k].fps + .001; } catch (e) {} }
   function redo(v) { return v.readyState >= 2 && !v.seeking; }
@@ -6305,38 +6405,55 @@ var Levande = (function () {
   }
 
   /* ---------- Hjärnan: vad hon gör härnäst ---------- */
-  function Hjarna(sov) { return {sov: sov, lage: sov ? 'sover' : 'vila', el: {}, cur: null, plan: null, fade: null, park: null, mer: 0, rord: false, syns: false}; }
+  function Hjarna(sov) { return {sov: sov, lage: sov ? 'sover' : 'vila', el: {}, cur: null, plan: null, fade: null, parker: {}, mer: 0, rord: false, syns: false, ev: {}}; }
   var VAKEN = Hjarna(false), SOV = Hjarna(true);
-  function avbryt(H) { if (H.plan) { var e = H.plan.el; if (e !== H.cur && e !== H.park) e.pause(); H.plan = null; } }
+  function avbryt(H) { if (H.plan) { var e = H.plan.el; if (e !== H.cur && !parkerad(H, e)) e.pause(); H.plan = null; } }
   function sattLage(H, l) {
     if (H.lage === l) return;
-    H.lage = l; H.plan = null; H.fade = null; H.park = null; H.mer = 0; H.cur = null;
+    H.lage = l; H.plan = null; H.fade = null; H.parker = {}; H.mer = 0; H.cur = null; H.ev = {};
     alla(H).forEach(function (v) { v.pause(); });
-    Object.keys(VYER).forEach(function (n) { if (VYER[n].H === H) { VYER[n].ritad = false; VYER[n].nod.classList.remove('spelar'); } });
+    Object.keys(VYER).forEach(function (n) { var V = VYER[n]; if (V.H === H) { scenAv(V); V.ritad = false; V.nod.classList.remove('spelar'); } });
   }
-  /* Glad: väntar vid den ruta där rörelsen börjar, så att hon reagerar i samma stund som fingret nuddar. */
+  /* Glad (och tassen, när man ser henne på tröjan eller kortet) väntar vid rutan där rörelsen börjar,
+     så att hon reagerar i samma stund som fingret nuddar. */
   function parkera(H) {
-    if (H.lage !== 'vila' || !S.url.glad || H.park) return;
-    var g = ledig(H, 'glad'); if (!g) return;
-    stall(g, LK_FILER.glad.start); H.park = g;
+    if (H.lage !== 'vila') return;
+    ['glad', 'tass'].forEach(function (k) {
+      if (!S.url[k] || H.parker[k] || (k !== 'glad' && !scenKan())) return;
+      var g = ledig(H, k); if (!g) return;
+      stall(g, LK_FILER[k].start); H.parker[k] = g;
+    });
   }
   function planera(H, i) {
-    var c = H.cur, k = c._k, M = LK_FILER[k], nu = performance.now(), kand = null, mal = k, sedan = null;
-    var fram = function (l) { return l.filter(function (x) { return x[0] >= i + LEDIG; }); };
+    var c = H.cur, k = c._k, M = LK_FILER[k], nu = performance.now(), kand = null, mal = k, sedan = null, ms = 0, gladNu = H.rord || nu < H.mer;
+    var fram = function (l, m) { return l.filter(function (x) { return x[0] >= i + (m || LEDIG); }); };
     if (k === 'glad') {
-      if (H.rord || nu < H.mer) kand = fram(M.igen);                       // hon fortsätter vara glad
+      if (gladNu) kand = fram(M.igen).slice(0, 6);                         // hon fortsätter vara glad
+      else if (M.tidigt && i < LK_FILER.glad.start) { kand = fram(M.tidigt, 4).slice(0, 3); mal = 'vila'; sedan = function () { parkera(H); }; }   // innan viftandet har börjat: rakt till vilan
       if (!kand || !kand.length) { mal = 'vila'; kand = fram(M.ut); if (!kand.length) kand = M.ut.slice(-1); sedan = function () { parkera(H); }; }
-      else kand = kand.slice(0, 6);
+    } else if (arBet(k)) {
+      /* Håller man fingret kvar stannar hon i det hon gör (tassen uppe, mot glaset, på rygg). */
+      var ig = M.igen && H.rord ? M.igen.filter(function (x) { return x[0] >= i + LEDIG && x[0] <= i + LEDIG + 22; }) : [];
+      if (ig.length) { kand = ig.slice(0, 4); ms = 200; }
+      else {
+        var ut = fram(M.ut); if (!ut.length) ut = M.ut.slice(-2);
+        if (!ut.length || ut[0][0] > i + LEDIG + 6) return;               // inte klar än: klippet får spela vidare
+        var vill = gladNu ? 'glad' : 'vila', u2 = ut.filter(function (x) { return x[3] === vill; });
+        if (!u2.length) u2 = ut;
+        var forst = u2[0][0]; u2 = u2.filter(function (x) { return x[0] <= forst + 30; }).sort(function (a, b) { return a[2] - b[2]; });
+        kand = u2.slice(0, 3); mal = null; sedan = function () { parkera(H); };
+      }
     } else {
       kand = M.hopp.filter(function (x) { return x[0] >= i + LEDIG && x[0] <= i + LEDIG + 84; });
       if (!kand.length) kand = fram(M.hopp).slice(0, 6);
       if (!kand.length) kand = M.hopp.slice(-3);
     }
-    if (!kand.length) return;
-    var x = kand[Math.floor(Math.random() * kand.length)], el = ledig(H, mal);
+    if (!kand || !kand.length) return;
+    var x = kand[Math.floor(Math.random() * kand.length)], el = ledig(H, mal || x[3]);
     if (!el) return;
     stall(el, x[1] - 2);
-    H.plan = {el: el, fran: x[0], ms: Math.max(150, Math.min(320, 110 + 45 * (x[2] || 2))), sedan: sedan};
+    if (!ms) ms = arBet(k) ? Math.max(220, Math.min(420, 160 + 14 * (x[2] || 4))) : Math.max(150, Math.min(320, 110 + 45 * (x[2] || 2)));
+    H.plan = {el: el, fran: x[0], ms: ms, sedan: sedan};
   }
   function steg(H, nu) {
     if (!S.url[H.lage]) return;
@@ -6344,29 +6461,100 @@ var Levande = (function () {
     if (H.fade) {
       if (nu - H.fade.t0 < H.fade.ms) return;
       var f = H.fade; H.fade = null; H.cur = f.b; if (f.a !== f.b) f.a.pause(); S.hopp++; if (f.sedan) f.sedan();
+      if (arBet(f.a._k) && f.a._k !== f.b._k && f.a._k !== 'tass') slappEl(H, f.a);
     }
     var c = H.cur, i = ruta(c), M = LK_FILER[c._k];
-    if (H.lage === 'vila' && c._k === 'vila' && !H.park) parkera(H);
+    if (H.lage === 'vila' && c._k === 'vila') parkera(H);
+    if (arBet(c._k)) handelser(H, c, i);
     if (!H.plan && redo(c)) planera(H, i);
     var p = H.plan;
     if (p && redo(p.el) && (p.fran < 0 || i >= p.fran - 2 || c.ended || i >= M.rutor - 2)) {
-      H.plan = null; if (p.el === H.park) H.park = null;
+      H.plan = null; for (var k in H.parker) if (H.parker[k] === p.el) delete H.parker[k];
+      if (arBet(p.el._k) && p.el._k !== c._k) { H.ev = {}; S.gjort[p.el._k] = (S.gjort[p.el._k] || 0) + 1; prata(p.el._k); }
       spelaEl(p.el); H.fade = {a: c, b: p.el, t0: nu, ms: p.ms, sedan: p.sedan};
     } else if (c.ended && !p) { stall(c, 0); spelaEl(c); }
   }
-  /* Ett klapp eller en strykning: glad direkt, och lite längre för varje klapp (högst nio sekunder framåt). */
+  /* Ett klapp eller en strykning: glad direkt, och lite längre för varje klapp (högst nio sekunder framåt).
+     Gör hon något annat just då fortsätter hon med det och blir glad efteråt. */
   function glad(H) {
     if (lugn || H.lage !== 'vila' || !H.cur || !S.url.glad) return false;
     var nu = performance.now();
     H.mer = Math.min(Math.max(H.mer, nu) + 2200, nu + 9000);
     var c = H.fade ? H.fade.b : H.cur;
-    if (c._k === 'glad' || (H.plan && H.plan.fran < 0)) { if (H.plan && H.plan.el._k === 'vila' && !H.fade) avbryt(H); return true; }
-    var g = H.park; H.park = null;
+    if (c._k !== 'vila') { if (H.plan && H.plan.el._k === 'vila' && !H.fade) avbryt(H); return true; }
+    if (H.plan && H.plan.fran < 0) return true;
+    var g = H.parker.glad; delete H.parker.glad;
     if (!g) { g = ledig(H, 'glad'); if (!g) return false; stall(g, LK_FILER.glad.start); }
     avbryt(H);
     H.plan = {el: g, fran: -1, ms: 180, sedan: null};
     spela();
     return true;
+  }
+  /* Något av det hon kan: börjar direkt om hon vilar eller är glad (och syns där det finns plats för det). */
+  function gor(H, namn) {
+    if (lugn || H.lage !== 'vila' || !H.cur || !S.url[namn] || !LK_FILER[namn] || !scenKan()) return false;
+    var c = H.fade ? H.fade.b : H.cur;
+    if (c._k !== 'vila' && c._k !== 'glad') return false;               // mitt i något annat
+    if (H.plan && H.plan.fran < 0 && H.plan.el._k !== 'glad') return false;
+    var el = H.parker[namn]; delete H.parker[namn];
+    if (!el) { el = ledig(H, namn); if (!el) return false; stall(el, LK_FILER[namn].start); }
+    avbryt(H);
+    H.plan = {el: el, fran: -1, ms: namn === 'spring' ? 260 : 200, sedan: null};
+    spela();
+    return true;
+  }
+  /* Vill något hända medan hon inte syns (ett blad är öppet), sker det så fort hon syns igen. */
+  function onska(namn, ms) { if (!gor(VAKEN, namn)) S.onska = {namn: namn, tills: performance.now() + (ms || 20000)}; }
+
+  /* ---------- Händelser i klippen ---------- */
+  function handelser(H, c, i) {
+    var B = LK_FILER[c._k]; if (!B.hand) return;
+    B.hand.forEach(function (h) { var id = c._k + h[1]; if (i >= h[0] && i < h[0] + 10 && !H.ev[id]) { H.ev[id] = 1; hand(h[1]); } });
+  }
+  function hand(namn) {
+    var V = scenVy();
+    if (namn === 'skak') { skak(); if (V) PUNKT.tassar.forEach(function (p, n) { avtryck(V, p, 'tass', n); }); }
+    else if (namn === 'nos') { if (V) avtryck(V, PUNKT.nos, 'nos', 0); }
+    else if (namn === 'ner') bortAvtryck(1800);
+    else if (namn === 'tass') { if (V && typeof Effekt === 'object') { var s = skarmPunkt(V, 'tass', PUNKT.tass); if (s) Effekt.hjartan(s[0], s[1], 3); } }
+    else if (namn === 'mage') { if (V && VAKEN.rord && typeof Effekt === 'object' && S.drag) Effekt.hjartan(S.drag.x, S.drag.y - 12, 4); }
+  }
+  /* Hela appen skakar till när hon slår i skärmen (och mobilen surrar, om den kan). */
+  function skak() {
+    var app = document.getElementById('app'); if (!app) return;
+    app.classList.remove('lk-skak'); void app.offsetWidth; app.classList.add('lk-skak'); S.skak++;
+    clearTimeout(S.skakTim); S.skakTim = setTimeout(function () { app.classList.remove('lk-skak'); }, 700);
+    if (navigator.vibrate) try { navigator.vibrate([22, 40, 30]); } catch (e) {}
+  }
+  var TASSAVTRYCK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 25.5c-5.600 0-11 6.300-11 11.200 0 3.300 2.600 5 5.400 5 2.300 0 3.700-1.300 5.600-1.300s3.300 1.300 5.600 1.300c2.800 0 5.400-1.700 5.400-5 0-4.900-5.400-11.200-11-11.200Z"/>' +
+    '<ellipse cx="10.500" cy="20.500" rx="4.300" ry="5.700" transform="rotate(-24 10.500 20.500)"/><ellipse cx="18.500" cy="12.500" rx="4.400" ry="6" transform="rotate(-8 18.500 12.500)"/>' +
+    '<ellipse cx="29.500" cy="12.500" rx="4.400" ry="6" transform="rotate(8 29.500 12.500)"/><ellipse cx="37.500" cy="20.500" rx="4.300" ry="5.700" transform="rotate(24 37.500 20.500)"/></svg>';
+  var NOSAVTRYCK = '<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M20 3c8.500 0 16 3.700 16 10.300C36 20.500 28.500 25 20 25S4 20.500 4 13.300C4 6.700 11.500 3 20 3Z"/><ellipse class="n" cx="13.500" cy="14" rx="4" ry="3.200"/><ellipse class="n" cx="26.500" cy="14" rx="4" ry="3.200"/></svg>';
+  /* Ett avtryck på glaset där tassen (eller nosen) var. Det bleknar bort en stund efter att hon har gått. */
+  function avtryck(V, p, typ, n) {
+    var s = skarmPunkt(V, 'hopp', p); if (!s) return;
+    var box = scenLada(), ar = box.getBoundingClientRect(), r = lada(V), z = hoppZoom(V, 61)[0];
+    var bred = Math.round((typ === 'nos' ? .1 : .16) * r.width * z), el = document.createElement('i');
+    el.className = 'lk-avtryck lk-avtryck-' + typ;
+    el.style.left = Math.round(s[0] - ar.left - bred / 2) + 'px'; el.style.top = Math.round(s[1] - ar.top - bred / 2) + 'px'; el.style.width = bred + 'px'; el.style.height = bred + 'px';
+    el.style.transform = 'rotate(' + (typ === 'nos' ? 0 : n ? 14 : -14) + 'deg)';
+    el.innerHTML = typ === 'nos' ? NOSAVTRYCK : TASSAVTRYCK;
+    box.appendChild(el);
+    bortAvtryck(9000);
+  }
+  function bortAvtryck(efter) {
+    clearTimeout(S.avtTim);
+    S.avtTim = setTimeout(function () {
+      var l = document.querySelectorAll('.lk-avtryck'); for (var i = 0; i < l.length; i++) l[i].classList.add('ut');
+      setTimeout(function () { var l2 = document.querySelectorAll('.lk-avtryck.ut'); for (var j = 0; j < l2.length; j++) l2[j].remove(); }, 2600);
+    }, efter);
+  }
+  /* Det hon säger i bubblan när hon gör något. */
+  function prata(namn) {
+    var V = VYER.hero, b = V && aktiv(V) && V.plats ? V.plats.closest('.hero') : null;
+    b = b && b.querySelector('.bubbla');
+    var l = typeof REPLIKER === 'object' && REPLIKER['lk' + namn.charAt(0).toUpperCase() + namn.slice(1)];
+    if (b && l && l.length) b.textContent = l[(S.gjort[namn] || 0) % l.length];
   }
 
   /* ---------- Platserna: var och en har sin WebGL-yta ---------- */
@@ -6390,7 +6578,7 @@ var Levande = (function () {
     var duk = document.createElement('canvas'), gl = null;
     try { gl = duk.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false}); } catch (e) {}
     if (!gl) return null;
-    var V = {n: n, H: n === 'sov' ? SOV : VAKEN, gl: gl, duk: duk, nod: document.createElement('span'), bild: document.createElement('span'), plats: null, syns: true, ritad: false, tappat: false};
+    var V = {n: n, H: n === 'sov' ? SOV : VAKEN, gl: gl, duk: duk, nod: document.createElement('span'), bild: document.createElement('span'), plats: null, syns: true, ritad: false, tappat: false, scen: null};
     if (!forbered(V)) return null;
     V.nod.className = 'lk'; V.bild.className = 'lk-bild'; duk.className = 'lk-duk';
     V.bild.setAttribute('aria-hidden', 'true'); duk.setAttribute('aria-hidden', 'true');
@@ -6414,11 +6602,87 @@ var Levande = (function () {
       st.backgroundPosition = (c[2] < 1 ? c[0] / (1 - c[2]) * 100 : 0) + '% ' + (c[3] < 1 ? c[1] / (1 - c[3]) * 100 : 0) + '%';
     }
   }
+  function dpr() { return Math.min(2, window.devicePixelRatio || 1); }
   function storlek(V) {
-    var r = V.nod.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
-    var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+    if (V.scen) return;
+    var r = lada(V), d = dpr();
+    var w = Math.max(2, Math.round(r.width * d)), h = Math.max(2, Math.round(r.height * d));
     if (V.duk.width !== w || V.duk.height !== h) { V.duk.width = w; V.duk.height = h; V.ritad = false; }
   }
+
+  /* ---------- Scenen: en större yta ovanpå sidan, medan hon gör något som inte ryms på hennes plats ---------- */
+  function lada(V) { return (V.plats && V.plats.isConnected ? V.plats : V.nod).getBoundingClientRect(); }   // platsen, utan klapp-animationen
+  function scenLada() {
+    var b = document.querySelector('.lk-scen');
+    if (!b) { b = document.createElement('div'); b.className = 'lk-scen'; b.setAttribute('aria-hidden', 'true'); (document.getElementById('app') || document.body).appendChild(b); }
+    return b;
+  }
+  function scenKan() { return !(typeof Blad === 'object' && Blad.oppen()) && ['hero', 'kort'].some(function (n) { return VYER[n] && aktiv(VYER[n]); }); }   // inte bakom ett blad
+  function scenVy() { var l = ['hero', 'kort'].map(function (n) { return VYER[n]; }).filter(function (V) { return V && V.scen && aktiv(V); }); return l[0] || null; }
+  /* Ytan i vilans enheter: allt klippen kan visa (vid hoppet mot skärmen hela skärmen), inom appen och sidan. */
+  function scenYta(V, ks) {
+    var n = lada(V), app = scenLada().parentNode.getBoundingClientRect(), x0 = 0, y0 = 0, x1 = 1, y1 = 1;
+    ks.forEach(function (k) { var r = rect(k); x0 = Math.min(x0, r[0]); y0 = Math.min(y0, r[1]); x1 = Math.max(x1, r[0] + r[2]); y1 = Math.max(y1, r[1] + r[3]); });
+    if (ks.indexOf('hopp') >= 0) { x0 = Math.min(x0, -n.left / n.width); x1 = Math.max(x1, (innerWidth - n.left) / n.width); y0 = Math.min(y0, -n.top / n.height); y1 = Math.max(y1, (innerHeight - n.top) / n.height); }
+    x0 = Math.max(x0, (app.left - n.left) / n.width); x1 = Math.min(x1, (app.right - n.left) / n.width);
+    y0 = Math.max(y0, (-scrollY - n.top) / n.height);
+    return [x0, y0, x1 - x0, y1 - y0];
+  }
+  function scenPlats(V) {
+    var n = lada(V), box = scenLada(), ar = box.getBoundingClientRect(), R = V.scen, d = dpr(), st = V.duk.style;
+    var l = n.left - ar.left + R[0] * n.width, t = n.top - ar.top + R[1] * n.height, w = R[2] * n.width, h = R[3] * n.height;
+    var nyckel = [l, t, w, h].map(function (x) { return Math.round(x * 2); }).join();
+    if (V.duk._plats !== nyckel) { V.duk._plats = nyckel; st.left = l + 'px'; st.top = t + 'px'; st.width = w + 'px'; st.height = h + 'px'; }
+    var pw = Math.max(2, Math.round(w * d)), ph = Math.max(2, Math.round(h * d));
+    if (V.duk.width !== pw || V.duk.height !== ph) { V.duk.width = pw; V.duk.height = ph; }
+  }
+  function scenPa(V, ks) {
+    V.scen = scenYta(V, ks); V.scenK = ks.slice();
+    V.duk.classList.add('lk-pa-scen'); scenLada().appendChild(V.duk); V.duk._plats = '';
+    scenPlats(V); V.tvinga = true;
+  }
+  function scenAv(V) {
+    if (!V.scen) return;
+    V.scen = null; V.scenK = null;
+    var st = V.duk.style; st.left = st.top = st.width = st.height = st.transformOrigin = ''; V.duk.classList.remove('lk-studs');
+    V.duk.classList.remove('lk-pa-scen'); V.nod.appendChild(V.duk);
+    storlek(V); V.tvinga = true;
+  }
+  /* Hon studsar upp när hon börjar springa (ytan trycks ihop och sträcks kring hennes tassar). */
+  function studs(V) {
+    var R = V.scen, d = V.duk; if (!R || lugn) return;
+    d.style.transformOrigin = ((.5 - R[0]) / R[2] * 100).toFixed(1) + '% ' + ((1 - R[1]) / R[3] * 100).toFixed(1) + '%';
+    d.classList.remove('lk-studs'); void d.offsetWidth; d.classList.add('lk-studs');
+    setTimeout(function () { d.classList.remove('lk-studs'); }, 420);
+  }
+  /* Hoppet mot skärmen: hon kommer närmare tills ansiktet och tassarna fyller skärmen, och glider tillbaka när hon hoppar ner. */
+  function hoppZoom(V, i) {
+    var n = lada(V), r = rect('hopp');
+    var Z = Math.max(1, Math.min(2.2, .96 * Math.min(innerWidth, scenLada().parentNode.getBoundingClientRect().width) / (r[2] * n.width)));
+    var s = function (t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    var f = i < 44 ? 0 : i < 61 ? s((i - 44) / 17) : i <= 88 ? 1 : i < 100 ? 1 - s((i - 88) / 12) : 0;
+    var app = scenLada().parentNode.getBoundingClientRect(), mitt = ((app.left + app.right) / 2 - n.left) / n.width;
+    var a = PUNKT.ansikte;
+    return [1 + (Z - 1) * f, a[0], a[1], a[0] + (mitt - a[0]) * f, a[1]];
+  }
+  /* Var en punkt i ett klipp (vilans enheter) syns på skärmen just nu. */
+  function skarmPunkt(V, k, p) {
+    var n = lada(V), z = [1, 0, 0, 0, 0];
+    if (k === 'hopp' && V.scen) { var v = V.H.fade ? V.H.fade.b : V.H.cur; z = hoppZoom(V, v && v._k === 'hopp' ? ruta(v) : 61); }
+    var x = z[0] === 1 ? p[0] : z[3] + (p[0] - z[1]) * z[0], y = z[0] === 1 ? p[1] : z[4] + (p[1] - z[2]) * z[0];
+    return [n.left + x * n.width, n.top + y * n.height];
+  }
+  /* Hur ett klipp läggs på ytan: c = (förskjutning, skala) från ytans 0–1 till klippets 0–1. */
+  function karta(V, v, R) {
+    var k = v._k, K = rect(k), ox = R[0], oy = R[1], z = 1;
+    if (k === 'hopp' && V.scen) {
+      var h = hoppZoom(V, ruta(v)); z = h[0];
+      if (z !== 1) { ox = h[1] + (R[0] - h[3]) / z; oy = h[2] + (R[1] - h[4]) / z; }
+    }
+    return [(ox - K[0]) / K[2], (oy - K[1]) / K[3], R[2] / (z * K[2]), R[3] / (z * K[3])];
+  }
+
+  /* ---------- Rita ---------- */
   function ladda(V, v, nu, enhet) {
     var gl = V.gl, vt = v._vt[V.n];
     gl.activeTexture(enhet ? gl.TEXTURE1 : gl.TEXTURE0);
@@ -6439,22 +6703,32 @@ var Levande = (function () {
     var H = V.H, a = H.fade ? H.fade.a : H.cur, b = H.fade ? H.fade.b : null;
     if (!a || a.readyState < 2) return;
     if (b && b.readyState < 2) b = null;
+    /* Scenen behövs medan något av klippen som syns är ett beteende (bara på tröjan och kortet). */
+    var ks = [a._k].concat(b ? [b._k] : []), behov = (V.n === 'hero' || V.n === 'kort') && ks.some(arBet);
+    if (behov && (!V.scen || ks.some(function (k) { return V.scenK.indexOf(k) < 0 && arBet(k); }))) { if (V.scen) scenAv(V); scenPa(V, ks); if (ks.indexOf('spring') >= 0) studs(V); }
+    else if (!behov && V.scen) scenAv(V);
+    else if (V.scen) scenPlats(V);
     var t = b ? Math.min(1, (nu - H.fade.t0) / H.fade.ms) : 0, gl = V.gl;
     t = t * t * (3 - 2 * t);
     var la = ladda(V, a, nu, 0);
     if (!la) return;
     if (b) ladda(V, b, nu, 1); else { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, a._vt[V.n].tex); }
-    if (V.ritad && la === 1 && !b && !V.mat) return;
+    if (V.ritad && la === 1 && !b && !V.mat && !V.tvinga) return;
+    V.tvinga = false;
+    var R = V.scen || utsnitt(V, klipp(V));
     gl.viewport(0, 0, V.duk.width, V.duk.height);
     gl.uniform2fv(V.u.kA, k2(a)); gl.uniform2fv(V.u.kB, k2(b || a));
-    gl.uniform4fv(V.u.cA, utsnitt(V, a._k)); gl.uniform4fv(V.u.cB, utsnitt(V, (b || a)._k)); gl.uniform1f(V.u.t, t);
+    gl.uniform4fv(V.u.cA, karta(V, a, R)); gl.uniform4fv(V.u.cB, karta(V, b || a, R)); gl.uniform1f(V.u.t, t);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (V.mat) { V.matt = V.mat.map(function (q) { var px = new Uint8Array(4); gl.readPixels(Math.round(q[0] * V.duk.width), Math.round((1 - q[1]) * V.duk.height) - 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return Array.prototype.slice.call(px); }); V.mat = null; }
     if (!V.ritad) { V.ritad = true; V.nod.classList.add('spelar'); }
   }
   function aktiv(V) { return !!(V.plats && V.nod.isConnected && V.syns && !document.hidden && !lugn && !V.tappat); }
+  /* En plats som inte syns längre (annan flik, ett blad) får inte lämna kvar henne på scenen. */
+  function stadaScen() { Object.keys(VYER).forEach(function (n) { var V = VYER[n]; if (V.scen && !aktiv(V)) scenAv(V); }); }
   function spela() {
     var nagon = false;
+    stadaScen();
     [VAKEN, SOV].forEach(function (H) {
       H.syns = Object.keys(VYER).some(function (n) { return VYER[n].H === H && aktiv(VYER[n]); });
       if (H.syns) { nagon = true; [H.cur, H.fade && H.fade.a, H.fade && H.fade.b].forEach(function (v) { if (v) spelaEl(v); }); }
@@ -6462,15 +6736,31 @@ var Levande = (function () {
     });
     if (nagon && !S.loop) S.loop = requestAnimationFrame(loop);
   }
-  /* Hon gör saker av sig själv: hälsar när appen öppnas (eller efter tio minuter borta) och blir glad ibland. */
-  var SJALV = {nasta: 0, borta: 0, halsat: false};
+  /* Hon gör saker av sig själv: hälsar när appen öppnas (eller efter tio minuter borta), och hittar på
+     något ungefär varje minut. Första hälsningen på flera timmar är ett hopp mot skärmen. */
+  var SJALV = {nasta: 0, borta: 0, halsat: false, sist: ''};
+  var LUST = [['glad', 3], ['tass', 3], ['svans', 2], ['rygg', 2], ['spring', 2], ['hopp', 1]];
   function sjalv(nu) {
     var H = VAKEN;
-    if (lugn || H.lage !== 'vila' || !H.cur || H.cur._k !== 'vila' || H.fade || (H.plan && H.plan.fran < 0) || !H.park || !redo(H.park)) return;
-    if (!SJALV.nasta) SJALV.nasta = nu + 90000 + Math.random() * 150000;
-    if ((!SJALV.halsat && ruta(H.cur) > 18) || nu > SJALV.nasta) {
-      SJALV.halsat = true; SJALV.nasta = nu + 90000 + Math.random() * 150000;
+    if (lugn || H.lage !== 'vila' || !H.cur || H.cur._k !== 'vila' || H.fade || H.plan && H.plan.fran < 0 || H.rord || !H.parker.glad || !redo(H.parker.glad)) return;
+    if (typeof Blad === 'object' && Blad.oppen() || typeof Nyheter === 'object' && Nyheter.vantar()) return;   // ett blad ligger (eller kommer strax) över: hon väntar tills man ser henne
+    if (S.onska) { var o = S.onska; if (nu > o.tills) S.onska = null; else if (gor(H, o.namn)) { S.onska = null; SJALV.nasta = nu + 40000 + Math.random() * 50000; return; } }
+    if (!SJALV.nasta) SJALV.nasta = nu + 30000 + Math.random() * 40000;
+    if (!SJALV.start) SJALV.start = nu;
+    if (!SJALV.halsat && ruta(H.cur) > 18) {
+      var hoppa = Date.now() - (Jag.lkHals || 0) > 3 * 3600e3;
+      if (hoppa && !S.url.hopp && LK_FILER.hopp && nu - SJALV.start < 7000) return;   // hoppet håller på att öppnas: hon väntar lite med att hälsa
+      SJALV.halsat = true; SJALV.nasta = nu + 35000 + Math.random() * 45000;
+      if (hoppa && gor(H, 'hopp')) { Jag.lkHals = Date.now(); Jag.spara(); return; }
       if (glad(H)) H.mer = nu + 400;
+    } else if (nu > SJALV.nasta && !S.ingenSjalv) {
+      SJALV.nasta = nu + 35000 + Math.random() * 60000;
+      var l = LUST.filter(function (x) { return S.url[x[0]] && x[0] !== SJALV.sist && (x[0] === 'glad' || scenKan()); }), sum = 0, r;
+      l.forEach(function (x) { sum += x[1]; }); r = Math.random() * sum;
+      for (var i = 0; i < l.length; i++) { r -= l[i][1]; if (r < 0) break; }
+      var val = l[Math.min(i, l.length - 1)]; if (!val) return;
+      SJALV.sist = val[0];
+      if (val[0] === 'glad') { if (glad(H)) H.mer = nu + 400; } else gor(H, val[0]);
     }
   }
   document.addEventListener('visibilitychange', function () {
@@ -6478,6 +6768,7 @@ var Levande = (function () {
   });
   function loop(nu) {
     S.loop = 0;
+    stadaScen();
     var vis = Object.keys(VYER).map(function (n) { return VYER[n]; }).filter(aktiv);
     if (!vis.length) { spela(); return; }
     S.loop = requestAnimationFrame(loop);
@@ -6489,8 +6780,12 @@ var Levande = (function () {
   document.addEventListener('visibilitychange', spela);
 
   /* ---------- Var platserna finns ---------- */
-  /* Hon sover på natten (23–05.30), om hon inte är ute eller precis har ätit. */
-  function sover(lage) { var nu = nuMin(); return (nu >= 1380 || nu < 330) && lage !== 'ute' && lage !== 'matt'; }
+  /* Hon sover när det är mörkt: på natten (23–05.30) eller när någon har släckt lampan åt henne (se 32-natt.js),
+     om hon inte är ute. Precis efter maten är hon vaken, om inte lampan är släckt med flit. */
+  function sover(lage) {
+    if (typeof Natt === 'object') return Natt.morkt() && lage !== 'ute' && (Natt.slackt() || lage !== 'matt');
+    var nu = nuMin(); return (nu >= 1380 || nu < 330) && lage !== 'ute' && lage !== 'matt';
+  }
   function finns() { return S.status === 'klar' || (S.status === 'laddar' && !!Jag.lkVet); }
   function html(n, o) {
     if (!finns()) return '';
@@ -6510,7 +6805,7 @@ var Levande = (function () {
       var l = document.querySelectorAll('.lk-plats[data-vy="' + n + '"]'), p = null, i;
       for (i = 0; i < l.length; i++) { if (l[i].closest('.blad, .hall')) p = l[i]; else if (!p) p = l[i]; }   // ett blad eller hallskärmen ligger ovanpå
       var V = VYER[n];
-      if (!p) { if (V) V.plats = null; return; }
+      if (!p) { if (V) { V.plats = null; scenAv(V); } return; }
       if (!V) { V = byggVy(n); if (!V) return; VYER[n] = V; }
       if (V.nod.parentNode !== p) p.appendChild(V.nod);
       V.plats = p; if (V.H === VAKEN) vaken = true;
@@ -6522,40 +6817,308 @@ var Levande = (function () {
 
   /* ---------- Röra vid henne ---------- */
   function kiraUnder(e) { var el = e.target && e.target.closest ? e.target.closest('.hero-kira, [data-a="klappa-kort"]') : null; return el && el.querySelector('.lk') ? el : null; }
+  /* Var på henne fingret är, i vilans enheter (0–1). */
+  function iVila(el, e) { var r = el.querySelector('.lk').getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
   document.addEventListener('pointerdown', function (e) {
     var el = kiraUnder(e); if (!el) return;
     var nod = el.querySelector('.lk'); nod.classList.remove('tryck'); void nod.offsetWidth; nod.classList.add('tryck');
-    S.ner = performance.now(); S.drag = {x: e.clientX, y: e.clientY, sist: S.ner, klapp: S.ner};
-    VAKEN.rord = true; glad(VAKEN);
+    var nu = performance.now(), p = iVila(el, e), f = S.tryck;
+    S.tryck = {t: nu, x: e.clientX, y: e.clientY};
+    S.ner = nu; S.drag = {x: e.clientX, y: e.clientY, sist: nu, klapp: nu, strok: 0, rygg: false, sp: [[nu, e.clientX]]};
+    VAKEN.rord = true;
+    /* Dubbeltryck: hon hoppar upp mot skärmen. Tryck på tassarna: hon ger tass. Annars blir hon glad. */
+    if (f && nu - f.t < 380 && Math.abs(e.clientX - f.x) + Math.abs(e.clientY - f.y) < 60 && gor(VAKEN, 'hopp')) { S.tryck = null; return; }
+    if (p[1] > .78 && p[0] > .12 && p[0] < .88 && gor(VAKEN, 'tass')) return;
+    glad(VAKEN);
   }, true);
   document.addEventListener('pointermove', function (e) {
     var d = S.drag; if (!d || !VAKEN.rord) return;
     var nu = performance.now(), langd = Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
+    d.sp.push([nu, e.clientX]); if (d.sp.length > 8) d.sp.shift();
     if (langd > 18 && nu - d.sist > 200) {                       // att stryka henne: hjärtan längs fingret och hon fortsätter vara glad
+      if (nu - d.sist < 700) d.strok += nu - d.sist;
       d.sist = nu; d.x = e.clientX; d.y = e.clientY;
       if (typeof Effekt === 'object') Effekt.hjartan(e.clientX, e.clientY - 12, 2);
       glad(VAKEN);
       if (nu - d.klapp > 700) { d.klapp = nu; Klapp.en(); }
+      if (!d.rygg && d.strok > 1500) { d.rygg = true; gor(VAKEN, 'rygg'); }     // stryker man länge lägger hon sig på rygg
     }
   }, true);
-  function slapp() { VAKEN.rord = false; S.drag = null; }
+  function slapp(e) {
+    var d = S.drag;
+    /* Ett snabbt svep åt sidan (fingret rör sig fort i slutet): hon springer runt. */
+    if (d && e && e.type === 'pointerup' && !d.rygg) {
+      var sp = d.sp.concat([[performance.now(), e.clientX]]), b = sp[sp.length - 1], a = null;
+      for (var i = sp.length - 1; i >= 0 && b[0] - sp[i][0] <= 320; i--) a = sp[i];
+      if (a && b[0] - a[0] > 20 && Math.abs(b[1] - a[1]) > 70 && Math.abs(b[1] - a[1]) / (b[0] - a[0]) > .55) gor(VAKEN, 'spring');
+    }
+    VAKEN.rord = false; S.drag = null;
+  }
   document.addEventListener('pointerup', slapp, true); document.addEventListener('pointercancel', slapp, true);
   function klappad(el) { if (el.querySelector('.lk') && performance.now() - S.ner > 700) glad(VAKEN); }   // tangentbordet: inget finger först
 
+  /* Sover hon där man ser henne (tröjan eller hallskärmen)? Då kan man höra henne snarka. */
+  function sovSyns() {
+    var h = VYER.hero, s = VYER.sov;
+    return !!((h && aktiv(h) && VAKEN.lage === 'sover') || (s && aktiv(s) && s.plats.closest('.hall')));
+  }
+  /* Hon rycker till i sömnen, som när hon drömmer. */
+  function ryck() {
+    ['hero', 'sov'].forEach(function (n) { var V = VYER[n]; if (V && aktiv(V) && (n === 'sov' || VAKEN.lage === 'sover')) { V.nod.classList.remove('ryck'); void V.nod.offsetWidth; V.nod.classList.add('ryck'); } });
+  }
   return {starta: starta, montera: montera, plats: plats, html: html, klappad: klappad, glad: function () { return glad(VAKEN); },
+    gor: function (n) { return gor(VAKEN, n); }, onska: onska, BET: BET,
+    testa: function (o) { if ('sjalv' in o) S.ingenSjalv = !o.sjalv; if (o.sjalvNu) SJALV.nasta = 1; },   // proven: inga påhitt av sig själv (hälsningen finns kvar), eller ett påhitt nu
+    ra: ra, sovSyns: sovSyns, ryck: ryck, sover: function (lage) { return sover(lage); }, vakna: function () { SJALV.halsat = false; },
     mat: function (n, q) { if (VYER[n]) { VYER[n].matt = null; VYER[n].mat = q; } }, matt: function (n) { return VYER[n] && VYER[n].matt; },
     prov: function () {
-      function h(H) { return {lage: H.lage, cur: H.cur ? H.cur._k : null, ruta: H.cur ? ruta(H.cur) : -1, fade: !!H.fade, plan: H.plan ? H.plan.el._k : null, park: !!H.park, rord: H.rord, mer: Math.max(0, Math.round(H.mer - performance.now())), spelar: alla(H).filter(function (v) { return !v.paused; }).map(function (v) { return v._k; })}; }
-      return {status: S.status, hopp: S.hopp, vaken: h(VAKEN), sov: h(SOV), vyer: Object.keys(VYER).filter(function (n) { return VYER[n].plats; }).map(function (n) { return n + (VYER[n].ritad ? '+' : ''); }), klipp: Object.keys(S.url)};
+      function h(H) { var c = H.fade ? H.fade.b : H.cur; return {lage: H.lage, cur: H.cur ? H.cur._k : null, ruta: H.cur ? ruta(H.cur) : -1, nu: c ? c._k : null, fade: !!H.fade, plan: H.plan ? H.plan.el._k : null, park: Object.keys(H.parker), rord: H.rord, mer: Math.max(0, Math.round(H.mer - performance.now())), spelar: alla(H).filter(function (v) { return !v.paused; }).map(function (v) { return v._k; }), videor: alla(H).length}; }
+      return {status: S.status, hopp: S.hopp, vaken: h(VAKEN), sov: h(SOV), vyer: Object.keys(VYER).filter(function (n) { return VYER[n].plats; }).map(function (n) { return n + (VYER[n].ritad ? '+' : '') + (VYER[n].scen ? '*' : ''); }),
+        klipp: Object.keys(S.url), gjort: S.gjort, skak: S.skak, avtryck: document.querySelectorAll('.lk-avtryck').length, onska: S.onska ? S.onska.namn : null};
     }};
 })();
 rita = (function (orig) { return function () { if (App.klar) try { Levande.starta(); } catch (e) {} orig(); if (App.klar) try { Levande.montera(); } catch (e) {} }; })(rita);
 Akt.klappa = (function (orig) { return function (el, ev) { orig(el, ev); Levande.klappad(el); }; })(Akt.klappa);
 Akt['klappa-kort'] = (function (orig) { return function (el, ev) { orig(el, ev); Levande.klappad(el); }; })(Akt['klappa-kort']);
-/* Hon blir glad när någon ger mat eller godis eller går ut med henne. */
-Lager.ny = (function (orig) { return function (typ, o, x) { var r = orig.apply(this, arguments); if (!(x && x.tyst) && (typ === 'mat' || typ === 'godis' || (typ === 'prom' && o && o.pa))) setTimeout(function () { try { Levande.glad(); } catch (e) {} }, 350); return r; }; })(Lager.ny);
+/* Hon reagerar på det som händer: snurrar när det blir mat, ger tass för godis, snurrar av glädje när promenaden
+   börjar och springer runt när ni kommer hem. Vatten gör henne bara glad. */
+Lager.ny = (function (orig) {
+  return function (typ, o, x) {
+    var r = orig.apply(this, arguments);
+    if (!(x && x.tyst)) {
+      var vad = typ === 'mat' ? (Math.random() < .5 ? 'svans' : '') : typ === 'godis' ? 'tass' : typ === 'prom' && o && o.pa ? 'svans' : typ === 'vatten' ? '' : null;
+      if (vad !== null) setTimeout(function () { try { if (!vad || !Levande.gor(vad)) Levande.glad(); } catch (e) {} }, 350);
+    }
+    return r;
+  };
+})(Lager.ny);
+Lager.andra = (function (orig) {
+  return function (id, lapp, o) {
+    var x = Lager.en(id), r = orig.apply(this, arguments);
+    if (x && x.t === 'prom' && x.pa && lapp && 'pa' in lapp && !lapp.pa && !(o && o.tyst)) setTimeout(function () { try { Levande.onska('spring', 30000); } catch (e) {} }, 500);
+    return r;
+  };
+})(Lager.andra);
 /* Ansiktet uppe i hörnet på flikarna blir riktiga Kira. */
 topp = (function (orig) { return function (t, s, k) { var lk = typeof k === 'string' && k.indexOf('class="kira') >= 0 ? Levande.html('topp') : ''; return orig(t, s, lk || k); }; })(topp);
+
+/* ============================================================
+   32. Natten: släck lampan åt Kira och hör henne snarka.
+       Lampknappen på tröjan släcker: det blir mörkt med stjärnor och Kira lägger sig och somnar. Med ljudet på
+       hörs hennes egna snarkningar från Filips videor (brus och surr bortskalat, varje snarkning urklippt), i
+       slumpad ordning med pauser, och ibland gnyr hon och rycker till som när hon drömmer. Hon rycker till ibland
+       även utan ljud. På natten (23–05.30) är det mörkt av sig självt. En släckt lampa tänds igen klockan sex,
+       och en lampa som tänds mitt i natten släcks igen efter 20 minuter.
+       Ljud går bara att starta med ett tryck (så vill mobilerna ha det), och valet sparas i mobilen.
+   ============================================================ */
+Konst.IK.ljud = '<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4Z"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>';
+Konst.IK.tyst = '<path d="M4 9.500h3.500L12 5.500v13l-4.500-4H4Z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>';
+var Natt = (function () {
+  var A = {ctx: null, g: null, buf: null, laddar: null, tim: 0, ryckTim: 0, sistGny: 0, spelade: 0, fel: ''};
+  function nattTid() { var m = nuMin(); return m >= 1380 || m < 330; }
+  function sex(t) { var d = new Date(t); d.setHours(6, 0, 0, 0); if (d.getTime() <= t) d.setDate(d.getDate() + 1); return d.getTime(); }
+  /* 'av' = släckt med flit, 'pa' = tänd med flit på natten, '' = som klockan säger */
+  function lage() {
+    var l = Jag.lampa, nu = Date.now();
+    if (l && l.s === 'av' && nu < sex(l.t)) return 'av';
+    if (l && l.s === 'pa' && nattTid() && nu - l.t < 20 * 60e3) return 'pa';
+    return '';
+  }
+  function morkt() { var l = lage(); return l === 'av' || (l !== 'pa' && nattTid()); }
+  function slackt() { return lage() === 'av'; }
+  function ljudPa() { return Jag.lkLjud === 1; }
+  function farsk() { return App.lampaNy && Date.now() - App.lampaNy < 1400; }
+
+  /* ---------- Ljudet ---------- */
+  function startaCtx() {                       // måste ske i samma tryck som slår på ljudet
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try {
+      if (!A.ctx) { A.ctx = new C(); A.g = A.ctx.createGain(); A.g.gain.value = .9; A.g.connect(A.ctx.destination); }
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';   // hörs även med ljudet avstängt på sidan av iPhone
+      if (A.ctx.state === 'suspended') A.ctx.resume();
+      var b = A.ctx.createBuffer(1, 1, 22050), s = A.ctx.createBufferSource(); s.buffer = b; s.connect(A.g); s.start(0);   // låser upp ljudet i iPhone
+    } catch (e) { A.fel = String(e); }
+    return A.ctx;
+  }
+  function ladda() {
+    if (A.buf) return Promise.resolve(A.buf);
+    if (!A.laddar) A.laddar = Levande.ra('snark').then(function (ab) {
+      return new Promise(function (ok, nej) { var p = A.ctx.decodeAudioData(ab, ok, nej); if (p && p.then) p.then(ok, nej); });
+    }).then(function (b) { A.buf = b; return b; }).catch(function (e) { A.laddar = null; A.fel = String(e); throw e; });
+    return A.laddar;
+  }
+  function skaLata() { return ljudPa() && !!A.ctx && A.ctx.state !== 'closed' && !document.hidden && typeof LK_FILER === 'object' && !!LK_FILER.snark && Levande.sovSyns(); }
+  function snarka() {
+    A.tim = 0;
+    if (!skaLata()) return;
+    ladda().then(function () {
+      if (!skaLata()) return;
+      if (A.ctx.state === 'suspended') A.ctx.resume();
+      var bitar = LK_FILER.snark.bitar, nu = Date.now(), gny = nu - A.sistGny > 50000 && Math.random() < .3;
+      var val = bitar.filter(function (b) { return b[0] === (gny ? 'gny' : 'snark'); }); if (!val.length) val = bitar;
+      var b = val[Math.floor(Math.random() * val.length)], s = A.ctx.createBufferSource(), g = A.ctx.createGain();
+      s.buffer = A.buf; s.playbackRate.value = .96 + Math.random() * .08; g.gain.value = .7 + Math.random() * .3;
+      s.connect(g); g.connect(A.g); s.start(0, b[1], b[2] - b[1]); A.spelade++;
+      if (b[0] === 'gny') { A.sistGny = nu; setTimeout(Levande.ryck, 250); }
+      A.tim = setTimeout(snarka, ((b[2] - b[1]) / s.playbackRate.value + .8 + Math.random() * 2.4) * 1000);
+    }).catch(function () {});
+  }
+  /* Startar eller stoppar snarkandet, och låter henne rycka till ibland medan hon sover där man ser henne. */
+  function styr() {
+    if (!A.ryckTim) A.ryckTim = setTimeout(function () { A.ryckTim = 0; if (Levande.sovSyns()) Levande.ryck(); styr(); }, 25000 + Math.random() * 45000);
+    if (skaLata()) { if (!A.tim) A.tim = setTimeout(snarka, 700); }
+    else { clearTimeout(A.tim); A.tim = 0; }
+  }
+  document.addEventListener('visibilitychange', styr);
+  /* Var ljudet på sedan förut startar det vid första trycket i appen. */
+  function forstaTryck() { if (ljudPa()) { startaCtx(); styr(); } document.removeEventListener('touchend', forstaTryck, true); document.removeEventListener('click', forstaTryck, true); }
+  document.addEventListener('touchend', forstaTryck, true); document.addEventListener('click', forstaTryck, true);
+
+  /* ---------- Lampan och knapparna på tröjan ---------- */
+  Akt.lampa = function () {
+    var var_ = morkt();
+    Jag.lampa = {s: var_ ? 'pa' : 'av', t: Date.now()};
+    if (!var_) { if (Jag.lkLjud == null) Jag.lkLjud = 1; if (ljudPa()) startaCtx(); }   // första gången man släcker är ljudet på
+    else Levande.vakna();                                                                  // tänder: hon vaknar och hälsar
+    Jag.spara(); App.lampaNy = Date.now(); ritaSnart();
+    setTimeout(ritaSnart, 1450); setTimeout(ritaSnart, 6100); setTimeout(styr, 900);
+  };
+  Akt['lk-ljud'] = function () { Jag.lkLjud = ljudPa() ? 0 : 1; Jag.spara(); if (ljudPa()) startaCtx(); ritaSnart(); styr(); };
+  function lager() {
+    var m = morkt();
+    if (!m && !farsk()) return '';
+    return '<div class="hero-natt' + (m ? (farsk() ? ' in' : '') : ' ut') + '" aria-hidden="true"></div>';
+  }
+  function knappar(lageKira) {
+    var m = morkt();
+    return '<div class="hero-knappar2">' +
+      (lageKira === 'sover' ? '<button type="button" class="hero-knapp rund" data-a="lk-ljud" aria-pressed="' + ljudPa() + '" aria-label="' + (ljudPa() ? 'Stäng av ljudet' : 'Hör henne snarka') + '">' + ik(ljudPa() ? 'ljud' : 'tyst') + '</button>' : '') +
+      '<button type="button" class="hero-knapp" data-a="lampa" aria-pressed="' + m + '">' + ik(m ? 'sol' : 'lampa') + '<span>' + (m ? 'Tänd' : 'Släck') + '</span></button></div>';
+  }
+  return {morkt: morkt, slackt: slackt, ljudPa: ljudPa, styr: styr, lager: lager, knappar: knappar, farsk: function () { return App.lampaNy && Date.now() - App.lampaNy < 6000; },
+    prov: function () { return {lage: lage(), morkt: morkt(), ljud: ljudPa(), spelade: A.spelade, ctx: A.ctx ? A.ctx.state : '', buf: !!A.buf, fel: A.fel}; }};
+})();
+rita = (function (orig) { return function () { orig(); if (App.klar) try { Natt.styr(); } catch (e) {} }; })(rita);
+
+/* ============================================================
+   33. Nyheter och påminnelser.
+       - NFC-brickorna: nästa gång någon i familjen öppnar appen kommer en stor ruta som berättar att det snart
+         finns brickor på kopplet, under matskålen och vid vattenskålen, och hur man blippar. Den första mobilen
+         som visar rutan skickar också en notis till de andra, så att de ser nyheten även utan att öppna appen.
+       - Lapparna: en lapp som inte är bockad påminner varje morgon (alla lappar får en gemensam notis), eller en
+         gång vid en tid man väljer, eller inte alls. Lappar från förut påminner också varje morgon.
+       - Minnen: en påminnelse på kvällen om ingen har lagt in en bild på två dagar, och raden Dagens bild på I dag.
+       Notiserna går genom planen (Logik.plan), så de kommer även när appen är stängd.
+   ============================================================ */
+var Nyheter = (function () {
+  var NFC_BILD = '<svg class="ny-bild" viewBox="0 0 260 150" aria-hidden="true">' +
+    '<circle cx="168" cy="92" r="46" fill="var(--rod)"/><circle cx="168" cy="92" r="31" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>' +
+    '<path d="M159 80a14 14 0 0 1 0 24M167 74a22 22 0 0 1 0 36M175 68a30 30 0 0 1 0 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' +
+    '<g transform="rotate(-16 92 70)"><rect x="56" y="10" width="72" height="122" rx="15" fill="var(--yta)" stroke="currentColor" stroke-width="4"/>' +
+    '<rect x="64" y="24" width="56" height="88" rx="6" fill="var(--rod)" fill-opacity=".12"/><rect x="80" y="16" width="24" height="4" rx="2" fill="currentColor"/>' +
+    '<path d="M80 72l8 8 16-17" fill="none" stroke="var(--gras)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+    '<path d="M214 40c6-6 14-6 20 0M209 30c9-10 21-10 30 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>';
+  function familj() { return App.klar && !!Jag.k && ['f', 'm', 'a', 'b'].indexOf(Jag.vem) >= 0 && App.start !== 'nfc'; }
+  function nfcHtml() {
+    return '<div class="ny-nfc">' + NFC_BILD +
+      '<h2 class="ny-t">Snart kommer NFC-brickor</h2>' +
+      '<p class="ny-ingress">Små runda brickor som sitter där ni ändå är. Håll mobilen mot en bricka, så loggas det direkt. Ingen app behöver vara öppen.</p>' +
+      '<div class="rader ny-rader">' +
+      rad({ik: 'prom', t: 'På kopplet', u: 'Blippa när ni går ut, så startar promenaden. Blippa igen när ni är hemma, så sparas den.'}) +
+      rad({ik: 'mat', t: 'Under matskålen', u: 'Blippa när Kira får mat. Har någon redan gett henne mat säger mobilen till.'}) +
+      rad({ik: 'vatten', t: 'Vid vattenskålen', u: 'Blippa när du ger henne nytt vatten.'}) +
+      '</div>' +
+      '<div class="ny-ruta">' + ik('droppe') + '<span><b>Helt vattentäta.</b> Brickorna tål regn, snö, disk och blöta tassar.</span></div>' +
+      '<p class="hjalp ny-hur"><b>Så blippar du:</b> håll överkanten av mobilen mot brickan en sekund (på en Android: mitten av baksidan). Skärmen ska vara tänd.</p>' +
+      '<p class="hjalp">Vi säger till när de sitter uppe. Du behöver inte göra något nu.</p>' +
+      '<div class="fot">' + kn('Okej, vad bra!', 'ny-nfc-ok', 'stor') + '</div></div>';
+  }
+  /* Rutan visas en gång per mobil. Den första mobilen i familjen som visar den skickar notisen till de andra. */
+  function koll() {
+    if (!familj() || (Jag.sett && Jag.sett.nfc1) || Blad.oppen() || App.flik !== 'idag') return;
+    Jag.satt('sett', Object.assign({}, Jag.sett, {nfc1: Date.now()}));
+    Blad.oppna(nfcHtml(), {namn: 'nyhet-nfc', hel: true});
+    berattaSnart();
+  }
+  function berattaSnart() {
+    if (Jag.vem === 'h' || Lager.bas('nyheter').nfc) return;
+    if (Moln.L.status !== 'ok') { if (!berattaSnart.vantar) { berattaSnart.vantar = 1; Moln.pa(function (L) { if (L.status === 'ok') berattaSnart(); }); } return; }   // först när delningen vet om någon redan har berättat
+    Lager.sattBas('nyheter', {nfc: Date.now()});
+    Moln.notis({kat: 'lapp', title: 'Nyhet i Kira-appen', body: 'Snart kommer NFC-brickor: håll mobilen mot kopplet eller matskålen, så loggas det direkt. Öppna appen så ser du hur.', tag: 'nyhet-nfc', url: './#g=idag'});
+  }
+  Akt['ny-nfc-ok'] = function () { Blad.stang(); };
+
+  /* ---------- Lapparna ---------- */
+  function kortText(t, n) { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; }
+  /* pm: inget (eller 'm') = varje morgon tills den är bockad, 0 = ingen påminnelse, ett klockslag = en gång då. */
+  function pmText(l) {
+    if (l.klar) return '';
+    if (l.pm === 0) return '';
+    if (typeof l.pm === 'number') { var d = new Date(l.pm); return l.pm < Date.now() - 60e3 ? 'påmindes ' + narDag(dagStr(d)) + ' ' + tidStr(d) : 'påminner ' + narDag(dagStr(d)) + ' ' + tidStr(d); }
+    return 'påminner varje morgon';
+  }
+  function pmVal(namn, l) {
+    var v = l && typeof l.pm === 'number' ? 'gang' : l && l.pm === 0 ? 'nej' : 'morgon';
+    var tid = l && typeof l.pm === 'number' ? new Date(l.pm) : (function () { var t = new Date(); t.setDate(t.getDate() + 1); t.setHours(9, 0, 0, 0); return t; })();
+    return '<div class="del"><span class="et">Påminnelse</span>' + val(namn, v, [['morgon', 'Varje morgon tills den är klar', 'sol'], ['gang', 'En gång', 'klocka'], ['nej', 'Ingen', 'kryss']]) +
+      '<div class="faltrad lapp-nar" style="margin-top:10px"><label class="liten dov">Dag<input class="falt" type="date" name="pmD" value="' + dagStr(tid) + '"></label><label class="liten dov">Tid<input class="falt" type="time" name="pmT" value="' + tidStr(tid) + '"></label></div>' +
+      '<p class="hjalp">Notisen kommer till alla som har Lappar på bland notiserna. Varje morgon är klockan ' + (Lager.bas('notis').lappTid || '09:12').replace(':', '.') + '.</p></div>';
+  }
+  function pmLas(v) {
+    if (v.pm === 'nej') return 0;
+    if (v.pm === 'gang') { var t = datum(v.pmD || idag()); var hm = String(v.pmT || '09:00').split(':'); t.setHours(+hm[0] || 0, +hm[1] || 0, 0, 0); return t.getTime(); }
+    return undefined;
+  }
+  Akt['lapp-ny'] = function () {
+    var el = Blad.oppna(bladHuvud('Ny lapp') + '<textarea class="falt" name="txt" maxlength="200" data-fokus placeholder="Till exempel: fodret räcker till fredag"></textarea>' + pmVal('pm') + '<div class="fot">' + kn('Sätt upp lappen', 'lapp-spara', '') + '</div>', {namn: 'lapp'});
+    Akt['lapp-spara'] = function () {
+      var v = varden(el), t = (v.txt || '').trim(); if (!t) { toast('Skriv något på lappen'); return; }
+      var pm = pmLas(v), o = {txt: t}; if (pm !== undefined) o.pm = pm;
+      Lager.ny('lapp', o); Blad.stang();
+      Moln.notis({kat: 'lapp', title: 'Lapp från ' + namnPa(Jag.vem), body: t, tag: 'lapp', url: './#g=idag'});
+      Push.planSnart();
+    };
+  };
+  Akt['lapp-visa'] = function (b) {
+    var l = Lager.en(b.getAttribute('data-id')); if (!l) return;
+    var el = Blad.oppna(bladHuvud('Lapp') + '<p class="lapp-stor">' + esc(l.txt) + '</p><p class="hjalp" style="margin-top:-6px">' + esc(namnPa(l.av)) + ', ' + narDag(l.d) + '</p>' +
+      (l.klar ? '<p class="hjalp">Den är bockad, så den påminner inte längre.</p>' : pmVal('pm', l)) +
+      '<div class="fot">' + kn(l.klar ? 'Ångra bocken' : 'Bocka av', 'lapp-v-klar', 'tyst2') + (l.klar ? '' : kn('Spara', 'lapp-v-spara', '')) + '</div>', {namn: 'lapp-visa'});
+    Akt['lapp-v-spara'] = function () { var pm = pmLas(varden(el)); Lager.andra(l.i, {pm: pm}); Blad.stang(); Push.planSnart(); toast(pm === 0 ? 'Den påminner inte' : pm ? 'Den påminner ' + narDag(dagStr(new Date(pm))) + ' ' + tidStr(new Date(pm)) : 'Den påminner varje morgon'); };
+    Akt['lapp-v-klar'] = function () { Lager.andra(l.i, {klar: l.klar ? undefined : 1, klarD: l.klar ? undefined : idag()}); Blad.stang(); Push.planSnart(); };
+  };
+
+  /* ---------- Planen: lapparna och bilderna ---------- */
+  Logik.plan = (function (orig) {
+    return function () {
+      var p = orig(), n = Lager.bas('notis'), borjan = (function () { var t = new Date(); t.setHours(0, 0, 0, 0); return t.getTime(); })();
+      var lappar = Lager.typ('lapp').filter(function (l) { return !l.klar && kortText(l.txt, 60); }).slice(-12), plats = Math.max(0, 38 - p.regler.length);
+      lappar.filter(function (l) { return l.pm == null || l.pm === 'm'; }).slice(-plats).forEach(function (l) {
+        p.regler.push({id: 'lapp.' + l.i, kat: 'lapp', tid: n.lappTid || '09:12', title: 'Lapp: ' + kortText(l.txt, 60), body: 'Från ' + namnPa(l.av) + '. Bocka av den när den är klar.',
+          grupp: 'Lappar som inte är klara', kort: kortText(l.txt, 40), url: './#g=idag'});
+      });
+      lappar.filter(function (l) { return typeof l.pm === 'number' && l.pm >= borjan; }).forEach(function (l) {
+        p.datum.push({id: 'lapp.' + l.i, kat: 'lapp', at: l.pm, title: 'Påminnelse: ' + kortText(l.txt, 60), body: 'Lapp från ' + namnPa(l.av) + '. Bocka av den när den är klar.', url: './#g=idag'});
+      });
+      /* Bilderna: en påminnelse på kvällen när ingen har lagt in en bild på två dagar. */
+      var sist = ''; Lager.typ('bild').forEach(function (b) { var d = b.sk ? dagStr(new Date(b.sk)) : b.d || ''; if (d > sist) sist = d; });
+      if (p.regler.length < 40) p.regler.push({id: 'minnen', kat: 'bild', tid: n.bildTid || '19:23', title: 'Lägg in en bild på Kira', body: 'Har du tagit någon bild på henne? Lägg in den i Minnen, så finns den kvar för alltid.', url: './#g=minnen', om: {p: 'bild:', dagar: 2, fran: sist}});
+      p.regler.sort(function (a, b) { return a.id < b.id ? -1 : 1; }); p.datum.sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+      p.regler = p.regler.slice(0, 40); p.datum = p.datum.slice(0, 40);
+      p.h = fnv(JSON.stringify([p.regler, p.datum]));
+      return p;
+    };
+  })(Logik.plan);
+  /* Bilder som läggs in i dag (för raden Dagens bild). */
+  function bilderIdag() { var d = idag(); return Lager.typ('bild').filter(function (b) { return b.sk && dagStr(new Date(b.sk)) === d; }).length; }
+  /* Ska rutan visas snart? Då väntar Kira med att hälsa tills den är stängd. */
+  function vantar() { return familj() && !(Jag.sett && Jag.sett.nfc1) && App.flik === 'idag'; }
+  return {koll: koll, vantar: vantar, pmText: pmText, bilderIdag: bilderIdag, nfcHtml: nfcHtml};
+})();
+(function () {
+  var tim = 0;
+  rita = (function (orig) { return function () { orig(); if (App.klar && !tim) tim = setTimeout(function () { tim = 0; try { Nyheter.koll(); } catch (e) {} }, 1200); }; })(rita);
+})();
 
 /* ============================================================
    99. Uppstarten.
