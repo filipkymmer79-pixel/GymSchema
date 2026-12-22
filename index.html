@@ -6037,6 +6037,91 @@ button.kb-ck::after{content:"";position:absolute;inset:-9px}
 .kb-all span{font-size:12.5px;font-weight:600;color:var(--muted)}
 .dg-sum + .kb-all{border-top:0;padding:2px 0 8px}
 .kb-undo{border:0;background:none;padding:6px 0;margin:0;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* ---------- Släpp spänningen (22 dec 2026, lr37a) ---------- */
+.sl-dp{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:4px 0 6px;padding:8px 12px 8px 8px;border:0;border-radius:14px;background:color-mix(in srgb,var(--at-mob) 13%,var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sl-dp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sl-dpi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--at-mob);color:#FFFFFF;font-size:13px;line-height:1;padding-left:2px;box-sizing:border-box}
+.sl-dpt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sl-dpt b{font-size:15.5px;font-weight:800}
+.sl-dpt small{font-size:12.5px;font-weight:600;color:var(--muted)}
+.sl-dpn{flex:none;font-size:13.5px;font-weight:800;color:var(--muted)}
+.sl-dp.ok .sl-dpi{background:var(--ink);color:var(--surface)}
+.sl-mv{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:10px 0 8px;margin-top:4px;border-top:1px solid var(--line)}
+.sl-mv span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.sl-mid{gap:14px}
+.sl-fig{width:min(100%,340px);border-radius:16px;overflow:hidden}
+.sl-fig svg{display:block;width:100%;height:auto}
+.sl-cnt{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.sl-cnt i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.sl-cnt i.on{background:#3DCB8A}
+.sl-cnt span{margin-left:6px;font-size:13.5px;font-weight:700;color:#B8BEC8}
+.sl-why{max-width:340px;text-align:left;color:#D4D8DF;font-size:14px;line-height:1.45}
+.sl-why summary{cursor:pointer;font-weight:800;color:#FFFFFF;text-align:center;list-style-position:inside;padding:6px 0}
+.sl-why p{margin:8px 0 0}
+.sl-why .sl-src{font-size:12.5px;color:#9AA1AD}
+.sl-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
+.sl-steps li{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#9AA1AD;font-size:12.5px;font-weight:700}
+.sl-steps li.now{background:#FFFFFF;color:#0B0D12}
+.sl-steps li.ok{color:#3DCB8A}
+.sl-ring{width:min(52vw,210px)}
+.sl-ring i{background:#3DCB8A}
+@media (max-width:359px){ .sl-dpt small{display:none} .sl-ring{width:min(46vw,180px)} }
+/* De mörka bladen (Andas och Släpp): i nya utseendet vann .btn över knapparnas färger – Starta blev mörk på mörkt och Avbryt vit */
+:root[data-theme] .v13-an .scan-btns .btn:not(.ghost){background:#FFFFFF;color:#0B0D12}
+:root[data-theme] .v13-an .scan-btns .btn.ghost{background:rgba(255,255,255,.12);color:#FFFFFF}
+/* ---------- Mina videor (22 dec 2026, lr37b) ---------- */
+#q17Ov[data-kind="egna"]{z-index:99}
+.ev-b{display:flex;flex-direction:column;gap:12px}
+.ev-b .h2{margin:0}
+.ev-b .lead{margin:4px 0 0}
+.ev-back{align-self:flex-start;border:0;background:none;padding:4px 0;margin:0;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ev-add{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;overflow:hidden;cursor:pointer}
+.ev-add input.ev-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.ev-add:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.ev-how b{font-size:15px}
+.ev-how p{margin:6px 0 0}
+.ev-how .btn{margin-top:10px}
+.ev-empty{display:flex;flex-direction:column;gap:4px}
+.ev-list{display:flex;flex-direction:column;gap:10px}
+.ev-it{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start;padding:10px}
+.ev-media{border-radius:12px;overflow:hidden;background:#0B0D12;aspect-ratio:9/16;display:grid}
+.ev-media video{width:100%;height:100%;object-fit:contain;background:#0B0D12}
+.ev-play{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:0;margin:0;border:0;background:#0B0D12;cursor:pointer}
+.ev-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev-ph{font-size:30px}
+.ev-pi{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);color:#0B0D12;font-size:14px;padding-left:2px;box-sizing:border-box}
+.ev-dur{position:absolute;right:6px;bottom:6px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.65);color:#FFFFFF;font-size:11.5px;font-weight:700}
+.ev-meta{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ev-meta > b{font-size:15.5px}
+.ev-meta > small{font-size:12.5px;color:var(--muted);font-weight:600}
+.ev-l{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
+.ev-l input{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}
+.ev-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ev-del.arm{color:var(--red,#C93A2E)}
+.ev-sharerow{display:flex;flex-wrap:wrap;gap:8px}
+.ev-now{background:var(--ink);color:var(--surface)}
+.ev-note{margin:2px 0 6px}
+.ev-cmpc{display:flex;flex-direction:column;gap:10px}
+.ev-cmph{display:flex;flex-direction:column;gap:2px}
+.ev-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ev-cmp figure{margin:0;display:flex;flex-direction:column;gap:4px}
+.ev-cmp video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#0B0D12;border-radius:10px}
+.ev-cmp figcaption{font-size:12.5px;color:var(--muted);font-weight:600}
+.ev-cmp figcaption b{color:var(--ink)}
+.ev-cmpb{display:flex;flex-wrap:wrap;gap:8px}
+.ev-rows{padding:4px 14px}
+.ev-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;margin:0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ev-row:first-child{border-top:0}
+.ev-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ev-rt b{font-size:15px}
+.ev-rt small{font-size:12.5px;color:var(--muted);font-weight:600}
+.ev-libc{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;border:0}
+.ev-libc > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ev-libc b{font-size:15.5px}
+.ev-libc small{font-size:12.5px;color:var(--muted);font-weight:600}
+.ev-libi{font-size:24px}
+.fc-slot .ev-fcl{margin-top:8px}
+@media (max-width:359px){ .ev-it{grid-template-columns:92px minmax(0,1fr)} }
 </style>
 
 <div class="app">
@@ -10863,7 +10948,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "7 dec 00.35" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "22 dec 04.21" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -17035,7 +17120,7 @@ NT_DESC.vila = () => (nt.wv || 0) >= 2 ? "När vilan är slut och appen inte syn
 NT_EXTRA.rak = s => {
   if (!s.on) return "";
   const ts = n6RakTimes();
-  return '<div class="n6-x n6-chips" id="n6Rak">' + ts.map((t, i) => '<span class="n6-chip"><input type="time" class="nt-time" data-n6t="rak" data-i="' + i + '" value="' + t + '" aria-label="Tid ' + (i + 1) + ' för Sträck på dig">' +
+  return '<div class="n6-x n6-chips" id="n6Rak">' + ts.map((t, i) => '<span class="n6-chip"><input type="time" class="nt-time" data-n6t="rak" data-i="' + i + '" value="' + t + '" aria-label="Tid ' + (i + 1) + ' för Släpp och sträck">' +
     (ts.length > 1 ? '<button type="button" class="n6-del" data-n6="rakdel" data-i="' + i + '" aria-label="Ta bort ' + t.replace(":", ".") + '">×</button>' : '') + '</span>').join("") +
     (ts.length < N6_RAK_MAX ? '<button type="button" class="btn sm ghost n6-add" data-n6="rakadd">+ Tid</button>' : '') + '</div>';
 };
@@ -18953,8 +19038,8 @@ function v13AndasPaint(){
   if (!V13B){
     o.innerHTML = '<div class="scan-top"><b>Andas</b><button type="button" class="scan-x" data-v13="andasx" aria-label="Stäng">×</button></div>' +
       '<div class="v13-amid"><div class="v13-ring idle" aria-hidden="true"><i></i><span class="v13-rt"><b>' + v13BMin + '</b><small>min</small></span></div>' +
-      '<p class="v13-atip">Följ cirkeln: andas in genom näsan när den växer och ut när den krymper. Sitt eller ligg bekvämt.</p></div>' +
-      '<div class="v13-aset"><div class="v13-aseg" role="group" aria-label="Sorts andning">' + seg([["lugn", "Lugn<small>in 4 · ut 6</small>"], ["box", "Box<small>4 · 4 · 4 · 4</small>"]], v13BPat, "apat") + '</div>' +
+      '<p class="v13-atip">' + (v13BPat === "suck" ? "Suck: andas in genom näsan, ta en kort inandning till, och andas sedan ut långt och långsamt genom munnen. Fem minuter om dagen lugnar mest." : "Följ cirkeln: andas in genom näsan när den växer och ut när den krymper. Sitt eller ligg bekvämt.") + '</p></div>' +
+      '<div class="v13-aset"><div class="v13-aseg" role="group" aria-label="Sorts andning">' + seg([["lugn", "Lugn<small>in 4 · ut 6</small>"], ["box", "Box<small>4 · 4 · 4 · 4</small>"], ["suck", "Suck<small>in · in · ut</small>"]], v13BPat, "apat") + '</div>' +
       '<div class="v13-aseg" role="group" aria-label="Hur länge">' + seg([[2, "2 min"], [5, "5 min"], [10, "10 min"]], v13BMin, "amin") + '</div></div>' +
       '<div class="scan-btns"><button type="button" class="btn" data-v13="ago">▶ Starta</button></div>';
     return;
@@ -18985,7 +19070,7 @@ function v13AndasTick(){
     V13B.ph = i; V13B.cyc = cyc;
     const ring = $("v13RingI"), ph = $("v13Ph");
     if (ph) ph.textContent = P[i][0];
-    if (ring){ void ring.offsetWidth; ring.style.transitionDuration = (P[i][0] === "Håll" ? 0.2 : P[i][1]) + "s"; ring.style.transform = "scale(" + (P[i][2] ? 1 : 0.5) + ")"; }
+    if (ring){ void ring.offsetWidth; ring.style.transitionDuration = (P[i][0] === "Håll" ? 0.2 : P[i][1]) + "s"; ring.style.transform = "scale(" + (P[i][2] === 1 || P[i][2] === true ? 1 : P[i][2] ? P[i][2] : 0.5) + ")"; }
   }
   const n = $("v13RingN"); if (n) n.textContent = String(Math.max(1, Math.ceil(P[i][1] - t)));
   const l = $("v13Left"); if (l){ const left = Math.ceil((V13B.end - now) / 1000); l.textContent = Math.floor(left / 60) + ":" + pad(left % 60) + " kvar"; }
@@ -19144,7 +19229,7 @@ document.addEventListener("click", e => {
   if (a === "kvall"){ v13Close(); try { a3RunStart(iso(today()), "kvall"); } catch(e2){ toast("Kvällsvilan finns under Atlet idag på Pass"); } return; }
   if (a === "andas"){ v13AndasOpen(); return; }
   if (a === "andasx"){ v13AndasClose(); return; }
-  if (a === "apat"){ v13BPat = b.dataset.v === "box" ? "box" : "lugn"; v13AndasPaint(); return; }
+  if (a === "apat"){ v13BPat = V13_PAT[b.dataset.v] ? b.dataset.v : "lugn"; v13AndasPaint(); return; }
   if (a === "amin"){ v13BMin = [2, 5, 10].indexOf(+b.dataset.v) >= 0 ? +b.dataset.v : 5; v13AndasPaint(); return; }
   if (a === "ago"){ v13AndasGo(); return; }
   if (a === "hsw"){ v13SwTap(); return; }
@@ -28077,11 +28162,567 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
     if (b.id === "hallning"){ atHallG().forEach(g => atSet(ds, "hall:" + g.key, true)); return; }
     const ids = b.ex ? atExIds(b) : []; if (ids.length) ids.forEach(id => atSet(ds, id, true)); else atSet(ds, "blk:" + b.id, true); }); kbMemo = null; }});
 
+/* ---------- Släpp spänningen: bäckenbotten, käke, axlar och mage (22 dec 2026, lr37a) ---------- */
+// Övningar för att släppa spänningar i käke, axlar, mage och bäckenbotten – flera gånger om dagen, inte bara på kvällen. Övningarna
+// är sjukvårdens (NHS: University Hospitals Plymouth – Pelvic floor relaxation; Imperial College Healthcare – Overactive pelvic floor):
+// andas ner i magen och låt bäckenbotten sjunka – aldrig knipa –, glad bebis och barnets position med breda knän. Tungan i gommen,
+// långsamt och tyst ner i magen. Inga hakindrag.
+// Byt in – lägg inte ovanpå: Kvällsvila är fortfarande 10 minuter. Gunga på knä (samma höftböjare som Hjältepositionen), Ryggböj över
+// boll och Vridning över rulle går ut och ligger kvar under Alla övningar (Mer för kvällen). Flera gånger om dagen: påminnelsen
+// Sträck på dig blir Släpp och sträck – samma tider – och öppnar Släpp-kollen, en minut med röst. Från 22 december.
+const SL_FROM = "2026-12-22";
+const slOn = ds => (ds || iso(today())) >= SL_FROM;
+Object.assign(AT36_FIG, {"k_andas": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" font-family=\"Archivo, Inter, sans-serif\"><defs><marker id=\"ah2-a-k_andas\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"4.5\" markerHeight=\"4.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--c)\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"320\" height=\"200\" rx=\"14\" fill=\"var(--fig-bg)\"/><line x1=\"40.0\" y1=\"176.0\" x2=\"280.0\" y2=\"176.0\" stroke=\"var(--fig-floor)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"156.0\" cy=\"164.0\" r=\"22\" fill=\"var(--c)\" opacity=\"0.08\" data-gl=\"1\"/><g data-bd=\"var(--fig-ink)|var(--fig-far)|1|alALh|0.800|8.40|158.0,166.0,112.0,164.0,101.0,166.0,131.0,145.5,149.5,155.0,135.5,153.9,150.0,172.0,182.9,141.1,200.0,170.0,214.0,172.0,182.9,141.1,200.0,170.0,214.0,172.0|torso:0.00:0.40:var(--c)\" data-bd-a=\"0.800|8.40|158.0,166.0,112.0,164.0,101.0,166.0,131.0,147.5,149.5,158.0,135.5,153.9,150.0,172.0,182.9,141.1,200.0,170.0,214.0,172.0,182.9,141.1,200.0,170.0,214.0,172.0|alALh\"></g><path d=\"M98.0,140.0 Q124.0,118.0 146.0,140.0\" fill=\"none\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#ah2-a-k_andas)\"/></svg>", "k_bebis": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" font-family=\"Archivo, Inter, sans-serif\"><defs><marker id=\"ah2-a-k_bebis\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"4.5\" markerHeight=\"4.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--c)\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"320\" height=\"200\" rx=\"14\" fill=\"var(--fig-bg)\"/><line x1=\"40.0\" y1=\"176.0\" x2=\"280.0\" y2=\"176.0\" stroke=\"var(--fig-floor)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"158.0\" cy=\"164.0\" r=\"22\" fill=\"var(--c)\" opacity=\"0.08\" data-gl=\"1\"/><g data-bd=\"var(--fig-ink)|var(--fig-far)|1|alALh|0.800|8.40|160.0,166.0,114.0,164.0,103.0,166.0,119.8,139.4,129.0,118.5,121.8,140.4,131.0,119.5,130.0,148.0,130.0,114.5,116.5,114.0,132.5,149.0,132.5,115.5,119.0,115.0|torso:0.00:0.40:var(--c)\" data-bd-a=\"0.800|8.40|160.0,166.0,114.0,164.0,103.0,166.0,122.5,136.0,134.5,112.5,124.5,137.0,136.5,113.5,136.0,141.0,136.0,107.5,122.5,107.0,138.5,142.0,138.5,108.5,125.0,108.0|alALh\"></g><path d=\"M150.0,124.0 Q148.0,136.0 141.0,144.0\" fill=\"none\" stroke=\"var(--c)\" stroke-width=\"3\" stroke-linecap=\"round\" marker-end=\"url(#ah2-a-k_bebis)\"/></svg>", "k_sitt": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" font-family=\"Archivo, Inter, sans-serif\"><defs><marker id=\"ah2-a-k_sitt\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"4.5\" markerHeight=\"4.5\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"var(--c)\"/></marker></defs><rect x=\"0\" y=\"0\" width=\"320\" height=\"200\" rx=\"14\" fill=\"var(--fig-bg)\"/><line x1=\"40.0\" y1=\"176.0\" x2=\"280.0\" y2=\"176.0\" stroke=\"var(--fig-floor)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"150.0\" cy=\"124.0\" r=\"22\" fill=\"var(--c)\" opacity=\"0.08\" data-gl=\"1\"/><rect x=\"118.0\" y=\"130.0\" width=\"52.0\" height=\"7.0\" rx=\"3.5\" fill=\"var(--fig-equip)\"/><line x1=\"122.0\" y1=\"136.0\" x2=\"122.0\" y2=\"176.0\" stroke=\"var(--fig-equip-dark)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"166.0\" y1=\"136.0\" x2=\"166.0\" y2=\"176.0\" stroke=\"var(--fig-equip-dark)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"121.0\" y1=\"84.0\" x2=\"121.0\" y2=\"132.0\" stroke=\"var(--fig-equip-dark)\" stroke-width=\"4\" stroke-linecap=\"round\"/><g data-bd=\"var(--fig-ink)|var(--fig-far)|1|alALh|0.800|8.40|150.0,126.0,148.0,81.0,148.0,69.8,156.5,105.3,174.0,119.5,154.5,105.8,172.0,120.5,184.0,128.0,186.0,170.0,200.0,172.0,181.5,129.0,183.5,170.5,197.5,172.5|torso:0.00:0.34:var(--c)\" data-bd-a=\"0.800|8.40|150.0,126.0,148.0,76.5,148.0,65.3,158.0,100.8,174.5,117.5,156.0,101.3,172.5,118.5,184.0,128.0,186.0,170.0,200.0,172.0,181.5,129.0,183.5,170.5,197.5,172.5|alALh\"></g></svg>"});
+AT36_FIG.k_barn = AT36_FIG.a_barn ? AT36_FIG.a_barn.replace(/a_barn/g, "k_barn") : "";
+Object.assign(AT36_VB, {k_andas: "62 92 196 122.5", k_bebis: "62 80 196 122.5", k_sitt: "70 46 180 140", k_barn: AT36_VB.a_barn || "73.8 65.7 209.8 131.1"});
+Object.assign(B33_TV, {k_andas: "80 104 160 100", k_bebis: "80 88 160 100", k_sitt: "92 52 140 128", k_barn: B33_TV.a_barn || "89.6 60 178.2 142.6"});
+const SL_EX = {
+  k_andas: {name: "Andas ner i bäckenbotten", dose: "2 min", cues: [
+    "Ligg på rygg med böjda knän och fötterna i golvet. Ena handen på magen.",
+    "Andas in lugnt genom näsan. Låt magen, sidorna och ryggen vidgas, och känn hur bäckenbotten sjunker och blir mjuk – som när du börjar kissa.",
+    "Andas ut långsamt genom munnen och låt allt vara släppt. Kläm aldrig. Ungefär tio andetag."]},
+  k_bebis: {name: "Glad bebis", dose: "2 × 30 s", cues: [
+    "Ligg på rygg och dra knäna mot armhålorna. Underbenen pekar rakt upp.",
+    "Håll om fötterna, eller bakom knäna om det är skönare. Svanskotan ligger kvar i golvet.",
+    "Andas lugnt ner mot bäckenbotten och gunga sakta från sida till sida."]},
+  k_barn: {name: "Barnets position, breda knän", dose: "2 × 30 s", cues: [
+    "Sitt på knä med stortårna ihop och knäna brett isär.",
+    "Fäll fram mellan knäna och låt pannan vila mot golvet eller en kudde. Armarna långt fram.",
+    "Andas in mot ryggen och bäckenbotten. Låt magen hänga mjuk."]}
+};
+Object.keys(SL_EX).forEach(id => { AT.ovningar[id] = Object.assign({id, klipp: null, bild: null, storlek: null, svg: id, src: "Teckning"}, SL_EX[id]); });
+const SL_STEG = {k_andas: ["Ligg på rygg", "In: bäckenbotten sjunker", "Ut: släpp, kläm inte"], k_bebis: ["Knäna mot armhålorna", "Håll om fötterna", "Gunga sakta"],
+  k_barn: ["Knäna brett", "Pannan i golvet", "Andas mot ryggen"]};
+Object.keys(SL_STEG).forEach(id => { AT.teckningar[id] = {get stor(){ return blFig(id, false); }, get liten(){ return blFig(id, true); }, steg: SL_STEG[id]}; });
+const SL_NEW = ["k_andas", "k_bebis", "k_barn", "k_hjalte", "ben_vagg"];
+const SL_OLD = AT.block.kvall ? {ex: (AT.block.kvall.ex || []).slice(), note: AT.block.kvall.note} : null;
+if (AT.block.kvall && SL_OLD){
+  Object.assign(AT.block.kvall, {ex: SL_NEW.slice(), note: "Släpp spänningen före sömnen: andas ner i bäckenbotten, två mjuka stretchar och sist benen upp mot väggen. Kläm aldrig – släpp."});
+  const gi = (AT.grupper || []).findIndex(g => g && g.name === "Kvällsvila");
+  if (gi >= 0){
+    const out = SL_OLD.ex.filter(id => SL_NEW.indexOf(id) < 0);
+    AT.grupper[gi] = Object.assign({}, AT.grupper[gi], {ids: SL_NEW.slice()});
+    if (out.length) AT.grupper.splice(gi + 1, 0, {name: "Mer för kvällen", when: "Om du vill – inte med i Kvällsvila", cat: "mob", ids: out});
+  }
+}
+// Dagarna före 22 december: Kvällsvila som förut
+atDay = (f => function(date){
+  const r = f.apply(this, arguments);
+  try {
+    if (!r || !r.date || slOn(r.date) || !SL_OLD || !Array.isArray(r.blocks) || !r.blocks.some(b => b && b.id === "kvall")) return r;
+    return Object.assign({}, r, {blocks: r.blocks.map(b => b && b.id === "kvall" ? Object.assign({}, b, {ex: SL_OLD.ex.slice(), note: SL_OLD.note}) : b)});
+  } catch(e){ return r; }
+})(atDay);
+
+/* ----- Släpp-kollen: en minut, sittande eller stående, med röst ----- */
+const SL_KEY = "gymschema.slapp.v1";   // {d: {"2026-12-22": 2}} – gånger per dag, 120 dagar bakåt, bara på telefonen
+const SL_STEPS = [
+  {h: "Käken", p: "Låt tänderna glida isär. Tungan vilar mot gommen, läpparna ihop.", s: "Släpp käken. Tänderna isär, tungan vilar mot gommen.", t: 8},
+  {h: "Axlarna", p: "Låt axlarna sjunka ner från öronen. Armarna får vara tunga.", s: "Släpp axlarna. Låt dem sjunka.", t: 8},
+  {h: "Magen", p: "Släpp magen. Den får vara mjuk och rund – du behöver inte hålla in den.", s: "Släpp magen. Låt den vara mjuk.", t: 8},
+  {h: "Bäckenbotten", p: "Andas in genom näsan och låt bäckenbotten sjunka, som när du börjar kissa. Andas ut långsamt. Kläm inte – släpp.",
+    s: "Andas in genom näsan och låt bäckenbotten sjunka. Andas ut långsamt. Kläm inte.", t: 24, br: [3, 5]},
+  {h: "Sträck på dig", p: "Låt hjässan sträva mot taket, utan att spänna något.", s: "Sträck dig lång. Klart.", t: 6}
+];
+const SL_TOT = SL_STEPS.reduce((a, x) => a + x.t, 0);
+let SLR = null, slT = 0;
+function slLoad(){ const v = store(SL_KEY); return v && v.d && typeof v.d === "object" ? v : {d: {}}; }
+const slCount = ds => +(slLoad().d[ds || iso(today())] || 0);
+function slGoal(){ try { return Math.max(3, n6RakTimes().length); } catch(e){ return 3; } }
+function slAdd(){
+  const v = slLoad(), ti = iso(today()), lim = iso(addDays(today(), -120));
+  v.d[ti] = (+v.d[ti] || 0) + 1; Object.keys(v.d).forEach(k => { if (k < lim) delete v.d[k]; });
+  store(SL_KEY, v);
+}
+const slFig = () => '<div class="sl-fig">' + blFig("k_sitt", false).replace(/--c:[^;"]*/, "--c:" + ((AT.farger || {}).mob || "#17845A")) + '</div>';
+function slOpen(){
+  let o = $("slOv");
+  if (!o){ o = document.createElement("div"); o.id = "slOv"; o.className = "scan v13-an sl-ov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Släpp spänningen"); document.body.appendChild(o); }
+  clearTimeout(slT); SLR = null; slPaint(); o.hidden = false; document.documentElement.classList.add("noscroll");
+  try { o.querySelector(".scan-x").focus({preventScroll: true}); } catch(e){}
+}
+function slCountHTML(){
+  const n = slCount(), g = slGoal();
+  return '<div class="sl-cnt" aria-label="' + n + ' av ' + g + ' i dag">' + Array.from({length: Math.max(g, n)}, (x, i) => '<i class="' + (i < n ? "on" : "") + '"></i>').join("") +
+    '<span class="num">' + n + ' av ' + g + ' i dag</span></div>';
+}
+function slPaint(){
+  const o = $("slOv"); if (!o) return;
+  const top = '<div class="scan-top"><b>Släpp spänningen</b><button type="button" class="scan-x" data-sl="x" aria-label="Stäng">×</button></div>';
+  if (!SLR){
+    o.innerHTML = top + '<div class="v13-amid sl-mid">' + slFig() +
+      '<p class="v13-atip">En minut, sittande eller stående. Du släpper käken, axlarna, magen och bäckenbotten – och andas ner i dem. Gör den när påminnelsen kommer, flera gånger om dagen.</p>' +
+      slCountHTML() +
+      '<details class="sl-why"><summary>Varför och hur</summary><p>Stress gör att man spänner käke, axlar, mage och bäckenbotten utan att märka det. Det som hjälper är att <b>släppa</b> – inte att knipa. Knipövningar (Kegel) är fel för en spänd bäckenbotten.</p>' +
+        '<p>Före sömnen gör du det liggande i Kvällsvila: Andas ner i bäckenbotten, Glad bebis och Barnets position.</p>' +
+        '<p>Gör det ont, eller blir det inte bättre efter några veckor? Be vårdcentralen om en remiss till en fysioterapeut som är specialiserad på bäckenbotten. Det finns för män också.</p>' +
+        '<p class="sl-src">Efter NHS: University Hospitals Plymouth (Pelvic floor relaxation) och Imperial College Healthcare (Overactive pelvic floor).</p></details></div>' +
+      '<div class="scan-btns"><button type="button" class="btn" data-sl="go">▶ Starta · 1 min</button><button type="button" class="btn ghost" data-sl="suck">Längre: andas 5 min</button></div>';
+    return;
+  }
+  if (SLR.done){
+    o.innerHTML = top + '<div class="v13-amid sl-mid"><div class="v13-ring idle done" aria-hidden="true"><i></i><span class="v13-rt"><b>✓</b></span></div>' +
+      '<p class="v13-aph" role="status">Släppt</p>' + slCountHTML() + '<p class="v13-atip">Märker du att du spänner igen? Det är normalt. Släpp igen – det är det som är träningen.</p></div>' +
+      '<div class="scan-btns"><button type="button" class="btn" data-sl="x">Klar</button><button type="button" class="btn ghost" data-sl="go">En gång till</button></div>';
+    return;
+  }
+  o.innerHTML = top + '<div class="v13-amid sl-mid">' +
+    '<ol class="sl-steps" aria-hidden="true">' + SL_STEPS.map((x, i) => '<li id="slS' + i + '">' + x.h + '</li>').join("") + '</ol>' +
+    '<div class="v13-ring sl-ring" aria-hidden="true"><i id="slRingI"></i><span class="v13-rt"><b class="num" id="slN"></b></span></div>' +
+    '<p class="v13-aph" id="slH" role="status" aria-live="polite"></p><p class="v13-atip" id="slP"></p></div>' +
+    '<div class="scan-btns"><button type="button" class="btn ghost" data-sl="x">Avsluta</button></div>';
+}
+function slGo(){
+  primeVoice();
+  SLR = {t0: Date.now(), i: -1, br: -1, done: false};
+  try { keepAwake(); } catch(e){}
+  slPaint(); slTick();
+}
+function slTick(){
+  clearTimeout(slT); const o = $("slOv"); if (!SLR || SLR.done || !o || o.hidden) return;
+  const el = (Date.now() - SLR.t0) / 1000;
+  if (el >= SL_TOT){ slDone(); return; }
+  let acc = 0, i = 0; while (i < SL_STEPS.length - 1 && el >= acc + SL_STEPS[i].t){ acc += SL_STEPS[i].t; i++; }
+  const st = SL_STEPS[i], inStep = el - acc, ring = $("slRingI");
+  if (i !== SLR.i){
+    SLR.i = i; SLR.br = -1;
+    SL_STEPS.forEach((x, k) => { const li = $("slS" + k); if (li) li.className = k < i ? "ok" : k === i ? "now" : ""; });
+    const h = $("slH"), p = $("slP"); if (h) h.textContent = st.h; if (p) p.textContent = st.p;
+    say(st.s);
+    if (ring && !st.br){ void ring.offsetWidth; ring.style.transitionDuration = "1.2s"; ring.style.transform = "scale(" + (i === SL_STEPS.length - 1 ? 1 : 0.8) + ")"; }
+  }
+  if (st.br && ring){
+    const cyc = st.br[0] + st.br[1], k = Math.floor(inStep / cyc), ph = inStep - k * cyc < st.br[0] ? 0 : 1, key = k * 2 + ph;
+    if (key !== SLR.br){
+      SLR.br = key; void ring.offsetWidth;
+      ring.style.transitionDuration = st.br[ph] + "s"; ring.style.transform = "scale(" + (ph ? 0.55 : 1) + ")";
+      const h = $("slH"); if (h) h.textContent = ph ? "Andas ut – släpp" : "Andas in – bäckenbotten sjunker";
+    }
+  }
+  const n = $("slN"); if (n) n.textContent = String(Math.max(1, Math.ceil(SL_TOT - el)));
+  slT = setTimeout(slTick, 200);
+}
+function slDone(){
+  clearTimeout(slT); if (!SLR) return;
+  SLR.done = true; slAdd();
+  try { navigator.vibrate && navigator.vibrate([100, 60, 100]); } catch(e){}
+  slPaint();
+  try { atRefresh(); } catch(e){}
+}
+function slClose(){
+  clearTimeout(slT); SLR = null;
+  try { if (voiceOn && "speechSynthesis" in window) speechSynthesis.cancel(); } catch(e){}
+  const o = $("slOv"); if (o){ o.hidden = true; o.innerHTML = ""; }
+  try { if (!(draft && draft.started && !justSaved)) releaseAwake(); } catch(e){}
+  if (typeof a3Unlock === "function") a3Unlock(); else document.documentElement.classList.remove("noscroll");
+  try { atRefresh(); } catch(e){}
+}
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-sl]") : null; if (!b) return;
+  const a = b.dataset.sl;
+  if (a === "open") slOpen();
+  else if (a === "go") slGo();
+  else if (a === "x") slClose();
+  else if (a === "suck"){ slClose(); v13BPat = "suck"; v13BMin = 5; v13AndasOpen(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented){ const o = $("slOv"); if (o && !o.hidden){ e.preventDefault(); slClose(); } } });
+
+// Dagens plan: Släpp spänningen överst (räknas inte som ett block – kärnan är densamma), Flytta allt en dag längst ner
+function slDpHTML(){
+  const n = slCount(), g = slGoal();
+  return '<button type="button" class="sl-dp' + (n >= g ? " ok" : "") + '" data-sl="open" aria-label="Släpp spänningen, en minut. ' + n + ' av ' + g + ' i dag">' +
+    '<span class="sl-dpi" aria-hidden="true">▶</span><span class="sl-dpt"><b>Släpp spänningen</b><small>1 min · käke, axlar, mage, bäckenbotten</small></span>' +
+    '<span class="sl-dpn num">' + n + '/' + g + '</span></button>';
+}
+const slMvHTML = () => '<div class="sl-mv"><span>Kan du inte i dag?</span><button type="button" class="btn sm ghost" data-sj="open">⏩ Flytta allt en dag</button></div>';
+dpHTML = (f => function(){
+  let h = f.apply(this, arguments);
+  try {
+    if (!h || readOnly || !slOn()) return h;
+    const i = h.indexOf('<ol class="dp-list');
+    if (i >= 0) h = h.slice(0, i) + slDpHTML() + h.slice(i);
+    const j = h.lastIndexOf("</section>");
+    if (j >= 0) h = h.slice(0, j) + slMvHTML() + h.slice(j);
+  } catch(e){}
+  return h;
+})(dpHTML);
+
+// Påminnelsen: Sträck på dig blir Släpp och sträck – samma tider – och trycket öppnar Släpp-kollen
+N6_CUES.splice(0, N6_CUES.length,
+  ["Släpp och sträck 🧍", "Släpp käken – tänderna isär. Släpp axlarna, magen och bäckenbotten. Tre lugna andetag ner i magen. Sträck sedan hjässan mot taket."],
+  ["Andas ner i bäckenbotten 🌬", "Andas in genom näsan och låt magen och bäckenbotten sjunka. Långsamt ut. Fem gånger. Kläm inte – släpp."],
+  ["Hur sitter du nu? 🧍", "Fötterna i golvet och benen okorsade. Låt skinkorna, magen och bäckenbotten vara mjuka. Rulla axlarna bakåt tre gånger."],
+  ["Släpp käken och nacken 🧍", "Tungan vilar mot gommen, tänderna isär, läpparna ihop. Låt nacken vara mjuk och huvudet balansera högst upp. Tvinga inget."],
+  ["Mobilen i ögonhöjd 📱", "Lyft mobilen till ögonhöjd i stället för att böja ner nacken. Släpp magen och andas ner i den tre gånger."]);
+(() => { const r = NT_ROWS.find(x => x[0] === "rak"); if (r){ r[2] = "Släpp och sträck"; r[3] = "En minut: släpp käken, axlarna, magen och bäckenbotten och sträck på dig – på tiderna du väljer, inte medan du tränar"; } })();
+ntEvents = (f => function(){
+  const r = f.apply(this, arguments);
+  try { (r || []).forEach(e => { if (e && typeof e.id === "string" && e.id.indexOf("rak-") === 0) e.url = "./#slapp"; }); } catch(e){}
+  return r;
+})(ntEvents);
+// Notisen öppnar appen med #slapp: Släpp-kollen kommer fram (och adressen blir #pass igen, så den inte öppnas en gång till)
+function slHash(){
+  if (location.hash !== "#slapp") return;
+  try { history.replaceState(null, "", location.pathname + location.search + "#pass"); } catch(e){}
+  setTimeout(() => { try { slOpen(); } catch(e){} }, 250);
+}
+window.addEventListener("hashchange", slHash);
+setTimeout(slHash, 500);
+
+// Allt: rutorna Släpp spänningen och Flytta allt en dag
+(() => {
+  const s = GU.find(x => x[0] === "Vanor") || GU[0];
+  if (s && !s[1].some(x => x[1] === "Släpp spänningen"))
+    s[1].unshift(["🫁", "Släpp spänningen", "En minut med röst: släpp käken, axlarna, magen och bäckenbotten och andas ner i dem. Påminnelsen Släpp och sträck öppnar den. Före sömnen gör du det liggande i Kvällsvila.", "pass", "#dpCard"]);
+  const p = GU.find(x => x[0] === "Pass") || GU[0];
+  if (p && !p[1].some(x => x[1] === "Flytta allt en dag"))
+    p[1].push(["⏩", "Flytta allt en dag", "Kan du inte i dag? Allt flyttas en dag fram – inget annat i schemat ändras. Knappen ligger längst ner i Dagens plan.", "pass", "#dpCard"]);
+  Object.assign(Q17_OPEN, {"Släpp spänningen": slOpen, "Flytta allt en dag": () => sjOpen(0)});
+  GU.forEach(sec => sec[1].forEach(x => { if (x[1] === "Fler påminnelser" && typeof x[2] === "string") x[2] = x[2].replace("Sträck på dig", "Släpp och sträck"); }));
+  AL_SHORT["Släpp spänningen"] = "Släpp";
+})();
+
+// Andningscirkeln: en tredje sort – suck (två inandningar genom näsan, lång utandning genom munnen). Stanford 2023: fem minuter om dagen
+// sänkte stressen och gav bättre humör än mindfulness i samma tid.
+V13_PAT.suck = {n: "Suck", s: "in · in · långt ut", ph: [["Andas in", 2, 0.85], ["Lite till", 1, 1], ["Långt ut", 6, 0]]};
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {slOpen, slGo, slClose, slCount, slGoal, slAdd,
+  slState: () => SLR ? {i: SLR.i, done: SLR.done} : null, slFast: s => { if (SLR) SLR.t0 -= s * 1000; slTick(); }, slOldKvall: () => SL_OLD, slKvall: ds => { const b = (atDay(ds).blocks || []).find(x => x.id === "kvall"); return b ? b.ex : null; },
+  slNt: () => { try { return ntEvents().filter(e => e && /^rak-/.test(e.id)).slice(0, 4).map(e => ({id: e.id, url: e.url, title: e.title, body: e.body})); } catch(e){ return String(e); } }});
+
+/* ---------- Mina videor: egna videor till varje övning (22 dec 2026, lr37b) ---------- */
+// Filip 21 dec 10.47: "ny funktion i gym appen att lägga till varje övning exakt varje grej varje hop grej allt exakt allt kan jag lägga
+// in egna videos som sparas hur många som helst per varje sen kan jag till slut visa dig allt och kan vi räkna ut hur jag utvecklats".
+// Videorna sparas bara i telefonen (IndexedDB "gymschema-egna", egen databas) – aldrig i repot, aldrig på någon server och inte i
+// säkerhetskopian (de är för stora). Hur många som helst per övning: Atlet-övningarna (knappen i visaren), gympassets övningar (i Kör
+// passet bredvid Filma setet, och i Program under övningen – varje Filma setet-klipp sparas också här) och Kroppen bakifrån (en gång i månaden). Dela: en video, alla till en övning eller alla på en gång, med
+// en textfil som säger vilken övning och vilket datum varje fil är – så kan Filip visa Claude allt. Jämför: första och senaste sida vid sida.
+const EV_DB = "gymschema-egna", EV_KROPP = "kropp";
+let evDb = null, evIdx = null, evCur = null, evPrep = null, evUrls = [], evBusy = false;
+function evOpenDb(){
+  return new Promise((res, rej) => {
+    if (evDb) return res(evDb);
+    let rq; try { rq = indexedDB.open(EV_DB, 1); } catch(e){ return rej(e); }
+    rq.onupgradeneeded = () => { const db = rq.result;
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", {keyPath: "id", autoIncrement: true});
+      if (!db.objectStoreNames.contains("data")) db.createObjectStore("data"); };
+    rq.onsuccess = () => { evDb = rq.result; evDb.onversionchange = () => { try { evDb.close(); } catch(e){} evDb = null; }; res(evDb); };
+    rq.onerror = () => rej(rq.error || new Error("idb")); rq.onblocked = () => rej(new Error("blocked"));
+  });
+}
+async function evIndex(){
+  try {
+    const db = await evOpenDb(), all = await atReq(db.transaction("meta", "readonly").objectStore("meta").getAll()), ix = {};
+    all.forEach(m => { if (m && m.k) (ix[m.k] = ix[m.k] || []).push(m); });
+    Object.keys(ix).forEach(k => ix[k].sort((a, b) => a.t - b.t));
+    evIdx = ix;
+  } catch(e){ evIdx = evIdx || {}; }
+  return evIdx;
+}
+const evN = k => evIdx && evIdx[k] ? evIdx[k].length : 0;
+const evList = k => (evIdx && evIdx[k] ? evIdx[k] : []).slice();
+function evName(k){
+  if (k === EV_KROPP) return "Kroppen bakifrån";
+  if (k.indexOf("at:") === 0){ const x = AT.ovningar[k.slice(3)]; if (x) return x.name; }
+  if (k.indexOf("gym:") === 0){ const g = k.slice(4); try { for (const t in PROGRAM){ const e = (PROGRAM[t].ex || []).find(e => e.k === g); if (e) return e.n; } } catch(e){} if (typeof SHORT !== "undefined" && SHORT[g]) return SHORT[g]; }
+  const L = evList(k); return L.length && L[L.length - 1].n ? L[L.length - 1].n : k;
+}
+const evMB = b => b >= 1e9 ? (b / 1e9).toFixed(1).replace(".", ",") + " GB" : Math.max(1, Math.round((b || 0) / 1e6)) + " MB";
+const evDur = s => { s = Math.round(+s || 0); return s ? Math.floor(s / 60) + ":" + pad(s % 60) : ""; };
+function evDate(m){ const d = parseIso(m.d), ti = iso(today()); return m.d === ti ? "I dag" : m.d === iso(addDays(today(), -1)) ? "I går" : d.getDate() + " " + MON[d.getMonth()] + (d.getFullYear() !== today().getFullYear() ? " " + d.getFullYear() : ""); }
+const evDays = (a, b) => Math.round((parseIso(b).getTime() - parseIso(a).getTime()) / 864e5);
+function evFree(){ evUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch(e){} }); evUrls = []; }
+const evUrl = blob => { const u = URL.createObjectURL(blob); evUrls.push(u); return u; };
+
+// Längd och en liten bild ur videon (för listan) – utan att spara något mer än en liten jpeg
+function evProbe(file){
+  return new Promise(res => {
+    const url = URL.createObjectURL(file), v = document.createElement("video"); let done = false;
+    const dur = () => isFinite(v.duration) ? v.duration : 0;
+    const fin = o => { if (done) return; done = true; try { v.pause(); v.removeAttribute("src"); v.load(); } catch(e){} URL.revokeObjectURL(url); res(o || {dur: dur(), poster: ""}); };
+    v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.preload = "auto";
+    v.onloadedmetadata = () => {
+      const t = Math.min(0.6, dur() / 3 || 0.1), seek = () => { try { v.currentTime = t; } catch(e){ fin({dur: dur(), poster: ""}); } };
+      try { const p = v.play(); if (p && p.then) p.then(() => { v.pause(); seek(); }).catch(seek); else seek(); } catch(e){ seek(); }
+    };
+    v.onseeked = () => {
+      try {
+        const vw = v.videoWidth || 9, vh = v.videoHeight || 16, w = 240, h = Math.min(430, Math.round(w * vh / vw));
+        const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(v, 0, 0, w, h);
+        fin({dur: dur(), poster: c.toDataURL("image/jpeg", 0.72)});
+      } catch(e){ fin({dur: dur(), poster: ""}); }
+    };
+    v.onerror = () => fin({dur: 0, poster: ""});
+    setTimeout(() => fin({dur: dur(), poster: ""}), 8000);
+    v.src = url;
+  });
+}
+function evPut(db, meta, data){
+  return new Promise((res, rej) => {
+    const tx = db.transaction(["meta", "data"], "readwrite"); let id = null;
+    const r = tx.objectStore("meta").add(meta);
+    r.onsuccess = () => { id = r.result; tx.objectStore("data").put(data, id); };
+    tx.oncomplete = () => res(id); tx.onerror = () => rej(tx.error || new Error("idb")); tx.onabort = () => rej(tx.error || new Error("abort"));
+  });
+}
+async function evSave(k, name, file){
+  const now = Date.now(), lm = +file.lastModified || 0;
+  // en video ur biblioteket har datumet den filmades (om telefonen säger det), en ny har i dag
+  const t = lm > 1577836800000 && lm < now - 3600e3 ? lm : now;
+  const meta = {k, n: name, t, d: iso(new Date(t)), type: file.type || "video/mp4", size: file.size || 0, fn: String(file.name || "").slice(0, 120), dur: 0, poster: "", note: ""};
+  try { const p = await evProbe(file); meta.dur = p.dur || 0; meta.poster = p.poster || ""; } catch(e){}
+  const db = await evOpenDb();
+  try { return await evPut(db, meta, file); }
+  catch(e){ if (e && /quota/i.test(String(e.name || e.message))) throw e; return await evPut(db, meta, {buf: await file.arrayBuffer(), type: meta.type}); }   // äldre iPhone: som rådata
+}
+async function evBlob(id){
+  const db = await evOpenDb(), v = await atReq(db.transaction("data", "readonly").objectStore("data").get(id));
+  if (!v) return null; if (v instanceof Blob) return v; if (v.buf) return new Blob([v.buf], {type: v.type || "video/mp4"}); return null;
+}
+function evPatch(id, o){
+  return evOpenDb().then(db => new Promise(res => {
+    const tx = db.transaction("meta", "readwrite"), st = tx.objectStore("meta"), r = st.get(id);
+    r.onsuccess = () => { if (r.result) st.put(Object.assign(r.result, o)); };
+    tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false);
+  }));
+}
+function evDel(id){
+  return evOpenDb().then(db => new Promise((res, rej) => {
+    const tx = db.transaction(["meta", "data"], "readwrite"); tx.objectStore("meta").delete(id); tx.objectStore("data").delete(id);
+    tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error);
+  }));
+}
+// Filnamnet när du delar: övningen och datumet, så syns det vad varje video är
+const evExt = t => /quicktime/.test(t) ? "mov" : /webm/.test(t) ? "webm" : /3gpp/.test(t) ? "3gp" : "mp4";
+const evSafe = s => String(s || "").replace(/[\/\\:*?"<>|#%&{}$!'@+`=]/g, "").replace(/\s+/g, " ").trim().slice(0, 60) || "Video";
+function evFileName(m, i){ return evSafe(evName(m.k)) + " " + m.d + (i ? " " + i : "") + "." + evExt(m.type || ""); }
+function evIndexTxt(L){
+  const by = {}; L.forEach(m => { (by[m.k] = by[m.k] || []).push(m); });
+  return "Mina videor från GymSchema – " + iso(today()) + "\n" + L.length + " videor i " + Object.keys(by).length + " övningar. Filnamnet är övningen och datumet.\n\n" +
+    Object.keys(by).map(k => evName(k) + "\n" + by[k].sort((a, b) => a.t - b.t).map(m => "  " + m.d + (m.dur ? " · " + evDur(m.dur) : "") + (m.note ? " · " + m.note : "") + " → " + m._fn).join("\n")).join("\n\n") + "\n";
+}
+// Dela: först hämtas filerna (det tar en stund), sedan trycker du Dela nu – telefonen vill att delningen startas direkt av ett tryck
+async function evPrepare(ids, label){
+  if (evBusy) return; evBusy = true;
+  try {
+    const all = Object.keys(evIdx || {}).reduce((a, k) => a.concat(evIdx[k]), []), L = ids.map(id => all.find(m => m.id === id)).filter(Boolean);
+    const seen = {}, files = [];
+    for (const m of L){
+      const b = await evBlob(m.id); if (!b) continue;
+      let fn = evFileName(m, 0), n = 1; while (seen[fn]) fn = evFileName(m, ++n); seen[fn] = 1; m._fn = fn;
+      files.push(new File([b], fn, {type: m.type || b.type || "video/mp4"}));
+    }
+    if (files.length > 1) files.push(new File([evIndexTxt(L.filter(m => m._fn))], "Mina videor " + iso(today()) + ".txt", {type: "text/plain"}));
+    evPrep = {ids: ids.join(","), files, label, size: files.reduce((a, f) => a + f.size, 0)};
+  } catch(e){ evPrep = null; toast("Kunde inte hämta videorna"); }
+  evBusy = false;
+  evRepaint();
+}
+const evCanShare = files => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({files})); } catch(e){ return false; } };
+async function evShareNow(){
+  const p = evPrep; if (!p || !p.files.length) return;
+  if (evCanShare(p.files)){
+    try { await navigator.share({files: p.files, title: p.label}); evPrep = null; evRepaint(); }
+    catch(e){ if (e && e.name !== "AbortError") toast("Delningen gick inte – prova färre videor åt gången"); }
+    return;
+  }
+  // utan delning (dator): spara filerna en och en
+  p.files.forEach((f, i) => setTimeout(() => { const a = document.createElement("a"), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }, i * 400));
+  evPrep = null; evRepaint();
+}
+function evShareHTML(ids, label, cls){
+  const key = ids.join(",");
+  if (evPrep && evPrep.ids === key) return '<button type="button" class="btn ' + (cls || "") + ' ev-now" data-ev="sharenow">📤 Dela nu · ' + evMB(evPrep.size) + '</button>';
+  return '<button type="button" class="btn ' + (cls || "ghost") + '" data-ev="prep" data-ids="' + key + '" data-l="' + esc(label) + '"' + (evBusy ? " disabled" : "") + '>' + (evBusy ? "Hämtar …" : "📤 " + esc(label)) + '</button>';
+}
+
+/* ----- bladet för en övning ----- */
+function evSheet(k, name){
+  evCur = {k, name: name || evName(k)}; evPrep = null;
+  q17Sheet("egna", "Mina videor: " + evCur.name, q17Top("🎥 Mina videor") + '<div id="evBody" class="ev-b"><p class="small">Hämtar …</p></div>');
+  evIndex().then(evRepaint);
+}
+function evAll(){
+  evCur = null; evPrep = null;
+  q17Sheet("egna", "Mina videor", q17Top("🎥 Mina videor") + '<div id="evBody" class="ev-b"><p class="small">Hämtar …</p></div>');
+  evIndex().then(evRepaint);
+}
+function evRepaint(){
+  const b = $("evBody"); if (!b || q17Open !== "egna") return;
+  evFree();
+  b.innerHTML = evCur ? evOneHTML() : evAllHTML();
+}
+const evAddHTML = (k, txt) => '<label class="btn ev-add"><span>' + (txt || "＋ Spela in eller välj video") + '</span><input type="file" accept="video/*" multiple class="ev-file" data-ev="file" data-k="' + esc(k) + '"></label>';
+const EV_KROPP_HOW = "Be någon filma dig bakifrån, i bra ljus och utan tröja. Stå avslappnad med fötterna ihop i fem sekunder. Böj dig sedan långsamt framåt med armarna hängande, som för att nå tårna. Samma sätt en gång i månaden.";
+function evOneHTML(){
+  const k = evCur.k, L = evList(k).sort((a, b) => b.t - a.t);
+  return (evCur.back ? '<button type="button" class="ev-back" data-ev="all">‹ Alla videor</button>' : '') + '<div><h2 class="h2">' + esc(evCur.name) + '</h2><p class="lead">' + (L.length ? L.length + (L.length === 1 ? " video" : " videor") + " · " : "") + 'Sparas bara i den här telefonen. Hur många du vill.</p></div>' +
+    (k === EV_KROPP ? '<div class="card ev-how"><b>Så filmar du</b><p class="small">' + EV_KROPP_HOW + '</p><p class="small">Ser man en puckel på ena sidan av ryggen när du böjer dig fram, eller står axlarna eller höfterna snett: visa videon för sjukgymnasten eller läkaren.</p></div>' : '') +
+    (readOnly ? '' : evAddHTML(k)) +
+    (L.length >= 2 ? '<div class="card ev-cmpc" id="evCmp"><div class="ev-cmph"><b>Jämför</b><span class="small num">Först ' + esc(evDate(L[L.length - 1])) + ' · senast ' + esc(evDate(L[0])) + ' · ' + evDays(L[L.length - 1].d, L[0].d) + ' dagar emellan</span></div><button type="button" class="btn sm" data-ev="cmp">▶ Första och senaste sida vid sida</button></div>' : '') +
+    (L.length ? '<div class="ev-list">' + L.map(evItemHTML).join("") + '</div>' +
+      (L.length > 1 ? '<div class="ev-sharerow">' + evShareHTML(L.map(m => m.id), "Dela alla " + L.length) + '</div>' : '')
+      : '<div class="card ev-empty"><b>Inga videor än.</b><span class="small">Filma övningen nu, så har du något att jämföra med om en månad.</span></div>') +
+    '<p class="small ev-note">Videorna följer inte med i säkerhetskopian. Dela dem för att spara en kopia – eller för att visa Claude hur det går.</p>';
+}
+function evItemHTML(m){
+  const ok = !readOnly;
+  return '<div class="card ev-it" data-evid="' + m.id + '"><div class="ev-media" id="evM' + m.id + '"><button type="button" class="ev-play" data-ev="play" data-id="' + m.id + '" aria-label="Spela videon från ' + esc(evDate(m)) + '">' +
+      (m.poster && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.poster) ? '<img src="' + m.poster + '" alt="">' : '<span class="ev-ph" aria-hidden="true">🎥</span>') + '<span class="ev-pi" aria-hidden="true">▶</span>' +
+      (m.dur ? '<span class="ev-dur num">' + evDur(m.dur) + '</span>' : '') + '</button></div>' +
+    '<div class="ev-meta"><b>' + esc(evDate(m)) + '</b><small class="num">' + evMB(m.size) + '</small>' +
+      (ok ? '<label class="ev-l"><span>Datum</span><input type="date" data-ev="date" data-id="' + m.id + '" value="' + esc(m.d) + '" max="' + iso(today()) + '"></label>' +
+        '<label class="ev-l"><span>Anteckning</span><input type="text" data-ev="note" data-id="' + m.id + '" value="' + esc(m.note || "") + '" maxlength="140" placeholder="Vikt, reps, hur det kändes"></label>' : (m.note ? '<p class="small">' + esc(m.note) + '</p>' : '')) +
+      '<div class="ev-btns">' + evShareHTML([m.id], "Dela", "sm ghost") + (ok ? '<button type="button" class="btn sm ghost ev-del" data-ev="del" data-id="' + m.id + '">Ta bort</button>' : '') + '</div></div></div>';
+}
+async function evPlay(id){
+  const box = $("evM" + id); if (!box) return;
+  const b = await evBlob(id); if (!b){ toast("Videon finns inte kvar på telefonen"); return; }
+  box.innerHTML = '<video src="' + evUrl(b) + '" controls playsinline webkit-playsinline autoplay></video>';
+  try { const v = box.querySelector("video"), p = v.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
+}
+async function evCompare(){
+  const L = evList(evCur.k).sort((a, b) => a.t - b.t); if (L.length < 2) return;
+  const a = L[0], z = L[L.length - 1], ba = await evBlob(a.id), bz = await evBlob(z.id), box = $("evCmp"); if (!box || !ba || !bz) return;
+  box.innerHTML = '<div class="ev-cmph"><b>Först och senast</b><span class="small num">' + evDays(a.d, z.d) + ' dagar emellan</span></div><div class="ev-cmp">' +
+    [[a, ba, "Först"], [z, bz, "Senast"]].map(x => '<figure><video src="' + evUrl(x[1]) + '" muted loop playsinline webkit-playsinline preload="auto"></video><figcaption><b>' + x[2] + '</b> · ' + esc(evDate(x[0])) + (x[0].note ? '<br>' + esc(x[0].note) : '') + '</figcaption></figure>').join("") +
+    '</div><div class="ev-cmpb"><button type="button" class="btn sm" data-ev="both">▶ Spela båda från början</button><button type="button" class="btn sm ghost" data-ev="slow" aria-pressed="false">Halv fart</button></div>';
+  evBoth();
+}
+function evBoth(){ document.querySelectorAll("#evCmp video").forEach(v => { try { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch(e){} }); }
+
+/* ----- alla videor ----- */
+function evAllHTML(){
+  const keys = Object.keys(evIdx || {}).filter(k => evIdx[k].length).sort((a, b) => evIdx[b][evIdx[b].length - 1].t - evIdx[a][evIdx[a].length - 1].t);
+  const all = keys.reduce((a, k) => a.concat(evIdx[k]), []), size = all.reduce((a, m) => a + (m.size || 0), 0), nk = evN(EV_KROPP);
+  const row = k => { const L = evIdx[k], f = L[0], l = L[L.length - 1];
+    return '<button type="button" class="ev-row" data-ev="one" data-k="' + esc(k) + '"><span class="ev-rt"><b>' + esc(evName(k)) + '</b><small class="num">' + L.length + (L.length === 1 ? " video" : " videor") + ' · ' + (L.length > 1 ? esc(evDate(f)) + ' → ' + esc(evDate(l)) : esc(evDate(l))) + '</small></span><span aria-hidden="true">›</span></button>'; };
+  return '<div><h2 class="h2">Mina videor</h2><p class="lead">' + (all.length ? all.length + (all.length === 1 ? " video" : " videor") + " i " + keys.length + (keys.length === 1 ? " övning" : " övningar") + " · " + evMB(size) + " på telefonen" : "Filma dig själv i övningarna och se hur du utvecklas.") + '</p></div>' +
+    '<div class="card ev-how"><b>Kroppen bakifrån · en gång i månaden</b><p class="small">' + EV_KROPP_HOW + '</p><button type="button" class="btn sm" data-ev="one" data-k="' + EV_KROPP + '">' + (nk ? "Öppna · " + nk + (nk === 1 ? " video" : " videor") : "Filma första gången") + '</button></div>' +
+    (keys.filter(k => k !== EV_KROPP).length ? '<div class="card ev-rows">' + keys.filter(k => k !== EV_KROPP).map(row).join("") + '</div>' :
+      '<div class="card ev-empty"><b>Så lägger du till en video</b><span class="small">I Atlet trycker du på en övning och sedan Mina videor. I gympasset finns Mina videor bredvid Filma setet när du kör passet – och allt du filmar med Filma setet sparas här. Hur många videor du vill till varje.</span></div>') +
+    (all.length ? '<div class="ev-sharerow">' + evShareHTML(all.map(m => m.id), all.length === 1 ? "Dela videon" : "Dela alla " + all.length + " videor") + '</div>' : '') +
+    '<p class="small ev-note">Videorna sparas bara i den här telefonen – inte i molnet och inte i säkerhetskopian. Dela dem för att spara en kopia, eller för att visa Claude allt och räkna ut hur du utvecklats. Med filerna kommer en lista över vilken övning och vilket datum varje video är.</p>';
+}
+
+/* ----- trycken ----- */
+let evArm = 0;
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-ev]") : null; if (!b || b.tagName === "INPUT") return;
+  const a = b.dataset.ev;
+  if (a === "open"){ evSheet(b.dataset.k, b.dataset.n); return; }
+  if (a === "all"){ if (q17Open === "egna" && $("evBody")){ evCur = null; evPrep = null; const o = $("q17Ov"); if (o) o.setAttribute("aria-label", "Mina videor"); evRepaint(); return; } evAll(); return; }
+  if (a === "one"){ evCur = {k: b.dataset.k, name: evName(b.dataset.k), back: true}; evPrep = null; const o = $("q17Ov"); if (o) o.setAttribute("aria-label", "Mina videor: " + evCur.name); evRepaint(); return; }
+  if (a === "play"){ evPlay(+b.dataset.id); return; }
+  if (a === "cmp"){ evCompare(); return; }
+  if (a === "both"){ evBoth(); return; }
+  if (a === "slow"){ const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); document.querySelectorAll("#evCmp video").forEach(v => { v.playbackRate = on ? 0.5 : 1; }); return; }
+  if (a === "prep"){ evPrepare(String(b.dataset.ids || "").split(",").map(Number).filter(Boolean), b.dataset.l || "Dela"); evRepaint(); return; }
+  if (a === "sharenow"){ evShareNow(); return; }
+  if (a === "del"){
+    const id = +b.dataset.id;
+    if (evArm !== id){ evArm = id; b.textContent = "Ta bort? Tryck igen"; b.classList.add("arm"); setTimeout(() => { if (evArm === id){ evArm = 0; if (b.isConnected){ b.textContent = "Ta bort"; b.classList.remove("arm"); } } }, 3000); return; }
+    evArm = 0;
+    evDel(id).then(() => evIndex()).then(() => { toast("Videon är borttagen"); evRepaint(); evPaintCounts(); }).catch(() => toast("Kunde inte ta bort videon"));
+  }
+});
+document.addEventListener("change", async e => {
+  const t = e.target; if (!t || !t.dataset || !t.dataset.ev) return;
+  if (t.dataset.ev === "date"){ if (/^\d{4}-\d{2}-\d{2}$/.test(t.value) && t.value <= iso(today())){ const d = parseIso(t.value); d.setHours(12); await evPatch(+t.dataset.id, {d: t.value, t: d.getTime()}); await evIndex(); toast("Datumet är ändrat"); } return; }
+  if (t.dataset.ev === "note"){ await evPatch(+t.dataset.id, {note: String(t.value || "").slice(0, 140)}); await evIndex(); toast("Sparat"); return; }
+  if (t.dataset.ev !== "file" || readOnly) return;
+  const files = Array.from(t.files || []).filter(f => /^video\//.test(f.type) || /\.(mov|mp4|m4v|webm|3gp)$/i.test(f.name)); t.value = "";
+  if (!files.length){ toast("Välj en video"); return; }
+  const k = t.dataset.k, name = evName(k), lab = t.closest(".ev-add"), sp = lab && lab.querySelector("span");
+  let ok = 0;
+  for (let i = 0; i < files.length; i++){
+    if (sp) sp.textContent = "Sparar " + (files.length > 1 ? (i + 1) + " av " + files.length + " " : "") + "…";
+    try { await evSave(k, name, files[i]); ok++; }
+    catch(err){ toast(err && /quota/i.test(String(err.name || err.message)) ? "Telefonen har inte plats för fler videor" : "Kunde inte spara videon"); break; }
+  }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(err){}
+  await evIndex(); evRepaint(); evPaintCounts();
+  if (ok) toast(ok === 1 ? "Videon är sparad" : ok + " videor sparade");
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") document.querySelectorAll("#evBody video").forEach(v => { try { v.pause(); } catch(e){} }); });
+q17Close = (f => function(){ if (q17Open === "egna"){ document.querySelectorAll("#evBody video").forEach(v => { try { v.pause(); } catch(e){} }); evFree(); evPrep = null; evCur = null; } return f.apply(this, arguments); })(q17Close);
+
+/* ----- knapparna: i visaren, under gympassets övningar och överst i Alla övningar ----- */
+const evBtnTxt = k => "🎥 Mina videor" + (evN(k) ? " (" + evN(k) + ")" : "");
+atViewer = (f => function(id){
+  const r = f.apply(this, arguments);
+  try {
+    const o = $("atOv"), vc = o && !o.hidden && o.querySelector(".at-vc"), x = AT.ovningar[id];
+    if (vc && x && !vc.querySelector('[data-ev="open"]')) vc.insertAdjacentHTML("beforeend", '<button type="button" data-ev="open" data-k="at:' + esc(id) + '" data-n="' + esc(x.name) + '">' + evBtnTxt("at:" + id) + '</button>');
+  } catch(e){}
+  return r;
+})(atViewer);
+// in i en rad som slutar med </div> (raden har bara länkar och knappar, inga egna div:ar)
+function evInto(h, open, btn){
+  const i = h.indexOf(open); if (i < 0) return null;
+  const j = h.indexOf("</div>", i + open.length); if (j < 0) return null;
+  return h.slice(0, j) + btn + h.slice(j);
+}
+const evGymBtn = (ex, cls) => '<button type="button" class="' + cls + '" data-ev="open" data-k="gym:' + esc(ex.k) + '" data-n="' + esc(evName("gym:" + ex.k) || ex.n || ex.k) + '">' + evBtnTxt("gym:" + ex.k) + '</button>';
+// (Raden under övningen i Passet har redan tre knappar – där får den inte plats. Den ligger där filmandet redan finns.)
+// Program → övningen: under din senaste formcheck
+fcFill = (f => async function(){
+  const r = await f.apply(this, arguments);
+  try {
+    document.querySelectorAll(".fc-slot").forEach(sl => {
+      if (sl.querySelector(".ev-fcl")) return;
+      const b = sl.querySelector("[data-fc-open]"), k = b ? b.dataset.fcOpen : Object.keys(KEYMAP).find(x => KEYMAP[x] === sl.dataset.gk);
+      if (k) sl.insertAdjacentHTML("beforeend", '<div class="ev-fcl">' + evGymBtn({k}, "btn sm ghost") + '</div>');
+    });
+  } catch(e){}
+  return r;
+})(fcFill);
+// Kör passet: bredvid Filma setet – se dina videor mitt i passet
+fkFigHTML = (f => function(ex){
+  const h = f.apply(this, arguments);
+  try {
+    if (!ex || !ex.k || ex.alt) return h;
+    const b = evGymBtn(ex, "fk-film ev-fk"), r = evInto(h, '<div class="fk-links">', b);
+    return r != null ? r : h + '<div class="fk-links">' + b + '</div>';
+  } catch(e){ return h; }
+})(fkFigHTML);
+// Filma setet sparade bara det senaste klippet per övning. Nu sparas varje klipp också i Mina videor – hur många som helst.
+fcSave = (f => async function(){
+  const k = FC && FC.k, b = FC && FC.blob;
+  const r = await f.apply(this, arguments);
+  if (k && b && !readOnly){
+    try { await evSave("gym:" + k, evName("gym:" + k), b); await evIndex(); evPaintCounts(); toast("Sparat – också i Mina videor (" + evN("gym:" + k) + ")"); }
+    catch(e){ toast(e && /quota/i.test(String(e.name || e.message)) ? "Telefonen har inte plats för fler videor" : "Kunde inte spara i Mina videor"); }
+  }
+  return r;
+})(fcSave);
+atLibHTML = (f => function(){
+  const h = f.apply(this, arguments);
+  try {
+    const n = Object.keys(evIdx || {}).reduce((a, k) => a + evIdx[k].length, 0);
+    return '<button type="button" class="card ev-libc" data-ev="all"><span class="ev-libi" aria-hidden="true">🎥</span><span><b>Mina videor</b><small>' + (n ? n + (n === 1 ? " video" : " videor") + " · " : "") + 'filma dig i övningarna och jämför över tid</small></span><span aria-hidden="true">›</span></button>' + h;
+  } catch(e){ return h; }
+})(atLibHTML);
+// antalen i knapparna när videorna lästs in (och efter att en sparats eller tagits bort)
+function evPaintCounts(){
+  document.querySelectorAll('[data-ev="open"][data-k]').forEach(b => { b.textContent = evBtnTxt(b.dataset.k); });
+  const lc = document.querySelector(".ev-libc small"); if (lc){ const n = Object.keys(evIdx || {}).reduce((a, k) => a + evIdx[k].length, 0); lc.textContent = (n ? n + (n === 1 ? " video" : " videor") + " · " : "") + "filma dig i övningarna och jämför över tid"; }
+}
+setTimeout(() => { evIndex().then(evPaintCounts); }, 1500);
+(() => {
+  const s = GU.find(x => x[0] === "Framsteg") || GU[0];
+  if (s && !s[1].some(x => x[1] === "Mina videor"))
+    s[1].unshift(["🎥", "Mina videor", "Filma dig i vilken övning som helst – hur många videor du vill till varje. Jämför första och senaste sida vid sida, och dela allt på en gång. Sparas bara i telefonen.", "program/atlet", ".ev-libc"]);
+  Q17_OPEN["Mina videor"] = evAll;
+})();
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {evIndex: () => evIndex().then(ix => Object.keys(ix).reduce((o, k) => (o[k] = ix[k].map(m => ({id: m.id, d: m.d, n: m.n, note: m.note, size: m.size, dur: m.dur, poster: !!m.poster})), o), {})),
+  evSheet, evAll, evName, evFileName: (k, d, type) => evFileName({k, d, type}, 0), evPrepState: () => evPrep ? {n: evPrep.files.length, names: evPrep.files.map(f => f.name), size: evPrep.size} : null,
+  evFc: (k, blob) => { FC = {k, blob, phase: "play"}; return fcSave(); }});
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612070035, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612220421, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -28113,7 +28754,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "7 dec 00.35", BUILD_NOTE = "Logga med ett tryck: cirkeln bockar hela blocket, och Bocka hela kärnan";
+const BUILD = "22 dec 04.21", BUILD_NOTE = "Mina videor till varje övning, Släpp-kollen och Flytta allt en dag";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
