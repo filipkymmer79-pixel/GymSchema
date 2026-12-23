@@ -6037,6 +6037,33 @@ button.kb-ck::after{content:"";position:absolute;inset:-9px}
 .kb-all span{font-size:12.5px;font-weight:600;color:var(--muted)}
 .dg-sum + .kb-all{border-top:0;padding:2px 0 8px}
 .kb-undo{border:0;background:none;padding:6px 0;margin:0;color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* ---------- Lättare kärna (23 dec 2026, lr38): bonusen hopfälld, veckans roliga grej och raden om vad som ändrats ---------- */
+.lk-bon > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lk-bon > summary::-webkit-details-marker{display:none}
+.lk-bon > summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:10px}
+.lk-bt{min-width:0}
+.lk-bt b{display:block;font-size:15px;font-weight:800;line-height:1.25}
+.lk-bt small{display:block;margin-top:1px;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--muted)}
+.lk-bv{flex:none;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.lk-bv::after{content:"Visa"}
+.lk-bon[open] > summary .lk-bv::after{content:"Dölj"}
+.dp-card .lk-bon{border-top:1px solid var(--line)}
+.at-card .lk-bon > summary{padding:4px 4px 0}
+.at-card .lk-bon[open] > summary{padding-bottom:8px}
+.lk-ny{display:flex;align-items:center;gap:12px;margin:4px 0 6px;padding:12px;border-radius:14px;background:var(--surface2)}
+.lk-ny p{flex:1;min-width:0;margin:0;font-size:13.5px;line-height:1.4}
+.lk-ny b{display:block;font-size:15px;font-weight:800}
+.lk-ny .btn{flex:none;margin:0;min-height:44px}
+.lk-tidig{margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.4;color:var(--muted)}
+.lk-val{padding:10px 0 12px;border-top:1px solid var(--line)}
+.lk-vl{display:block;margin-bottom:8px;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--muted)}
+.lk-vb{display:flex;flex-wrap:wrap;gap:8px}
+.lk-vb button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--surface2);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lk-vb button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.lk-vb button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lk-ph{padding-top:14px}
+.lk-tag{display:inline-block;padding:3px 7px;border-radius:999px;background:var(--surface2);color:var(--ink);font-size:11.5px;font-weight:700;line-height:1;vertical-align:1px}
+.kb-down[data-lk]{min-height:44px}
 /* ---------- Släpp spänningen (22 dec 2026, lr37a) ---------- */
 .sl-dp{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;margin:4px 0 6px;padding:8px 12px 8px 8px;border:0;border-radius:14px;background:color-mix(in srgb,var(--at-mob) 13%,var(--surface));color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sl-dp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -6637,6 +6664,7 @@ function renderPass(){
     banner += rd ? '<div class="banner info"><span>🏃</span><span><b>Löpdag: ' + esc(rd.toLowerCase()) + '.</b> ' + esc(lpText(today())) + ' – blocken står i Atlet idag. ' + (gmPushToday() ? 'Passet ligger på klockan – starta Löpning så finns det där. ' : '') + 'Nästa gympass: ' + DAYL[nx.d.getDay()] + ' – ' + esc(PROGRAM[nx.k].name) + '. Hållningspasset gör du ändå.</span></div>'
       : a3IvDay() ? '<div class="banner info"><span>🫀</span><span><b>Intervaller i dag: 4 × 4.</b> Inget gympass – blocket står i Atlet idag och tar 35 minuter. Nästa gympass: ' + DAYL[nx.d.getDay()] + ' – ' + esc(PROGRAM[nx.k].name) + '. Hållningspasset gör du ändå.</span></div>'
       : flAway() ? '<div class="banner info fl-away"><span>✓</span><span><b>' + esc(PROGRAM[flAway().k].name) + ' körde du redan i ' + flDay(flAway().ds) + 's.</b> Inget gympass i dag. Nästa pass: ' + DAYL[nx.d.getDay()] + ' – ' + esc(PROGRAM[nx.k].name) + '. Hållningspasset gör du ändå.</span></div>'
+      : lkBanHTML(nx) ? lkBanHTML(nx)
       : atDay(today()).label === "Spänst" ? '<div class="banner info"><span>🚀</span><span><b>Spänst i dag.</b> Hela Spänst-passet på gymmet, inget styrkepass – blocket står i Atlet idag. Nästa gympass: ' + DAYL[nx.d.getDay()] + ' – ' + esc(PROGRAM[nx.k].name) + '. Hållningspasset gör du ändå.</span></div>'
       : atDay(today()).label === "Aktiv vila" ? '<div class="banner info"><span>🚶</span><span><b>Aktiv vila i dag.</b> Promenad och Starka ben – blocken står i Atlet idag. Nästa gympass: ' + DAYL[nx.d.getDay()] + ' – ' + esc(PROGRAM[nx.k].name) + '. Hållningspasset gör du ändå.</span></div>'
       : '<div class="banner info"><span>☾</span><span><b>Vilodag enligt schemat.</b> Nästa pass: ' + DAYL[nx.d.getDay()] + ' – ' + esc(PROGRAM[nx.k].name) + '. Hållningspasset gör du ändå.</span></div>';
@@ -6649,11 +6677,12 @@ function renderPass(){
     flyttPillHTML() + (dlActive() ? '<span class="pill dl">' + (k5DlDay() ? "Lätt dag" : "Lätt vecka") + '</span>' : '') + (loggedToday ? '<span class="pill good">✓ Loggat idag</span>' : '<span class="pill num">' + p.ex.length + ' övningar</span>') + '</div></div>' +
     rcardHTML("w") +
     ssCardHTML() + syCardHTML() + passExHTML() +
-    (RFOR[draft.type].a ? rcardHTML("a") : "") +
-    rcardHTML("s") +
+    (RFOR[draft.type].a && !lkPassBon("a", draft.date) ? rcardHTML("a") : "") +
+    (lkPassBon("s", draft.date) ? "" : rcardHTML("s")) +
     '<div class="card note-f"><label for="note">Anteckning</label><textarea id="note" placeholder="Hur kändes det? Ont någonstans?">' + esc(draft.note) + '</textarea></div>' +
     '<div class="card savebar"><div class="sum"><span class="sum-a num" id="sumA"></span><span class="sum-b" id="sumB"></span></div>' +
-    '<button class="btn" type="button" id="saveBtn">Spara passet</button></div>';
+    '<button class="btn" type="button" id="saveBtn">Spara passet</button></div>' +
+    (lkPassBon("s", draft.date) ? '<div class="kb-bhd lk-ph"><b>Bonus</b><span>Om du har tid och lust</span></div>' + (RFOR[draft.type].a && lkPassBon("a", draft.date) ? rcardHTML("a") : "") + rcardHTML("s") : "");
   updateSummary();
 }
 function exHTML(ex){
@@ -6734,9 +6763,9 @@ function doneHTML(r){
     (r.min ? '<div class="beatline"><span>⏱</span><span>Passet tog <b>' + r.min + ' min</b>' + (r.ss ? ' med supersets' : '') + '</span></div>' : '') +
     (r.beatOf ? '<div class="beatline"><span>🔥</span><span>Du slog förra gången i <b>' + r.beatN + '</b> av ' + r.beatOf + ' set</span></div>' : '') +
     (r.prs.length ? r.prs.map(t => '<div class="pr"><i>REKORD</i><span>' + esc(t) + '</span></div>').join("") : '<div class="lead">Inga nya rekord idag – vikterna ökar när du klarar toppen av spannet i alla set.</div>') +
-    '<div class="lead">' + (r.warm ? "Uppvärmning ✓" : "Uppvärmning –") + (rforOf(r).a ? ' · ' + (r.abs ? "Mage ✓" : "Mage kvar") : '') + ' · ' + (r.stretch ? "Stretch ✓" : "Stretch kvar") + '</div>' +
-    (!rforOf(r).a || r.abs || readOnly || !db ? '' : '<button class="btn" type="button" data-rstart="a">▶ Mage nu · ca ' + ROUTINES[rforOf(r).a].min + ' min</button>') +
-    (r.stretch || readOnly || !db ? '' : '<button class="btn" type="button" data-rstart="s">▶ Stretcha nu · ca ' + ROUTINES[RFOR[r.type].s].min + ' min</button>') +
+    '<div class="lead">' + (r.warm ? "Uppvärmning ✓" : "Uppvärmning –") + (rforOf(r).a && (r.abs || !lkPassBon("a", r.date)) ? ' · ' + (r.abs ? "Mage ✓" : "Mage kvar") : '') + (r.stretch || !lkPassBon("s", r.date) ? ' · ' + (r.stretch ? "Stretch ✓" : "Stretch kvar") : '') + '</div>' +
+    (!rforOf(r).a || r.abs || readOnly || !db ? '' : '<button class="btn' + (lkPassBon("a", r.date) ? ' ghost' : '') + '" type="button" data-rstart="a">' + (lkPassBon("a", r.date) ? 'Bonus: mage' : '▶ Mage nu') + ' · ca ' + ROUTINES[rforOf(r).a].min + ' min</button>') +
+    (r.stretch || readOnly || !db ? '' : '<button class="btn' + (lkPassBon("s", r.date) ? ' ghost' : '') + '" type="button" data-rstart="s">' + (lkPassBon("s", r.date) ? 'Bonus: stretch' : '▶ Stretcha nu') + ' · ca ' + ROUTINES[RFOR[r.type].s].min + ' min</button>') +
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-act="next">Klar</button><button class="btn ghost" type="button" data-act="prog">Se framsteg</button><button class="btn ghost" type="button" data-share="1">📤 Dela bild</button><button class="btn ghost" type="button" data-q19="link">🔗 Dela länk</button></div></div>';
 }
 
@@ -6948,6 +6977,8 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 /* ---------- Uppvärmning & stretch: kort i passet + guide med timer ---------- */
 let openList = {};
 const doseText = st => st.dose || ((st.t >= 60 ? Math.round(st.t / 60) + " min" : st.t + " sek") + (st.sides === 2 ? " per sida" : ""));
+// 23 dec 2026 (lr38): är magen (a) eller stretchen (s) efter passet bonus den dagen?
+function lkPassBon(kind, ds){ try { return lkOn(ds) && kbLevelOn(ds) < (kind === "a" ? 2 : 4); } catch(e){ return false; } }
 function rcardHTML(kind){
   const key = RFOR[draft.type][kind], r = ROUTINES[key];
   const done = !!draft[RFLAG[kind]], open = !!openList[key];
@@ -7362,6 +7393,7 @@ class LocalDB {
     n += skImport(data.sjuk);   // 22 nov: sjukdagarna (sjuk22.js)
     n += sjImport(data.skjut);   // 22 nov: schemat framflyttat (skjut21.js)
     n += kbImport(data.niva);   // 6 dec: kärnan och nivåerna (lr36m)
+    n += lkImport(data.latt);   // 23 dec: den lättare kärnan (lr38)
     n += egImport(data.egna);   // 21 nov: egna övningar (egna20.js)
     n += q19Import(data.ar);   // 21 nov: årets plan (sist19.js)
     n += q17Import(data.anteckningar);   // 21 nov: anteckningarna (mer17.js)
@@ -7405,7 +7437,7 @@ function initDb(){
 
 /* ---------- Backup ---------- */
 function backupBlob(){
-  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport()};
+  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport()};
   return new Blob([JSON.stringify(data, null, 1)], {type: "application/json"});
 }
 async function exportBackup(){
@@ -7439,7 +7471,8 @@ function renderProgram(){
   const heads = {over: ["Pass Över · ons & lör", "Elva övningar i varje pass, i sjukgymnastens ordning: rodd, bröst, chins eller latsdrag, axlar, shrugs, triceps, biceps, face pulls och sidolyft – sist plankan + sidoplankan. Efter passet mage, bål och hållning: Dirty thirty, rullen, boken och häng. Tryck på en övning för bild, steg för steg, vanliga fel och video."],
                  under: ["Pass Ben · tor & sön", "Sju övningar i varje pass: benpress, rumänska marklyft med kettlebell, benspark, höftadduktion, vadpress och hopp – sist plankan + sidoplankan. Efter passet mage, bål och hållning: Dirty thirty, rullen, boken och häng."],
                  abs: ["Mage · " + ROUTINES.absOver.min + " min", "Hemma på vilodagarna – måndag, tisdag och fredag – före västen. Två varv, 45 sek vila. Efter gympassen kör du sjukgymnastens mage, bål och hållning."],
-                 hall: ["Hållningspasset · varje dag · 20 min", "Samma ordning, samma tid varje dag. Fascia-hållet från osteopaten ligger sist."]};
+                 hall: lkHall(iso(today())) ? ["Hållningen · varje dag · " + LK_HMIN + " min", "De fyra som är märkta Kärnan räcker varje dag. De andra sex är bonus. Fascia-hållet från osteopaten ligger sist."]
+                   : ["Hållningspasset · varje dag · 20 min", "Samma ordning, samma tid varje dag. Fascia-hållet från osteopaten ligger sist."]};
   const rs = RSET[gSection] || null, items = prGuideItems(gSection);
   let order = "", pre = "", post = "";
   if (rs){
@@ -7451,6 +7484,8 @@ function renderProgram(){
       steps.map((x, i) => '<button type="button" class="go" data-gjump="' + x.j + '" style="--c:' + x.c + '"><b>' + (i + 1) + '</b><span>' + esc(x.n) + '</span><small>' + esc(x.m) + '</small></button>').join("") + '</div>';
     pre = routineCardHTML(rs.w, "w");
     post = (rs.a ? routineCardHTML(rs.a, "a") : "") + routineCardHTML(rs.s, "s");
+  } else if (gSection === "hall" && lkHall(iso(today()))){
+    pre = '<div class="card gstart"><div class="gnote">De fyra viktigaste i ordning, med bild och timer där det är ett håll. När du är klar bockas Hållning + fascia av under Vanor.</div><button class="btn" type="button" data-gguide="hallk" data-gkind="h">▶ Kör hållningen · ' + LK_HMIN + ' min</button><button class="btn ghost" type="button" data-gguide="hall" data-gkind="h">Kör alla ' + HALL_N + ' · ' + HALL_MIN + ' min</button></div>';
   } else if (gSection === "hall"){
     pre = '<div class="card gstart"><div class="gnote">Alla ' + HALL_N + ' övningar i ordning, med bild och timer där det är ett håll. När du är klar bockas Hållning + fascia av under Vanor.</div><button class="btn" type="button" data-gguide="hall" data-gkind="h">▶ Kör hållningen med timer · ' + HALL_MIN + ' min</button></div>';
   } else if (gSection === "abs"){
@@ -7462,7 +7497,7 @@ function renderProgram(){
     items.map(g => {
       const c = sec[2];
       const mus = g.muscles.map((m, i) => '<div class="gm' + (i >= g.primary_n ? ' s' : '') + '"><i></i>' + esc(m) + '</div>').join("");
-      return '<details class="gcard" id="g-' + g.key + '" style="--c:' + c + '"' + (programSub === g.key ? ' open' : '') + '><summary><span class="gnum">' + g.i + '</span><span style="min-width:0"><span class="gname">' + esc(g.name) + '</span><br><span class="gdose">' + esc(g.dose) + '</span></span><span class="gchev">›</span></summary>' +
+      return '<details class="gcard" id="g-' + g.key + '" style="--c:' + c + '"' + (programSub === g.key ? ' open' : '') + '><summary><span class="gnum">' + g.i + '</span><span style="min-width:0"><span class="gname">' + esc(g.name) + '</span><br><span class="gdose">' + esc(g.dose) + '</span>' + (gSection === "hall" && LK_HALL.indexOf(g.key) >= 0 && lkHall(iso(today())) ? ' <span class="lk-tag">Kärnan</span>' : '') + '</span><span class="gchev">›</span></summary>' +
         '<div class="gbody">' + prAltNoteHTML(g) +
         '<div class="glinks">' + (g.video ? '<a class="yt" href="' + g.video + '" target="_blank" rel="noopener">▶ Video' + (g.video_label ? ' – ' + esc(g.video_label) : '') + '</a>' : '<span class="tag">Osteopatens instruktion</span>') + (g.at ? '<button type="button" class="yt" data-atclip="' + g.at + '">▶ Klippet i Atletprogrammet</button>' : '') + '</div>' +
         '<div class="gfig">' + g.svg + '</div>' + '<div class="fc-slot" data-gk="' + g.key + '"></div>' +
@@ -10546,8 +10581,8 @@ function fkWarmHTML(){
 function fkDoneHTML(){
   const p = PROGRAM[draft.type], min = draft.t0 ? Math.max(1, Math.round((Date.now() - draft.t0) / 60000)) : null;
   return '<div class="fk-fin"><div class="fk-big">Alla set klara! 💪</div><p class="lead">' + esc(p.name) + (min ? ' · ' + min + ' min hittills' : '') + '. Spara passet så räknas rekorden och veckan.</p>' +
-    '<button type="button" class="btn" data-fk="save">Spara passet</button>' + (RFOR[draft.type].a && !draft.abs ? '<button type="button" class="btn ghost" data-fk="abs">▶ Mage först · ca ' + ROUTINES[RFOR[draft.type].a].min + ' min</button>' : '') +
-    (!draft.stretch ? '<button type="button" class="btn ghost" data-fk="stretch">▶ Stretcha först · ca ' + ROUTINES[RFOR[draft.type].s].min + ' min</button>' : '') +
+    '<button type="button" class="btn" data-fk="save">Spara passet</button>' + (RFOR[draft.type].a && !draft.abs ? '<button type="button" class="btn ghost" data-fk="abs">' + (lkPassBon("a", draft.date) ? 'Bonus: mage' : '▶ Mage först') + ' · ca ' + ROUTINES[RFOR[draft.type].a].min + ' min</button>' : '') +
+    (!draft.stretch ? '<button type="button" class="btn ghost" data-fk="stretch">' + (lkPassBon("s", draft.date) ? 'Bonus: stretch' : '▶ Stretcha först') + ' · ca ' + ROUTINES[RFOR[draft.type].s].min + ' min</button>' : '') +
     '<button type="button" class="btn ghost" data-fk="close">Tillbaka till passet</button></div>';
 }
 function fkHTML(){
@@ -10711,7 +10746,7 @@ document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target &&
 
 /* ---------- Rekord i Framsteg: bästa setet i varje övning, uppskattat max och nästa mål – och veckor i rad med alla fyra passen (14 nov 2026) ---------- */
 function rkStreak(){
-  const done = wk => { const ws = parseIso(wk), we = addDays(ws, 7), t = {}; sessions.forEach(s => { const d = parseIso(s.date); if (d >= ws && d < we && !s.deload) t[s.type] = 1; }); return ORDER.every(k => t[k]); };
+  const done = wk => { const ws = parseIso(wk), we = addDays(ws, 7), t = {}; sessions.forEach(s => { const d = parseIso(s.date); if (d >= ws && d < we && !s.deload) t[s.type] = 1; }); return ORDER.filter(k => t[k]).length >= (lkVecka(ws) ? 3 : ORDER.length); };
   let wk = weekStart(today()), n = 0;
   if (!done(iso(wk))) wk = addDays(wk, -7);
   while (wk >= weekStart(START) && done(iso(wk))){ n++; wk = addDays(wk, -7); }
@@ -10729,7 +10764,7 @@ function recordsHTML(){
   }).filter(Boolean);
   if (!rows.length) return "";
   const n = rkStreak(), w = weekInfo(), cnt = Object.keys(w.doneTypes).length;
-  return '<div class="card rk"><div class="gm-top"><b>Rekord</b><span class="rk-s">' + (n ? "🔥 " + n + (n === 1 ? " vecka" : " veckor") + " i rad med alla fyra passen" : cnt + " av 4 pass den här veckan") + '</span></div>' +
+  return '<div class="card rk"><div class="gm-top"><b>Rekord</b><span class="rk-s">' + (n ? "🔥 " + n + (n === 1 ? " vecka" : " veckor") + " i rad med " + (lkVecka(weekStart(today())) ? "minst tre pass" : "alla fyra passen") : cnt + " av 4 pass den här veckan") + '</span></div>' +
     '<div class="rk-list">' + rows.join("") + '</div><div class="small">Bästa setet i varje övning (lätta veckor och byten räknas inte). Tryck för kurvan.</div></div>';
 }
 document.addEventListener("click", e => { const b = e.target.closest(".rk-row"); if (!b) return; setTimeout(() => { const c = document.querySelector("#v-framsteg .chips"); if (c) c.scrollIntoView({block: "start", behavior: "smooth"}); }, 60); });
@@ -10866,7 +10901,7 @@ function vkData(ws){
   const A = iso(ws), B = iso(addDays(ws, 7)), tdy = iso(today()), end = B <= tdy ? B : iso(addDays(today(), 1)), past = B <= tdy;
   const ss = sessions.filter(s => s.date >= A && s.date < B), types = {};
   ss.forEach(s => { types[s.type] = 1; });
-  const D = {A, B, past, gym: ORDER.filter(k => types[k]).length, gymN: sjGoal(ws), prs: ss.reduce((a, s) => a + (s.prs || []).length, 0), sets: ss.reduce((a, s) => a + (s.exercises || []).reduce((b, e) => b + (e.sets || []).length, 0), 0)};
+  const D = {A, B, past, gym: ORDER.filter(k => types[k]).length, gymN: sjGoal(ws), gymM: lkMal(ws), prs: ss.reduce((a, s) => a + (s.prs || []).length, 0), sets: ss.reduce((a, s) => a + (s.exercises || []).reduce((b, e) => b + (e.sets || []).length, 0), 0)};
   const mins = ss.filter(s => s.min).map(s => s.min); D.min = mins.length ? Math.round(mins.reduce((a, b) => a + b, 0) / mins.length) : null;
   // gympass kvar enligt schemat
   D.left = []; for (let d = new Date(ws); iso(d) < B; d = addDays(d, 1)){ const k = gymOn(d); if (k && !types[k] && iso(d) >= tdy && d >= START) D.left.push({k, d}); }
@@ -10887,7 +10922,8 @@ function vkData(ws){
 }
 // Det viktigaste att göra nästa vecka – bara ett råd
 function vkTip(D){
-  if (D.past && D.gym < D.gymN) return {e: "🏋️", t: sjAlla(D.gymN, 1), d: "Du körde " + D.gym + " av " + D.gymN + ". Det är passen som bygger musklerna – lägg dem som fasta tider i Dagsschema, och kör snabbläget med supersets en dag du har bråttom."};
+  if (D.past && D.gymM < D.gymN && D.gym < D.gymM) return {e: "🏋️", t: "Tre gympass", d: "Du körde " + D.gym + " av " + D.gymN + ". Tre räcker. Lägg dem som fasta tider i Dagsschema, och kör Snabbläge – då tar passet en dryg halvtimme till en timme."};
+  if (D.past && D.gym < D.gymM) return {e: "🏋️", t: sjAlla(D.gymN, 1), d: "Du körde " + D.gym + " av " + D.gymN + ". Det är passen som bygger musklerna – lägg dem som fasta tider i Dagsschema, och kör snabbläget med supersets en dag du har bråttom."};
   if (!D.past && D.left.length) return {e: "🏋️", t: D.left.length === 1 ? "Ett pass kvar" : D.left.length + " pass kvar", d: D.left.map(x => DAYL[x.d.getDay()] + " " + PROGRAM[x.k].name).join(", ") + ". Kör passet set för set så går det fort."};
   if (D.w != null && D.w0 != null){
     const dw = D.w - D.w0;
@@ -10906,7 +10942,7 @@ function vkHTML(){
   const t = today(), hasPrev = addDays(weekStart(t), -1) >= START, dflt = hasPrev && (t.getDay() === 1 || t.getDay() === 2) ? -1 : 0, off = vkOff == null || (vkOff === -1 && !hasPrev) ? dflt : vkOff, ws = addDays(weekStart(t), off * 7);
   if (addDays(ws, 6) < START) return "";
   const D = vkData(ws), tip = vkTip(D), dw = D.w != null && D.w0 != null ? D.w - D.w0 : null;
-  const tiles = [vkTile(D.gym + "/" + D.gymN, "gympass", D.gym >= D.gymN ? true : D.past ? false : null), vkTile(D.prs, D.prs === 1 ? "rekord" : "rekord", D.prs > 0 ? true : null),
+  const tiles = [vkTile(D.gym + "/" + D.gymN, "gympass", D.gym >= D.gymM ? true : D.past ? false : null), vkTile(D.prs, D.prs === 1 ? "rekord" : "rekord", D.prs > 0 ? true : null),
     dw != null ? vkTile(vkKg(dw), "vikt mot veckan innan", dw >= .1 && dw <= .7 ? true : false) : vkTile(D.w != null ? fmt(D.w, 1) + " kg" : "–", D.w != null ? "vikt" : "väg dig mån och tor", null),
     D.fd ? vkTile(gmSteps(D.kcal), "kcal om dagen av " + gmSteps(D.goal), D.kcal >= D.goal - 150) : vkTile("–", "kcal – logga maten", null),
     D.fd ? vkTile(D.p + " g", "protein om dagen", D.p >= PROT_GOAL - 10) : null,
@@ -10948,7 +10984,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "22 dec 04.21" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "23 dec 16.45" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -11078,7 +11114,7 @@ const flDay = ds => DAYL[parseIso(ds).getDay()];
 function flyttBannerHTML(){
   if (justSaved || (draft && draft.late) || today() < START) return "";
   const m = flMissed()[0]; if (!m) return "";
-  return '<div class="banner warn fl-ban"><span>↪</span><span><b>' + esc(PROGRAM[m.k].name) + ' blev inte av i ' + flDay(m.ds) + 's.</b> Flytta det, så blir det ändå ' + sjOrd(sjGoal(weekStart(today()))) + ' pass i veckan.</span><button type="button" class="btn sm" data-fl="' + m.k + '">Flytta</button></div>';
+  return '<div class="banner warn fl-ban"><span>↪</span><span><b>' + esc(PROGRAM[m.k].name) + ' blev inte av i ' + flDay(m.ds) + 's.</b> ' + (lkOn(iso(today())) ? 'Flytta det om du vill. Tre pass i veckan räcker också.' : 'Flytta det, så blir det ändå ' + sjOrd(sjGoal(weekStart(today()))) + ' pass i veckan.') + '</span><button type="button" class="btn sm" data-fl="' + m.k + '">Flytta</button></div>';
 }
 function flyttPillHTML(){
   if (!draft || draft.late || justSaved || today() < START) return "";
@@ -12122,8 +12158,9 @@ const GU = [
     ["‹", "Igår", "Se hela gårdagen igen – gympasset, alla block med övningarna och vanorna – och bocka av det du gör i efterhand; det räknas på den dagen. Ta med till i dag lägger blocken överst på Idag som ett stort extra-block, bara den dagen. Välj dag i raden överst, upp till sex dagar bakåt. Dagen byter kl 04, så det du gör efter midnatt räknas på kvällen.", "pass", "#strip .dg-btn", "", "Knappen ‹ Igår sitter i veckorutan på Idag."],
     ["›", "I morgon", "Se hela morgondagen i förväg – gympasset med övningarna och vikterna som står på tur, och alla block med övningarna. Välj dag i raden överst, upp till sex dagar framåt, eller tryck på en dag som kommer i veckoraden. Bara att titta på: du bockar när dagen är här. Tillbaka till idag tar dig tillbaka.", "pass", "#strip .fw-btn", "", "Knappen I morgon › sitter bredvid ‹ Igår i veckorutan på Idag."],
     ["🎯", "Rutorna högst upp", "Den stora rutan är dagens pass i passets färg, och den runda knappen startar Kör passet. Under den: hur mycket som är klart, nästa set, Atlet i dag och hur länge passet tar. Varje flik har sina egna rutor.", "pass", "#rgHero"],
-    ["🏆", "Kärnan och nivåerna", "Varje dag har en kärna – det du ska göra – och bonus under, som du bara gör om du har tid och lust. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv. Bocka snabbt: tryck på cirkeln i Dagens plan så bockas hela blocket, eller Bocka hela kärnan – också i efterhand under I går.", "pass", "#kbLv", "#dpCard"],
+    ["🏆", "Kärnan och nivåerna", "Kärnan är det du ska göra: de fyra gympassen, hållningen på 10 minuter varje dag och en rolig grej i veckan – ca 5 timmar i veckan. Allt annat är bonus, hopfällt under kärnan. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Tre gympass räcker också. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv. Bocka snabbt: tryck på cirkeln i Dagens plan så bockas hela blocket, eller Bocka hela kärnan – också i efterhand under I går.", "pass", "#kbLv", "#dpCard"],
     ["📋", "Dagens plan", "Allt du ska göra i dag i en lista direkt under den stora rutan på Idag – varje del i ordning, gympasset också, med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna.", "pass", "#dpCard"],
+    ["🎉", "Veckans roliga grej", "En gång i veckan: hopp, boxning, Shaolin eller handstående. Du väljer i Dagens plan den dagen. Gör du något av det en annan dag är veckans roliga grej redan klar, och dagen blir en vilodag.", "pass", "#dpCard"],
     ["🥊", "Snabba slag", "Snabbhetsronden – Bruce Lees snabbhet sist i Skuggboxning: 6 × 10 s så snabba slag du kan, 30 s vila, med timer och röst. Den byter ut rond 3 – Slag i rörelse finns kvar i Slåss.", "pass", "#atCard"],
     ["🪢", "Hopprep som Ali", "Slåss börjar med en rond hopprep, 3 min – det som förut stod i texten. Knappen Hopprepet i blocket ger timer och röst: studsa på tårna, växla fötter och Ali-shuffle. Samma tid som förut.", "pass", "#atCard"],
     ["👣", "Fotarbete i sex nivåer", "Rond 1 i Slåss och Skuggboxning har en nivå som appen kommer ihåg. Tryck på Gard och fotarbete och välj nivå 1–6 – gå upp en nivå när den känns lätt en hel rond. Nivå 6 är Som Ali: dansa, Ali-shuffle och luta dig bakåt undan jabben.", "pass", "#atCard"],
@@ -12160,7 +12197,7 @@ const GU = [
     ["✏️", "Ändra programmet", "Set, reps, vila och ordning, byt en övning för alltid, pausa eller lägg till – och välj om en övning ska köras i pass 1, pass 2 eller båda.", "pass", "#v-pass .pr-link"],
     ["↪", "Flytta passet", "Kan du inte i dag, eller missade du ett pass? Välj ny dag så blir det ändå fyra pass i veckan. Körde du det redan en annan dag? Logga det i efterhand där, så försvinner det från i dag.", "pass", "#v-pass .fl-pill, #v-pass .fl-ban", "", "Knappen syns i passet på en gymdag innan du börjat, och som banner dagen efter ett missat pass."],
     ["🎯", "Målet under övningen", "Har du ett mål för övningen står det i passet hur mycket som är kvar.", "pass", "#v-pass .mal-hint", "", "Syns när du satt ett mål under Framsteg → Mål."],
-    ["🧍", "Hållningen varje dag", "Egen ruta på Pass varje dag. Knappen kör alla övningarna i ordning med bild och timer, och bockar av Hållning + fascia under Vanor när du är klar.", "pass", "#rgHero .bt-hall"],
+    ["🧍", "Hållningen varje dag", "Egen ruta på Pass varje dag. Knappen kör de fyra viktigaste i ordning med bild och timer, ca 10 minuter, och bockar av Hållning + fascia under Vanor när du är klar. Alla tio finns kvar under Program och Hållning.", "pass", "#rgHero .bt-hall"],
     ["☾", "Mörkt läge", "Appen är ljus på dagen och mörk när telefonen står i mörkt läge. Längst ner under Allt slår du på mörkt läge hela tiden, eller Mörkt på kvällen.", "pass", ".top .gu-btn"],
     ["⚙", "Appens ordning", "Fem flikar: Idag, Program, Vanor, Mat och Mer – under Mer ligger Framsteg, Kropp, Historik, Boxning och Versioner. Boxningen finns också under Program och historiken under Framsteg, och Idag och Framsteg har underflikar. Vill du ha appen som förut trycker du Som förut överst i Allt – och Ny för att komma tillbaka.", "pass", ""],
     ["🔠", "Extra stora knappar", "Större knappar och siffror i passet, så att de är lätta att träffa på gymmet. Slå på det längst ner under Allt.", "pass", ".top .gu-btn"],
@@ -12403,12 +12440,13 @@ function atBlkAuto(b, date){
 }
 // Hållningen (16 nov): övningarna i hållningspasset (Program → Hållning) är en lista som går att fälla ut, som de andra blocken.
 // Varje övning bockas för sig ("hall:" + nyckel). Bocken Hållning + fascia under Vanor betyder att alla är klara.
-const atHallG = () => GUIDE.filter(g => g.section === "hall");
+// Med ett datum: bara de som räknas den dagen – från 23 december de fyra i den lättare kärnan (lkHall), annars alla tio.
+const atHallG = date => { const l = GUIDE.filter(g => g.section === "hall"); try { return date && lkHall(date) ? l.filter(g => LK_HALL.indexOf(g.key) >= 0) : l; } catch(e){ return l; } };
 const atHallAll = date => !!(habits[date] && habits[date].hall);
 function atBlkCount(b, date){
   const dn = atDn(date);
   if (b.ex){ const ids = atExIds(b); return [ids.filter(id => dn[id]).length, ids.length]; }
-  if (b.id === "hallning"){ const ks = atHallG().map(g => g.key); if (ks.length) return [atHallAll(date) ? ks.length : ks.filter(k => dn["hall:" + k]).length, ks.length]; }
+  if (b.id === "hallning"){ const ks = atHallG(date).map(g => g.key); if (ks.length) return [atHallAll(date) ? ks.length : ks.filter(k => dn["hall:" + k]).length, ks.length]; }
   return [dn["blk:" + b.id] || atBlkAuto(b, date) ? 1 : 0, 1];
 }
 function atDayCount(day){ let a = 0, n = 0; day.blocks.forEach(b => { if (b.bonus) return; const c = atBlkCount(b, day.date); a += c[0]; n += c[1]; }); return [a, n]; }   // 6 dec 2026: bonusen räknas inte – dagen är klar när kärnan är klar (lr36m)
@@ -12582,11 +12620,11 @@ function atBlockHTML(b, i, day, firstOpen, where){
   const noteH = note ? '<p class="at-note">' + esc(note) + '</p>' : "";
   if (b.id === "hallning" && atHallG().length){
     const k = date + "|" + b.id, open = atOpen[k] != null ? atOpen[k] : false;   // stängd tills du fäller ut den – knapparna syns ändå
-    const run = readOnly || all || !isT ? '' : '<button type="button" class="btn sm" data-bt-hall>▶ Kör hållningen</button>';
+    const kort = lkHall(date), run = readOnly || all || !isT ? '' : '<button type="button" class="btn sm" data-bt-hall>▶ Kör hållningen</button>' + (kort ? '<button type="button" class="at-bcheck" data-bt-hall="alla">Alla tio · ' + HALL_MIN + ' min</button>' : '');
     const mark = readOnly ? '' : '<button type="button" class="at-bcheck" data-at="blk" data-b="hallning" data-d="' + date + '" aria-pressed="' + all + '">' + (all ? "Klart ✓" : "Markera alla klara") + '</button>';
     return '<li class="at-blk' + (all ? " alldone" : "") + (open ? " open" : "") + '" style="--c:var(--at-' + b.cat + ')" data-blk="' + b.id + '">' +
       '<button type="button" class="at-bh" data-at="tog" data-b="' + b.id + '" data-d="' + date + '" aria-expanded="' + open + '">' + head + '<span class="at-cnt num">' + cnt[0] + '/' + cnt[1] + '</span><span class="at-chev" aria-hidden="true">›</span></button>' +
-      noteH + gtBlockLineHTML(b, day) + (run || mark ? '<div class="at-act">' + run + mark + '</div>' : '') + (open ? '<ul class="at-rows">' + atHallG().map(g => atHallRowHTML(g, date)).join("") + '</ul>' : '') + '</li>';
+      noteH + gtBlockLineHTML(b, day) + (run || mark ? '<div class="at-act">' + run + mark + '</div>' : '') + (open ? '<ul class="at-rows">' + atHallG(date).map(g => atHallRowHTML(g, date)).join("") + '</ul>' : '') + '</li>';
   }
   if (!b.ex){
     let act = "";
@@ -12818,7 +12856,7 @@ document.addEventListener("click", e => {
   if (a === "hview"){ location.hash = "#program/" + b.dataset.k; return; }
   if (a === "hchk"){
     // en hållningsövning: alla klara = bocken under Vanor (och listan töms); en avbockad när allt var klart = de andra står kvar
-    const key = b.dataset.k, ks = atHallG().map(g => g.key), day = habits[d] || (habits[d] = {});
+    const key = b.dataset.k, ks = atHallG(d).map(g => g.key), day = habits[d] || (habits[d] = {});
     if (day.hall){ delete day.hall; ks.forEach(x => atSet(d, "hall:" + x, x !== key)); }
     else {
       atSet(d, "hall:" + key, !atDn(d)["hall:" + key]);
@@ -13192,10 +13230,10 @@ function primeCalc(){
 function primeRun(ok){ let d = today(), n = 0; if (!ok(iso(d))) d = addDays(d, -1); while (n < 999 && ok(iso(d))){ n++; d = addDays(d, -1); } return n; }
 function primeStreaks(){
   const hb = k => HABITS.find(x => x.k === k), cnt = w => sessions.filter(s => s.date >= iso(w) && s.date < iso(addDays(w, 7))).length;
-  let ws = weekStart(today()), gw = 0; if (cnt(ws) < sjGoal(ws)) ws = addDays(ws, -7);   // sjGoal: gympassen i schemat den veckan – fyra, eller färre med en inlagd vilodag
-  while (gw < 200 && cnt(ws) >= sjGoal(ws)){ gw++; ws = addDays(ws, -7); }
+  let ws = weekStart(today()), gw = 0; if (cnt(ws) < lkMal(ws)) ws = addDays(ws, -7);   // sjGoal: gympassen i schemat den veckan – fyra, eller färre med en inlagd vilodag
+  while (gw < 200 && cnt(ws) >= lkMal(ws)){ gw++; ws = addDays(ws, -7); }
   return [["🔥", habitStreak(), "perfekta dagar"], ["🍬", primeRun(d => habitDone(d, hb("socker"))), "utan socker"], ["🛡️", primeRun(d => habitDone(d, hb("alk"))), "utan alkohol"],
-    ["😴", primeRun(d => habitDone(d, hb("somn"))), "nätter 10 h"], ["🏋️", gw, gw === 1 ? "vecka 4 pass" : "veckor 4 pass"]];
+    ["😴", primeRun(d => habitDone(d, hb("somn"))), "nätter 10 h"], ["🏋️", gw, (gw === 1 ? "vecka " : "veckor ") + (lkVecka(weekStart(today())) ? "3+ pass" : "4 pass")]];
 }
 function primeState(){
   const xp = primeCalc(), n = primeLevel(xp), lo = primeNeed(n), hi = primeNeed(n + 1);
@@ -13310,7 +13348,7 @@ function ntEvents(){
     if (ntSet("hall").on){
       // hållningen redan bockad i dag: då kommer bara det som är kvar av dagens hemmablock i Atletprogrammet
       const ah = atPushHome(d);
-      if (!(ds === ti && habits[ti] && habits[ti].hall)) out.push({id: "hall-" + ds, at: at(d, ntSet("hall").t), title: "Hållning + fascia · 22 min 🧍", body: "Hållningspasset och 2 min fascia-håll per sida." + ah, url: "./#vanor"});
+      if (!(ds === ti && habits[ti] && habits[ti].hall)) out.push({id: "hall-" + ds, at: at(d, ntSet("hall").t), title: lkHall(ds) ? "Hållningen · " + LK_HMIN + " min 🧍" : "Hållning + fascia · 22 min 🧍", body: (lkHall(ds) ? "Fyra övningar, sist fascia-hållet 2 min per sida." : "Hållningspasset och 2 min fascia-håll per sida.") + ah, url: "./#vanor"});
       else if (ah) out.push({id: "atlet-" + ds, at: at(d, ntSet("hall").t), title: "Atlet i dag 🤸", body: ah.replace(/^ Atlet i dag: /, "Kvar: "), url: "./#pass"});
     }
     if (ntSet("middag").on){
@@ -13546,6 +13584,9 @@ try {
 // en knapp i blocket Hållningen i Atlet i dag och en i Program → Hållning. Alla tre kör hållningspasset i samma guide som
 // uppvärmningen – i programmets ordning, med teckningen för varje övning och timer där det är ett håll.
 // När guiden är klar bockas Hållning + fascia av under Vanor (samma bock som blocket och vilodagen i veckan).
+// 23 dec 2026 (lr38): med den lättare kärnan räcker de fyra viktigaste: öppna bröstryggen, öppna bröstet, stärka övre ryggen – och
+// fascia-hållet som osteopaten vill ha varje dag. ca 10 min i stället för 22. Alla tio går att köra som förut.
+const LK_HALL = ["thoracic_ext", "doorway_stretch", "band_pullapart", "fascia_hold"], LK_HMIN = 10;
 const HALL_MIN = 22;   // 22 nov 2026: nackrelease, wall angels och serratus wall slides – två minuter längre
 ROUTINES.hall = (() => {
   const vid = u => { const m = /[?&]v=([\w-]{6,})/.exec(u || ""); return m ? m[1] : null; };
@@ -13566,8 +13607,9 @@ ROUTINES.hall = (() => {
   return {name: "Hållningen", min: HALL_MIN, steps};
 })();
 const HALL_N = GUIDE.filter(g => g.section === "hall").length;
+ROUTINES.hallk = {name: "Hållningen", min: LK_HMIN, steps: ROUTINES.hall.steps.filter(x => LK_HALL.indexOf(x.key) >= 0)};
 const hallDone = date => !!(habits[date] && habits[date].hall);
-function hallStart(){ if (typeof closeGuide === "function" && G) closeGuide(); openGuide("h", "hall"); }
+function hallStart(alla){ if (typeof closeGuide === "function" && G) closeGuide(); openGuide("h", !alla && lkHall(iso(today())) ? "hallk" : "hall"); }
 
 // Teckningen i guiden: hållningsövningarna har en bild för varje steg (uppvärmningen och stretchen har ingen)
 (function(){
@@ -13579,20 +13621,20 @@ renderGuide = (f => function(){
   const r = f.apply(this, arguments);
   try { const st = gStep(), box = $("gFig"), g = $("guide");
     if (box){ const key = st && st.fig ? st.key : ""; if (box.dataset.k !== key){ box.dataset.k = key; box.innerHTML = key ? st.fig.replace(/id="([^"]+)"/g, 'id="$1-g"').replace(/url\(#([^)]+)\)/g, "url(#$1-g)") : ""; } box.hidden = !key; }
-    if (g){ g.classList.toggle("g-hall", !!(G && G.key === "hall")); g.classList.toggle("g-timed", !!(st && st.t)); }
+    if (g){ g.classList.toggle("g-hall", !!(G && /^hallk?$/.test(G.key))); g.classList.toggle("g-timed", !!(st && st.t)); }
   } catch(e){}
   return r;
 })(renderGuide);
 // Klar: bocka Hållning + fascia för i dag, och rita om det som visar bocken
 gFinish = (f => function(){
-  const hall = !!(G && G.key === "hall");
+  const hall = !!(G && /^hallk?$/.test(G.key));
   if (hall){ const t = iso(today()), day = habits[t] || (habits[t] = {}); day.hall = true; store("lyftloggen.habits.v1", habits);
     try { atHallG().forEach(g => { if (atDn(t)["hall:" + g.key]) atSet(t, "hall:" + g.key, false); }); } catch(e){} }   // alla klara: de enskilda bockarna behövs inte
   const r = f.apply(this, arguments);
   if (hall){ try { renderStrip(); atRefresh(); if (view === "vanor") renderVanor(); if (typeof ntSoon === "function") ntSoon(); } catch(e){} }
   return r;
 })(gFinish);
-document.addEventListener("click", e => { const b = e.target.closest("[data-bt-hall]"); if (!b) return; e.preventDefault(); hallStart(); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-bt-hall]"); if (!b) return; e.preventDefault(); hallStart(b.dataset.btHall === "alla"); });
 
 
 /* ---------- Bento (16 nov 2026): rutor i olika storlek ---------- */
@@ -13668,7 +13710,7 @@ function btHallTile(){
   const done = hallDone(iso(today())), c = atBlkCount({id: "hallning"}, iso(today())), part = !done && c[0] > 0;
   return '<section class="bt-t bt-hall' + (done ? ' dark' : '') + '" aria-label="Hållningen">' +
     '<div class="bt-hh"><span class="bt-l">Hållningen</span>' + (done ? '<span class="bt-mini bt-ok" aria-hidden="true">' + BT_CHECK + '</span>' : readOnly ? '' : '<button type="button" class="bt-mini" data-bt-hall aria-label="Kör hållningen">' + BT_PLAY + '</button>') + '</div>' +
-    '<div class="bt-v"><b class="num">' + (done ? 'Klar' : part ? c[0] + '/' + c[1] : HALL_MIN + ' min') + '</b><small>' + (done ? 'bockad i dag' : part ? 'övningar klara' : HALL_N + ' övningar') + '</small></div></section>';
+    '<div class="bt-v"><b class="num">' + (done ? 'Klar' : part ? c[0] + '/' + c[1] : (lkHall(iso(today())) ? LK_HMIN : HALL_MIN) + ' min') + '</b><small>' + (done ? 'bockad i dag' : part ? 'övningar klara' : c[1] + ' övningar') + '</small></div></section>';
 }
 // Brick (16 nov, kväll): Filip låser mobilen med Brick i läget Gym. Knappen högst upp (bredvid ?) öppnar bara Brick-appen – där brickar
 // han som vanligt med brickan. Brick skriver inte ut någon länk till appen, så brick:// är en gissning: är appen kvar på skärmen efter
@@ -13710,9 +13752,10 @@ function rgPass(){
   }
   if (s.mode === "rest"){
     const run = sjRun(t), iv = !run && a3IvDay(t), nx = nextScheduled(), when = nx.i === 0 ? "i dag" : nx.i === 1 ? "i morgon" : DAYL[nx.d.getDay()], nb = btAtNext(s.day);
-    return btHero({c: run || iv ? "run" : "rest", chip: rgCap(DAYL[t.getDay()]), title: run ? "Löpdag" : iv ? "Intervaller" : s.day && (s.day.label === "Aktiv vila" || s.day.label === "Spänst") ? s.day.label : "Vilodag", label: "Dagen i dag",
+    return btHero({c: run || iv ? "run" : "rest", chip: rgCap(DAYL[t.getDay()]), title: run ? "Löpdag" : iv ? "Intervaller" : s.day && (s.day.label === "Aktiv vila" || s.day.label === "Spänst" || s.day.lkKul) ? s.day.label : "Vilodag", label: "Dagen i dag",
         foot: s.ac[0] + " av " + s.ac[1] + " klart i Atlet · " + atDayMin(s.day) + " min", p: s.p, btn: '<button type="button" class="bt-play" data-bt-jump="#v-pass .at-card" aria-label="Till dagens block">' + BT_DOWN + '</button>'}) +
-      btGrid([btTile({l: "Klart", v: btPct(s.p), s: "av Atlet i dag", cls: "dark big"}),
+      btGrid(s.day && s.day.lk && !nb && s.p < 1 ? [btHallTile(), btTile({l: "Nästa pass", v: esc(PROGRAM[nx.k].ab), s: esc(PROGRAM[nx.k].name) + " · " + when})]   // bara hållningen kvar: den har redan en egen ruta
+      : [btTile({l: "Klart", v: btPct(s.p), s: "av Atlet i dag", cls: "dark big"}),
         nb ? btTile({l: "Näst på tur", v: esc(nb.name), s: nb.min + " min" + (nb.place ? " · " + esc(nb.place) : ""), cls: "txt"}) : btTile({l: "Näst på tur", v: "Allt klart", s: "för i dag", cls: "txt"}),
         btHallTile(),
         btTile({l: "Nästa pass", v: esc(PROGRAM[nx.k].ab), s: esc(PROGRAM[nx.k].name) + " · " + when})]);
@@ -14291,7 +14334,7 @@ const a3Unlock = () => { if (!Array.from(document.querySelectorAll(".sheet,.scan
 /* ---------- Intervalldagen: en dag utan gympass som har intervallblocket (fredag, eller dit blocket eller passet flyttats) ---------- */
 // En vanlig funktion (inte const), så att rutan högst upp och bannern i Pass kan fråga även innan den här filen har körts.
 function a3IvDay(d){
-  try { d = d || today(); return d >= START && !gymOn(d) && atDay(d).blocks.some(b => b.id === "vo2"); } catch(e){ return false; }
+  try { d = d || today(); return d >= START && !gymOn(d) && atDay(d).blocks.some(b => b.id === "vo2" && !b.bonus); } catch(e){ return false; }
 }
 function a3IvDone(ds){ try { return !!atDn(ds)["blk:vo2"]; } catch(e){ return false; } }
 // Löpvädret (bästa timmen, halka, kläder) visas på intervalldagen också, tills blocket är klart
@@ -17349,7 +17392,7 @@ function s7BrevTop(D){
   if (D.best) return D.best.n + " ökade mest: " + D.best.now + " mot " + D.best.was + " förra gången.";
   if (D.gymN && D.gym >= D.gymN) return sjAlla(D.gymN, 1) + " körda. Det är passen som bygger – resten är detaljer.";
   if (D.hab != null && D.hab >= 90) return "Vanorna satt nästan varje dag (" + D.hab + " %). Det är grunden för allt annat.";
-  if (D.gym > 0) return D.gym + " av " + D.gymN + " pass " + (D.done ? "blev det" : "hittills") + ". " + (D.done ? "Nästa vecka tar du alla fyra." : "Resten av veckan avgör.");
+  if (D.gym > 0) return D.gym + " av " + D.gymN + " pass " + (D.done ? "blev det" : "hittills") + ". " + (D.gymM < D.gymN && D.gym >= D.gymM ? "Tre räcker gott." : D.done ? (D.gymM < D.gymN ? "Tre räcker – sikta på det nästa vecka." : "Nästa vecka tar du alla fyra.") : "Resten av veckan avgör.");
   return D.done ? "En lugn vecka. Nästa vecka börjar med första passet." : "Veckan har precis börjat.";
 }
 function s7BrevSec(e, t, inner){ return '<section class="card s7-bs"><h3><span aria-hidden="true">' + e + '</span>' + t + '</h3>' + inner + '</section>'; }
@@ -17373,7 +17416,7 @@ function s7BrevHTML(wsIso){
     if (n || B.wk >= S7_BLK) blk = s7BrevSec("🧱", "Nästa block", '<p>' + (B.wk >= S7_BLK ? "Block " + B.n + " är slut " + (iso(B.end) === iso(t) ? "i dag" : "på söndag") + ". " : "") + (n ? (n === 1 ? "En övning har" : n + " övningar har") + " stått still " + S7_FLATW + " pass i rad. Appen har förslag – du väljer själv." : "Allt ökar fortfarande, så det finns inget att byta.") + '</p>' + (n ? '<button type="button" class="btn sm" data-s7="block">Se förslagen</button>' : '')); }
   const prev = iso(addDays(ws, -7)), next = iso(addDays(ws, 7)), hasPrev = addDays(ws, -1) >= START, hasNext = next <= iso(weekStart(t));
   return '<div class="s7-brev" id="s7Brev" data-ws="' + iso(ws) + '"><div class="s7-bh"><div class="lead">' + (D.done ? "Veckan som gick" : "Veckan hittills") + ' · ' + menyWeekLabel(iso(ws)) + '</div><h2 class="h2">Vecka ' + gmWeekNo(ws) + '</h2><p class="s7-bt">' + esc(s7BrevTop(D)) + '</p></div>' +
-    '<div class="vk-grid">' + [vkTile(D.gym + "/" + D.gymN, "gympass", D.gym >= D.gymN ? true : D.done ? false : null), vkTile(D.rek.length, "rekord", D.rek.length > 0 ? true : null), vkTile(D.sets, "set", null), D.sleep != null ? vkTile(gmH(D.sleep), "sömn per natt", D.sleep >= 9 * 3600) : null].filter(Boolean).join("") + '</div>' +
+    '<div class="vk-grid">' + [vkTile(D.gym + "/" + D.gymN, "gympass", D.gym >= D.gymM ? true : D.done ? false : null), vkTile(D.rek.length, "rekord", D.rek.length > 0 ? true : null), vkTile(D.sets, "set", null), D.sleep != null ? vkTile(gmH(D.sleep), "sömn per natt", D.sleep >= 9 * 3600) : null].filter(Boolean).join("") + '</div>' +
     s7BrevSec("🏋️", "Passen", pass) + s7BrevSec("🏆", "Rekord", rek) +
     (D.best ? s7BrevSec("📈", "Det som gick bäst", '<p><b>' + esc(D.best.n) + '</b> ökade mest: ' + nb(D.best.now) + ' – veckan före ' + nb(D.best.was) + '.</p>') : '') +
     s7BrevSec("🌙", "Sömnen", somn) + s7BrevSec("🍽", "Maten och vikten", mat) + s7BrevSec("✓", "Vanorna och resten", vanor) + blk +
@@ -19585,13 +19628,13 @@ function d14CalPlan(){
   // 29 nov 2026 (lr35): kalendern utgår från kalenderdagen – efter midnatt är appens dag (today()) fortfarande gårdagen
   const t = todayCal(), ti = iso(t), now = new Date().getHours() * 60 + new Date().getMinutes(), out = [];
   for (let i = 0; i < d14CalDays; i++){
-    const d = addDays(t, i), ds = iso(d), k = gymOn(d); let blocks = []; try { blocks = (atDay(d).blocks || []).filter(b => !b.bonus); } catch(e){}
+    const d = addDays(t, i), ds = iso(d), k = gymOn(d); let blocks = [], lkd = false; try { const x = atDay(d); lkd = !!x.lk; blocks = (x.blocks || []).filter(b => !b.bonus); } catch(e){}
     const gymDay = !!(k && PROGRAM[k]);   // 26 nov 2026 (lr11): en dag utan gympass (tisdagens Spänst) står gymblocken med i Atlet-händelsen
     const atGym = blocks.filter(b => /^Gymmet/.test(b.place || "")), rest = blocks.filter(b => !gymDay || !/^Gymmet/.test(b.place || ""));
     if (k && PROGRAM[k]){
       let min = 16 * 60; try { min = n6PassMin(d); } catch(e){}
       if (!(ds === ti && (sessions.some(s => s.date === ti) || now > min))){
-        const useB = d14CalBlk && atGym.length > 1, dur = useB ? atGym.reduce((a, b) => a + (b.min || 0), 0) : d14PassDur(k);
+        const useB = d14CalBlk && (atGym.length > 1 || lkd && atGym.length > 0), dur = useB ? atGym.reduce((a, b) => a + (b.min || 0), 0) : d14PassDur(k);
         out.push({kind: "gym", d, ds, k, min, dur, title: "Gym: " + PROGRAM[k].name, desc: (useB ? atGym.map(b => b.name + " " + b.min + " min").join(" · ") + ". " : PROGRAM[k].ex.length + " övningar. ") + "Passet ligger i GymSchema."});
       }
     }
@@ -20355,7 +20398,7 @@ function l16Now(){
   if (readOnly) return null;
   try {
     const t = today(), ti = iso(t); if (t < START) return null;
-    const now = v13Now(), day = atDay(ti), open = id => { const b = day.blocks.find(x => x.id === id); if (!b || !b.ex) return null; const c = atBlkCount(b, ti); return c[1] > 0 && c[0] < c[1] ? b : null; };
+    const now = v13Now(), day = atDay(ti), open = id => { const b = day.blocks.find(x => x.id === id); if (!b || !b.ex || b.bonus) return null; const c = atBlkCount(b, ti); return c[1] > 0 && c[0] < c[1] ? b : null; };
     const wake = ntMin(gmWake()), bed = v13BedMin(), m = x => ((x % 1440) + 1440) % 1440;
     if (v13In(now, m(wake - 30), m(wake + 180))){ const b = open("morgon"); if (b) return {k: "morgon", n: b.name, s: b.min + " min"}; }
     if (v13In(now, m(bed - 120), m(bed + 60))){ const b = open("kvall"); if (b) return {k: "kvall", n: b.name, s: b.min + " min"}; }
@@ -20515,6 +20558,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["23 dec", "Lättare kärna: ca 5 timmar i veckan i stället för 12,5. Kärnan är de fyra gympassen med Snabbläge, hållningen på 10 minuter varje dag och en rolig grej i veckan. Allt annat är bonus och ligger hopfällt. Spara passet direkt efter övningarna. Tre gympass i veckan räcker också. Vill du ha tillbaka den stora kärnan byter du i rutan med nivåerna.", ["Kärnan och nivåerna", "Veckans roliga grej", "Hållningen varje dag"]],
   ["7 dec", "Logga med ett tryck: tryck på cirkeln på en rad i Dagens plan så bockas hela blocket – tryck igen så tas bocken bort. Bocka hela kärnan bockar allt i kärnan på en gång, med Ångra. Samma knapp finns under I går, så en dag som varit går att logga i efterhand. Dagarna i rad räknas på bockarna.", ["Kärnan och nivåerna", "Dagens plan"]],
   ["7 dec", "Mer Muhammad Ali: Slåss börjar med hopprepet som Ali – en rond på 3 min med timer och röst (studsa, växla fötter, Ali-shuffle) i stället för texten om hopprep. Fotarbetet har fått nivå 6, Som Ali: dansa, Ali-shuffle och luta dig bakåt undan jabben. Ingen extra tid – byt in, inte ovanpå.", ["Hopprep som Ali", "Fotarbete i sex nivåer"]],
   ["6 dec", "Kärnan och bonus: varje dag har en kärna – det du ska göra – och bonus under, som står kvar men bara om du har tid och lust. Dagen är klar när kärnan är klar. Dagarna är desamma. Kärnan är ca 12,5 timmar i veckan i stället för drygt 20. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman.", ["Kärnan och nivåerna", "Dagens plan"]],
@@ -21476,19 +21520,21 @@ function sjMenyHow(){
 }
 
 /* ===== vad som ligger på en dag (bara schemat – inte flyttar inom veckan och inte det som redan är kört) ===== */
+// Med den lättare kärnan är intervallerna bonus till nivå 2: den dagen är en vilodag
+function lkIvBon(d){ const ds = iso(d); return lkOn(ds) && kbLevelOn(ds) < 2; }
 function sjLab(d, L){
   const w = sjDow(d, L);
   if (w < 0) return {c: "paus", t: "Vila", st: "--c:var(--rest)"};
   if (BY_DOW[w]) return {c: "gym", k: BY_DOW[w], t: PROGRAM[BY_DOW[w]].name, st: sessColor(BY_DOW[w])};
   if (sjRunOff(d) ? lpLabel(d, w) : RUN_DAYS[w]) return {c: "run", t: "Löpning", st: "--c:var(--run)"};   // från 24 nov: löpningen Filip slår på själv
   const day = AT.dagar.find(x => x.k === AT_DK[w]);
-  return day && day.blocks.some(b => (typeof b === "string" ? b : b.id) === "vo2") ? {c: "iv", t: "Intervaller 4 × 4", st: "--c:var(--run)"} : {c: "rest", t: "Vila", st: "--c:var(--rest)"};
+  return day && !lkIvBon(d) && day.blocks.some(b => (typeof b === "string" ? b : b.id) === "vo2") ? {c: "iv", t: "Intervaller 4 × 4", st: "--c:var(--run)"} : {c: "rest", t: "Vila", st: "--c:var(--rest)"};
 }
 // Dagarna som de ligger nu: "Över torsdag och söndag. Ben måndag och fredag. Löpning onsdag, intervaller lördag och vila tisdag."
 function sjNowTxt(){
   const by = {o: [], u: [], run: [], iv: [], rest: []};
   for (let w = 0; w < 7; w++){ const k = BY_DOW[w], day = AT.dagar.find(x => x.k === AT_DK[w]);
-    (k ? by[k.charAt(0)] : (sjRunOff(today()) ? lpLabel(today(), w) : RUN_DAYS[w]) ? by.run : day && day.blocks.some(b => (typeof b === "string" ? b : b.id) === "vo2") ? by.iv : by.rest).push(sjReal(w)); }
+    (k ? by[k.charAt(0)] : (sjRunOff(today()) ? lpLabel(today(), w) : RUN_DAYS[w]) ? by.run : day && !lkIvBon(today()) && day.blocks.some(b => (typeof b === "string" ? b : b.id) === "vo2") ? by.iv : by.rest).push(sjReal(w)); }
   const j = l => atJoin(l.sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map(w => DAYL[w]));
   const mid = (by.run.length ? ["löpning " + j(by.run)] : []).concat(by.iv.length ? ["intervaller " + j(by.iv)] : []).join(", ");   // 24 nov: ingen löpning just nu
   return "Över " + j(by.o) + ". Ben " + j(by.u) + ". " + (mid ? mid.charAt(0).toUpperCase() + mid.slice(1) + " och vila " : "Vila ") + j(by.rest) + ".";
@@ -21567,6 +21613,7 @@ function sjYestMiss(){
     if (gymOn(y) || store(SJ_NEJ_IG) === ys) return null;
     const day = atDay(y), c = atDayCount(day);
     if (!c[1] || c[0] > 0) return null;
+    if (day.lk && !day.blocks.some(b => !b.bonus && b.id !== "hallning")) return null;   // 23 dec 2026: en vilodag med bara hållningen är inget att skjuta fram
     // bara för den som brukar bocka: något ska vara bockat under veckan före gårdagen, annars säger en tom dag ingenting
     let used = false; for (let i = 2; i <= 8 && !used; i++) used = Object.keys(atDn(iso(addDays(today(), -i)))).length > 0;
     if (!used) return null;
@@ -23988,14 +24035,14 @@ function hpStrip(){
   st.querySelectorAll(".day").forEach((el, i) => {
     const d = addDays(w.ws, i), ds = iso(d);
     if (gymOn(d) || el.classList.contains("sk") || el.classList.contains("skip")) return;
-    const day = atDay(ds); if (!day || day.label !== "Spänst") return;
-    const b = day.blocks.find(x => /^spanst_[ab]$/.test(x.id)); if (!b) return;
+    const day = atDay(ds), kul = day && day.lkKul ? LK_KUL[day.lkKul] : null; if (!day || (!kul && day.label !== "Spänst")) return;
+    const b = day.blocks.find(x => kul ? x.kul : /^spanst_[ab]$/.test(x.id)); if (!b) return;
     const c = atBlkCount(b, ds), done = c[1] > 0 && c[0] >= c[1];
     const s = el.querySelector(".day-s"), x = el.querySelector(".day-x");
-    if (s) s.textContent = "Hopp";
-    if (x) x.textContent = "spänst";
+    if (s) s.textContent = kul ? kul.s : "Hopp";
+    if (x) x.textContent = kul ? "rolig" : "spänst";
     el.classList.toggle("done", done); el.classList.toggle("miss", ds < t && !done);
-    el.title = b.name + " – hela Spänst-passet på gymmet" + (done ? " – klart" : "");
+    el.title = (kul ? "Veckans roliga grej: " + kul.n : b.name + " – hela Spänst-passet på gymmet") + (done ? " – klart" : "");
   });
 }
 renderStrip = (f => function(){ const r = f.apply(this, arguments); try { hpStrip(); } catch(e){} return r; })(renderStrip);
@@ -24039,7 +24086,7 @@ const m31Name = st => String((st && st.n) || "").replace(/ · varv \d+$/, "");
 const m31Of = st => M31_STEP[m31Name(st)] || null;
 const m31Fig = st => { const m = m31Of(st); return m && m.f && M31_FIG[m.f] ? m.f : ""; };
 Object.keys(ROUTINES).forEach(k => {
-  if (k === "hall") return;   // hållningen har sina teckningar och videor från Program → Hållning
+  if (/^hallk?$/.test(k)) return;   // hållningen har sina teckningar och videor från Program → Hållning
   (ROUTINES[k].steps || []).forEach(st => {
     const m = m31Of(st); if (!m) return;
     if (m.v && (!st.v || /^q:/.test(st.v))) st.v = m.v;
@@ -26984,7 +27031,7 @@ function fwCode(d){
     if (sjBlank(d)) return {t: "Vila", st: "--c:var(--rest)", name: "Vilodag"};
     const run = sjRun(d); if (run) return {t: "Löp", st: "--c:var(--run)", name: run};
     if (a3IvDay(d)) return {t: "4×4", st: "--c:var(--run)", name: "Intervaller 4 × 4"};
-    const lab = atDay(d).label;
+    const day = atDay(d), lab = day.label; if (day.lkKul) return {t: LK_KUL[day.lkKul].s, st: "--c:var(--rest)", name: "Veckans roliga grej: " + LK_KUL[day.lkKul].n};
     return lab === "Spänst" ? {t: "Hopp", st: "--c:var(--rest)", name: "Spänst"} : {t: "Vila", st: "--c:var(--rest)", name: lab || "Vila"};
   } catch(e){ return {t: "–", st: "", name: ""}; }
 }
@@ -27881,7 +27928,100 @@ const kbSave = () => { kbMemo = null; store(KB_KEY, {v: 1, steg: kbS.steg, upp: 
 function kbLevelOn(ds){ let n = 1; kbS.steg.forEach(x => { if (x.d <= ds) n = x.n; }); return n; }
 function kbLevelFrom(ds){ let f = KB_FROM; kbS.steg.forEach(x => { if (x.d <= ds) f = x.d > KB_FROM ? x.d : KB_FROM; }); return f; }
 const kbNext = () => { const ti = iso(today()); return kbS.steg.find(x => x.d > ti) || null; };
+/* ----- Lättare kärna: grunden (23 dec 2026, lr38) ----- */
+// Filip 23 dec 12.04, med en film av appen: "tycker du mitt gymschema är för mycket, känns väldigt mycket – från början var det kul att
+// gymma, nu tar det 2 timmar gym och hemma 2 h". Svaret: ja. Appens egna minuter: kärnan 12,5 h i veckan och drygt 20 h med bonusen,
+// vilodagen över en timme – och av det är gympassen runt 3 h. Han sa ja till en kärna på ca 5 h i veckan: de fyra gympassen med
+// Snabbläge, hållningen på 10 min varje dag och en rolig grej i veckan. Allt annat är bonus. Dagarna, övningarna, seten och vikterna
+// är desamma. Från 23 december – dagarna före ändras inte – och den stora kärnan går att få tillbaka i rutan med nivåerna.
+const LK_FROM = "2026-12-23", LK_KEY = "gymschema.lattkarna.v1";
+// Från vilken nivå ett block är kärna. Block som inte står här är bonus tills Superhuman.
+const LK_LV = {hallning: 1, over: 1, over4: 1, ben_over: 1, ben: 1, uppv_ben: 1, hopp_ben: 1, bl_klubb: 1, lopning: 1, tis_jogg: 1, tis_hem: 1, backe: 1,
+  mage: 2, mage_ben: 2, kvall: 2, vo2: 2,
+  morgon: 3, bl_stretch: 3, slass: 3, bl_skugga: 3, bl_mage: 3, bl_underarm: 3, iso: 3, spanst_a: 3, spanst_b: 3};
+const LK_NIVA = [null,
+  {name: "Kärnan", add: "De fyra gympassen med Snabbläge, hållningen på 10 minuter varje dag och en rolig grej i veckan."},
+  {name: "Atlet", add: "Magen efter gympassen, Kvällsvila och intervallerna.", inn: "magen efter gympassen, Kvällsvila och intervallerna"},
+  {name: "Bruce Lee", add: "Morgonsträck, Slåss, skuggboxningen, Spänst, isometriskt och Bruce Lees stretch, mage och underarmar.", inn: "Morgonsträck, Slåss, skuggboxningen, Spänst, isometriskt och Bruce Lees stretch, mage och underarmar"},
+  {name: "Superhuman", add: "Allt: hela hållningen på 22 minuter, fötterna, stretchen på gymmet, yoga, Shaolin, kalistenik, rörligheten, viktvästen och resten.", inn: "allt det andra – hela hållningen, fötterna, stretchen på gymmet, yoga, Shaolin, kalistenik, rörligheten och viktvästen –"}];
+// En rolig grej i veckan, på dagen som var Spänst: hopp är veckans Spänst-pass, de andra är block som redan finns
+const LK_KUL = {hopp: {n: "Hopp", lab: "Spänst", s: "Hopp"}, boxning: {n: "Boxning", lab: "Boxning", s: "Box", b: "slass"},
+  shaolin: {n: "Shaolin", lab: "Shaolin", s: "Shao", b: "shaolin"}, handst: {n: "Handstående", lab: "Handstående", s: "Hand", b: "kalistenik"}};
+// Det som räknas som veckans roliga grej när det redan är gjort en annan dag (minst hälften av övningarna bockade)
+const LK_GJ = [["bl_klubb", "klubben"], ["slass", "boxningen"], ["bl_skugga", "boxningen"], ["spanst_a", "hoppen"], ["spanst_b", "hoppen"], ["shaolin", "Shaolin"], ["kalistenik", "handståendet"], ["surf", "surfen"]];
+const LK_LOP = {lopning: 1, tis_jogg: 1, tis_hem: 1, backe: 1}, LK_GYM = {ons: "oA", tor: "uA", lor: "oB", son: "uB"};
+const lkBonO = {}, lkMm = {};   // utfällda bonuslistor (bara så länge appen är öppen) och passens minuter
+let lkS = null;
+// {per: [{d, on}] – byten mellan den lättare och den stora kärnan, kul: {datum: val}, pref: senaste valet, ss: Snabbläge är påslaget en gång, ok: raden är läst}
+function lkLoad(){
+  if (lkS) return lkS;
+  const v = store(LK_KEY), o = v && typeof v === "object" && !Array.isArray(v) ? v : {}, kul = {};
+  const per = (Array.isArray(o.per) ? o.per : []).filter(x => x && kbOkD(x.d)).map(x => ({d: x.d, on: x.on ? 1 : 0})).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+  if (o.kul && typeof o.kul === "object") Object.keys(o.kul).forEach(d => { if (kbOkD(d) && LK_KUL[o.kul[d]]) kul[d] = o.kul[d]; });
+  lkS = {per, kul, pref: LK_KUL[o.pref] ? o.pref : "hopp", ss: o.ss ? 1 : 0, ok: kbOkD(o.ok) ? o.ok : ""};
+  return lkS;
+}
+function lkSave(){ kbMemo = null; const x = lkLoad(); store(LK_KEY, {v: 1, per: x.per, kul: x.kul, pref: x.pref, ss: x.ss, ok: x.ok}); }
+function lkOn(ds){ if (!(ds >= LK_FROM)) return false; let on = 1; lkLoad().per.forEach(x => { if (x.d <= ds) on = x.on; }); return !!on; }
+function lkHall(ds){ return lkOn(ds) && kbLevelOn(ds) < 4; }                       // hållningen på 10 min (Superhuman kör alla tio)
+function lkVecka(ws){ return lkOn(iso(addDays(ws, 6))); }                          // veckan som börjar ws
+function lkMal(ws){ const g = sjGoal(ws); return lkVecka(ws) ? Math.min(3, g) : g; }   // tre gympass räcker
+const kbN = n => (lkOn(iso(today())) ? LK_NIVA : KB_NIVA)[n];
+// Passets minuter som det står nu, med eller utan Snabbläge (och med Kort pass om det är valt i dag)
+function lkPassMin(k, ss){
+  if (ss == null) ss = typeof draft !== "undefined" && draft && draft.type === k && draft.ss != null ? !!draft.ss : ssPref;
+  const n = k + (ss ? 1 : 0), id = PROGRAM[k].ex.map(e => e.k + e.sets + "/" + e.rest).join(), m = lkMm[n];
+  if (m && m.id === id) return m.v;
+  const v = passMinutes(k, ss); lkMm[n] = {id, v}; return v;
+}
+// Är veckans roliga grej redan gjord de senaste sex dagarna? Då är dagen som var till för den en vilodag.
+function lkGjord(ds){
+  for (let i = 1; i <= 6; i++){
+    const d = iso(addDays(parseIso(ds), -i)); if (!lkOn(d)) return null;
+    const dn = atDn(d);
+    for (const x of LK_GJ){
+      const b = AT.block[x[0]]; if (!b) continue;
+      const ids = b.ex ? atExIds(b) : [], n = ids.filter(y => dn[y]).length;
+      if (ids.length ? n > 0 && n * 2 >= ids.length : dn["blk:" + x[0]]) return {d, n: x[1]};
+    }
+  }
+  return null;
+}
+function lkKulIn(ds, bl){
+  const x = lkLoad(); let v = x.kul[ds] || x.pref; const sp = bl.find(b => /^spanst_[ab]$/.test(b.id));
+  if (v === "hopp" && !sp) v = "boxning";
+  const id = v === "hopp" ? sp.id : LK_KUL[v].b, i = bl.findIndex(b => b.id === id), b = i >= 0 ? bl.splice(i, 1)[0] : atBlockOf(id);
+  const h = bl.findIndex(y => y.id === "hallning");
+  bl.splice(h + 1, 0, Object.assign({}, b, {kul: v}, id === "slass" ? {place: "Gymmet eller hemma"} : null));
+  return v;
+}
+function lkSplit(r){
+  const ds = r.date, lv = kbLevelOn(ds), bl = r.blocks.filter(b => b && typeof b === "object");
+  let label = r.label, kul = null, klar = null, gk = null;
+  if (r.key === "tis" && !bl.some(b => LK_LOP[b.id])){
+    if (bl.some(b => b.id === "bl_klubb")) label = "Klubben";
+    else { klar = lkGjord(ds); if (!klar){ kul = lkKulIn(ds, bl); label = LK_KUL[kul].lab; } else if (lv < 3) label = "Vilodag"; }
+  } else if (r.key === "fre" && lv < 2 && label === "Intervaller") label = "Vilodag";
+  if (bl.some(b => AT_GYMB.indexOf(b.id) >= 0)) gk = gymOn(parseIso(ds)) || LK_GYM[r.key] || null;
+  const varm = gk ? ROUTINES[RFOR[gk].w].min : 0, egen = bl.some(b => b.id === "uppv_ben");   // Ben har uppvärmningen som ett eget block
+  const blocks = bl.map(b => {
+    const L = b.kul || b.movedIn ? 1 : LK_LV[b.id] || 4, o = Object.assign({}, b, {kbLv: L, bonus: L > lv});
+    if (b.id === "hallning"){ o.min4 = b.min; o.min1 = LK_HMIN; if (lv < 4){ o.min = LK_HMIN; o.note = "De fyra viktigaste, sist fascia-hållet från osteopaten. De andra sex är bonus."; } }
+    else if (gk && AT_GYMB.indexOf(b.id) >= 0){
+      o.min = lkPassMin(gk) + (egen ? 0 : varm); if (!egen) o.place = "Gymmet, med uppvärmning";
+      o.note = "Med Snabbläge tar övningarna ca " + lkPassMin(gk, true) + " min, utan ca " + lkPassMin(gk, false) + ". Plankan och sidoplankan ligger sist.";
+    } else if (gk && b.id === "uppv_ben") o.min = varm;
+    return o;
+  });
+  return Object.assign({}, r, {blocks, label, kb: lv, lk: 1, lkKul: kul, lkKlar: klar});
+}
+// Bonusen är hopfälld: ett tryck visar den. Samma lista som förut inuti.
+function lkBonHTML(k, bon, ds, list){
+  const kl = bon.filter(b => { const c = atBlkCount(b, ds); return c[1] > 0 && c[0] >= c[1]; }).length;
+  return '<details class="lk-bon" data-lkb="' + k + '"' + (lkBonO[k] ? ' open' : '') + '><summary><span class="lk-bt"><b>Bonus</b><small>' + (bon.length === 1 ? "En sak" : bon.length + " saker") + ' om du har tid och lust' + (kl ? ' · ' + kl + (kl === 1 ? ' klar' : ' klara') : '') + '</small></span><span class="lk-bv" aria-hidden="true"></span></summary>' + list + '</details>';
+}
 function kbSplit(r){
+  if (lkOn(r.date)) return lkSplit(r);   // från 23 december: den lättare kärnan
   const lv = kbLevelOn(r.date), all = r.blocks;
   const blocks = all.map(b => { if (!b || typeof b !== "object") return b; const L = kbLvOf(b, r.key); return Object.assign({}, b, {kbLv: L, bonus: L > lv}); });
   return Object.assign({}, r, {blocks, kb: lv});
@@ -27898,13 +28038,14 @@ function kbDone(ds){ const c = atDayCount(atDay(ds)); return c[1] === 0 || c[0] 
 // (bryter inte, räknas inte). Räkningen börjar om när nivån byts.
 function kbRun(){
   const t = today(), from = kbLevelFrom(iso(t));
-  let n = 0;
+  let n = 0, miss = -9;
   for (let i = 0; i < 400; i++){
     const d = addDays(t, -i), ds = iso(d);
     if (ds < from || d < START) break;
     let sick = false; try { sick = typeof skIs === "function" && skIs(d); } catch(e){}
     if (sick) continue;
-    if (kbDone(ds)) n++; else if (i > 0) break;
+    if (kbDone(ds)) n++;
+    else if (i > 0){ if (lkOn(ds) && (miss < 0 || i - miss >= 7)) miss = i; else break; }   // 23 dec 2026: med den lättare kärnan bryter en missad dag i veckan inte räkningen
   }
   return n;
 }
@@ -27924,7 +28065,7 @@ function kbWeekMin(){
   for (let i = 0; i < 7; i++){
     let day = null; try { day = atDay(addDays(t, i)); } catch(e){}
     if (!day || !day.kb) continue;
-    day.blocks.forEach(b => { for (let L = 1; L <= 4; L++) if ((b.kbLv || 4) <= L) m[L] += +b.min || 0; });
+    day.blocks.forEach(b => { for (let L = 1; L <= 4; L++) if ((b.kbLv || 4) <= L) m[L] += +((L === 4 ? b.min4 : b.min1) || b.min) || 0; });
   }
   return m;
 }
@@ -27938,24 +28079,25 @@ function kbRunTxt(st){
 // Rutan överst i Atlet idag: nivån, dagarna i rad, knappen när nästa nivå är upplåst och – utfällt – alla nivåerna
 function kbBoxHTML(){
   const ti = iso(today()); if (ti < KB_FROM) return "";
-  const st = kbState(), N = KB_NIVA[st.lv];
+  const st = kbState(), N = kbN(st.lv);
   let h = '<div class="kb-lv" id="kbLv"><button type="button" class="kb-lvb" data-kb="tog" aria-expanded="' + kbOpen + '"><span class="kb-badge num">Nivå ' + st.lv + '</span>' +
     '<span class="kb-lt"><b>' + esc(N.name) + '</b><small>' + (st.run ? KB_FLAME : '') + esc(kbRunTxt(st)) + '</small></span><span class="kb-chev" aria-hidden="true">›</span></button>';
   if (st.lv < 4 && !st.open && !st.nx) h += '<span class="at-bar" role="img" aria-label="' + st.run + ' av ' + KB_RUN + ' dagar"><i style="width:' + Math.min(100, Math.round(st.run / KB_RUN * 100)) + '%"></i></span>';
-  if (st.nx) h += '<div class="kb-row"><span>Nivå ' + st.nx.n + ' · ' + esc(KB_NIVA[st.nx.n].name) + ' börjar i morgon.</span>' + (readOnly ? '' : '<button type="button" class="a3-mvb" data-kb="undo">Ångra</button>') + '</div>';
+  if (st.nx) h += '<div class="kb-row"><span>Nivå ' + st.nx.n + ' · ' + esc(kbN(st.nx.n).name) + ' börjar i morgon.</span>' + (readOnly ? '' : '<button type="button" class="a3-mvb" data-kb="undo">Ångra</button>') + '</div>';
   else if (st.open && !readOnly){
     const m = kbWeekMin(), more = m[st.lv + 1] - m[st.lv];
-    h += '<div class="kb-msg"><b>Du har klarat kärnan ' + KB_RUN + ' dagar i rad.</b><span>Nivå ' + (st.lv + 1) + ' · ' + esc(KB_NIVA[st.lv + 1].name) + ' flyttar in ' + esc(KB_NIVA[st.lv + 1].inn) +
+    h += '<div class="kb-msg"><b>Du har klarat kärnan ' + KB_RUN + ' dagar i rad.</b><span>Nivå ' + (st.lv + 1) + ' · ' + esc(kbN(st.lv + 1).name) + ' flyttar in ' + esc(kbN(st.lv + 1).inn) +
       ' i kärnan' + (more > 0 ? ', ' + kbH(more).replace(" i veckan", "") + ' mer i veckan' : '') + '. Den börjar i morgon – om du vill. Du väljer själv.</span>' +
-      '<button type="button" class="btn" data-kb="up">Gå upp till nivå ' + (st.lv + 1) + ' · ' + esc(KB_NIVA[st.lv + 1].name) + '</button></div>';
+      '<button type="button" class="btn" data-kb="up">Gå upp till nivå ' + (st.lv + 1) + ' · ' + esc(kbN(st.lv + 1).name) + '</button></div>';
   }
   if (kbOpen){
     const m = kbWeekMin();
     h += '<div class="kb-info"><p>Kärnan är det du ska göra – dagen är klar när den är klar. Bonusen står kvar under kärnan, men bara om du har tid och lust, och den räknas inte. ' +
-      'Klarar du kärnan ' + KB_RUN + ' dagar i rad kan du gå upp en nivå. En sjukdag bryter inte räkningen. Det är du som trycker – appen ändrar aldrig nivån själv.</p><ol class="kb-list">' +
-      [1, 2, 3, 4].map(n => '<li class="' + (n === st.lv ? "on" : n < st.lv ? "past" : "") + '"><span class="kb-ln num" aria-hidden="true">' + (n < st.lv ? "✓" : n) + '</span><span><b>Nivå ' + n + ' · ' + esc(KB_NIVA[n].name) + (m[n] ? ' · ' + kbH(m[n]) : '') + (n === st.lv ? ' · du är här' : '') + '</b>' +
-        '<small>' + (n === 1 ? '' : n === 4 ? '' : '+ ') + esc(KB_NIVA[n].add) + '</small></span></li>').join("") + '</ol>' +
-      (st.lv > 1 && !readOnly ? '<button type="button" class="kb-down" data-kb="down">För mycket? Gå ner till nivå ' + (st.lv - 1) + ' från i dag</button>' : '') + '</div>';
+      'Klarar du kärnan ' + KB_RUN + ' dagar i rad kan du gå upp en nivå. En sjukdag bryter inte räkningen' + (lkOn(ti) ? ', och inte en missad dag i veckan heller. Tre gympass räcker också' : '') + '. Det är du som trycker – appen ändrar aldrig nivån själv.</p><ol class="kb-list">' +
+      [1, 2, 3, 4].map(n => '<li class="' + (n === st.lv ? "on" : n < st.lv ? "past" : "") + '"><span class="kb-ln num" aria-hidden="true">' + (n < st.lv ? "✓" : n) + '</span><span><b>Nivå ' + n + ' · ' + esc(kbN(n).name) + (m[n] ? ' · ' + kbH(m[n]) : '') + (n === st.lv ? ' · du är här' : '') + '</b>' +
+        '<small>' + (n === 1 ? '' : n === 4 ? '' : '+ ') + esc(kbN(n).add) + '</small></span></li>').join("") + '</ol>' +
+      (st.lv > 1 && !readOnly ? '<button type="button" class="kb-down" data-kb="down">För mycket? Gå ner till nivå ' + (st.lv - 1) + ' från i dag</button>' : '') +
+      (readOnly || ti < LK_FROM ? '' : '<button type="button" class="kb-down" data-lk="' + (lkOn(ti) ? 'av">Vill du ha tillbaka den stora kärnan? Byt' : 'pa">För mycket? Byt till den lättare kärnan') + ' från i dag</button>') + '</div>';
   }
   return h + '</div>';
 }
@@ -27967,10 +28109,12 @@ atBlocksHTML = (f => function(day, where){
   if (!bon.length) return h;
   const hb = f.call(this, Object.assign({}, day, {blocks: bon, kbAll: day.blocks, movedOut: null}), where);
   const min = bon.reduce((s, b) => s + (+b.min || 0), 0);
+  if (day.lk) return h + lkBonHTML(where || "pass", bon, day.date, hb.replace('<ol class="at-blocks">', '<ol class="at-blocks kb-bon" aria-label="Bonus">'));
   return h + '<div class="kb-bhd"><b>Bonus</b><span>Om du har tid och lust · räknas inte · ca ' + min + ' min</span></div>' + hb.replace('<ol class="at-blocks">', '<ol class="at-blocks kb-bon" aria-label="Bonus">');
 })(atBlocksHTML);
 // Bonus behöver inte flyttas till i morgon – den är inte missad
-a3CanMove = (f => function(b, day){ if (b && b.bonus) return false; return f.apply(this, arguments); })(a3CanMove);
+a3CanMove = (f => function(b, day){ if (b && (b.bonus || b.kul)) return false;   // veckans roliga grej går att göra vilken dag som helst
+  return f.apply(this, arguments); })(a3CanMove);
 atCardHTML = (f => function(){
   let h = f.apply(this, arguments);
   try {
@@ -27989,7 +28133,7 @@ atWeekHTML = (f => function(){
 // Dagens plan högst upp på Idag: kärnan numrerad, nivån och dagarna i rad, och bonusen under med +
 function kbDpLineHTML(){
   const st = kbState();
-  return '<button type="button" class="kb-dpl" data-kb="go" aria-label="Nivå ' + st.lv + ', ' + esc(KB_NIVA[st.lv].name) + '. ' + esc(kbRunTxt(st)) + '"><span class="kb-badge num">Nivå ' + st.lv + '</span><span>' + esc(KB_NIVA[st.lv].name) +
+  return '<button type="button" class="kb-dpl" data-kb="go" aria-label="Nivå ' + st.lv + ', ' + esc(kbN(st.lv).name) + '. ' + esc(kbRunTxt(st)) + '"><span class="kb-badge num">Nivå ' + st.lv + '</span><span>' + esc(kbN(st.lv).name) +
     (st.run ? ' · ' + KB_FLAME + kbDays(st.run) + ' i rad' : '') + (st.open ? ' · nivå ' + (st.lv + 1) + ' upplåst' : '') + '</span></button>';
 }
 dpHTML = (f => function(){
@@ -28013,8 +28157,8 @@ dpHTML = (f => function(){
   const all = core.length > 0 && nDone >= core.length;
   return '<section class="bt-t wide dp-card" id="dpCard" aria-label="Dagens plan"><div class="dp-hd"><span class="bt-l">Dagens plan</span><span class="dp-sum num">' +
     (all ? 'Kärnan klar' : nDone + ' av ' + core.length + ' i kärnan') + (min ? ' · ca ' + min + ' min' : '') + '</span></div>' + kbDpLineHTML() +
-    '<ol class="dp-list kb-dl">' + rows + '</ol>' + kbAllHTML(day) +
-    (bon.length ? '<div class="kb-dpb"><span>Bonus · om du har tid och lust</span><span class="num">ca ' + bmin + ' min</span></div><ol class="dp-list kb-dl">' + brows + '</ol>' : '') + '</section>';
+    (day.lk ? lkNyHTML() : '') + '<ol class="dp-list kb-dl">' + rows + '</ol>' + (day.lk ? lkValHTML(day) : '') + kbAllHTML(day) +
+    (day.lk ? (bon.length ? lkBonHTML("plan", bon, day.date, '<ol class="dp-list kb-dl">' + brows + '</ol>') : '') + '</section>' : bon.length ? '<div class="kb-dpb"><span>Bonus · om du har tid och lust</span><span class="num">ca ' + bmin + ' min</span></div><ol class="dp-list kb-dl">' + brows + '</ol></section>' : '</section>');
 })(dpHTML);
 /* ---------- Logga med ett tryck (7 dec 2026, lr36o) ---------- */
 // Filip 7 dec 00.16: "har gjort allt hemma osv men har inte orkat logga skiten". Dagarna i rad räknas på bockarna, så det ska gå fort:
@@ -28105,19 +28249,19 @@ function kbUp(){
   const st = kbState(); if (!st.open || readOnly) return;
   const tm = iso(addDays(today(), 1)), n = st.lv + 1;
   kbS.steg = kbS.steg.filter(x => x.d < tm).concat([{d: tm, n}]); kbSave();
-  toast("Nivå " + n + " · " + KB_NIVA[n].name + " börjar i morgon");
+  toast("Nivå " + n + " · " + kbN(n).name + " börjar i morgon");
   atRefresh();
 }
 function kbUndo(){
   const ti = iso(today()); if (!kbNext() || readOnly) return;
   kbS.steg = kbS.steg.filter(x => x.d <= ti); kbSave();
-  toast("Du stannar på nivå " + kbLevelOn(ti) + " · " + KB_NIVA[kbLevelOn(ti)].name);
+  toast("Du stannar på nivå " + kbLevelOn(ti) + " · " + kbN(kbLevelOn(ti)).name);
   atRefresh();
 }
 function kbDown(){
   const ti = iso(today()), lv = kbLevelOn(ti); if (lv <= 1 || readOnly) return;
   kbS.steg = kbS.steg.filter(x => x.d < ti).concat([{d: ti, n: lv - 1}]); kbSave();
-  toast("Nivå " + (lv - 1) + " · " + KB_NIVA[lv - 1].name + " från i dag");
+  toast("Nivå " + (lv - 1) + " · " + kbN(lv - 1).name + " från i dag");
   atRefresh();
 }
 document.addEventListener("click", e => {
@@ -28148,8 +28292,9 @@ atCoachLines = (f => function(){
     const ti = iso(today()); if (ti < KB_FROM) return L;
     const st = kbState(), day = atDay(ti), bon = day && day.kb ? day.blocks.filter(b => b.bonus).map(b => b.name) : [];
     L.push("KÄRNAN OCH BONUS (från 6 december 2026): varje dag har en kärna – det Filip ska göra – och bonus: resten av blocken, som står kvar men bara görs om han har tid och lust och inte räknas. Dagen är klar när kärnan är klar. Dagarna i schemat är desamma. " +
-      "Nivå " + st.lv + " av 4 (" + KB_NIVA[st.lv].name + "); kärnan klar " + kbDays(st.run) + " i rad; " + (st.lv >= 4 ? "högsta nivån." : st.open ? "nästa nivå är upplåst – han trycker själv på knappen i Atlet idag." : KB_RUN + " dagar i rad låser upp nästa nivå, och han trycker själv.") +
-      " Nivåerna: " + [1, 2, 3, 4].map(n => n + " " + KB_NIVA[n].name).join(", ") + ". Lägg inte mer träning ovanpå kärnan – byt in i stället." + (bon.length ? " Bonus i dag: " + bon.join(", ") + "." : ""));
+      "Nivå " + st.lv + " av 4 (" + kbN(st.lv).name + "); kärnan klar " + kbDays(st.run) + " i rad; " + (st.lv >= 4 ? "högsta nivån." : st.open ? "nästa nivå är upplåst – han trycker själv på knappen i Atlet idag." : KB_RUN + " dagar i rad låser upp nästa nivå, och han trycker själv.") +
+      " Nivåerna: " + [1, 2, 3, 4].map(n => n + " " + kbN(n).name).join(", ") + ". Lägg inte mer träning ovanpå kärnan – byt in i stället." +
+      (lkOn(ti) ? " Från 23 december 2026 är kärnan lättare på hans egen begäran, för att allt blev för mycket: de fyra gympassen med Snabbläge, hållningen på 10 min varje dag och en rolig grej i veckan (hopp, boxning, Shaolin eller handstående) – ca 5 h i veckan. Tre gympass räcker också. Föreslå inte mer än så." : "") + (bon.length ? " Bonus i dag: " + bon.join(", ") + "." : ""));
   } catch(e){}
   return L;
 })(atCoachLines);
@@ -28718,11 +28863,102 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
   evSheet, evAll, evName, evFileName: (k, d, type) => evFileName({k, d, type}, 0), evPrepState: () => evPrep ? {n: evPrep.files.length, names: evPrep.files.map(f => f.name), size: evPrep.size} : null,
   evFc: (k, blob) => { FC = {k, blob, phase: "play"}; return fcSave(); }});
 
+/* ---------- Lättare kärna: det som syns (23 dec 2026, lr38) ---------- */
+// Grunden (vad som är kärna, minuterna, veckans roliga grej) står vid kbSplit. Här: raden som säger vad som ändrats, valet av veckans
+// roliga grej, vilodagens rad i Idag, bytet mellan den lättare och den stora kärnan, Snabbläget och säkerhetskopian.
+function lkRita(){
+  kbMemo = null; lkTexter();
+  try { if (view === "pass"){ const y = window.scrollY; renderPass(); if (window.scrollY !== y) window.scrollTo(0, y); } else atRefresh(); } catch(e){}
+  try { renderStrip(); if (view === "vanor") renderVanor(); else if (view === "program") renderProgram(); } catch(e){}
+  try { if (typeof ntSoon === "function") ntSoon(); } catch(e){}
+}
+// Raden under Vanor har minuterna i namnet
+function lkTexter(){
+  try { const h = HABITS.find(x => x.k === "hall"), k = lkHall(iso(today())); if (!h) return;
+    h.n = "Hållning + fascia · " + (k ? LK_HMIN : HALL_MIN) + " min";
+    h.h = k ? "Fyra övningar, sist fascia-hållet 2 min per sida. Kör dem från rutan Hållningen på Pass – då bockas det här av sig självt." : "Hållningspasset och 2 min fascia-håll per sida. Kör det från rutan Hållningen på Pass – då bockas det här av sig självt.";
+  } catch(e){}
+}
+// Vad som ändrats, överst i Dagens plan tills du trycker Okej
+function lkNyHTML(){
+  if (readOnly || lkLoad().ok) return "";
+  return '<div class="lk-ny"><p><b>Lättare kärna</b>Bara det som står här behöver du göra. Allt annat är bonus.</p><button type="button" class="btn sm" data-lk="ok">Okej</button></div>';
+}
+// Veckans roliga grej: välj i Dagens plan, tills den är klar. Redan gjord en annan dag: dagen är en vilodag.
+function lkValHTML(day){
+  if (day.lkKlar) return '<p class="lk-tidig">Veckans roliga grej är klar – ' + esc(day.lkKlar.n) + ' i ' + esc(DAYL[parseIso(day.lkKlar.d).getDay()]) + 's. I dag vilar du.</p>';
+  if (!day.lkKul || readOnly) return "";
+  const b = day.blocks.find(x => x.kul), c = b ? atBlkCount(b, day.date) : [0, 1]; if (c[1] > 0 && c[0] >= c[1]) return "";
+  return '<div class="lk-val" role="group" aria-label="Veckans roliga grej"><span class="lk-vl">Veckans roliga grej – välj det du är sugen på</span><div class="lk-vb">' +
+    Object.keys(LK_KUL).map(k => '<button type="button" data-lk="kul" data-v="' + k + '" aria-pressed="' + (k === day.lkKul) + '">' + esc(LK_KUL[k].n) + '</button>').join("") + '</div></div>';
+}
+function lkKulSet(v){
+  if (!LK_KUL[v] || readOnly) return;
+  const x = lkLoad(), ti = iso(today()); x.kul[ti] = v; x.pref = v;
+  Object.keys(x.kul).sort().slice(0, -60).forEach(d => { delete x.kul[d]; });
+  lkSave(); lkRita();
+}
+// Raden i Idag en dag utan gympass
+function lkBanHTML(nx){
+  const day = atDay(today()); if (!day || !day.lk || (!day.lkKul && day.label !== "Vilodag")) return "";
+  const nxt = ' Nästa gympass: ' + DAYL[nx.d.getDay()] + ' – ' + esc(PROGRAM[nx.k].name) + '.', b = day.lkKul ? day.blocks.find(x => x.kul) : null;
+  return b ? '<div class="banner info"><span>🚀</span><span><b>Veckans roliga grej: ' + esc(LK_KUL[day.lkKul].n.toLowerCase()) + '.</b> Ca ' + b.min + ' minuter. Mer sugen på något annat? Byt i Dagens plan.' + nxt + '</span></div>'
+    : '<div class="banner info"><span>☾</span><span><b>Vilodag.</b> Bara hållningen, ' + (lkHall(day.date) ? LK_HMIN : HALL_MIN) + ' minuter.' + nxt + '</span></div>';
+}
+// Tillbaka till den stora kärnan, eller till den lättare: från i dag. Dagarna före behåller det som gällde då.
+function lkSet(on){
+  if (readOnly) return;
+  const x = lkLoad(), ti = iso(today()); if (ti < LK_FROM || lkOn(ti) === !!on) return;
+  x.per = x.per.filter(p => p.d < ti);
+  if (lkOn(ti) !== !!on) x.per.push({d: ti, on: on ? 1 : 0});
+  lkSave(); toast(on ? "Den lättare kärnan gäller från i dag" : "Den stora kärnan är tillbaka från i dag"); lkRita();
+}
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-lk]") : null; if (!b) return;
+  const a = b.dataset.lk;
+  if (a === "ok"){ lkLoad().ok = iso(today()); lkSave(); atRefresh(); }
+  else if (a === "kul") lkKulSet(b.dataset.v);
+  else if (a === "av") lkSet(false);
+  else if (a === "pa") lkSet(true);
+});
+// En bonuslista du fällt ut är utfälld när kortet ritas om
+document.addEventListener("toggle", e => { const t = e.target; if (t && t.matches && t.matches("details.lk-bon")) lkBonO[t.dataset.lkb] = t.open; }, true);
+// Ett tryck på en rad i bonusen, och Visa var i Allt: listan i Atlet idag öppnas först
+dpGo = (f => function(id){
+  try { const b = (atDay(today()).blocks || []).find(x => x.id === id); if (b && b.bonus) lkBonO.pass = true; } catch(e){}
+  return f.apply(this, arguments);
+})(dpGo);
+guGo = (f => function(x){
+  try { if (x && /#atCard\s+\S/.test(String(x[4] || "")) && !lkBonO.pass){ lkBonO.pass = true; atRefresh(); } } catch(e){}
+  return f.apply(this, arguments);
+})(guGo);
+// Snabbläge slås på en gång, när den lättare kärnan kommer. Stänger du av det förblir det av.
+(() => { try {
+  const x = lkLoad(); if (x.ss || readOnly || !lkOn(iso(today()))) return;
+  x.ss = 1; if (!ssPref){ ssPref = true; localStorage.setItem(SS_KEY, "1"); }
+  lkSave();
+} catch(e){} })();
+lkTexter();
+// Säkerhetskopian: byten och val läggs till dem som redan finns
+function lkExport(){ const x = lkLoad(); return {v: 1, per: x.per.slice(), kul: Object.assign({}, x.kul), pref: x.pref, ss: x.ss, ok: x.ok}; }
+function lkImport(y){
+  try {
+    if (!y || typeof y !== "object" || y.v !== 1) return 0;
+    const x = lkLoad(); let n = 0;
+    (Array.isArray(y.per) ? y.per : []).forEach(p => { if (p && kbOkD(p.d) && !x.per.some(z => z.d === p.d)){ x.per.push({d: p.d, on: p.on ? 1 : 0}); n++; } });
+    x.per.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+    Object.keys(y.kul && typeof y.kul === "object" ? y.kul : {}).forEach(d => { if (kbOkD(d) && LK_KUL[y.kul[d]] && !x.kul[d]){ x.kul[d] = y.kul[d]; n++; } });
+    if (!n) return 0;
+    lkSave(); lkTexter(); return 1;
+  } catch(e){ return 0; }
+}
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {lkExport, lkImport, lkSet, lkKulSet, lkOn, lkReload: () => { lkS = null; kbMemo = null; }});
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612220421, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612231645, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -28754,7 +28990,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "22 dec 04.21", BUILD_NOTE = "Mina videor till varje övning, Släpp-kollen och Flytta allt en dag";
+const BUILD = "23 dec 16.45", BUILD_NOTE = "Lättare kärna: ca 5 timmar i veckan, resten är bonus";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
