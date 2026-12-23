@@ -392,7 +392,7 @@ html.mork #toast{background:#fff;color:#000}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=7e493ac12f", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=616266fa8d"};
+const FIL={"data": "data.enc?v=5eeb673059", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=616266fa8d"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='bra.v1',LK='bra.k';
@@ -583,6 +583,7 @@ const SP={
  jordklot:()=>skiva('#1E78D2')+`<path d="M19 21C31 12 44 12 47 20C50 27 41 29 42 36C43 42 33 42 34 49C35 57 24 55 20 48C16 42 8 45 6 38Q11 27 19 21Z" fill="#7FC241"/><path d="M61 34C69 28 82 28 91 36Q96 47 94 58C88 59 86 68 79 69C73 70 74 60 67 57C59 54 55 40 61 34Z" fill="#7FC241"/><path d="M33 67C41 63 50 68 48 76C46 84 41 90 36 94Q26 90 20 83C22 76 26 70 33 67Z" fill="#7FC241"/><path d="M58 8Q70 8 79 16Q72 21 64 18Q57 15 58 8Z" fill="#fff"/>`,
  skiva:()=>skiva('#0A0A0A')+[43,37,31].map(r=>`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#4A4A48" stroke-width="1.8"/>`).join('')+linje('M50 9A41 41 0 0 1 79 21','#8A8A86',3)+linje('M50 91A41 41 0 0 1 21 79','#8A8A86',3)+skiva('#D6246E',19)+skiva('#fff',4),
  mynt:()=>skiva('#B97F00')+skiva('#FFD24A',44)+`<circle cx="50" cy="50" r="35" fill="none" stroke="#B97F00" stroke-width="3.5"/><path d="M28 63L24 38L39 49L50 32L61 49L76 38L72 63Z" fill="#B97F00" stroke="#B97F00" stroke-width="4" stroke-linejoin="round"/>`,
+ mage:()=>skiva('#0B5C49')+`<path d="M40 10V31C40 44 34 50 25 54C16 58 13 66 14 78H28C28 71 32 69 38 72C60 82 87 67 87 42C87 24 71 17 61 25C56 29 53 26 53 20V10Z" fill="#FF9DC8" stroke="#FF9DC8" stroke-width="4" stroke-linejoin="round"/><ellipse cx="57" cy="47" rx="3.6" ry="6" fill="#000"/><ellipse cx="73" cy="45" rx="3.6" ry="6" fill="#000"/>`+linje('M57 59Q66 67 75 57','#000',4.5),
  ren:()=>skiva('#1668C4')+linje('M26 53L43 69L75 33','#fff',13),
  tallrik:()=>skiva('#fff')+`<circle cx="50" cy="50" r="48" fill="none" stroke="#D8D8D4" stroke-width="4"/><circle cx="50" cy="50" r="31" fill="none" stroke="#D8D8D4" stroke-width="4"/>`
 };
@@ -815,7 +816,7 @@ G.visaklara=()=>{visaKlara=!visaKlara;rita(1)};
 G.tung=()=>{const o=dagObj(dagNu().iso);o.tung=o.tung?0:1;spara();rita();scrollTo(0,o.tung?Math.min(scrollY,260):0)};
 G.vecka=([id],el)=>{const v=D.vecka.find(x=>x.id===id);if(!v) return;if(v.kn&&!veckoLista(id).length){genvag(v.kn);return}if(v.dag&&veckoLista(id).includes(dagNu().iso)){veckoMinus(id);veckoRita();return}veckoPlus(id,0,el);const n=veckoLista(id).length;veckoRita();toast(`${v.t}: ${n} av ${v.n} den här veckan.`,()=>{veckoMinus(id);veckoRita()})};
 G.engkopia=([id])=>{const e=D.engang.find(e=>e.id===id);kopiera(e.kopia,'Texten är kopierad.')};
-G.engklar=([id],el)=>{const e=D.engang.find(e=>e.id===id);S.eng[id]=dagNu().iso;ettTill=false;if(id==='klocka') S.kop.klocka=1;iBurken('g:'+id,e.t,({hud:'bubbla',huvud:'hjarta',jobb:'mynt',somn:'klocka',ansikte:'tand',traning:'vikt'})[e.sek]||'glad',e.sek,el);const f=el.closest('.fyll');if(f) setTimeout(()=>{if(f.isConnected) f.outerHTML=lillaHtml()},600);toast('Klart. Ett steg närmare.',()=>{delete S.eng[id];urBurken('g:'+id);spara();rita(1)})};
+G.engklar=([id],el)=>{const e=D.engang.find(e=>e.id===id);S.eng[id]=dagNu().iso;ettTill=false;if(id==='klocka') S.kop.klocka=1;iBurken('g:'+id,e.t,({magen:'mage',hud:'bubbla',huvud:'hjarta',jobb:'mynt',somn:'klocka',ansikte:'tand',traning:'vikt'})[e.sek]||'glad',e.sek,el);const f=el.closest('.fyll');if(f) setTimeout(()=>{if(f.isConnected) f.outerHTML=lillaHtml()},600);toast('Klart. Ett steg närmare.',()=>{delete S.eng[id];urBurken('g:'+id);spara();rita(1)})};
 G.engsen=([id],el)=>{S.kast[id]=dagNu().iso;spara();el.closest('.fyll').outerHTML=lillaHtml()};
 G.etttill=(a,el)=>{ettTill=true;el.closest('.fyll').outerHTML=lillaHtml()};
 G.kur=([v])=>{S.kur.svar=1;S.kur.mer=+v;spara();rita(1)};
