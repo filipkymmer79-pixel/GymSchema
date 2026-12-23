@@ -36,6 +36,9 @@ html.last,html.last body{overflow:hidden}
 .ht{position:absolute;left:20px;right:20px;top:calc(var(--sa) + 12px);transform:translateY(calc(var(--c)*.62px)) scale(calc(1 - var(--c)*.005));transform-origin:0 0;pointer-events:none;color:#12161C}
 .ht.ljus{color:#fff}
 #hRad{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;line-height:20px;opacity:calc(1 - var(--c)/34)}
+#hDag{pointer-events:auto;position:relative;display:flex;align-items:center;gap:6px;font-weight:600;text-align:left}
+#hDag::after{content:"";position:absolute;inset:-14px -14px -14px -20px}
+#hDag svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 #hAntal{font-variant-numeric:tabular-nums;white-space:nowrap}
 #hTid{font-weight:800;font-size:52px;line-height:55px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 #hNamn{font-weight:700;font-size:20px;line-height:26px;max-width:56%;letter-spacing:-.01em}
@@ -146,6 +149,10 @@ dialog p{color:var(--mut);font-size:16px;line-height:23px;margin-top:8px}
 .forh [aria-pressed=true] .r svg{stroke:var(--bock)}
 .forh [aria-pressed=false]{color:var(--mut)}
 .forh small{display:block;font-weight:500;font-size:14px;line-height:19px;color:var(--mut)}
+.dval button{display:block;width:100%;text-align:left;min-height:60px;padding:9px 0;border-bottom:1px solid var(--linje);font-weight:700;font-size:18px;line-height:24px}
+.dval{list-style:none;margin-top:8px}
+.dval small{display:block;font-weight:500;font-size:14.5px;line-height:20px;color:var(--mut)}
+.dval [aria-pressed=true]{background:var(--nu);border-radius:14px;margin:0 -10px;padding:9px 10px;width:calc(100% + 20px)}
 .steg{margin:14px 0 0;padding:0;counter-reset:s}
 .steg li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:8px 0;font-weight:500;font-size:17px;line-height:24px}
 .steg li::before{content:counter(s);width:30px;height:30px;border-radius:15px;background:var(--ink);color:var(--sno);font-weight:700;font-size:15px;display:grid;place-items:center}
@@ -174,7 +181,7 @@ dialog p{color:var(--mut);font-size:16px;line-height:23px;margin-top:8px}
 </head>
 <body>
 <header id="himmel"><canvas id="duk" aria-hidden="true"></canvas>
-  <div class="ht" id="ht"><div id="hRad"><span id="hDag"></span><span id="hAntal"></span></div><div id="hTid"></div><h1 id="hNamn"></h1></div>
+  <div class="ht" id="ht"><div id="hRad"><button id="hDag" aria-label="Välj dag"></button><span id="hAntal"></span></div><div id="hTid"></div><h1 id="hNamn"></h1></div>
 </header>
 <button id="kvar" hidden></button>
 <main id="lista"></main>
@@ -277,23 +284,41 @@ const Ordnare = (function () {
   const lika = (a, b) => { const x = ord(a).filter(w => !STOPP.has(w)), y = ord(b).filter(w => !STOPP.has(w)); if (!x.length || !y.length) return rena(a) === rena(b);
     const n = x.filter(w => y.some(v => v === w || avst(v, w, tal(Math.min(v.length, w.length))) <= tal(Math.min(v.length, w.length)))).length; return n / Math.max(x.length, y.length) >= .75; };
 
-  /* text -> [{x, k, t, imp, dag}]; dag är 0 för idag och 1 för imorgon */
-  function dela(text, start) {
+  const VD = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'], MAN = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  const HELG = [['julafton(?:en)?', 12, 24], ['julda(?:gen|n)', 12, 25], ['annandag(?:en)?(?:\\s+jul)?', 12, 26], ['nyårsafton(?:en)?', 12, 31], ['nyårsda(?:gen|n)', 1, 1]].map(([r, m, d]) => [new RegExp('(?<![a-zåäö])' + r + '(?:\\s+(?:den\\s+)?' + d + '(?::?e)?(?!\\d))?(?![a-zåäö])', 'i'), m, d]);
+  // hittar en dag i texten: {d: antal dagar från idag, s: texten utan dagen}
+  function dagI(s, bas) {
+    const y = bas.getFullYear(), till = (m, d) => { for (const år of [y, y + 1]) { const t = new Date(år, m - 1, d); if (t.getMonth() !== m - 1) return null; const n = Math.round((t - bas) / 864e5); if (n >= 0) return n; } return null; };
+    const svar = (n, m) => n == null || n > 180 ? null : {d: n, s: (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim()};
+    let m = s.match(/\b(?:i\s+)?övermorgon\b/i) || s.match(/(?:^|\s)i\s+övermorgon\b/i) || s.match(/övermorgon/i); if (m) return svar(2, m);
+    m = s.match(/\b(?:till |tills )?i ?mor(?:gon|n|on)\b/i); if (m) return svar(1, m);
+    for (const [r, mo, d] of HELG) if ((m = s.match(r))) return svar(till(mo, d), m);
+    m = s.match(/^(?:den\s+)?([12]?\d|3[01])(?::?e)?\s+(?:är|blir)\s+(?:det|den|de)\s+(?:för\s+)?/i); if (m) { let t = new Date(y, bas.getMonth(), +m[1]); if (t < bas) t = new Date(y, bas.getMonth() + 1, +m[1]); const a = svar(Math.round((t - bas) / 864e5), m); if (a) a.rub = true; return a; }
+    m = s.match(/\b(?:den\s+)?([12]?\d|3[01])(?::?e)?\s+(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)[a-z]*\b/i); if (m) return svar(till(MAN.indexOf(m[2].toLowerCase()) + 1, +m[1]), m);
+    m = s.match(/\b([12]?\d|3[01])\/(1[0-2]|[1-9])\b/); if (m) return svar(till(+m[2], +m[1]), m);
+    m = s.match(/\bden\s+([12]?\d|3[01])(?::?e)?\b(?![.:]\d)/i); if (m) { let t = new Date(y, bas.getMonth(), +m[1]); if (t < bas) t = new Date(y, bas.getMonth() + 1, +m[1]); return svar(Math.round((t - bas) / 864e5), m); }
+    m = s.match(/(^|\s)(?:(till|inför|innan|före)\s+)?(?:på\s+|nu\s+på\s+|nästa\s+)?(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag)(?:en)?(?=\s|$)/i);
+    if (m && !m[2]) return svar((VD.indexOf(m[3].toLowerCase()) - bas.getDay() + 7) % 7 || 7, m);
+    return null;
+  }
+  /* text -> [{x, k, t, imp, dag}]; dag är antal dagar från idag, bas är idag */
+  function dela(text, start, bas) {
+    bas = bas ? new Date(bas.getFullYear(), bas.getMonth(), bas.getDate()) : new Date(new Date().setHours(0, 0, 0, 0));
     const ut = []; let dag = start || 0;
     for (let rad of String(text).replace(/\r/g, '').split('\n')) {
       rad = rad.replace(/^[\s\-–—*•·☐☑✅✓\[\]xX]*(?=\S)(?:\d{1,2}[.)]\s+)?/, m => /^[xX]+$/.test(m.trim()) ? m : '').replace(/[!?]+/g, ' ').trim();
       const r0 = rena(rad); if (!r0) continue;
-      if (/^(i ?mor+(go)?n|i ?mor(g|n)on|i ?mor(n|en))$/.test(r0)) { dag = 1; continue; }
       if (/^i ?dag$/.test(r0)) { dag = 0; continue; }
+      const rub = dagI(rad, bas); if (rub && !/[a-zåäö]/i.test(rub.s)) { dag = rub.d; continue; }
       for (let del of rad.split(DELAR).flatMap(d => { const q = d ? d.split(OCHVERB) : []; return q.length > 1 && q[0].trim().split(/\s+/).length < 2 && !hitta(ord(q[0])).ut.length ? [d] : q; }).flatMap(d => d ? delaVerb(d.trim()) : [])) {
         if (!del) continue; del = del.replace(/^(och|men|då|även|också|oxå|osv)\s+/i, '').trim(); if (!rena(del)) continue;
-        let d = dag; if (/\bi ?mor(gon|n|on)\b/i.test(del)) { d = 1; del = del.replace(/\b(till |tills )?i ?mor(gon|n|on)\b/ig, ' ').trim(); }
+        let d = dag; const dd = dagI(del, bas); if (dd) { d = dd.d; del = dd.s; if (dd.rub) dag = d; if (!/[a-zåäö]/i.test(del) || /^(?:skriv|lägg|sätt)\s+(?:in|till)$/i.test(del)) { dag = d; continue; } }
         const imp = /viktig/i.test(del); let w = ord(del); if (!w.length) continue;
         const tid0 = klocka(del, false);
         const {ut: h, tagna} = hitta(w);
         const rest = w.map((x, i) => i).filter(i => !tagna.has(i) && !STOPP.has(w[i]) && !/^\d+$/.test(w[i]));
         if (!h.length) {
-          let s = tid0 ? tid0.s : del; s = s.replace(/\b(super\s*)?viktigt?\b( att)?/ig, ' ').replace(/^\s*(jag |ja )?(måste|ska|vill|får) (jag |ja )?/i, '');
+          let s = tid0 ? tid0.s : del; s = s.replace(/\b(super\s*)?viktigt?\b( att)?/ig, ' ').replace(/^\s*(jag |ja )?(måste|ska|vill|får) (jag |ja )?/i, '').replace(/^(oxå|också|även)\s+/i, '');
           s = stor(s); if (rena(s)) ut.push({x: s, k: null, t: tid0 ? tid0.t : gissa(s), kl: tid0 ? tid0.t : '', imp, dag: d}); continue;
         }
         // ord som inte hör till någon känd sak: behåll dem i sakens egna ord, så att inget tappas bort
@@ -323,7 +348,7 @@ const Ordnare = (function () {
   const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
   return {ladda, dela, nycklar, plats, lika, rena};
 })();
-const FIL = 'data.enc?v=a52acc4ab7';
+const FIL = 'data.enc?v=5d11d58867';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -337,7 +362,10 @@ const hmNu = () => { const d = new Date(); return p2(d.getHours()) + ':' + p2(d.
 const VD = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'], MN = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 const stor = s => s.charAt(0).toUpperCase() + s.slice(1);
 const dagNamn = dag => { const [y, m, d] = dag.split('-').map(Number); return VD[new Date(y, m - 1, d).getDay()] + ' ' + d + ' ' + MN[m - 1]; };
+const HELG = {'01-01': 'nyårsdagen', '01-06': 'trettondedag jul', '04-30': 'valborg', '05-01': 'första maj', '06-06': 'nationaldagen', '12-13': 'lucia', '12-24': 'julafton', '12-25': 'juldagen', '12-26': 'annandag jul', '12-31': 'nyårsafton'}, helg = (dag, n) => (n || HELG[dag.slice(5)] || '').toLowerCase();
+const tidDag = dag => { const [y, m, d] = dag.split('-').map(Number); return new Date(y, m - 1, d); };
 const omTid = ms => { const m = Math.round((ms - nu()) / MIN); if (m <= 0) return m > -60 ? 'nu' : 'borde vara gjort'; if (m < 60) return 'om ' + m + ' min'; const h = Math.floor(m / 60), r = m % 60; return 'om ' + h + ' h' + (r ? ' ' + r + ' min' : ''); };
+const langt = i => i === 0 ? 'Idag' : i === 1 ? 'Imorgon' : stor(dagNamn(dagAv(nu(), i))), basDag = () => { const [y, m, d] = dagAv(nu()).split('-').map(Number); return new Date(y, m - 1, d); };
 const saker = n => n === 1 ? '1 sak' : n + ' saker';
 const BOCK = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M9 17.4l6 5.8L25.6 11"/></svg>', KRYSS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg>';
 
@@ -415,7 +443,7 @@ function skapaDag(dag) {
   if (X) { D.n = X.namn || ''; for (const e of X.s) { const b = delFor(D, e.b), i = e.forst ? 0 : e.efter ? b.s.findIndex(s => s.rut === e.efter) + 1 || b.s.length : b.s.length; b.s.splice(i, 0, nySak({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''})); S.sett[e.id] = 1; } }
   return S.dagar[dag] = D;
 }
-const hamta = dag => S.dagar[dag] || skapaDag(dag);
+const hamta = dag => { if (!S.dagar[dag]) { skapaDag(dag); spara(); } return S.dagar[dag]; };
 function nyttInnehall() {                                               // det som är nytt i det låsta innehållet läggs till, bockarna rörs inte
   for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; S.rut.push(Object.assign({}, r)); }
   for (const [dag, D] of Object.entries(P.dagar)) {
@@ -425,6 +453,7 @@ function nyttInnehall() {                                               // det s
     m.b.sort((a, b) => (a.t ? minut(a.t) : 1e4) - (b.t ? minut(b.t) : 1e4));
   }
   for (const [dag, X] of Object.entries(P.extra || {})) { const D = S.dagar[dag]; if (!D) continue; if (X.namn) D.n = X.namn; for (const e of X.s) if (!S.sett[e.id]) { S.sett[e.id] = 1; delFor(D, e.b).s.push(nySak({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''})); } }
+  for (const r of P.ratt || []) if (!S.sett['ratt:' + r.id + r.till]) { S.sett['ratt:' + r.id + r.till] = 1; for (const D of Object.values(S.dagar)) for (const s of alla(D)) if (s.id === r.id && s[r.f] === r.fran) s[r.f] = r.till; }
   const kl = Object.keys(S.dagar).sort(); while (kl.length > 60) delete S.dagar[kl.shift()];
   spara();
 }
@@ -453,11 +482,11 @@ function rita() {
   D.b.forEach((b, i) => { if (!b.s.length) return;
     if (b.s.every(s => s.k) && !oppna.has(b.id)) { fall++; h += `<button class="fal" data-a="fall" data-id="${esc(b.id)}"><i>${BOCK}</i><strong>${b.t ? vis(b.t) + ' ' : ''}${esc(b.n)}</strong><span>${b.s.length === 1 ? '1 klar' : b.s.length + ' klara'}</span></button>`; return; }
     h += `<section data-i="${i}"><h2 class="bh${!sek && !fall ? ' gomd' : ''}">${rubrik(b)}</h2><ul>${b.s.map(s => sakRad(s, nuId, idag)).join('')}</ul></section>`; sek++; });
-  h += `<div class="fot">${esc(P.fot || '')}<div><button class="lank" data-a="hist">Tidigare dagar</button><button class="lank" data-a="kopiera">Kopiera listan</button><button class="lank" data-a="hjalp">Så funkar appen</button></div></div>`;
+  h += `<div class="fot">${esc(P.fot || '')}<div><button class="lank" data-a="dagval">Välj dag</button><button class="lank" data-a="hist">Tidigare dagar</button><button class="lank" data-a="kopiera">Kopiera listan</button><button class="lank" data-a="hjalp">Så funkar appen</button></div></div>`;
   if (h !== ritadH || nyss) { main.innerHTML = h; ritadH = h; } nyss = null;
   if (fok) { const e = $(`[data-id="${CSS.escape(fok.dataset.id)}"] .ruta`); if (e) e.focus({preventScroll: true}); }
-  $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dag === vdag)));
-  const [k, n] = antal(D); $('#hDag').textContent = stor(dagNamn(dag)) + (D.n ? ', ' + D.n.toLowerCase() : ''); $('#hAntal').textContent = k + ' av ' + n;
+  $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dag === Math.min(vdag, 1))));
+  const [k, n] = antal(D); $('#hDag').innerHTML = esc(stor(dagNamn(dag)) + (helg(dag, D.n) ? ', ' + helg(dag, D.n) : '')) + '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg>'; { const m = $('.seg [data-dag="1"]'), t = vdag > 1 ? VD[tidDag(dag).getDay()].slice(0, 3) + ' ' + tidDag(dag).getDate() : 'Imorgon'; m.textContent = stor(t); } $('#hAntal').textContent = k + ' av ' + n;
   if (visDag !== dag || visat == null) { visDag = dag; visat = n ? k / n : 0; }
   mat(); skrubba();
 }
@@ -470,7 +499,7 @@ function tillNu(mjukt) { const q = ko(D, dag), a = vdag ? null : q.find(a => a.v
 let malMs = 0, malB = null, ritad = '', flingor = null, sken = 0, loop = 0;
 const delTid = (b, i) => { if (b.t) { const t = tidMs(dag, b.t); return !vdag && D.b[aktuell(D, dag)] === b ? Math.max(t, nu()) : t; } return tidMs(dag, '23:59') + 9.4 * TIM + D.b.slice(0, D.b.indexOf(b)).filter(x => !x.t).length * 1.3 * TIM; };
 function skrubba() {
-  const c = klamp(scrollY, 0, 60); himmel.style.setProperty('--c', c);
+  const c = klamp(scrollY, 0, 60); himmel.style.setProperty('--c', c); $('#hDag').style.pointerEvents = c > 24 ? 'none' : '';
   const kant = scrollY + HH - c + 16; let i = 0; SEK.forEach((s, k) => { if (s.top - 14 <= kant) i = k; });
   const s = SEK[i], n = SEK[i + 1]; let b = s && s.b;
   if (s) { const f = klamp((kant - s.top) / ((n ? n.top : s.top + 700) - s.top), 0, 1); malMs = lerp(delTid(b), n ? delTid(n.b) : delTid(b) + TIM, f); } else malMs = nu();
@@ -537,46 +566,57 @@ function angra() { if (!fore) return; S = JSON.parse(fore); fore = null; spara()
 
 /* lägg till: skriv huller om buller */
 let forslag = [];
-function nyArk(text) { visaArk(`<h2>Vad ska du göra?</h2><p>Skriv eller prata in allt huller om buller. Appen delar upp det, tar bort det som redan står och lägger resten i rätt ordning.</p><label class="falt"><span>${vdag ? 'Till imorgon' : 'Till idag'}</span><textarea class="stor" id="nyT" placeholder="ring tandläkaren kl 13 köpa mjölk sen klippa mig">${esc(text || '')}</textarea></label><button class="knapp" data-a="ordna">Lägg i ordning</button>`, true); const t = $('#nyT'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+function nyArk(text) { visaArk(`<h2>Vad ska du göra?</h2><p>Skriv eller prata in allt huller om buller. Appen delar upp det, tar bort det som redan står och lägger resten i rätt ordning.</p><label class="falt"><span>${vdag > 1 ? 'Till ' + dagNamn(dag) : vdag ? 'Till imorgon' : 'Till idag'}. Skriv till exempel imorgon, fredag eller 25 december för en annan dag.</span><textarea class="stor" id="nyT" placeholder="ring tandläkaren kl 13 köpa mjölk sen klippa mig">${esc(text || '')}</textarea></label><button class="knapp" data-a="ordna">Lägg i ordning</button>`, true); const t = $('#nyT'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
 function ordna() {
   const text = $('#nyT').value; if (!text.trim()) { $('#nyT').focus(); return; }
-  forslag = Ordnare.dela(text, vdag); if (!forslag.length) { sag('Skriv minst en sak'); return; }
+  forslag = Ordnare.dela(text, vdag, basDag()); if (!forslag.length) { sag('Skriv minst en sak'); return; }
   const cache = {}; for (const f of forslag) { const dg = dagAv(nu(), f.dag), L = cache[dg] = cache[dg] || alla(hamta(dg)).map(s => ({s, n: Ordnare.nycklar(s.x)})); f.dg = dg;
     f.finns = L.some(a => f.k && !f.egen ? a.n.has(f.k) && (!f.kl || !a.s.kl || a.s.kl === f.kl) : Ordnare.lika(a.s.x, f.x)); f.pa = !f.finns; }
   ritaForslag(text);
 }
 let forText = '';
 function ritaForslag(text) {
-  if (text != null) forText = text; const g = [0, 1].map(d => forslag.map((f, i) => ({f, i})).filter(a => a.f.dag === d && !a.f.finns)), fi = forslag.map((f, i) => ({f, i})).filter(a => a.f.finns), n = forslag.filter(f => f.pa).length;
+  if (text != null) forText = text; const dgr = [...new Set(forslag.filter(f => !f.finns).map(f => f.dag))].sort((a, b) => a - b), g = dgr.map(d => forslag.map((f, i) => ({f, i})).filter(a => a.f.dag === d && !a.f.finns)), fi = forslag.map((f, i) => ({f, i})).filter(a => a.f.finns), n = forslag.filter(f => f.pa).length;
   const rad = ({f, i}) => { const D = hamta(f.dg), t = plats(f, D); return `<li><button data-a="valj" data-i="${i}" aria-pressed="${f.pa}"><span class="r">${BOCK}</span><span>${esc(f.x)}<small>${f.kl ? vis(f.kl) : (t.b.t ? vis(t.b.t) + ' ' : '') + esc(t.b.n)}${f.imp ? ', super viktigt' : ''}</small></span></button></li>`; };
   const s = a => a.sort((x, y) => minut(x.f.kl || x.f.t || '14:00') - minut(y.f.kl || y.f.t || '14:00')).map(rad).join('');
-  visaArk(`<h2>Så här läggs det in</h2>${g[0].length ? `<h3>Idag</h3><ul class="forh">${s(g[0])}</ul>` : ''}${g[1].length ? `<h3>Imorgon</h3><ul class="forh">${s(g[1])}</ul>` : ''}${fi.length ? `<h3>Stod redan i listan</h3><ul class="forh">${s(fi)}</ul>` : ''}<button class="knapp" data-a="laggin" ${n ? '' : 'disabled'}>${n ? 'Lägg in ' + saker(n) : 'Inget nytt att lägga in'}</button><button class="knapp tva" data-a="andratext">Ändra texten</button>`, true);
+  visaArk(`<h2>Så här läggs det in</h2>${g.map((a, i) => `<h3>${esc(langt(dgr[i]))}</h3><ul class="forh">${s(a)}</ul>`).join('')}${fi.length ? `<h3>Stod redan i listan</h3><ul class="forh">${s(fi)}</ul>` : ''}<button class="knapp" data-a="laggin" ${n ? '' : 'disabled'}>${n ? 'Lägg in ' + saker(n) : 'Inget nytt att lägga in'}</button><button class="knapp tva" data-a="andratext">Ändra texten</button>`, true);
 }
 function plats(f, D) {                                                  // vilken del av dagen, och var i den delen
   const idag = f.dg === dagAv(nu()), n = hmNu(); let t = f.kl || f.t || (idag ? n : '14:00'), sent = false; if (idag && !f.kl && minut(t) < minut(n)) { t = n; sent = true; }
   const b = delFor(D, t); let i = -1; if (!sent && (f.kl || f.t)) { const r = minut(f.kl || f.t); i = b.s.findIndex(s => !s.k && rang(s, b) > r); } return {b, i: i < 0 ? b.s.length : i};
 }
 function rang(s, b) { if (s.kl) return minut(s.kl); let r = -1; for (const k of Ordnare.nycklar(s.x)) for (const t of Ordnare.plats(k) || []) { const m = minut(t); if (r < 0 || (b.t && m >= minut(b.t) && r < minut(b.t))) r = m; } return r; }
-function laggIn() { minns(); const v = forslag.filter(f => f.pa); for (const f of v) { const D = hamta(f.dg), p = plats(f, D); p.b.s.splice(p.i, 0, nySak({id: 'e' + (++S.nr) + nu().toString(36), x: f.x, imp: f.imp ? 1 : 0, kl: f.kl || ''})); } spara(); stangArk(); visat = null; rita(); sag(v.length === 1 ? '1 sak ligger på plats' : v.length + ' saker ligger på plats', true); }
+function laggIn() { minns(); const v = forslag.filter(f => f.pa); for (const f of v) { const D = hamta(f.dg), p = plats(f, D); p.b.s.splice(p.i, 0, nySak({id: 'e' + (++S.nr) + nu().toString(36), x: f.x, imp: f.imp ? 1 : 0, kl: f.kl || ''})); } spara(); stangArk(); visat = null; rita(); const d1 = new Set(v.map(f => f.dag)), var_ = d1.size === 1 && v[0].dag !== vdag ? 'på ' + (v[0].dag ? v[0].dag === 1 ? 'imorgon' : dagNamn(v[0].dg) : 'idag') : 'på plats'; sag(saker(v.length) + ' ligger ' + var_, true); }
 
 /* ändra en sak */
 let ank = null;
 function sakArk(id) {
   const h = hittaSak(id); if (!h) return; const {s, D: DD, b} = h; ank = {id, imp: !!s.imp, rut: !!s.rut};
-  visaArk(`<h2>Ändra</h2><label class="falt"><span>Vad</span><input id="aX" value="${esc(s.x)}" autocomplete="off"></label><label class="falt"><span>Anteckning</span><input id="aN" value="${esc(s.n)}" autocomplete="off"></label><label class="falt"><span>När</span><select id="aB">${DD.b.map(q => `<option value="${esc(q.id)}"${q === b ? ' selected' : ''}>${q.t ? vis(q.t) + ' ' : ''}${esc(q.n)}</option>`).join('')}</select></label>
+  visaArk(`<h2>Ändra</h2><label class="falt"><span>Vad</span><input id="aX" value="${esc(s.x)}" autocomplete="off"></label><label class="falt"><span>Anteckning</span><input id="aN" value="${esc(s.n)}" autocomplete="off"></label><label class="falt"><span>Dag</span><select id="aD">${Array.from({length: 15}, (_, i) => dagAv(nu(), i)).concat(h.dag < dagAv(nu()) || h.dag > dagAv(nu(), 14) ? [h.dag] : []).map((d, i) => `<option value="${d}"${d === h.dag ? ' selected' : ''}>${esc(i < 15 ? langt(i) : stor(dagNamn(d)))}</option>`).join('')}</select></label><label class="falt" id="aBf"><span>När</span><select id="aB">${DD.b.map(q => `<option value="${esc(q.id)}"${q === b ? ' selected' : ''}>${q.t ? vis(q.t) + ' ' : ''}${esc(q.n)}</option>`).join('')}</select></label>
   <div style="margin-top:12px"><button class="val" data-a="vImp" aria-pressed="${ank.imp}">Super viktigt<i></i></button><button class="val" data-a="vRut" aria-pressed="${ank.rut}">Kom tillbaka varje dag<i></i></button></div>
   <button class="knapp" data-a="aspara">Spara</button><div class="par"><button class="knapp tva" data-a="upp">Flytta upp</button><button class="knapp tva" data-a="ner">Flytta ner</button></div>${h.dag === dagAv(nu()) ? '<button class="knapp tva" data-a="imorgon">Gör imorgon i stället</button>' : h.dag === dagAv(nu(), 1) ? '<button class="knapp tva" data-a="idag">Gör idag i stället</button>' : ''}<button class="knapp bort" data-a="tabort">Ta bort</button>`);
 }
 function sparaSak() {
   const h = hittaSak(ank.id); if (!h) return; minns(); const {s, b, D: DD, i} = h, x = $('#aX').value.trim(); if (x) s.x = x; s.n = $('#aN').value.trim(); s.imp = ank.imp ? 1 : 0;
-  const till = DD.b.find(q => q.id === $('#aB').value) || b; if (till !== b) { b.s.splice(i, 1); till.s.push(s); s.kl = ''; }
-  if (ank.rut && !s.rut) { s.rut = 'u' + (++S.nr); S.rut.push({id: s.rut, b: till.t || '19:00', x: s.x, n: s.n, imp: s.imp, kl: s.kl}); const im = S.dagar[dagAv(nu(), 1)]; if (im && im !== DD) delFor(im, till.t || '19:00').s.push(nySak({id: dagAv(nu(), 1) + ':' + s.rut, x: s.x, n: s.n, imp: s.imp, kl: s.kl, rut: s.rut})); }
-  else if (!ank.rut && s.rut) { const r = s.rut; S.rut = S.rut.filter(q => q.id !== r); s.rut = ''; const im = S.dagar[dagAv(nu(), 1)]; if (im && im !== DD) im.b.forEach(q => q.s = q.s.filter(z => z.rut !== r)); }
+  const nyD = $('#aD').value, annan = nyD && nyD !== h.dag, till = annan ? b : DD.b.find(q => q.id === $('#aB').value) || b; if (till !== b) { b.s.splice(i, 1); till.s.push(s); s.kl = ''; }
+  if (ank.rut && !s.rut) { s.rut = 'u' + (++S.nr); S.rut.push({id: s.rut, b: till.t || '19:00', x: s.x, n: s.n, imp: s.imp, kl: s.kl}); for (const [dg, im] of kommande(h.dag)) delFor(im, till.t || '19:00').s.push(nySak({id: dg + ':' + s.rut, x: s.x, n: s.n, imp: s.imp, kl: s.kl, rut: s.rut})); }
+  else if (!ank.rut && s.rut) { const r = s.rut; S.rut = S.rut.filter(q => q.id !== r); s.rut = ''; for (const [, im] of kommande(h.dag)) im.b.forEach(q => q.s = q.s.filter(z => z.rut !== r)); }
   else if (s.rut) { const r = S.rut.find(q => q.id === s.rut); if (r) { r.x = s.x; r.n = s.n; r.imp = s.imp; if (till.t) r.b = till.t; r.kl = s.kl; } }
+  if (annan) return byteDag(nyD);
   spara(); stangArk(); rita(); sag('Sparat', true);
 }
+const kommande = utom => Object.entries(S.dagar).filter(([d]) => d > dagAv(nu()) && d !== utom);
 function flytta(d) { const h = hittaSak(ank.id); if (!h) return; const {b, i, s, D: DD} = h; b.s.splice(i, 1); if (i + d >= 0 && i + d <= b.s.length) b.s.splice(i + d, 0, s); else { const v = DD.b.filter(q => q.s.length || q === b), n = v[v.indexOf(b) + d]; if (n) d < 0 ? n.s.push(s) : n.s.unshift(s); else b.s.splice(i, 0, s); } spara(); rita(); const n = hittaSak(ank.id); $('#aB').value = n.b.id; const e = $(`[data-id="${CSS.escape(ank.id)}"]`); if (e) e.scrollIntoView({block: 'center'}); }
-function byteDag(plus) { const h = hittaSak(ank.id); if (!h) return; minns(); const dg = dagAv(nu(), plus), till = hamta(dg), {s, b, i} = h; b.s.splice(i, 1); const ks = [...Ordnare.nycklar(s.x)], t = ks.length ? (Ordnare.plats(ks[0]) || [])[0] : ''; const f = {dg, kl: s.kl, t: t || b.t || '14:00'}, p = plats(f, till); s.k = 0; p.b.s.splice(p.i, 0, s); spara(); stangArk(); visat = null; rita(); sag(plus ? 'Flyttad till imorgon' : 'Flyttad till idag', true); }
+function byteDag(plus) { const h = hittaSak(ank.id); if (!h) return; const dg = typeof plus === 'string' ? plus : dagAv(nu(), plus); if (typeof plus !== 'string') minns(); const till = hamta(dg), {s, b, i} = h; b.s.splice(i, 1); const ks = [...Ordnare.nycklar(s.x)], t = ks.length ? (Ordnare.plats(ks[0]) || [])[0] : ''; const f = {dg, kl: s.kl, t: t || b.t || '14:00'}, p = plats(f, till); s.k = 0; p.b.s.splice(p.i, 0, s); spara(); stangArk(); visat = null; rita(); sag('Flyttad till ' + (dg === dagAv(nu()) ? 'idag' : dg === dagAv(nu(), 1) ? 'imorgon' : dagNamn(dg)), true); }
+
+/* välj dag */
+function dagArk() {
+  const rad = i => { const dg = dagAv(nu(), i), E = (P.extra || {})[dg], DD = S.dagar[dg], sp = DD ? alla(DD).filter(s => !s.rut).map(s => s.x) : E ? E.s.map(s => s.x) : [], namn = helg(dg, (DD && DD.n) || (E && E.namn)), a = DD && antal(DD);
+    const u = i === 0 && a ? a[0] + ' av ' + a[1] + ' klara' : sp.length ? sp.slice(0, 3).join(', ') + (sp.length > 3 ? ' och ' + (sp.length - 3) + ' till' : '') : 'Det du gör varje dag';
+    return `<li><button data-a="gadag" data-i="${i}" aria-pressed="${i === vdag}">${esc(langt(i))}${namn ? ', ' + esc(namn) : ''}<small>${esc(u)}</small></button></li>`; };
+  visaArk(`<h2>Välj dag</h2><ul class="dval">${Array.from({length: 15}, (_, i) => rad(i)).join('')}</ul>`, true);
+}
+function gaDag(i) { vdag = i; visat = null; sken = 0; oppna.clear(); rita(); vdag ? scrollTo(0, 0) : tillNu(false); }
 function taBort() { const h = hittaSak(ank.id); if (!h) return; minns(); h.b.s.splice(h.i, 1); if (h.s.rut) S.rut = S.rut.filter(r => r.id !== h.s.rut); spara(); stangArk(); visat = null; rita(); sag(h.s.rut ? 'Borttagen, även från kommande dagar' : 'Borttagen', true); }
 
 /* ny dag: det som inte blev klart */
@@ -595,18 +635,20 @@ function histArk() {
   $$('.dagar canvas').forEach(c => { const [k, n] = antal(S.dagar[c.dataset.d]), W = c.offsetWidth, H = c.offsetHeight; scen(duk(c, W, H), W, H, {ms: tidMs(c.dataset.d, '21:00'), del: n ? k / n : 0, sno: css('--sno'), snoY: H - 14, sken: k === n ? 1 : 0, t: 4000}); });
 }
 async function kopiera() { const t = stor(dagNamn(dag)) + '\n' + D.b.filter(b => b.s.length).map(b => '\n' + (b.t ? vis(b.t) + ' ' : '') + b.n + '\n' + b.s.map(s => (s.k ? '✓ ' : '– ') + s.x).join('\n')).join('\n'); try { await navigator.clipboard.writeText(t); sag('Listan är kopierad'); } catch (e) { sag('Det gick inte att kopiera'); } }
-const hjalpArk = () => visaArk(`<h2>Så funkar appen</h2><ul class="steg"><li>Tryck på en rad när den är klar. Då tänds ett ljus i granarna, och när allt är klart lyser hela skogen.</li><li>Plus: skriv eller prata in allt huller om buller, så lägger appen det i ordning.</li><li>En i taget: visar bara det du ska göra nu.</li><li>Prickarna till höger: ändra, flytta till imorgon eller låt saken komma tillbaka varje dag.</li><li>Dagen byts klockan 04.00. Då frågar appen vad du vill ta med dig från dagen innan.</li></ul><p>Himlen följer solen och månen över Umeå. Allt du bockar av och skriver in ligger bara i den här telefonen.</p>`);
+const hjalpArk = () => visaArk(`<h2>Så funkar appen</h2><ul class="steg"><li>Tryck på en rad när den är klar. Då tänds ett ljus i granarna, och när allt är klart lyser hela skogen.</li><li>Plus: skriv eller prata in allt huller om buller, så lägger appen det i ordning.</li><li>En i taget: visar bara det du ska göra nu.</li><li>Prickarna till höger: ändra, flytta till en annan dag eller låt saken komma tillbaka varje dag.</li><li>Tryck på datumet högst upp för att se en annan dag.</li><li>Dagen byts klockan 04.00. Då frågar appen vad du vill ta med dig från dagen innan.</li></ul><p>Himlen följer solen och månen över Umeå. Allt du bockar av och skriver in ligger bara i den här telefonen.</p>`);
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), hem = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
 const hemArk = () => visaArk(`<h2>Lägg Listan på hemskärmen först</h2><p>Det du bockar av här i Safari följer inte med till appen.</p><ol class="steg" style="list-style:none"><li>Tryck på Dela, fyrkanten med en pil upp. Syns den inte trycker du först på de tre prickarna.</li><li>Välj Lägg till på hemskärmen.</li><li>Öppna Listan från hemskärmen.</li></ol><button class="knapp" data-a="stang">Jag förstår</button>`);
 
 /* ---------- tryck ---------- */
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-a],[data-dag],#en,#plus,#kvar,#rost button,#himmel'); if (!el) return; const id = (el.closest('[data-id]') || el).dataset.id;
+  const el = e.target.closest('[data-a],[data-dag],#hDag,#en,#plus,#kvar,#rost button,#himmel'); if (!el) return; const id = (el.closest('[data-id]') || el).dataset.id;
   if (el.id === 'en') return oppnaFokus(); if (el.id === 'plus') return nyArk(); if (el.id === 'kvar') { const s = SEK.find(s => s.b.s.some(x => !x.k)); return s && tillDel(s.b, true); }
+  if (el.id === 'hDag') return dagArk();
   if (el.id === 'himmel') { if (!lugnt) snoa(himmel.offsetWidth, HH, 60, false); return; } if (el.closest('#rost')) return angra();
-  if (el.dataset.dag != null) { vdag = +el.dataset.dag; visat = null; sken = 0; oppna.clear(); rita(); vdag ? scrollTo(0, 0) : tillNu(false); return; }
+  if (el.dataset.dag != null) { const i = +el.dataset.dag; return i === 1 && vdag > 1 ? dagArk() : gaDag(i); }
   switch (el.dataset.a) {
     case 'bocka': return bocka(id); case 'sak': return sakArk(id); case 'fall': oppna.add(id); rita(); return tillDel(D.b.find(b => b.id === id), true);
+    case 'dagval': return dagArk(); case 'gadag': stangArk(); return gaDag(+el.dataset.i);
     case 'hist': return histArk(); case 'kopiera': return kopiera(); case 'hjalp': return hjalpArk(); case 'stang': return stangArk();
     case 'ordna': return ordna(); case 'valj': forslag[+el.dataset.i].pa = !forslag[+el.dataset.i].pa; { const y = ark.scrollTop; ritaForslag(); ark.scrollTop = y; } return; case 'andratext': return nyArk(forText); case 'laggin': return laggIn();
     case 'vImp': ank.imp = !ank.imp; return el.setAttribute('aria-pressed', ank.imp); case 'vRut': ank.rut = !ank.rut; return el.setAttribute('aria-pressed', ank.rut);
