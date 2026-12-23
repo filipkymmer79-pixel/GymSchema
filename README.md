@@ -1089,9 +1089,9 @@ Dagens lista som app: https://filipkymmer79-pixel.github.io/GymSchema/listan/ �
 - **Himlen** följer solen och månen över Umeå på riktigt: solhöjden räknas ut för klockslaget, och månen har rätt fas. När man rullar i listan går dagen förbi på himlen. Varje sak som bockas av tänder ljus i granarna. När allt är klart lyser hela skogen, stjärnan tänds och norrskenet kommer. Ett tryck på himlen ger snö.
 - **Listan** är delad i tider. Ett tryck på raden bockar av, och ett till tar bort bocken. En del där allt är klart fälls ihop, och nästa kommer fram. *Nu* sitter på det som är näst på tur. En sak med klockslag går före när det är dags. Rader med telefonnummer har knappen *Ring*.
 - **En i taget** visar bara det som är näst på tur, med *Klar* och *Hoppa över*.
-- **Plus**: man skriver eller pratar in allt huller om buller. Appen delar upp texten, rättar till kända saker trots stavfel, hittar klockslag och *imorgon*, plockar bort det som redan står i listan och visar var allt hamnar innan det läggs in. Det sker i telefonen, utan AI och utan nät.
-- **Prickarna** på raden: ändra text, anteckning och tid, *Super viktigt*, *Kom tillbaka varje dag*, flytta upp och ner, *Gör imorgon i stället* och *Ta bort*. Det mesta går att ångra.
-- **Imorgon** fylls av det som kommer varje dag. Dagen byts klockan fyra på natten, och då frågar appen vad som ska följa med av det som inte blev klart.
+- **Plus**: man skriver eller pratar in allt huller om buller. Appen delar upp texten, rättar till kända saker trots stavfel, hittar klockslag och dagar (*imorgon*, *fredag*, *den 25*, *25 december*, *juldagen*), plockar bort det som redan står i listan och visar var allt hamnar innan det läggs in. Det sker i telefonen, utan AI och utan nät.
+- **Prickarna** på raden: ändra text, anteckning och tid, *Super viktigt*, *Kom tillbaka varje dag*, flytta upp och ner, byta dag, *Gör imorgon i stället* och *Ta bort*. Det mesta går att ångra.
+- **Imorgon** fylls av det som kommer varje dag. Ett tryck på datumet högst upp visar de närmaste två veckorna, och varje dag går att öppna och planera. Dagen byts klockan fyra på natten, och då frågar appen vad som ska följa med av det som inte blev klart.
 - **Tidigare dagar** visar varje dag som en skog med så många ljus som det blev klara saker.
 
 Appen kan inte larma när den är stängd. Allt sparas bara på telefonen: listorna i `listan.v1` och nyckeln i `listan.k`. Ljust eller mörkt följer telefonens inställning. Innehållspolicyn släpper bara fram filer från samma adress.
@@ -1108,8 +1108,10 @@ Så läggs en ny lista in: `LISTAN_K=… python3 listan/tools/las.py oppna inneh
 - `rut` – det som kommer varje dag, `mall` – delarna i en vanlig dag, `extra` – det som bara gäller ett visst datum.
 - `bok` – orden för sorteringen: `k`, `x`, `p` (det man kan skriva; `*` betyder att början räcker och `!` att ordet måste stämma helt), `t` (vanlig tid) och `a` (ord som får följa med utan att räknas som något eget).
 
-Appen lägger bara in saker och delar vars `id` den inte har sett förut. Bockar och egna ändringar rörs aldrig, så en ändrad rad behöver ett nytt `id`.
+- `ratt` – rättelser av rader som redan ligger i telefonen: `id`, `f` (fältet), `fran` och `till`. De görs en gång, och bara om raden är orörd.
 
-Kontrollerat i Chromium med iPhone-mått på 320, 375, 390, 420 och 430 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ta bort bocken, en hel del klar, lägga till huller om buller med Filips egna listor, ändra, flytta, varje dag, ta bort och ångra, en i taget, imorgon, dagsbytet klockan fyra, tidigare dagar, allt klart, utan nät, att inget går utanför skärmen och att knapparna är stora nog.
+Appen lägger bara in saker och delar vars `id` den inte har sett förut. Bockar och egna ändringar rörs aldrig, så en ändrad rad behöver ett nytt `id` eller en rättelse i `ratt`.
+
+Kontrollerat i Chromium med iPhone-mått på 320, 375, 390, 420 och 430 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ta bort bocken, en hel del klar, lägga till huller om buller med Filips egna listor, ändra, flytta, varje dag, ta bort och ångra, en i taget, imorgon och andra dagar, att nya saker och rättelser kommer in utan att bockarna försvinner, dagsbytet klockan fyra, tidigare dagar, allt klart, utan nät, att inget går utanför skärmen och att knapparna är stora nog.
 
 **Inte provat:** en riktig iPhone – särskilt att nyckeln följer med till hemskärmen och *Ring*-knappen.
