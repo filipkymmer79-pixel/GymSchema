@@ -1081,3 +1081,35 @@ För att ändra innehållet: öppna filerna med nyckeln, ändra JSON eller bilde
 Kontrollerat i Chromium med iPhone-mått på 320 och 390 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ångra, veckans räknare, dagsbytet klockan fyra, alla 70 recept och deras tidsordning, laga med timrar, hjulet, listan till mataffären och delningen, köp och ångra, sök, alla avsnitt, böckerna och frågorna dagen efter, övningarna, andningen, egna bilder, kalenderfilen (rader högst 75 byte), kopian ut, *Börja om* och kopian in igen, bakåtknappen, att allt öppnas utan nät, att inget går utanför skärmen och att ingenting hämtas utifrån.
 
 **Inte provat:** en riktig iPhone – särskilt att nyckeln följer med till hemskärmen, delningsmenyn, ljudet och att skärmen hålls tänd under matlagningen.
+
+## Listan
+
+Dagens lista som app: https://filipkymmer79-pixel.github.io/GymSchema/listan/ – den öppnas med länken från Claude, som slutar på en nyckel efter `#k=`. Öppna länken i Safari och välj *Dela → Lägg till på hemskärmen* innan något bockas av, för appen på hemskärmen har ett eget minne.
+
+- **Himlen** följer solen och månen över Umeå på riktigt: solhöjden räknas ut för klockslaget, och månen har rätt fas. När man rullar i listan går dagen förbi på himlen. Varje sak som bockas av tänder ljus i granarna. När allt är klart lyser hela skogen, stjärnan tänds och norrskenet kommer. Ett tryck på himlen ger snö.
+- **Listan** är delad i tider. Ett tryck på raden bockar av, och ett till tar bort bocken. En del där allt är klart fälls ihop, och nästa kommer fram. *Nu* sitter på det som är näst på tur. En sak med klockslag går före när det är dags. Rader med telefonnummer har knappen *Ring*.
+- **En i taget** visar bara det som är näst på tur, med *Klar* och *Hoppa över*.
+- **Plus**: man skriver eller pratar in allt huller om buller. Appen delar upp texten, rättar till kända saker trots stavfel, hittar klockslag och *imorgon*, plockar bort det som redan står i listan och visar var allt hamnar innan det läggs in. Det sker i telefonen, utan AI och utan nät.
+- **Prickarna** på raden: ändra text, anteckning och tid, *Super viktigt*, *Kom tillbaka varje dag*, flytta upp och ner, *Gör imorgon i stället* och *Ta bort*. Det mesta går att ångra.
+- **Imorgon** fylls av det som kommer varje dag. Dagen byts klockan fyra på natten, och då frågar appen vad som ska följa med av det som inte blev klart.
+- **Tidigare dagar** visar varje dag som en skog med så många ljus som det blev klara saker.
+
+Appen kan inte larma när den är stängd. Allt sparas bara på telefonen: listorna i `listan.v1` och nyckeln i `listan.k`. Ljust eller mörkt följer telefonens inställning. Innehållspolicyn släpper bara fram filer från samma adress.
+
+Mappen är fristående: `index.html` (utseende och kod i samma fil), `sw.js` (sidan hämtas från nätet först, i högst 2,5 sekunder, och annars ur minnet; bara appens egna `listan-`-cacher städas), `manifest.webmanifest`, `manifest-ios.webmanifest` (utan `start_url`, så att nyckeln följer med till hemskärmen), ikonerna och typsnittet Lexend (`listan/fonts/`, SIL OFL, licensen ligger bredvid).
+
+### Innehållet ligger låst
+
+Repot är öppet för alla, så listan, det som kommer varje dag och orden som sorteringen känner igen står inte i klartext här. De ligger i `data.enc`: IV (12 byte) + AES-128-GCM (chiffertext + tagg). Nyckeln är 16 slumpade byte (base64url, 22 tecken) och står bara i Filips länk och i hans privata Claude-artifact *Schema 17–19 nov* (`meta/listan`). Byt inte nyckel, för då slutar appen på hemskärmen att fungera.
+
+Så läggs en ny lista in: `LISTAN_K=… python3 listan/tools/las.py oppna innehall.json` (spara filen utanför repot), ändra, och sedan `… las innehall.json`, som låser och höjer versionen i `index.html` och `sw.js`. Klartexten är JSON:
+
+- `dagar` – datum → `namn` och `b`, delarna av dagen. En del har `id`, `t` (klockslag, tomt för en del utan tid), `n` (namn), `v` (villkoret som visas i stället för en tid) och `s`, sakerna: `id`, `x` (text), `n` (anteckning), `imp`, `kl` (eget klockslag) och `tel`.
+- `rut` – det som kommer varje dag, `mall` – delarna i en vanlig dag, `extra` – det som bara gäller ett visst datum.
+- `bok` – orden för sorteringen: `k`, `x`, `p` (det man kan skriva; `*` betyder att början räcker och `!` att ordet måste stämma helt), `t` (vanlig tid) och `a` (ord som får följa med utan att räknas som något eget).
+
+Appen lägger bara in saker och delar vars `id` den inte har sett förut. Bockar och egna ändringar rörs aldrig, så en ändrad rad behöver ett nytt `id`.
+
+Kontrollerat i Chromium med iPhone-mått på 320, 375, 390, 420 och 430 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ta bort bocken, en hel del klar, lägga till huller om buller med Filips egna listor, ändra, flytta, varje dag, ta bort och ångra, en i taget, imorgon, dagsbytet klockan fyra, tidigare dagar, allt klart, utan nät, att inget går utanför skärmen och att knapparna är stora nog.
+
+**Inte provat:** en riktig iPhone – särskilt att nyckeln följer med till hemskärmen och *Ring*-knappen.

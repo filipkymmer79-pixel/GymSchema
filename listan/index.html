@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Listan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Dagens lista under en himmel som följer solen. Varje sak du bockar av tänder ljus i granarna.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self';connect-src 'self';form-action 'none';base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Listan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#4F9FDC">
+<link rel="manifest" href="manifest-ios.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lexend;src:url(fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--ink:#12161C;--mut:#55606E;--linje:#E4E7EB;--sno:#FFFFFF;--rod:#C8102E;--rosa:#FDECEE;--gron:#0E7C55;--bock:#FFFFFF;--nu:#FFF1CC;--falt:#EEF2F7;--kant:#12161C;
+  --sa:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--H:calc(190px + var(--sa));color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--ink:#EDF1FA;--mut:#A9B5CE;--linje:#28335C;--sno:#0E1433;--rod:#FF95A1;--rosa:#3A1B3C;--gron:#45CF98;--bock:#0A1B16;--nu:#33305C;--falt:#1C2550;--kant:#A9B5CE;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--sno);overscroll-behavior-y:none}
+body{font-family:Lexend,system-ui,sans-serif;font-weight:500;font-size:17px;line-height:1.4;color:var(--ink);background:var(--sno);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input,textarea,select{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rod);outline-offset:3px;border-radius:10px}
+html.last,html.last body{overflow:hidden}
+
+/* himlen */
+#himmel{position:fixed;inset:0 0 auto;height:var(--H);z-index:4;overflow:hidden;--c:0;transform:translateY(calc(var(--c)*-1px));will-change:transform;-webkit-user-select:none;user-select:none}
+#himmel canvas{position:absolute;inset:0;width:100%;height:100%}
+.ht{position:absolute;left:20px;right:20px;top:calc(var(--sa) + 12px);transform:translateY(calc(var(--c)*.62px)) scale(calc(1 - var(--c)*.005));transform-origin:0 0;pointer-events:none;color:#12161C}
+.ht.ljus{color:#fff}
+#hRad{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:14px;line-height:20px;opacity:calc(1 - var(--c)/34)}
+#hAntal{font-variant-numeric:tabular-nums;white-space:nowrap}
+#hTid{font-weight:800;font-size:52px;line-height:55px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#hNamn{font-weight:700;font-size:20px;line-height:26px;max-width:56%;letter-spacing:-.01em}
+#kvar{position:fixed;z-index:5;left:50%;bottom:calc(84px + var(--sb));transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:var(--ink);color:var(--sno);border-radius:22px;height:44px;padding:0 18px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 6px 18px rgba(9,14,38,.28)}
+
+#kvar svg{width:15px;height:15px;fill:none;stroke:var(--sno);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* listan */
+#lista{max-width:640px;margin:0 auto;padding:calc(var(--H) + 6px) 20px calc(150px + var(--sb));min-height:100dvh}
+section{padding-bottom:4px}
+.bh{display:flex;align-items:baseline;gap:10px;padding:30px 0 8px;font-size:17px;font-weight:700;line-height:1.25}
+.bh b{font-weight:800;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bh.gomd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ul{list-style:none}
+.rad{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:20px;align-items:center;min-height:62px;padding:12px 0}
+.rad+.rad::before{content:"";position:absolute;left:54px;right:0;top:0;height:1px;background:var(--linje)}
+.rad.imp:not(.klar),.rad.nu{margin:5px -10px;padding:12px 10px;border-radius:16px}
+.rad.imp:not(.klar){background:var(--rosa)}
+.rad.nu:not(.imp){background:var(--nu)}
+.rad.imp:not(.klar)::before,.rad.nu::before,.rad.imp:not(.klar)+.rad::before,.rad.nu+.rad::before{display:none}
+.ruta{width:34px;height:34px;border-radius:9px;border:2.2px solid var(--kant);background:var(--sno);display:block;position:static}
+.ruta::after{content:"";position:absolute;inset:0;border-radius:16px}
+.ruta svg{display:block;width:100%;height:100%;fill:none;stroke:var(--bock);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32;stroke-dashoffset:32}
+.imp:not(.klar) .ruta{border-color:var(--rod)}
+.klar .ruta{background:var(--gron);border-color:var(--gron)}
+.klar .ruta svg{stroke-dashoffset:0}
+.nyss .ruta{animation:tryck .34s cubic-bezier(.3,1.6,.5,1)}
+.nyss .ruta svg{animation:bocka .3s .06s ease-out both}
+@keyframes tryck{0%{transform:scale(.8)}100%{transform:scale(1)}}
+@keyframes bocka{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
+.x{font-weight:600;font-size:19px;line-height:25px;letter-spacing:-.005em;overflow-wrap:anywhere;text-wrap:pretty}
+.n{font-size:14.5px;line-height:20px;color:var(--mut);margin-top:1px;overflow-wrap:anywhere}
+.imp:not(.klar) .n{color:var(--rod);font-weight:600}
+.klar .x{color:var(--mut);font-weight:500;text-decoration:line-through;text-decoration-thickness:1.5px}
+.nutag{display:block;font-weight:700;font-size:14px;line-height:19px}
+.hger{display:flex;align-items:center;gap:2px;position:relative;z-index:1;margin-left:-10px}
+.ring{display:inline-flex;align-items:center;height:44px;padding:0 15px;border-radius:22px;background:var(--rod);color:var(--sno);font-weight:700;font-size:15px;text-decoration:none}
+.rad:not(.imp) .ring{background:var(--ink)}
+.mer{width:40px;height:44px;margin-right:-10px;color:var(--mut);display:grid;place-items:center}
+.mer svg{width:22px;height:22px;fill:currentColor}
+.fal{display:flex;width:100%;align-items:center;gap:14px;min-height:52px;text-align:left;font-weight:600;font-size:16px;color:var(--mut);border-bottom:1px solid var(--linje)}
+.fal i{flex:0 0 26px;height:26px;border-radius:7px;background:var(--gron);display:grid;place-items:center}
+.fal svg{width:26px;height:26px;fill:none;stroke:var(--bock);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+.fal span{margin-left:auto;font-weight:500;font-size:14.5px}
+.fot{margin-top:34px;padding-top:18px;border-top:1px solid var(--linje);color:var(--mut);font-size:15px;line-height:22px}
+.fot div{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
+.lank{min-height:44px;font-weight:600;font-size:15.5px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+
+/* knapparna längst ner */
+#bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--sno);border-top:1px solid var(--linje);padding:9px 16px calc(9px + var(--sb))}
+#bar>div{max-width:608px;margin:0 auto;display:flex;gap:9px;align-items:center}
+.seg{display:flex;flex:1 1 auto;background:var(--falt);border-radius:16px;padding:4px}
+.seg button{flex:1 1 0;height:44px;border-radius:12px;font-weight:600;font-size:16px;color:var(--mut);padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--sno);color:var(--ink);box-shadow:0 1px 4px rgba(9,14,38,.16)}
+#en{height:52px;padding:0 15px;border-radius:16px;background:var(--falt);font-weight:600;font-size:16px;white-space:nowrap}
+#plus{flex:0 0 56px;height:52px;border-radius:16px;background:var(--ink);display:grid;place-items:center}
+#plus svg{width:24px;height:24px;stroke:var(--sno);stroke-width:3.2;stroke-linecap:round}
+
+/* en sak i taget */
+#fokus{position:fixed;inset:0;z-index:20;background:#1B2257;color:#12161C;overflow:hidden}
+#fokus.ljus{color:#fff}
+#fokus canvas{position:absolute;inset:0;width:100%;height:100%}
+.fo{position:absolute;inset:calc(var(--sa) + 8px) 0 0;display:flex;flex-direction:column;padding:0 24px}
+.fotop{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600;font-size:15px}
+.fotop button{height:48px;padding:0 4px;font-weight:700;font-size:16px}
+.fomitt{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:12px;max-width:600px}
+.foX{font-weight:800;font-size:clamp(34px,10.4vw,56px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word}
+.foN{font-weight:600;font-size:18px;line-height:26px;margin-top:14px}
+.fobot{height:calc(228px + var(--sb));padding-top:72px;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.klarknapp{grid-column:1/-1;height:66px;border-radius:20px;background:var(--gron);color:var(--bock);font-weight:800;font-size:23px}
+.fobot .ring{height:52px;border-radius:16px;justify-content:center;background:var(--ink);font-size:16px}
+.hoppa{height:52px;border-radius:16px;background:var(--falt);font-weight:700;font-size:16px}
+.fobot .hoppa:last-child:nth-child(2){grid-column:1/-1}
+
+/* rutor som kommer upp */
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:640px;margin:0 auto;max-height:calc(100dvh - var(--sa) - 18px);border:0;border-radius:26px 26px 0 0;background:var(--sno);color:var(--ink);padding:22px 20px calc(20px + var(--sb));overflow:auto;overscroll-behavior:contain}
+dialog.hel{inset:calc(var(--sa) + 10px) 0 0;height:calc(100dvh - var(--sa) - 10px);max-height:none}
+dialog::backdrop{background:rgba(8,12,34,.56)}
+dialog[open]{animation:upp .26s cubic-bezier(.2,.9,.3,1)}
+@keyframes upp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+dialog h2{font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.03em;padding-right:52px;text-wrap:balance}
+dialog h2:focus{outline:none}
+dialog h3{font-weight:700;font-size:16px;margin:20px 0 4px}
+dialog p{color:var(--mut);font-size:16px;line-height:23px;margin-top:8px}
+.stang{position:absolute;top:14px;right:12px;width:48px;height:48px;display:grid;place-items:center}
+.stang svg{width:20px;height:20px;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.falt{display:block;margin-top:16px}
+.falt>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.falt input,.falt textarea,.falt select{width:100%;font-size:18px;line-height:26px;font-weight:500;background:var(--falt);border-radius:14px;padding:12px 14px;min-height:52px;resize:none;-webkit-appearance:none;appearance:none}
+.falt textarea.stor{min-height:210px}
+.val{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;font-weight:600;border-bottom:1px solid var(--linje);width:100%;text-align:left}
+.val i{flex:0 0 52px;height:32px;border-radius:16px;background:var(--linje);position:relative;transition:background .16s}
+.val i::after{content:"";position:absolute;width:26px;height:26px;border-radius:13px;left:3px;top:3px;background:#fff;box-shadow:0 1px 3px rgba(9,14,38,.35);transition:transform .16s}
+.val[aria-pressed=true] i{background:var(--gron)}
+.val[aria-pressed=true] i::after{transform:translateX(20px)}
+.stor{}
+.knapp{display:block;width:100%;min-height:56px;border-radius:18px;background:var(--ink);color:var(--sno);font-weight:700;font-size:18px;margin-top:18px;padding:0 16px}
+.knapp.tva{background:var(--falt);color:var(--ink);margin-top:10px}
+.knapp.bort{background:none;color:var(--rod);margin-top:4px}
+.knapp:disabled{opacity:.4}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par .knapp{margin-top:10px;font-size:16px}
+.forh{list-style:none}
+.forh button{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:center;width:100%;text-align:left;min-height:50px;padding:7px 0;font-weight:600;font-size:17px;line-height:23px;border-bottom:1px solid var(--linje)}
+.forh .r{width:26px;height:26px;border-radius:7px;border:2px solid var(--kant);display:block}
+.forh .r svg{display:block;width:100%;height:100%;fill:none;stroke:none;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.forh [aria-pressed=true] .r{background:var(--gron);border-color:var(--gron)}
+.forh [aria-pressed=true] .r svg{stroke:var(--bock)}
+.forh [aria-pressed=false]{color:var(--mut)}
+.forh small{display:block;font-weight:500;font-size:14px;line-height:19px;color:var(--mut)}
+.steg{margin:14px 0 0;padding:0;counter-reset:s}
+.steg li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:8px 0;font-weight:500;font-size:17px;line-height:24px}
+.steg li::before{content:counter(s);width:30px;height:30px;border-radius:15px;background:var(--ink);color:var(--sno);font-weight:700;font-size:15px;display:grid;place-items:center}
+.dagar{display:grid;gap:12px;margin-top:14px}
+.dagar div{position:relative;border-radius:18px;overflow:hidden;height:112px;color:#fff}
+.dagar canvas{position:absolute;inset:0;width:100%;height:100%}
+.dagar b{position:absolute;left:16px;top:12px;font-weight:700;font-size:17px}
+.dagar span{position:absolute;left:16px;top:36px;font-weight:600;font-size:14.5px}
+#rost{position:fixed;z-index:40;left:50%;bottom:calc(88px + var(--sb));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--sno);border-radius:18px;padding:4px 6px 4px 18px;display:flex;align-items:center;gap:8px;min-height:52px;font-weight:600;font-size:16px;max-width:calc(100% - 32px);transition:opacity .2s,transform .2s}
+#rost.pa{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#rost button{height:44px;padding:0 12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#rost button:empty{display:none}
+.gnista{position:fixed;z-index:30;left:-7px;top:-7px;width:14px;height:14px;border-radius:7px;background:#FFE9A6;box-shadow:0 0 14px 6px rgba(255,205,96,.85);pointer-events:none}
+#las{position:fixed;inset:0;z-index:50;background:#1B2257;color:#fff;overflow:auto}
+#las canvas{position:absolute;inset:0;width:100%;height:100%}
+#las div{position:relative;max-width:520px;margin:0 auto;padding:calc(var(--sa) + 60px) 24px 40px}
+#las h1{font-weight:800;font-size:44px;letter-spacing:-.035em;line-height:1.05}
+#las p{margin:12px 0 18px;font-size:18px;line-height:26px}
+#las input{width:100%;height:56px;border-radius:16px;background:#fff;color:#12161C;padding:0 16px;font-size:17px}
+#las button{width:100%;height:58px;border-radius:18px;margin-top:12px;background:#FFC94A;color:#12161C;font-weight:800;font-size:18px}
+#las small{display:block;min-height:24px;margin-top:10px;font-size:15px;font-weight:600}
+#hap{position:fixed;left:-99px;top:0;opacity:0;pointer-events:none}
+@media(max-width:359px){.x{font-size:18px}#en{padding:0 11px;font-size:15px}.seg button{font-size:15px}#plus{flex-basis:50px}.rad{column-gap:14px}.rad+.rad::before{left:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="himmel"><canvas id="duk" aria-hidden="true"></canvas>
+  <div class="ht" id="ht"><div id="hRad"><span id="hDag"></span><span id="hAntal"></span></div><div id="hTid"></div><h1 id="hNamn"></h1></div>
+</header>
+<button id="kvar" hidden></button>
+<main id="lista"></main>
+<nav id="bar"><div>
+  <div class="seg" role="group" aria-label="Dag"><button data-dag="0" aria-pressed="true">Idag</button><button data-dag="1" aria-pressed="false">Imorgon</button></div>
+  <button id="en">En i taget</button>
+  <button id="plus" aria-label="Lägg till saker"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></button>
+</div></nav>
+<div id="fokus" hidden role="dialog" aria-label="En sak i taget"><canvas id="fduk" aria-hidden="true"></canvas><div class="fo" id="fo"></div></div>
+<dialog id="ark"></dialog>
+<div id="rost" role="status"><span></span><button></button></div>
+<div id="las" hidden><canvas id="lduk" aria-hidden="true"></canvas><div>
+  <h1>Listan</h1><p>Listan är låst. Öppna länken du fick av Claude, eller klistra in den här.</p>
+  <input id="lasIn" aria-label="Länken" placeholder="Klistra in länken" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="lasKn">Öppna listan</button><small id="lasFel" role="alert"></small></div></div>
+<label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+<script>
+/* Ordnaren: tar en text som är skriven huller om buller och gör den till saker i rätt ordning.
+   Den känner igen saker trots stavfel, delar upp långa meningar och hittar sådant som redan står i listan.
+   Vilka saker den känner till ligger i det låsta innehållet, inte här. */
+const Ordnare = (function () {
+  const rena = s => String(s).toLowerCase().replace(/[åäáà]/g, 'a').replace(/[öóø]/g, 'o').replace(/[éè]/g, 'e').replace(/[üú]/g, 'u')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+  const kort = w => w.replace(/(.)\1+/g, '$1');                       // dubbelbokstäver skrivs ofta fel
+  const ord = s => rena(s).split(' ').filter(Boolean).map(kort);
+  // avstånd mellan två ord, där två bokstäver i fel ordning räknas som ett fel
+  function avst(a, b, max) {
+    const n = a.length, m = b.length; if (Math.abs(n - m) > max) return max + 1;
+    let p2 = null, p = Array.from({length: m + 1}, (_, i) => i);
+    for (let i = 1; i <= n; i++) {
+      const r = [i]; let min = i;
+      for (let j = 1; j <= m; j++) {
+        const lika = a[i - 1] === b[j - 1] ? 0 : 1;
+        let v = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + lika);
+        if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        r[j] = v; if (v < min) min = v;
+      }
+      if (min > max) return max + 1; p2 = p; p = r;
+    }
+    return p[m];
+  }
+  const tal = L => L <= 4 ? 0 : L <= 6 ? 1 : L <= 9 ? 2 : 3;
+  function passar(p, w) {                                                // p: {o: ordet, s: början räcker, x: måste stämma helt}
+    const L = p.o.length, max = tal(L);
+    if (p.o === w) return true; if (p.x) return false;
+    if (!p.s) return max > 0 && w[0] === p.o[0] ? avst(p.o, w, max) <= max : false;
+    if (w.startsWith(p.o)) return true;
+    if (!max || w[0] !== p.o[0]) return false;
+    for (let l = Math.max(1, L - 1); l <= Math.min(w.length, L + 1); l++) if (avst(p.o, w.slice(0, l), max) <= max) return true;
+    return false;
+  }
+  const STOPP = new Set(ord('på i till med min mitt mina hela lite allt alla sen sedan och jag ja ska måste mig den det de en ett för av hos inne nu direkt också oxå även börja göra gör ta typ super viktigt massa mera mer nytt nya då är så man vi ut in upp ner ned bort att som från idag imorgon imorn igen klar klart kan bara skulle vill fixa plus samt nåt något nån ga får osv tbh btw mycket jätte verkligen sin sitt han hon ge gå kl klockan vid efter innan där här vi ni om bra okej ok kanske ju också haft har hade vara blir bli'));
+  let BOK = [], DELAR;
+  function ladda(bok) {
+    BOK = bok.map(b => Object.assign({}, b, {m: b.p.map(t => t.split(' ').filter(Boolean).map(w => { const s = w.endsWith('*'), x = w.endsWith('!'); return {o: kort(rena(s || x ? w.slice(0, -1) : w)), s, x}; })),
+      sug: new Set(ord(b.a || ''))}));
+  }
+  DELAR = /\s*(?:[,;•·|]|\.(?=\s|$)|\s[-–]\s|\b(?:och\s+sen|sen\s+också|sen|sedan|plus|samt|och\s+även|och\s+oxå|därefter)\b)\s*/i;
+  const OCHVERB = /\s+och\s+(?=(?:hämta?|köpa?|ringa?|boka|lämna|städa|tvätta|diska|betala|mejla|maila|skriva?|läsa?|träna|handla|åka?|duscha|raka|baka|laga|gå|mata|posta|beställa?|spring|springa|plugga|sälja?)\b)/i;
+  // långa meningar utan komma: dela där det kommer ett nytt verb, om det redan finns ett verb före
+  const NYTT = /^(köpa?|ringa?|hämta|lämna|boka|betala|städa|tvätta|handla|mejla|maila|skriva?|träna|klippa?|diska|laga|baka|läsa?|plugga|sälja?|skicka|beställa?|dammsuga?|vattna|byta?)$/i, HJALP = /^(att|och|o|kan|ska|måste|vill|får|be|ber|hjälpa?|med|för|sluta|börja|gå|åka)$/i;
+  function delaVerb(s) { const w = s.split(/\s+/), ut = []; let a = 0, har = false; for (let i = 0; i < w.length; i++) { const v = NYTT.test(w[i]); if (v && har && i - a >= 2 && i < w.length - 1 && !HJALP.test(w[i - 1])) { ut.push(w.slice(a, i).join(' ')); a = i; } if (v) har = true; } ut.push(w.slice(a).join(' ')); return ut; }
+  // alla kända saker i en följd av ord, längsta träffen vinner
+  function hitta(w) {
+    const kand = [];
+    for (const b of BOK) for (const m of b.m) {
+      let bast = null;
+      for (let i = 0; i < w.length; i++) {
+        const tar = [], anv = new Set();
+        for (const p of m) {
+          let hit = -1;
+          for (let j = i; j < Math.min(w.length, i + 6); j++) if (!anv.has(j) && passar(p, w[j])) { hit = j; break; }
+          if (hit < 0) { tar.length = 0; break; }
+          tar.push(hit); anv.add(hit);
+        }
+        if (tar.length === m.length && tar.includes(i)) {
+          const a = Math.min(...tar), z = Math.max(...tar), v = m.reduce((s, p) => s + p.o.length + 3, 0) - (z - a + 1 - m.length) * 1.5;
+          if (!bast || v > bast.v) bast = {b, tar, a, z, v};
+          kand.push({b, tar, a, z, v});
+        }
+      }
+    }
+    kand.sort((x, y) => y.v - x.v);
+    const tagna = new Set(), ut = [];
+    for (const k of kand) { if (k.tar.some(i => tagna.has(i))) continue; k.tar.forEach(i => tagna.add(i)); ut.push(k); }
+    ut.sort((x, y) => x.a - y.a);
+    return {ut, tagna};
+  }
+  const nycklar = s => { const r = new Set(); hitta(ord(s)).ut.forEach(h => r.add(h.b.k)); return r; };
+  const stor = s => { s = s.replace(/\s+/g, ' ').trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+  function klocka(s, knappt) {                                          // hittar ett klockslag
+    let m = s.match(/(?:\bkl(?:ockan)?\.?\s*)?\b([01]?\d|2[0-3])[.:]([0-5]\d)\b/i);
+    if (m) return {t: m[1].padStart(2, '0') + ':' + m[2], s: s.replace(m[0], ' ')};
+    m = s.match(/\b(?:kl(?:ockan)?\.?|vid)\s*([01]?\d|2[0-3])\b/i) || (knappt && s.match(/\b([01]?\d|2[0-3])\s*$/));
+    if (m) return {t: m[1].padStart(2, '0') + ':00', s: s.replace(m[0], ' ')};
+    return null;
+  }
+  const VERB = [[/^(ring|ringa|boka|mejla|maila|mail|sms)/, '13:10'], [/^(köp|handla|beställ)/, '14:00'], [/^(hämta|lämna|åk|besök|posta)/, '14:10'], [/^betal/, '13:05'], [/^(städ|tvätt|disk|fixa|sortera|packa|laga)/, '16:00'],
+    [/^(träna|spring|jogg|simma|cykl)/, '10:10'], [/^(läs|plugg|lär|öva|skriv)/, '18:50'], [/^(titta|se |kolla|spela|umgås)/, '20:00']];
+  const gissa = s => { const l = s.toLowerCase(); for (const [r, t] of VERB) if (r.test(l)) return t; for (const [r, t] of VERB) if (new RegExp('\\b' + r.source.slice(1), 'i').test(l)) return t; return null; };
+  const lika = (a, b) => { const x = ord(a).filter(w => !STOPP.has(w)), y = ord(b).filter(w => !STOPP.has(w)); if (!x.length || !y.length) return rena(a) === rena(b);
+    const n = x.filter(w => y.some(v => v === w || avst(v, w, tal(Math.min(v.length, w.length))) <= tal(Math.min(v.length, w.length)))).length; return n / Math.max(x.length, y.length) >= .75; };
+
+  /* text -> [{x, k, t, imp, dag}]; dag är 0 för idag och 1 för imorgon */
+  function dela(text, start) {
+    const ut = []; let dag = start || 0;
+    for (let rad of String(text).replace(/\r/g, '').split('\n')) {
+      rad = rad.replace(/^[\s\-–—*•·☐☑✅✓\[\]xX]*(?=\S)(?:\d{1,2}[.)]\s+)?/, m => /^[xX]+$/.test(m.trim()) ? m : '').replace(/[!?]+/g, ' ').trim();
+      const r0 = rena(rad); if (!r0) continue;
+      if (/^(i ?mor+(go)?n|i ?mor(g|n)on|i ?mor(n|en))$/.test(r0)) { dag = 1; continue; }
+      if (/^i ?dag$/.test(r0)) { dag = 0; continue; }
+      for (let del of rad.split(DELAR).flatMap(d => { const q = d ? d.split(OCHVERB) : []; return q.length > 1 && q[0].trim().split(/\s+/).length < 2 && !hitta(ord(q[0])).ut.length ? [d] : q; }).flatMap(d => d ? delaVerb(d.trim()) : [])) {
+        if (!del) continue; del = del.replace(/^(och|men|då|även|också|oxå|osv)\s+/i, '').trim(); if (!rena(del)) continue;
+        let d = dag; if (/\bi ?mor(gon|n|on)\b/i.test(del)) { d = 1; del = del.replace(/\b(till |tills )?i ?mor(gon|n|on)\b/ig, ' ').trim(); }
+        const imp = /viktig/i.test(del); let w = ord(del); if (!w.length) continue;
+        const tid0 = klocka(del, false);
+        const {ut: h, tagna} = hitta(w);
+        const rest = w.map((x, i) => i).filter(i => !tagna.has(i) && !STOPP.has(w[i]) && !/^\d+$/.test(w[i]));
+        if (!h.length) {
+          let s = tid0 ? tid0.s : del; s = s.replace(/\b(super\s*)?viktigt?\b( att)?/ig, ' ').replace(/^\s*(jag |ja )?(måste|ska|vill|får) (jag |ja )?/i, '');
+          s = stor(s); if (rena(s)) ut.push({x: s, k: null, t: tid0 ? tid0.t : gissa(s), kl: tid0 ? tid0.t : '', imp, dag: d}); continue;
+        }
+        // ord som inte hör till någon känd sak: behåll dem i sakens egna ord, så att inget tappas bort
+        const egna = new Map();
+        for (const i of rest) {
+          let b = h[0], nasta = null; for (const x of h) if (x.a <= i) b = x; else if (!nasta) nasta = x;
+          if (b.b.sug.has(w[i]) || (nasta && nasta.b.sug.has(w[i]))) continue;
+          egna.set(b, (egna.get(b) || 0) + 1);
+        }
+        const delord = del.split(/\s+/);
+        h.forEach((x, n) => {
+          const tk = x.b.kl ? klocka(del, true) : tid0;
+          let namn = x.b.x;
+          if (h.length === 1 && (egna.get(x) || 0) >= 1) { let s = tk ? tk.s : del; namn = stor(s.replace(/\b(super\s*)?viktigt?\b( att)?/ig, ' ')); }
+          else if (h.length > 1 && (egna.get(x) || 0) >= 2 && delord.length === w.length) namn = stor(delord.slice(n ? x.a : 0, n + 1 < h.length ? h[n + 1].a : delord.length).join(' '));
+          const alla = Array.isArray(x.b.t) ? x.b.t : [x.b.t];
+          if (x.b.alla && !(tk && alla.includes(tk.t))) for (const t of alla) ut.push({x: x.b.x, k: x.b.k, t, kl: t, imp: imp || !!x.b.imp, dag: d});
+          else { const t = tk ? tk.t : alla[0]; ut.push({x: namn, k: x.b.k, t, kl: tk || x.b.alla ? t : '', imp: imp || !!x.b.imp, dag: d, egen: namn !== x.b.x}); }
+        });
+      }
+    }
+    // samma sak två gånger i texten blir en rad
+    const sett = [], r = [];
+    for (const u of ut) { if (sett.some(v => v.dag === u.dag && (v.k && v.k === u.k ? v.kl === u.kl || !u.kl : !v.k && !u.k && lika(v.x, u.x)))) continue; sett.push(u); r.push(u); }
+    return r;
+  }
+  const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
+  return {ladda, dela, nycklar, plats, lika, rena};
+})();
+const FIL = 'data.enc?v=a52acc4ab7';
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
+const MIN = 6e4, TIM = 36e5, DYGN = 864e5, nu = () => Date.now(), klamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const lugnt = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const p2 = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+const dagAv = (ms, plus) => { const d = new Date(ms - 4 * TIM); d.setDate(d.getDate() + (plus || 0)); return iso(d); };          // dagen byts klockan fyra på natten
+const tidMs = (dag, hm) => { const [h, m] = hm.split(':').map(Number), [y, mo, d] = dag.split('-').map(Number); return new Date(y, mo - 1, d + (h < 4 ? 1 : 0), h, m).getTime(); };
+const minut = hm => { const [h, m] = hm.split(':').map(Number); return (h < 4 ? h + 24 : h) * 60 + m; };
+const hmNu = () => { const d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); }, vis = hm => hm.replace(':', '.');
+const VD = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'], MN = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+const stor = s => s.charAt(0).toUpperCase() + s.slice(1);
+const dagNamn = dag => { const [y, m, d] = dag.split('-').map(Number); return VD[new Date(y, m - 1, d).getDay()] + ' ' + d + ' ' + MN[m - 1]; };
+const omTid = ms => { const m = Math.round((ms - nu()) / MIN); if (m <= 0) return m > -60 ? 'nu' : 'borde vara gjort'; if (m < 60) return 'om ' + m + ' min'; const h = Math.floor(m / 60), r = m % 60; return 'om ' + h + ' h' + (r ? ' ' + r + ' min' : ''); };
+const saker = n => n === 1 ? '1 sak' : n + ' saker';
+const BOCK = '<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M9 17.4l6 5.8L25.6 11"/></svg>', KRYSS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg>';
+
+/* ---------- himlen: solen och månen står där de faktiskt står över Umeå ---------- */
+const LAT = 63.83, LON = 20.26, RAD = Math.PI / 180;
+function sol(ms) {
+  const d = ms / DYGN + 2440587.5 - 2451545, g = (357.529 + .98560028 * d) * RAD, L = (280.459 + .98564736 * d + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * RAD, e = 23.4387 * RAD;
+  const dec = Math.asin(Math.sin(e) * Math.sin(L)), ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), st = ((18.697374558 + 24.06570982441908 * d) % 24) * 15 + LON;
+  let H = (st * RAD - ra) % (2 * Math.PI); if (H > Math.PI) H -= 2 * Math.PI; if (H < -Math.PI) H += 2 * Math.PI;
+  return {h: Math.asin(Math.sin(LAT * RAD) * Math.sin(dec) + Math.cos(LAT * RAD) * Math.cos(dec) * Math.cos(H)) / RAD, H};
+}
+const manfas = ms => (((ms / DYGN + 2440587.5 - 2451550.26) / 29.530588853) % 1 + 1) % 1;
+// solens höjd i grader: överst, mitten, nederst, granarna
+const FARG = [[-90, '#060A20', '#0A1030', '#1C2A5E', '#050818'], [-18, '#080D28', '#101842', '#223066', '#060A20'], [-12, '#0F163F', '#1D2760', '#3A4A8E', '#0A0F2E'], [-8, '#1B1F58', '#3A3A82', '#7A63A8', '#161640'], [-4.5, '#33327A', '#6E549C', '#D9869B', '#2A2350'],
+  [-1.6, '#4B5FA6', '#D98F8F', '#FFC68F', '#2B3B45'], [.4, '#5C93C9', '#F2B879', '#FFDCA0', '#28493F'], [2.6, '#5AA0D8', '#BFDDEB', '#FFEFC9', '#1F5A45'], [12, '#4596DA', '#A9D6F2', '#F5F2DC', '#1F5F48'], [35, '#3189D2', '#84C6EF', '#DDF2FB', '#22684E'], [90, '#2A80CB', '#74BDEC', '#D3EEFB', '#22684E']];
+const hx = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), rgb = a => 'rgb(' + a.map(v => Math.round(v)).join(',') + ')', bl = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+const FR = FARG.map(r => [r[0], ...r.slice(1).map(hx)]);
+function farger(h) { let i = 1; while (i < FR.length - 1 && FR[i][0] < h) i++; const a = FR[i - 1], b = FR[i], t = klamp((h - a[0]) / (b[0] - a[0]), 0, 1); return {a: bl(a[1], b[1], t), b: bl(a[2], b[2], t), c: bl(a[3], b[3], t), t: bl(a[4], b[4], t)}; }
+const lum = a => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(a[0]) + .7152 * f(a[1]) + .0722 * f(a[2]); };
+const vitText = K => { const v = [bl(K.a, K.b, .5), K.b, bl(K.b, K.c, .35)].map(lum); return Math.min(...v.map(l => 1.05 / (l + .05))) > Math.min(...v.map(l => (l + .05) / .0573)); };
+function slump(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const STJ = (() => { const r = slump(77), a = []; for (let i = 0; i < 130; i++) a.push([r(), r() * .86, .5 + r() * 1.1, .35 + r() * .65]); return a; })();
+const bild = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); return c; };
+const GLO = bild(64, 64, x => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,250,226,1)'); g.addColorStop(.15, 'rgba(255,224,140,.96)'); g.addColorStop(.4, 'rgba(255,192,84,.34)'); g.addColorStop(1, 'rgba(255,178,66,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
+const RID = bild(1, 64, x => { const g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, 'rgba(150,90,255,0)'); g.addColorStop(.35, 'rgba(120,120,255,.4)'); g.addColorStop(.75, 'rgba(70,255,170,.95)'); g.addColorStop(1, 'rgba(70,255,170,0)'); x.fillStyle = g; x.fillRect(0, 0, 1, 64); });
+const TR = [[226, 34], [246, 50], [268, 38], [292, 60], [313, 42], [335, 54], [357, 36], [378, 48]], TF = [[.045, 118], [.165, 170], [.28, 128], [.4, 204], [.52, 140], [.63, 184], [.75, 124], [.865, 164], [.97, 112]];
+const VAN = [[.10, .46, [-.78, -.28, .28, .78]], [.32, .36, [-.66, 0, .66]], [.56, .25, [-.5, .5]]];
+function gran(c, x, y, h) { c.fillRect(x - h * .035, y - h * .14, h * .07, h * .16); for (const [b, t, w] of [[.10, .52, .46], [.32, .76, .36], [.56, 1, .25]]) { c.beginPath(); c.moveTo(x - h * w / 2, y - h * b); c.lineTo(x, y - h * t); c.lineTo(x + h * w / 2, y - h * b); c.closePath(); c.fill(); } }
+function mark(W, H, o) {                                                 // snön, granarna och platserna för ljusen
+  const k = o.snoY, sno = x => { const t = klamp((x + 8) / (W + 16), 0, 1), u = 1 - t; return o.full ? u ** 3 * (k + 8) + 3 * u * u * t * (k - 18) + 3 * u * t * t * (k + 22) + t ** 3 * (k - 4) : u ** 3 * (H - 13) + 3 * u * u * t * (H - 4) + 3 * u * t * t * (H - 32) + t ** 3 * (H - 25); };
+  const s = klamp(W / 390, .85, 1.45), tr = o.full ? TF.map(([x, h]) => ({x: x * W, h: h * klamp(H / 880, .55, 1.15)})) : TR.map(([x, h]) => ({x: W - (390 - x) * s, h: h * 1.42}));
+  tr.forEach(t => t.y = sno(t.x) + 4);
+  const l = []; for (const t of tr) for (const [b, w, f] of VAN) for (const d of f) l.push([t.x + d * t.h * w / 2, t.y - t.h * b - Math.abs(d) * t.h * .015 - 1]);
+  const topp = tr.reduce((a, b) => b.h > a.h ? b : a);
+  return {sno, tr, l, topp: [topp.x, topp.y - topp.h]};
+}
+function scen(c, W, H, o) {
+  const S0 = sol(o.ms), h = S0.h, K = farger(h), ky = o.full ? o.snoY : H - 14, mork = klamp((-h - 4) / 7, 0, 1), M = mark(W, H, o);
+  const g = c.createLinearGradient(0, 0, 0, ky); g.addColorStop(0, rgb(K.a)); g.addColorStop(.56, rgb(K.b)); g.addColorStop(1, rgb(K.c)); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (mork > 0) {
+    c.fillStyle = '#fff'; for (const [x, y, r, a] of STJ) { if (!o.full && x < .6 && y > .1) continue; c.globalAlpha = a * mork; c.beginPath(); c.arc(x * W, y * ky, r * (o.full ? 1.15 : .85), 0, 7); c.fill(); }
+    if (o.sken) { c.globalCompositeOperation = 'lighter'; const T = o.t || 0; for (let b = 0; b < 3; b++) for (let x = -9; x < W + 9; x += 3) { const n = Math.sin(x * .012 + b * 2.1 + T * .0006) + .5 * Math.sin(x * .031 - T * .0009 + b), hh = ky * (.36 + .1 * Math.sin(x * .02 + T * .0007 + b)), y = ky * (.42 + .1 * b) + n * ky * .07; c.globalAlpha = klamp(.2 + .16 * Math.sin(x * .045 + T * .0013 + b * 1.7), .02, .36) * mork; c.drawImage(RID, 0, 0, 1, 64, x, y - hh, 3, hh); } c.globalCompositeOperation = 'source-over'; }
+    // månen med rätt fas
+    const r = o.full ? 30 : 15, mx = W * (o.full ? .8 : .845), my = (o.topp || 0) + (o.full ? 118 : Math.min(46, H * .27)), ma = klamp(mork * 2.4, 0, 1), f = manfas(o.ms), kk = Math.cos(f * 2 * Math.PI), vax = f < .5;
+    c.globalAlpha = ma * .5; const mg = c.createRadialGradient(mx, my, r * .8, mx, my, r * 2.5); mg.addColorStop(0, 'rgba(244,239,216,.5)'); mg.addColorStop(1, 'rgba(244,239,216,0)'); c.fillStyle = mg; c.fillRect(mx - r * 3, my - r * 3, r * 6, r * 6);
+    c.save(); c.translate(mx, my); c.rotate(-.3); c.globalAlpha = ma * .16; c.fillStyle = '#F4EFD8'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.globalAlpha = ma; c.beginPath(); c.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, !vax); c.ellipse(0, 0, Math.abs(kk) * r, r, 0, Math.PI / 2, -Math.PI / 2, vax ? kk > 0 : kk < 0); c.fill(); c.restore();
+  }
+  if (h > -2.6) {
+    const r = o.full ? 38 : 21, hy = ky - (o.full ? 34 : 20), x = W * (o.full ? .5 + .36 * Math.sin(S0.H) : lerp(.62, .92, klamp((S0.H + 1.6) / 3.2, 0, 1))), y = Math.max((o.topp || 0) + r + 12, h > 0 ? hy - Math.sqrt(h) * (o.full ? 66 : 25) : hy - h * (o.full ? 34 : 15));
+    const sf = bl([255, 176, 92], [255, 221, 120], klamp(h / 6, 0, 1)); c.globalAlpha = .75; const sg = c.createRadialGradient(x, y, r * .7, x, y, r * 3.2); sg.addColorStop(0, `rgba(${sf.map(Math.round)},.55)`); sg.addColorStop(1, `rgba(${sf.map(Math.round)},0)`); c.fillStyle = sg; c.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+    c.globalAlpha = 1; c.fillStyle = rgb(sf); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1; const r2 = slump(31); c.fillStyle = rgb(bl(K.c, K.t, .34)); const nf = Math.round(W / 13); for (let i = 0; i <= nf; i++) { const x = (i + r2() * .7) / nf * W, hh = (o.full ? 34 : 13) + r2() * (o.full ? 34 : 13); gran(c, x, M.sno(x) + 4, hh); }
+  c.fillStyle = rgb(K.t); for (const t of M.tr) gran(c, t.x, t.y, t.h);
+  c.fillStyle = o.sno; c.beginPath(); c.moveTo(-8, H + 4); for (let x = -8; x <= W + 8; x += 6) c.lineTo(x, M.sno(x)); c.lineTo(W + 8, H + 4); c.closePath(); c.fill();
+  const n = Math.round(klamp(o.del, 0, 1) * M.l.length), gs = o.full ? 26 : 13, gl = .72 + .28 * mork; c.globalAlpha = gl;
+  for (let i = 0; i < n; i++) c.drawImage(GLO, M.l[i][0] - gs / 2, M.l[i][1] - gs / 2, gs, gs);
+  if (o.del >= 1) { const [x, y] = M.topp, R = o.full ? 13 : 7; c.globalAlpha = 1; c.drawImage(GLO, x - R * 3, y - R * 3, R * 6, R * 6); c.fillStyle = '#FFE9A6'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? R * .44 : R; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.closePath(); c.fill(); }
+  if (o.flingor) { c.fillStyle = '#fff'; for (const f of o.flingor) { c.globalAlpha = f.a; c.beginPath(); c.arc(f.x, f.y, f.r, 0, 7); c.fill(); } }
+  c.globalAlpha = 1; return {K, M};
+}
+function duk(el, W, H) { const d = Math.min(3, devicePixelRatio || 1), w = Math.round(W * d), h = Math.round(H * d); if (el.width !== w || el.height !== h) { el.width = w; el.height = h; } const c = el.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return c; }
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let SA = 0; const matSA = () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top,0px);width:1px'; document.body.append(d); SA = d.offsetHeight; d.style.height = 'env(safe-area-inset-bottom,0px)'; const b = d.offsetHeight; d.remove(); return b; };
+
+/* ---------- minnet i telefonen ---------- */
+let P = null, S = LS.get('listan.v1', null) || {v: 1, dagar: {}, rut: [], sett: {}, nr: 0}, fore = null;
+const spara = () => { if (!LS.set('listan.v1', S)) sag('Telefonens minne är fullt, så det senaste sparades inte'); };
+const minns = () => { fore = JSON.stringify(S); };
+const delFor = (D, hm) => { let r = null; const m = minut(hm); for (const b of D.b) if (b.t && minut(b.t) <= m && (!r || minut(b.t) >= minut(r.t))) r = b; return r || D.b.find(b => b.t) || D.b[0]; };
+const nySak = o => Object.assign({id: '', x: '', n: '', imp: 0, kl: '', k: 0}, o);
+function skapaDag(dag) {
+  const D = {n: '', b: P.mall.map(([t, n], i) => ({id: 'm' + i, t, n, s: []}))}, X = (P.extra || {})[dag];
+  for (const r of S.rut) delFor(D, r.b).s.push(nySak({id: dag + ':' + r.id, x: r.x, n: r.n || '', imp: r.imp || 0, kl: r.kl || '', rut: r.id}));
+  if (X) { D.n = X.namn || ''; for (const e of X.s) { const b = delFor(D, e.b), i = e.forst ? 0 : e.efter ? b.s.findIndex(s => s.rut === e.efter) + 1 || b.s.length : b.s.length; b.s.splice(i, 0, nySak({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''})); S.sett[e.id] = 1; } }
+  return S.dagar[dag] = D;
+}
+const hamta = dag => S.dagar[dag] || skapaDag(dag);
+function nyttInnehall() {                                               // det som är nytt i det låsta innehållet läggs till, bockarna rörs inte
+  for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; S.rut.push(Object.assign({}, r)); }
+  for (const [dag, D] of Object.entries(P.dagar)) {
+    let m = S.dagar[dag]; if (!m) m = S.dagar[dag] = {n: D.namn || '', b: []};
+    for (const b of D.b) { const nk = dag + ':' + b.id; let q = m.b.find(x => x.id === b.id); if (!q && !S.sett[nk]) { q = {id: b.id, t: b.t, n: b.n, v: b.v || '', s: []}; m.b.push(q); } S.sett[nk] = 1;
+      b.s.forEach((s, j) => { if (S.sett[s.id]) return; S.sett[s.id] = 1; const till = q || m.b[m.b.length - 1], fram = b.s.slice(0, j).reverse().map(f => till.s.findIndex(x => x.id === f.id)).find(i => i >= 0); till.s.splice(fram == null ? 0 : fram + 1, 0, nySak(s)); }); }
+    m.b.sort((a, b) => (a.t ? minut(a.t) : 1e4) - (b.t ? minut(b.t) : 1e4));
+  }
+  for (const [dag, X] of Object.entries(P.extra || {})) { const D = S.dagar[dag]; if (!D) continue; if (X.namn) D.n = X.namn; for (const e of X.s) if (!S.sett[e.id]) { S.sett[e.id] = 1; delFor(D, e.b).s.push(nySak({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''})); } }
+  const kl = Object.keys(S.dagar).sort(); while (kl.length > 60) delete S.dagar[kl.shift()];
+  spara();
+}
+
+/* ---------- listan ---------- */
+const main = $('#lista'), himmel = $('#himmel'), ht = $('#ht'); let ritadH = '', rullad = 0, vdag = 0, dag, D, SEK = [], oppna = new Set(), nyss = null, HH = 190, visat = null, visDag = null;
+const alla = D => D.b.flatMap(b => b.s), antal = D => { const a = alla(D); return [a.filter(s => s.k).length, a.length]; };
+const aktuell = (D, dag) => { const t = nu(); let r = 0; D.b.forEach((b, i) => { if (b.t && tidMs(dag, b.t) <= t) r = i; }); return r; };
+function ko(D, dag) {                                                   // i vilken ordning sakerna kommer härnäst
+  const t = nu(), cur = aktuell(D, dag), v = a => { const f = a.s.kl ? tidMs(dag, a.s.kl) - t : 0; if (a.s.kl && f <= 5 * MIN && f > -3 * TIM) return 0; if (a.s.kl && f > 15 * MIN) return 7; if (!a.b.t) return 6; if (a.i === cur) return 1; if (a.i < cur) return a.s.imp ? 2 : 5; return 3; };
+  const q = []; D.b.forEach((b, i) => b.s.forEach((s, j) => { if (!s.k) { const a = {s, b, i, j}; a.v = v(a); q.push(a); } }));
+  return q.sort((a, b) => a.v - b.v || a.i - b.i || a.j - b.j);
+}
+const rubrik = b => b.t ? `<b>${vis(b.t)}</b> ${esc(b.n)}` : `<b>${esc(b.n)}</b> ${esc(b.v || '')}`;
+function notis(s, idag) {
+  const d = []; if (s.imp) d.push('Super viktigt'); if (s.kl) d.push(vis(s.kl) + (idag && !s.k ? ', ' + omTid(tidMs(dag, s.kl)) : '')); if (s.n) d.push(s.n);
+  return d.join('. ');
+}
+function sakRad(s, nuId, idag) {
+  const n = notis(s, idag), k = [s.k ? 'klar' : '', s.imp ? 'imp' : '', s.id === nuId ? 'nu' : '', s.id === nyss ? 'nyss' : ''].join(' ');
+  return `<li class="rad ${k}" data-id="${esc(s.id)}"><button class="ruta" role="checkbox" aria-checked="${!!s.k}" aria-label="${esc(s.x)}" data-a="bocka">${BOCK}</button><div>${s.id === nuId ? '<span class="nutag">Nu</span>' : ''}<div class="x">${esc(s.x)}</div>${n ? `<div class="n">${esc(n)}</div>` : ''}</div><div class="hger">${s.tel && !s.k ? `<a class="ring" href="tel:${esc(s.tel)}">Ring</a>` : ''}<button class="mer" data-a="sak" aria-label="Ändra ${esc(s.x)}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg></button></div></li>`;
+}
+function rita() {
+  dag = dagAv(nu(), vdag); D = hamta(dag); const idag = !vdag, q = idag ? ko(D, dag) : [], nuId = q.length && q[0].v < 7 ? q[0].s.id : null, fok = document.activeElement && document.activeElement.closest('.rad');
+  let h = '', sek = 0, fall = 0;
+  D.b.forEach((b, i) => { if (!b.s.length) return;
+    if (b.s.every(s => s.k) && !oppna.has(b.id)) { fall++; h += `<button class="fal" data-a="fall" data-id="${esc(b.id)}"><i>${BOCK}</i><strong>${b.t ? vis(b.t) + ' ' : ''}${esc(b.n)}</strong><span>${b.s.length === 1 ? '1 klar' : b.s.length + ' klara'}</span></button>`; return; }
+    h += `<section data-i="${i}"><h2 class="bh${!sek && !fall ? ' gomd' : ''}">${rubrik(b)}</h2><ul>${b.s.map(s => sakRad(s, nuId, idag)).join('')}</ul></section>`; sek++; });
+  h += `<div class="fot">${esc(P.fot || '')}<div><button class="lank" data-a="hist">Tidigare dagar</button><button class="lank" data-a="kopiera">Kopiera listan</button><button class="lank" data-a="hjalp">Så funkar appen</button></div></div>`;
+  if (h !== ritadH || nyss) { main.innerHTML = h; ritadH = h; } nyss = null;
+  if (fok) { const e = $(`[data-id="${CSS.escape(fok.dataset.id)}"] .ruta`); if (e) e.focus({preventScroll: true}); }
+  $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dag === vdag)));
+  const [k, n] = antal(D); $('#hDag').textContent = stor(dagNamn(dag)) + (D.n ? ', ' + D.n.toLowerCase() : ''); $('#hAntal').textContent = k + ' av ' + n;
+  if (visDag !== dag || visat == null) { visDag = dag; visat = n ? k / n : 0; }
+  mat(); skrubba();
+}
+function mat() { HH = himmel.offsetHeight; SEK = $$('section', main).map(el => ({b: D.b[+el.dataset.i], top: $('ul', el).getBoundingClientRect().top + scrollY})); }
+const naraTop = () => HH - 60 + 12;
+function tillDel(b, mjukt) { const s = SEK.find(s => s.b === b); if (!s) return; const y = SEK[0] === s && !$('.fal') ? 0 : Math.max(0, s.top - naraTop()); scrollTo({top: y, behavior: mjukt && !lugnt ? 'smooth' : 'auto'}); }
+function tillNu(mjukt) { const q = ko(D, dag), a = vdag ? null : q.find(a => a.v < 7) || q[0]; if (a) tillDel(a.b, mjukt); else scrollTo({top: 0, behavior: mjukt && !lugnt ? 'smooth' : 'auto'}); }
+
+/* när man rullar i listan går dagen förbi på himlen */
+let malMs = 0, malB = null, ritad = '', flingor = null, sken = 0, loop = 0;
+const delTid = (b, i) => { if (b.t) { const t = tidMs(dag, b.t); return !vdag && D.b[aktuell(D, dag)] === b ? Math.max(t, nu()) : t; } return tidMs(dag, '23:59') + 9.4 * TIM + D.b.slice(0, D.b.indexOf(b)).filter(x => !x.t).length * 1.3 * TIM; };
+function skrubba() {
+  const c = klamp(scrollY, 0, 60); himmel.style.setProperty('--c', c);
+  const kant = scrollY + HH - c + 16; let i = 0; SEK.forEach((s, k) => { if (s.top - 14 <= kant) i = k; });
+  const s = SEK[i], n = SEK[i + 1]; let b = s && s.b;
+  if (s) { const f = klamp((kant - s.top) / ((n ? n.top : s.top + 700) - s.top), 0, 1); malMs = lerp(delTid(b), n ? delTid(n.b) : delTid(b) + TIM, f); } else malMs = nu();
+  if (malB !== b || !s) { malB = b; $('#hTid').textContent = b ? (b.t ? vis(b.t) : b.n) : 'Klart'; $('#hNamn').textContent = b ? (b.t ? b.n : b.v || '') : 'Allt är gjort'; }
+  const ov = !vdag && s ? SEK.slice(0, i).reduce((a, q) => a + q.b.s.filter(x => !x.k).length, 0) : 0, kv = $('#kvar'); kv.hidden = !ov || scrollY < 40; if (ov) kv.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg>' + ov + ' kvar längre upp';
+  mala();
+}
+let vantar = 0; function mala() { if (!vantar) vantar = requestAnimationFrame(() => { vantar = 0; malaNu(); }); }
+let sista = null;
+function malaNu(t) {
+  const W = himmel.offsetWidth, H = himmel.offsetHeight; if (!W || !$('#fokus').hidden) return;
+  const r = scen(duk($('#duk'), W, H), W, H, {ms: malMs, del: visat, sno: css('--sno'), snoY: H - 14, topp: SA, sken: sken, t: performance.now(), flingor}); sista = r;
+  ht.classList.toggle('ljus', vitText(r.K)); const f = rgb(r.K.a); if (f !== ritad) { ritad = f; $('meta[name=theme-color]').content = f; }
+}
+function driv() { if (loop || lugnt) return; let p = performance.now(); const steg = t => { const dt = Math.min(50, t - p); p = t; let k = false;
+  if (flingor) { const F = $('#fokus').hidden ? [himmel.offsetWidth, himmel.offsetHeight] : [innerWidth, innerHeight]; for (const f of flingor) { f.y += f.v * dt; f.x += Math.sin(t * .001 + f.f) * dt * .012; if (f.y > F[1] && !f.slut) { if (f.om) { f.y = -6; f.x = Math.random() * F[0]; } else f.slut = 1; } } if (flingor.every(f => f.slut)) flingor = null; else k = true; }
+  if (sken) k = true; if (k) { $('#fokus').hidden ? malaNu() : fmala(); loop = requestAnimationFrame(steg); } else { loop = 0; $('#fokus').hidden ? malaNu() : fmala(); } }; loop = requestAnimationFrame(steg); }
+const snoa = (W, H, n, om) => { flingor = Array.from({length: n}, () => ({x: Math.random() * W, y: om ? Math.random() * H : -Math.random() * H, r: .8 + Math.random() * 1.9, v: .02 + Math.random() * .035, f: Math.random() * 7, a: .5 + Math.random() * .5, om})); driv(); };
+
+/* ---------- bocka av ---------- */
+const hittaSak = id => { for (const [dg, D] of Object.entries(S.dagar)) for (const b of D.b) { const i = b.s.findIndex(s => s.id === id); if (i >= 0) return {s: b.s[i], b, i, D, dag: dg}; } return null; };
+function gnista(r, p, klart) {
+  if (lugnt || !r || !p) return klart(); const g = document.createElement('i'); g.className = 'gnista'; document.body.append(g);
+  const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, kx = lerp(x0, p[0], .3), ky = Math.min(y0, p[1]) - 70, fr = [];
+  for (let i = 0; i <= 18; i++) { const t = i / 18, u = 1 - t; fr.push({transform: `translate(${u * u * x0 + 2 * u * t * kx + t * t * p[0]}px,${u * u * y0 + 2 * u * t * ky + t * t * p[1]}px) scale(${1.15 - .6 * t})`}); }
+  g.animate(fr, {duration: 560, easing: 'cubic-bezier(.45,.05,.55,1)'}).onfinish = () => { g.remove(); klart(); };
+}
+const ljusPlats = (M, del) => M.l[klamp(Math.round(del * M.l.length) - 1, 0, M.l.length - 1)];
+function bocka(id) {
+  const h = hittaSak(id); if (!h) return; const {s, b} = h, el = $(`[data-id="${CSS.escape(id)}"] .ruta`), r = el && el.getBoundingClientRect();
+  s.k = s.k ? 0 : nu(); if (s.k) { nyss = id; try { $('#hap').click(); } catch (e) {} } spara();
+  const [k, n] = antal(D), del = n ? k / n : 0, helt = s.k && b.s.every(x => x.k); if (helt) oppna.add(b.id);
+  rita();
+  if (!s.k) { visat = del; sken = k === n ? 1 : 0; mala(); return; }
+  const pl = sista ? ljusPlats(sista.M, del) : null, c = klamp(scrollY, 0, 60);
+  gnista(r, pl && [pl[0], pl[1] - c], () => { visat = Math.max(visat, del); mala(); });
+  if (helt) setTimeout(() => { oppna.delete(b.id); if (k === n) fira(); else if (!$('dialog[open]')) { rita(); tillNu(true); } }, 950);
+}
+function fira() { rita(); scrollTo({top: 0, behavior: lugnt ? 'auto' : 'smooth'}); visat = 1; sken = 1; const W = himmel.offsetWidth; snoa(W, HH, 46, false); driv(); sag('Allt är klart. Hela skogen lyser.'); setTimeout(() => { sken = 2; loop && cancelAnimationFrame(loop); loop = 0; malaNu(); }, 26000); }
+
+/* ---------- en sak i taget ---------- */
+const fokus = $('#fokus'); let hoppa = new Set(), fsista = null;
+function fmala() { const W = innerWidth, H = innerHeight, b = matSA2, full = {ms: nu(), del: visat, sno: css('--sno'), full: true, snoY: H - 196 - b, topp: SA, sken, t: performance.now(), flingor}; const r = scen(duk($('#fduk'), W, H), W, H, full); fsista = r; fokus.classList.toggle('ljus', vitText(r.K)); }
+let matSA2 = 0;
+function oppnaFokus() { if (vdag) { vdag = 0; rita(); } hoppa = new Set(); fokus.hidden = false; document.documentElement.classList.add('last'); ritaFokus(); if (!lugnt) snoa(innerWidth, innerHeight, 34, true); }
+function stangFokus() { fokus.hidden = true; flingor = null; document.documentElement.classList.remove('last'); rita(); tillNu(false); }
+function ritaFokus() {
+  D = hamta(dag); const q = ko(D, dag), a = q.find(a => !hoppa.has(a.s.id)), [k, n] = antal(D); let h;
+  if (a) { const s = a.s, no = notis(s, true), i = a.b.s.filter(x => x.k).length;
+    h = `<div class="fotop"><span>${a.b.t ? vis(a.b.t) + ' ' : ''}${esc(a.b.n)}, ${i + 1} av ${a.b.s.length}</span><button data-a="fstang">Stäng</button></div><div class="fomitt"><div class="foX">${esc(s.x)}</div>${no ? `<div class="foN">${esc(no)}</div>` : ''}</div><div class="fobot"><button class="klarknapp" data-a="fklar" data-id="${esc(s.id)}">Klar</button>${s.tel ? `<a class="ring" href="tel:${esc(s.tel)}">Ring</a>` : ''}<button class="hoppa" data-a="fhoppa" data-id="${esc(s.id)}">Hoppa över</button></div>`;
+  } else { const kvar = q.length; h = `<div class="fotop"><span>${k} av ${n}</span><button data-a="fstang">Stäng</button></div><div class="fomitt"><div class="foX">${kvar ? 'Du har hoppat över ' + saker(kvar) : 'Allt är klart'}</div><div class="foN">${kvar ? 'De ligger kvar i listan.' : 'Hela skogen lyser.'}</div></div><div class="fobot">${kvar ? '<button class="klarknapp" data-a="figen">Ta dem nu</button>' : ''}<button class="hoppa" data-a="fstang" style="grid-column:1/-1">Tillbaka till listan</button></div>`; if (!kvar) { sken = 1; visat = 1; driv(); } }
+  $('#fo').innerHTML = h; fmala();
+}
+function fokusKlar(id, el) { const h = hittaSak(id); if (!h) return; h.s.k = nu(); spara(); try { $('#hap').click(); } catch (e) {} const [k, n] = antal(D), del = k / n, pl = fsista && ljusPlats(fsista.M, del); gnista(el.getBoundingClientRect(), pl, () => { visat = del; ritaFokus(); }); }
+
+/* ---------- rutor ---------- */
+const ark = $('#ark');
+function visaArk(h, hel) { ark.className = hel ? 'hel' : ''; ark.innerHTML = `<button class="stang" data-a="stang" aria-label="Stäng">${KRYSS}</button>` + h; if (!ark.open) ark.showModal(); const r = $('h2', ark); r.tabIndex = -1; r.focus({preventScroll: true}); ark.scrollTop = 0; document.documentElement.classList.add('last'); }
+const stangArk = () => { if (ark.open) ark.close(); };
+ark.addEventListener('close', () => { document.documentElement.classList.toggle('last', !fokus.hidden); });
+ark.addEventListener('click', e => { if (e.target === ark) { const r = ark.getBoundingClientRect(); if (e.clientY < r.top) stangArk(); } });
+let rostT; function sag(t, angra) { const r = $('#rost'); $('span', r).textContent = t; const b = $('button', r); b.textContent = angra ? 'Ångra' : ''; r.classList.add('pa'); clearTimeout(rostT); rostT = setTimeout(() => r.classList.remove('pa'), angra ? 6500 : 3600); }
+function angra() { if (!fore) return; S = JSON.parse(fore); fore = null; spara(); $('#rost').classList.remove('pa'); visat = null; rita(); }
+
+/* lägg till: skriv huller om buller */
+let forslag = [];
+function nyArk(text) { visaArk(`<h2>Vad ska du göra?</h2><p>Skriv eller prata in allt huller om buller. Appen delar upp det, tar bort det som redan står och lägger resten i rätt ordning.</p><label class="falt"><span>${vdag ? 'Till imorgon' : 'Till idag'}</span><textarea class="stor" id="nyT" placeholder="ring tandläkaren kl 13 köpa mjölk sen klippa mig">${esc(text || '')}</textarea></label><button class="knapp" data-a="ordna">Lägg i ordning</button>`, true); const t = $('#nyT'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }
+function ordna() {
+  const text = $('#nyT').value; if (!text.trim()) { $('#nyT').focus(); return; }
+  forslag = Ordnare.dela(text, vdag); if (!forslag.length) { sag('Skriv minst en sak'); return; }
+  const cache = {}; for (const f of forslag) { const dg = dagAv(nu(), f.dag), L = cache[dg] = cache[dg] || alla(hamta(dg)).map(s => ({s, n: Ordnare.nycklar(s.x)})); f.dg = dg;
+    f.finns = L.some(a => f.k && !f.egen ? a.n.has(f.k) && (!f.kl || !a.s.kl || a.s.kl === f.kl) : Ordnare.lika(a.s.x, f.x)); f.pa = !f.finns; }
+  ritaForslag(text);
+}
+let forText = '';
+function ritaForslag(text) {
+  if (text != null) forText = text; const g = [0, 1].map(d => forslag.map((f, i) => ({f, i})).filter(a => a.f.dag === d && !a.f.finns)), fi = forslag.map((f, i) => ({f, i})).filter(a => a.f.finns), n = forslag.filter(f => f.pa).length;
+  const rad = ({f, i}) => { const D = hamta(f.dg), t = plats(f, D); return `<li><button data-a="valj" data-i="${i}" aria-pressed="${f.pa}"><span class="r">${BOCK}</span><span>${esc(f.x)}<small>${f.kl ? vis(f.kl) : (t.b.t ? vis(t.b.t) + ' ' : '') + esc(t.b.n)}${f.imp ? ', super viktigt' : ''}</small></span></button></li>`; };
+  const s = a => a.sort((x, y) => minut(x.f.kl || x.f.t || '14:00') - minut(y.f.kl || y.f.t || '14:00')).map(rad).join('');
+  visaArk(`<h2>Så här läggs det in</h2>${g[0].length ? `<h3>Idag</h3><ul class="forh">${s(g[0])}</ul>` : ''}${g[1].length ? `<h3>Imorgon</h3><ul class="forh">${s(g[1])}</ul>` : ''}${fi.length ? `<h3>Stod redan i listan</h3><ul class="forh">${s(fi)}</ul>` : ''}<button class="knapp" data-a="laggin" ${n ? '' : 'disabled'}>${n ? 'Lägg in ' + saker(n) : 'Inget nytt att lägga in'}</button><button class="knapp tva" data-a="andratext">Ändra texten</button>`, true);
+}
+function plats(f, D) {                                                  // vilken del av dagen, och var i den delen
+  const idag = f.dg === dagAv(nu()), n = hmNu(); let t = f.kl || f.t || (idag ? n : '14:00'), sent = false; if (idag && !f.kl && minut(t) < minut(n)) { t = n; sent = true; }
+  const b = delFor(D, t); let i = -1; if (!sent && (f.kl || f.t)) { const r = minut(f.kl || f.t); i = b.s.findIndex(s => !s.k && rang(s, b) > r); } return {b, i: i < 0 ? b.s.length : i};
+}
+function rang(s, b) { if (s.kl) return minut(s.kl); let r = -1; for (const k of Ordnare.nycklar(s.x)) for (const t of Ordnare.plats(k) || []) { const m = minut(t); if (r < 0 || (b.t && m >= minut(b.t) && r < minut(b.t))) r = m; } return r; }
+function laggIn() { minns(); const v = forslag.filter(f => f.pa); for (const f of v) { const D = hamta(f.dg), p = plats(f, D); p.b.s.splice(p.i, 0, nySak({id: 'e' + (++S.nr) + nu().toString(36), x: f.x, imp: f.imp ? 1 : 0, kl: f.kl || ''})); } spara(); stangArk(); visat = null; rita(); sag(v.length === 1 ? '1 sak ligger på plats' : v.length + ' saker ligger på plats', true); }
+
+/* ändra en sak */
+let ank = null;
+function sakArk(id) {
+  const h = hittaSak(id); if (!h) return; const {s, D: DD, b} = h; ank = {id, imp: !!s.imp, rut: !!s.rut};
+  visaArk(`<h2>Ändra</h2><label class="falt"><span>Vad</span><input id="aX" value="${esc(s.x)}" autocomplete="off"></label><label class="falt"><span>Anteckning</span><input id="aN" value="${esc(s.n)}" autocomplete="off"></label><label class="falt"><span>När</span><select id="aB">${DD.b.map(q => `<option value="${esc(q.id)}"${q === b ? ' selected' : ''}>${q.t ? vis(q.t) + ' ' : ''}${esc(q.n)}</option>`).join('')}</select></label>
+  <div style="margin-top:12px"><button class="val" data-a="vImp" aria-pressed="${ank.imp}">Super viktigt<i></i></button><button class="val" data-a="vRut" aria-pressed="${ank.rut}">Kom tillbaka varje dag<i></i></button></div>
+  <button class="knapp" data-a="aspara">Spara</button><div class="par"><button class="knapp tva" data-a="upp">Flytta upp</button><button class="knapp tva" data-a="ner">Flytta ner</button></div>${h.dag === dagAv(nu()) ? '<button class="knapp tva" data-a="imorgon">Gör imorgon i stället</button>' : h.dag === dagAv(nu(), 1) ? '<button class="knapp tva" data-a="idag">Gör idag i stället</button>' : ''}<button class="knapp bort" data-a="tabort">Ta bort</button>`);
+}
+function sparaSak() {
+  const h = hittaSak(ank.id); if (!h) return; minns(); const {s, b, D: DD, i} = h, x = $('#aX').value.trim(); if (x) s.x = x; s.n = $('#aN').value.trim(); s.imp = ank.imp ? 1 : 0;
+  const till = DD.b.find(q => q.id === $('#aB').value) || b; if (till !== b) { b.s.splice(i, 1); till.s.push(s); s.kl = ''; }
+  if (ank.rut && !s.rut) { s.rut = 'u' + (++S.nr); S.rut.push({id: s.rut, b: till.t || '19:00', x: s.x, n: s.n, imp: s.imp, kl: s.kl}); const im = S.dagar[dagAv(nu(), 1)]; if (im && im !== DD) delFor(im, till.t || '19:00').s.push(nySak({id: dagAv(nu(), 1) + ':' + s.rut, x: s.x, n: s.n, imp: s.imp, kl: s.kl, rut: s.rut})); }
+  else if (!ank.rut && s.rut) { const r = s.rut; S.rut = S.rut.filter(q => q.id !== r); s.rut = ''; const im = S.dagar[dagAv(nu(), 1)]; if (im && im !== DD) im.b.forEach(q => q.s = q.s.filter(z => z.rut !== r)); }
+  else if (s.rut) { const r = S.rut.find(q => q.id === s.rut); if (r) { r.x = s.x; r.n = s.n; r.imp = s.imp; if (till.t) r.b = till.t; r.kl = s.kl; } }
+  spara(); stangArk(); rita(); sag('Sparat', true);
+}
+function flytta(d) { const h = hittaSak(ank.id); if (!h) return; const {b, i, s, D: DD} = h; b.s.splice(i, 1); if (i + d >= 0 && i + d <= b.s.length) b.s.splice(i + d, 0, s); else { const v = DD.b.filter(q => q.s.length || q === b), n = v[v.indexOf(b) + d]; if (n) d < 0 ? n.s.push(s) : n.s.unshift(s); else b.s.splice(i, 0, s); } spara(); rita(); const n = hittaSak(ank.id); $('#aB').value = n.b.id; const e = $(`[data-id="${CSS.escape(ank.id)}"]`); if (e) e.scrollIntoView({block: 'center'}); }
+function byteDag(plus) { const h = hittaSak(ank.id); if (!h) return; minns(); const dg = dagAv(nu(), plus), till = hamta(dg), {s, b, i} = h; b.s.splice(i, 1); const ks = [...Ordnare.nycklar(s.x)], t = ks.length ? (Ordnare.plats(ks[0]) || [])[0] : ''; const f = {dg, kl: s.kl, t: t || b.t || '14:00'}, p = plats(f, till); s.k = 0; p.b.s.splice(p.i, 0, s); spara(); stangArk(); visat = null; rita(); sag(plus ? 'Flyttad till imorgon' : 'Flyttad till idag', true); }
+function taBort() { const h = hittaSak(ank.id); if (!h) return; minns(); h.b.s.splice(h.i, 1); if (h.s.rut) S.rut = S.rut.filter(r => r.id !== h.s.rut); spara(); stangArk(); visat = null; rita(); sag(h.s.rut ? 'Borttagen, även från kommande dagar' : 'Borttagen', true); }
+
+/* ny dag: det som inte blev klart */
+let rester = [];
+function nyDag() {
+  const idag = dagAv(nu()); if (S.idag === idag) return; const for_ = Object.keys(S.dagar).filter(d => d < idag && !S.dagar[d].stangd).sort(); S.idag = idag; const T = hamta(idag), har = new Set(alla(T).flatMap(s => [...Ordnare.nycklar(s.x)])); rester = [];
+  for (const d of for_) { S.dagar[d].stangd = 1; for (const s of alla(S.dagar[d])) { if (s.k || s.rut) continue; const ks = [...Ordnare.nycklar(s.x)]; if (ks.length && ks.every(k => har.has(k))) continue; if (alla(T).some(q => Ordnare.lika(q.x, s.x))) continue; rester.push({s, pa: true, dag: d}); } }
+  spara(); if (rester.length) ritaRester();
+}
+function ritaRester() { const n = rester.filter(r => r.pa).length; visaArk(`<h2>Det här blev inte klart</h2><p>Tryck bort det du inte vill ta med till idag.</p><ul class="forh" style="margin-top:12px">${rester.map((r, i) => `<li><button data-a="rest" data-i="${i}" aria-pressed="${r.pa}"><span class="r">${BOCK}</span><span>${esc(r.s.x)}${r.s.imp ? '<small>Super viktigt</small>' : ''}</span></button></li>`).join('')}</ul><button class="knapp" data-a="tamed">${n ? 'Ta med ' + saker(n) : 'Börja dagen utan dem'}</button>`, true); }
+function taMed() { const idag = dagAv(nu()), T = hamta(idag); for (const r of rester) if (r.pa) { const s = Object.assign({}, r.s, {id: 'f' + (++S.nr) + nu().toString(36), k: 0, kl: ''}), ks = [...Ordnare.nycklar(s.x)], t = ks.length ? (Ordnare.plats(ks[0]) || [])[0] : '', p = plats({dg: idag, t}, T); p.b.s.splice(p.i, 0, s); } rester = []; spara(); stangArk(); visat = null; rita(); tillNu(false); }
+
+/* tidigare dagar, kopiera, hjälp, hemskärmen */
+function histArk() {
+  const idag = dagAv(nu()), d = Object.keys(S.dagar).filter(x => x < idag).sort().reverse().slice(0, 21); visaArk(`<h2>Tidigare dagar</h2>${d.length ? `<div class="dagar">${d.map(x => { const [k, n] = antal(S.dagar[x]); return `<div><canvas data-d="${x}"></canvas><b>${stor(dagNamn(x))}</b><span>${k} av ${n} klara</span></div>`; }).join('')}</div>` : '<p>Här sparas varje dag som en egen skog. Ju fler saker du blev klar med, desto fler ljus lyser i den. Den första dyker upp imorgon.</p>'}`);
+  $$('.dagar canvas').forEach(c => { const [k, n] = antal(S.dagar[c.dataset.d]), W = c.offsetWidth, H = c.offsetHeight; scen(duk(c, W, H), W, H, {ms: tidMs(c.dataset.d, '21:00'), del: n ? k / n : 0, sno: css('--sno'), snoY: H - 14, sken: k === n ? 1 : 0, t: 4000}); });
+}
+async function kopiera() { const t = stor(dagNamn(dag)) + '\n' + D.b.filter(b => b.s.length).map(b => '\n' + (b.t ? vis(b.t) + ' ' : '') + b.n + '\n' + b.s.map(s => (s.k ? '✓ ' : '– ') + s.x).join('\n')).join('\n'); try { await navigator.clipboard.writeText(t); sag('Listan är kopierad'); } catch (e) { sag('Det gick inte att kopiera'); } }
+const hjalpArk = () => visaArk(`<h2>Så funkar appen</h2><ul class="steg"><li>Tryck på en rad när den är klar. Då tänds ett ljus i granarna, och när allt är klart lyser hela skogen.</li><li>Plus: skriv eller prata in allt huller om buller, så lägger appen det i ordning.</li><li>En i taget: visar bara det du ska göra nu.</li><li>Prickarna till höger: ändra, flytta till imorgon eller låt saken komma tillbaka varje dag.</li><li>Dagen byts klockan 04.00. Då frågar appen vad du vill ta med dig från dagen innan.</li></ul><p>Himlen följer solen och månen över Umeå. Allt du bockar av och skriver in ligger bara i den här telefonen.</p>`);
+const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), hem = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
+const hemArk = () => visaArk(`<h2>Lägg Listan på hemskärmen först</h2><p>Det du bockar av här i Safari följer inte med till appen.</p><ol class="steg" style="list-style:none"><li>Tryck på Dela, fyrkanten med en pil upp. Syns den inte trycker du först på de tre prickarna.</li><li>Välj Lägg till på hemskärmen.</li><li>Öppna Listan från hemskärmen.</li></ol><button class="knapp" data-a="stang">Jag förstår</button>`);
+
+/* ---------- tryck ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a],[data-dag],#en,#plus,#kvar,#rost button,#himmel'); if (!el) return; const id = (el.closest('[data-id]') || el).dataset.id;
+  if (el.id === 'en') return oppnaFokus(); if (el.id === 'plus') return nyArk(); if (el.id === 'kvar') { const s = SEK.find(s => s.b.s.some(x => !x.k)); return s && tillDel(s.b, true); }
+  if (el.id === 'himmel') { if (!lugnt) snoa(himmel.offsetWidth, HH, 60, false); return; } if (el.closest('#rost')) return angra();
+  if (el.dataset.dag != null) { vdag = +el.dataset.dag; visat = null; sken = 0; oppna.clear(); rita(); vdag ? scrollTo(0, 0) : tillNu(false); return; }
+  switch (el.dataset.a) {
+    case 'bocka': return bocka(id); case 'sak': return sakArk(id); case 'fall': oppna.add(id); rita(); return tillDel(D.b.find(b => b.id === id), true);
+    case 'hist': return histArk(); case 'kopiera': return kopiera(); case 'hjalp': return hjalpArk(); case 'stang': return stangArk();
+    case 'ordna': return ordna(); case 'valj': forslag[+el.dataset.i].pa = !forslag[+el.dataset.i].pa; { const y = ark.scrollTop; ritaForslag(); ark.scrollTop = y; } return; case 'andratext': return nyArk(forText); case 'laggin': return laggIn();
+    case 'vImp': ank.imp = !ank.imp; return el.setAttribute('aria-pressed', ank.imp); case 'vRut': ank.rut = !ank.rut; return el.setAttribute('aria-pressed', ank.rut);
+    case 'aspara': return sparaSak(); case 'upp': return flytta(-1); case 'ner': return flytta(1); case 'imorgon': return byteDag(1); case 'idag': return byteDag(0); case 'tabort': return taBort();
+    case 'rest': rester[+el.dataset.i].pa = !rester[+el.dataset.i].pa; { const y = ark.scrollTop; ritaRester(); ark.scrollTop = y; } return; case 'tamed': return taMed();
+    case 'fstang': return stangFokus(); case 'fklar': return el.disabled ? 0 : (el.disabled = true, fokusKlar(id, el)); case 'fhoppa': hoppa.add(id); return ritaFokus(); case 'figen': hoppa.clear(); return ritaFokus();
+  }
+});
+ark.addEventListener('cancel', () => {}); addEventListener('keydown', e => { if (e.key === 'Escape' && !fokus.hidden && !ark.open) stangFokus(); });
+addEventListener('scroll', () => { rullad = nu(); skrubba(); }, {passive: true});
+let bredd = 0; addEventListener('resize', () => { if (!P) return; matSA2 = matSA(); if (!fokus.hidden) return fmala(); if (innerWidth !== bredd) { bredd = innerWidth; mat(); } skrubba(); });
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (P) { fokus.hidden ? malaNu() : fmala(); } });
+function vakna() { if (!P || document.hidden) return; const f = S.idag; nyDag(); if (f !== S.idag) { vdag = 0; visat = null; oppna.clear(); } if (!ark.open && fokus.hidden) { rita(); if (f !== S.idag) tillNu(false); } hamtaNytt(); }
+document.addEventListener('visibilitychange', vakna); addEventListener('pageshow', e => { if (e.persisted) vakna(); });
+setInterval(() => { if (P && !document.hidden && !ark.open) { if (dagAv(nu()) !== S.idag) return vakna(); if (!fokus.hidden) fmala(); else if (nu() - rullad > 1500) rita(); } }, 20000);
+
+/* ---------- låset ---------- */
+const b64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function lasUpp(k) { const r = await fetch(FIL); if (!r.ok) throw new Error('nät'); const b = new Uint8Array(await r.arrayBuffer()), key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, key, b.slice(12)))); }
+const nyckelI = s => { const m = String(s).match(/k=([\w-]{22})/) || String(s).trim().match(/^([\w-]{22})$/); return m && m[1]; };
+let kollad = 0; async function hamtaNytt() { if (nu() - kollad < 6e5 || !navigator.serviceWorker) return; kollad = nu(); try { const r = await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {} }
+async function starta(k) {
+  P = await lasUpp(k); LS.set('listan.k', k); if (nyckelI(location.hash) !== k) history.replaceState(null, '', '#k=' + k);
+  $('#las').hidden = true; Ordnare.ladda(P.bok); nyttInnehall(); matSA2 = matSA(); bredd = innerWidth; const f = S.idag; rita(); nyDag(); rita(); tillNu(false);
+  if (!ark.open && ios && !hem && !S.hemsagt) { S.hemsagt = 1; spara(); hemArk(); }
+}
+function lasSida() { const l = $('#las'); l.hidden = false; const W = innerWidth, H = innerHeight; scen(duk($('#lduk'), W, H), W, H, {ms: nu(), del: .5, sno: '#FFFFFF', full: true, snoY: H - 60, topp: 0}); $('#lasKn').onclick = async () => { const k = nyckelI($('#lasIn').value); if (!k) { $('#lasFel').textContent = 'Det där är inte hela länken. Kopiera den en gång till.'; return; } try { await starta(k); } catch (e) { $('#lasFel').textContent = e.message === 'nät' || e instanceof TypeError ? 'Det gick inte att hämta listan. Kolla nätet och försök igen.' : 'Länken passar inte den här listan.'; } }; }
+(async () => { try { await document.fonts.load('800 40px Lexend'); } catch (e) {} const k = nyckelI(location.hash) || LS.get('listan.k', ''); if (!k) return lasSida(); try { await starta(k); } catch (e) { lasSida(); $('#lasFel').textContent = e.message === 'nät' || e instanceof TypeError ? 'Det gick inte att hämta listan. Kolla nätet och försök igen.' : 'Länken passar inte den här listan.'; } })();
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { let omladd = false; const hade = !!navigator.serviceWorker.controller; const ladda = () => { if (omladd) return; if (ark.open || !fokus.hidden) return setTimeout(ladda, 4000); omladd = true; location.reload(); }; navigator.serviceWorker.addEventListener('controllerchange', () => { if (hade) ladda(); }); navigator.serviceWorker.register('sw.js').catch(() => {}); }
+</script>
+</body>
+</html>
