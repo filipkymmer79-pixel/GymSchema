@@ -392,7 +392,7 @@ html.mork #toast{background:#fff;color:#000}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=0367ebe733", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=616266fa8d"};
+const FIL={"data": "data.enc?v=7e493ac12f", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=616266fa8d"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='bra.v1',LK='bra.k';
@@ -428,7 +428,7 @@ const klar=(id,iso=dagNu().iso)=>!!(S.d[iso]&&S.d[iso].g[id]);
 /* ---- villkor: visas bara när det stämmer ---- */
 const lageVal=l=>S.lage[l.id]||l.val[0][0];
 const flagga=f=>{for(const l of D.lage) if(l.val){if(lageVal(l)===f) return true}else if(l.id===f) return !!S.lage[f];return false};
-const kurDagar=()=>S.kur.mer?D.kur.mer:D.kur.dagar;
+const kurDagar=()=>S.kur.mer?D.kur.mer:D.kur.dagar,kurPa=()=>galler(D.kur.om);
 function galler(o,d=dagNu()){
   if(!o) return true;
   if(o.dag&&!o.dag.includes(d.vd)) return false;
@@ -765,7 +765,7 @@ const lillaLista=()=>{const i=dagNu().iso;return D.engang.filter(e=>!S.eng[e.id]
 let ettTill=false;
 function lillaHtml(){
   const i=dagNu().iso,L=lillaLista(),klart=Object.values(S.eng).includes(i)&&!ettTill;
-  if(D.kur&&S.kur.start&&!S.kur.svar&&mellan(S.kur.start,i)>=D.kur.efter&&flagga('ingen')) return `<section class="fyll f-hud"><h2>${esc(D.kur.t)}</h2><p>${esc(D.kur.d)}</p><div class="knr"><button class="kn" data-g="kur|1">${esc(D.kur.ja)}</button><button class="kn tom" data-g="kur|0">${esc(D.kur.nej)}</button></div></section>`;
+  if(D.kur&&S.kur.start&&!S.kur.svar&&mellan(S.kur.start,i)>=D.kur.efter&&kurPa()) return `<section class="fyll f-hud"><h2>${esc(D.kur.t)}</h2><p>${esc(D.kur.d)}</p><div class="knr"><button class="kn" data-g="kur|1">${esc(D.kur.ja)}</button><button class="kn tom" data-g="kur|0">${esc(D.kur.nej)}</button></div></section>`;
   if(klart) return `<section class="fyll f-dag"><h2>Dagens lilla steg är klart</h2><p>${L.length?`Det finns ${L.length} kvar. Ett om dagen räcker.`:'Och det var det sista.'}</p>${L.length?`<div class="knr"><button class="kn tom" data-g="etttill">Ta ett till</button></div>`:''}</section>`;
   const e=L[0];if(!e) return '';
   return `<section class="fyll ${naste(e.sek)}"><h2>${esc(e.t)}</h2>${e.d?`<p>${esc(e.d)}</p>`:''}<div class="knr">${e.kopia?`<button class="kn" data-g="engkopia|${e.id}">${ik('kopia')}Kopiera texten</button>`:''}${e.u?lank(e.u,esc(e.ut),'kn tom'):''}<button class="kn ${e.kopia||e.u?'tom':''}" data-g="engklar|${e.id}">${ik('bock')}Klart</button>${L.length>1?`<button class="kn tom" data-g="engsen|${e.id}">Inte i dag</button>`:''}</div></section>`;
@@ -796,10 +796,10 @@ function markera(s,el){ // allt som hör till att ett steg blir klart
   if(s.typ==='middag') t=middagen(d.iso).n;
   if(s.typ==='bok'){const k=lasNu();if(k) t='Läste i '+k[1]}
   if(s.typ==='traning'&&o.val==='gym'){t='Gympass';veckoPlus('gym',1)}
-  if(s.typ==='hudkvall'&&flagga('ingen')&&galler({kur:1})){veckoPlus('kur',1);if(!S.kur.start) S.kur.start=d.iso}
+  if(s.typ==='hudkvall'&&kurPa()&&galler({kur:1})){veckoPlus('kur',1);if(!S.kur.start) S.kur.start=d.iso}
   return iBurken(s.id,t,b,s.sek,el);
 }
-function avmarkera(s){const o=dagObj(dagNu().iso);if(s.typ==='traning'&&o.val==='gym') veckoMinus('gym');if(s.typ==='hudkvall'&&flagga('ingen')&&galler({kur:1})) veckoMinus('kur');urBurken(s.id)}
+function avmarkera(s){const o=dagObj(dagNu().iso);if(s.typ==='traning'&&o.val==='gym') veckoMinus('gym');if(s.typ==='hudkvall'&&kurPa()&&galler({kur:1})) veckoMinus('kur');urBurken(s.id)}
 const hittaSteg=id=>[...dagensSteg(),...D.tung].find(s=>s.id===id);
 G.bocka=([id],el)=>{
   const s=hittaSteg(id);if(!s) return;
