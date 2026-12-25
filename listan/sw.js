@@ -1,6 +1,6 @@
 // Listan: sparar appen i telefonen så att den öppnas utan nät. Sidan hämtas färsk när det går, så nya versioner kommer av sig själva.
 // Innehållet sparas låst, precis som det ligger här. Bara appens egna minnen städas, för de andra apparna delar samma adress.
-const C = 'listan-b2a4f7423c', SKAL = ["./", "manifest-ios.webmanifest", "icon-180.png", "icon-192.png", "fonts/lexend.woff2"], LAST = 'data.enc?v=5d11d58867';
+const C = 'listan-8054cf3795', SKAL = ["./", "manifest-ios.webmanifest", "icon-180.png", "icon-192.png", "fonts/lexend.woff2"], LAST = 'data.enc?v=e4624af356';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll([...SKAL, LAST].map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(n => Promise.all(n.filter(x => x.startsWith('listan-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

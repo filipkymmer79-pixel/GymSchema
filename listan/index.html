@@ -348,7 +348,7 @@ const Ordnare = (function () {
   const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
   return {ladda, dela, nycklar, plats, lika, rena};
 })();
-const FIL = 'data.enc?v=5d11d58867';
+const FIL = 'data.enc?v=e4624af356';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -445,6 +445,8 @@ function skapaDag(dag) {
 }
 const hamta = dag => { if (!S.dagar[dag]) { skapaDag(dag); spara(); } return S.dagar[dag]; };
 function nyttInnehall() {                                               // det som är nytt i det låsta innehållet läggs till, bockarna rörs inte
+  // en dag som ska börja om: listan töms, och det som blev kvar från dagarna före frågas det inte om
+  for (const r of P.rensa || []) if (!S.sett['rensa:' + r.id]) { S.sett['rensa:' + r.id] = 1; delete S.dagar[r.dag]; for (const b of ((P.dagar[r.dag] || {}).b || [])) { delete S.sett[r.dag + ':' + b.id]; for (const s of b.s) delete S.sett[s.id]; } for (const d of Object.keys(S.dagar)) if (d < r.dag) S.dagar[d].stangd = 1; if (dagAv(nu()) === r.dag) S.idag = r.dag; }
   for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; S.rut.push(Object.assign({}, r)); }
   for (const [dag, D] of Object.entries(P.dagar)) {
     let m = S.dagar[dag]; if (!m) m = S.dagar[dag] = {n: D.namn || '', b: []};
