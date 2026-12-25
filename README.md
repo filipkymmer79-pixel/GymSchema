@@ -1087,17 +1087,33 @@ Kontrollerat i Chromium med iPhone-mått på 320 och 390 px, ljust och mörkt: u
 
 Dagens lista som app: https://filipkymmer79-pixel.github.io/GymSchema/listan/ – den öppnas med länken från Claude, som slutar på en nyckel efter `#k=`. Öppna länken i Safari och välj *Dela → Lägg till på hemskärmen* innan något bockas av, för appen på hemskärmen har ett eget minne.
 
-- **Himlen** följer solen och månen över Umeå på riktigt: solhöjden räknas ut för klockslaget, och månen har rätt fas. När man rullar i listan går dagen förbi på himlen. Varje sak som bockas av tänder ljus i granarna. När allt är klart lyser hela skogen, stjärnan tänds och norrskenet kommer. Ett tryck på himlen ger snö.
-- **Listan** är delad i tider. Ett tryck på raden bockar av, och ett till tar bort bocken. En del där allt är klart fälls ihop, och nästa kommer fram. *Nu* sitter på det som är näst på tur. En sak med klockslag går före när det är dags. Rader med telefonnummer har knappen *Ring*.
-- **En i taget** visar bara det som är näst på tur, med *Klar* och *Hoppa över*.
+- **Vyn** högst upp är ett vinterlandskap med stuga som är renderat i 3D och ljussätts i telefonen. Solen, månen med rätt fas, stjärnorna och norrskenet står där de står över Umeå för klockslaget, och vädret är det som är ute. När man rullar i listan går dagen förbi. Varje sak som bockas av tänder ljus i granarna, och det som är super viktigt tänder snölyktorna. När allt är klart lyser hela skogen och norrskenet kommer.
+- **Titta ut**: ett tryck på vyn öppnar den i helskärm. Där drar man i tiden från tolv timmar bakåt till ett dygn framåt, spelar upp dygnet, visar stjärnbilderna, slår på ljud av eld och vind, lutar telefonen så att skogen rör sig i djupled och sparar utsikten som bild.
+- **Listan** är delad i tider. Ett tryck på raden bockar av, och ett till tar bort bocken. En del där allt är klart fälls ihop, och nästa kommer fram. *Nu* sitter på det som är näst på tur. En sak med klockslag går före när det är dags. Rader med telefonnummer har knappen *Ring*. Promenaderna visar vädret, och om norrsken är möjligt. Det som är super viktigt visar hur många dagar i rad det är gjort.
+- **Klar ungefär** står överst och räknar ihop hur lång tid sakerna tar, med väntan på det som har klockslag. Ett tryck visar vad som kan vänta till imorgon för att man ska hinna till sovdags. Mat, djuren, gymmet och det som är super viktigt föreslås aldrig. Tiden för en sak går att ställa in under prickarna, och annars lär sig appen den i *En i taget*.
+- **En i taget** visar bara det som är näst på tur i helskärm, med *Klar* och *Hoppa över*, hur lång tid som är kvar och en knapp som läser upp saken.
+- **Larm** (längst ner i listan): en notis på det som har klockslag, även när appen är stängd. Det som är super viktigt frågar en gång till efter tio minuter om det inte är avbockat. Larmen skickas av [`gymschema-worker.js`](gymschema-worker.js) del 12, så den nya koden behöver läggas in i Cloudflare en gång. Appen visar stegen.
 - **Plus**: man skriver eller pratar in allt huller om buller. Appen delar upp texten, rättar till kända saker trots stavfel, hittar klockslag och dagar (*imorgon*, *fredag*, *den 25*, *25 december*, *juldagen*), plockar bort det som redan står i listan och visar var allt hamnar innan det läggs in. Det sker i telefonen, utan AI och utan nät.
 - **Prickarna** på raden: ändra text, anteckning och tid, *Super viktigt*, *Kom tillbaka varje dag*, flytta upp och ner, byta dag, *Gör imorgon i stället* och *Ta bort*. Det mesta går att ångra.
 - **Imorgon** fylls av det som kommer varje dag. Ett tryck på datumet högst upp visar de närmaste två veckorna, och varje dag går att öppna och planera. Dagen byts klockan fyra på natten, och då frågar appen vad som ska följa med av det som inte blev klart.
 - **Tidigare dagar** visar varje dag som en skog med så många ljus som det blev klara saker.
 
-Appen kan inte larma när den är stängd. Allt sparas bara på telefonen: listorna i `listan.v1` och nyckeln i `listan.k`. Ljust eller mörkt följer telefonens inställning. Innehållspolicyn släpper bara fram filer från samma adress.
+Allt sparas bara på telefonen: listorna i `listan.v1`, nyckeln i `listan.k` och det senaste vädret i `listan.vader` och `listan.kp`. Ljust eller mörkt följer telefonens inställning. Innehållspolicyn släpper bara fram filer från samma adress och anrop till [Open-Meteo](https://open-meteo.com/) (vädret i Umeå), [NOAA](https://www.swpc.noaa.gov/) (norrskensprognosen) och mellanhanden.
 
-Mappen är fristående: `index.html` (utseende och kod i samma fil), `sw.js` (sidan hämtas från nätet först, i högst 2,5 sekunder, och annars ur minnet; bara appens egna `listan-`-cacher städas), `manifest.webmanifest`, `manifest-ios.webmanifest` (utan `start_url`, så att nyckeln följer med till hemskärmen), ikonerna och typsnittet Lexend (`listan/fonts/`, SIL OFL, licensen ligger bredvid).
+Mappen är fristående: `index.html` (utseende och kod i samma fil), `sw.js` (sidan hämtas från nätet först, i högst 2,5 sekunder, och annars ur minnet; bara appens egna `listan-`-cacher städas), `manifest.webmanifest`, `manifest-ios.webmanifest` (utan `start_url`, så att nyckeln följer med till hemskärmen), ikonerna, bilderna till vyn (`listan/vy/`) och typsnittet Lexend (`listan/fonts/`, SIL OFL, licensen ligger bredvid).
+
+### Vyn
+
+Landskapet är byggt i Blender och renderat med Cycles i femton lager: djupet, solen, månen, stugans fönster, tre snölyktor och ljusen i åtta granar vart för sig. `vy/a-*.webp` är vyn överst och `vy/b-*.webp` den i helskärm. `*-bas.webp` är landskapet i himlens ljus och `*-ljus.webp` de andra lagren i en gemensam bild. De läggs ihop med WebGL2 (klassen `Vy`), så att ljuset kan ändras fritt utan nya bilder.
+
+- **Himlen** är en tabell över solhöjd, höjd över horisonten och väderstreck, uträknad med ljusets spridning i luften (Rayleigh, Mie, ozon och flera studsar). Månens fas och plats räknas ut för klockslaget.
+- **Stjärnorna** är 3 077 riktiga stjärnor och 36 stjärnbilder ur [d3-celestial](https://github.com/ofrohn/d3-celestial) (BSD-3, licensen ligger i `vy/`).
+- **Batteriet**: vyn rör sig en stund efter senaste trycket och står sedan still. Hinner telefonen inte med sänks skärpan av sig själv. Med *Minska rörelse* står den alltid still.
+- **Reserven**: saknar telefonen WebGL2, eller om adressen slutar på `?enkel` före `#k=`, visas den ritade himlen i stället.
+
+### Larmen
+
+Appen räknar ut larmen för sju dagar framåt och skickar dem till mellanhanden varje gång något med klockslag ändras. Texten låses i telefonen (AES-GCM med en nyckel som räknas fram ur listans, HKDF `listan/larm`), så mellanhanden ser bara när larmet ska gå och ett id. `sw.js` låser upp texten när notisen kommer fram, med nyckeln i cachen `listan-larm`. Hos mellanhanden ligger allt i `li:cfg` och det som har skickats i `li:sant`. Stängs larmen av raderas `li:cfg`.
 
 ### Innehållet ligger låst
 
@@ -1109,6 +1125,7 @@ Så läggs en ny lista in: `LISTAN_K=… python3 listan/tools/las.py oppna inneh
 - `rut` – det som kommer varje dag, `mall` – delarna i en vanlig dag, `extra` – det som bara gäller ett visst datum.
 - `bok` – orden för sorteringen: `k`, `x`, `p` (det man kan skriva; `*` betyder att början räcker och `!` att ordet måste stämma helt), `t` (vanlig tid) och `a` (ord som får följa med utan att räknas som något eget).
 
+- `tid` – orden som avgör hur lång tid en sak brukar ta (`tar`), vad som kan vänta till imorgon (`vanta`), vad som aldrig föreslås (`kvar`) och vilka promenader som är med hunden (`hund`). De är reguljära uttryck.
 - `ratt` – rättelser av rader som redan ligger i telefonen: `id`, `f` (fältet), `fran` och `till`. De görs en gång, och bara om raden är orörd.
 - `rensa` – en dag som ska börja om: `id` och `dag`. Listan för den dagen töms en gång och läggs in på nytt från `dagar`, och appen frågar inte om det som blev kvar från dagarna före. De ligger kvar under *Tidigare dagar*.
 

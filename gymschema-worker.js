@@ -21,6 +21,8 @@
 //     (KV-nycklarna ki:filip, ki:mamma, ki:pappa, ki:push, ki:sant och ki:ai). Se del 10 längre ner.
 // 11) Kira (version 7): loggen om Kira som Filip och mamma delar, och notiserna om mat, skötsel och hälsa
 //     (KV-nycklarna kira:d:*, kira:push och kira:sant). Se del 11 längre ner.
+// 12) Listan: larm på det som har klockslag i dagens lista, även när appen är stängd (KV-nycklarna li:cfg och li:sant).
+//     Se del 12 längre ner.
 const V = 7;
 const SLOT = 10e3, REST_MAX = 12 * 60e3;
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
@@ -1338,6 +1340,52 @@ async function kiraApi(request, env, ctx, url, json){
   }
   return json({error: "okand"}, 404);
 }
+// 12) Listan (GymSchema/listan/): appen lämnar larmen för de närmaste dagarna här varje gång något med klockslag ändras.
+//     Bockar Filip av en sak skickar appen en ny lista utan den. Det som står på larmet är låst i mobilen innan det
+//     kommer hit: här syns bara när det ska skickas (at), och mobilen låser upp texten (c) när notisen kommer fram.
+//     Egen prenumeration och egna nycklar, så de andra apparnas notiser påverkas inte. Samma web push och VAPID-nyckel.
+const LI_V = 1, LI_MAX = 120, LI_TEXT = 1400;
+async function liApi(request, env, path, json){
+  if (!env.GS) return json({error: "kv"}, 503);
+  if (path === "/listan/nyckel" && request.method === "GET") return json({li: LI_V, key: (await vapid(env)).pub});
+  if (request.method !== "POST") return json({error: "method"}, 405);
+  let b = {}; try { b = JSON.parse((await request.text()).slice(0, 250000)) || {}; } catch(e){}
+  const key = request.headers.get("X-GS-Key") || "";
+  if (key.length < 20) return json({error: "key"}, 400);
+  const kh = await sha(key), cfg = await env.GS.get("li:cfg", "json"), k = b.sub && b.sub.keys;
+  const sub = b.sub && typeof b.sub.endpoint === "string" && /^https:\/\//.test(b.sub.endpoint) && k && k.p256dh && k.auth ? {endpoint: b.sub.endpoint, keys: {p256dh: String(k.p256dh), auth: String(k.auth)}} : null;
+  if (cfg && cfg.kh !== kh && !(sub && sub.endpoint === cfg.sub.endpoint) && !(path === "/listan/larm" && sub && b.flytta === true)) return json({error: "upptagen", li: LI_V}, 409);
+  if (path === "/listan/larm"){
+    if (!sub) return json({error: "sub"}, 400);
+    const larm = (Array.isArray(b.larm) ? b.larm : []).filter(e => e && typeof e.at === "number" && typeof e.c === "string" && e.c.length <= LI_TEXT && /^[\w-]+$/.test(e.c) && /^[\w-]{4,40}$/.test(e.id)).slice(0, LI_MAX).map(e => ({id: e.id, at: e.at, c: e.c}));
+    await env.GS.put("li:cfg", JSON.stringify({kh, sub, larm}));
+    return json({li: LI_V, ok: true, n: larm.length, cron: Number(await env.GS.get("cron")) || 0});
+  }
+  if (path === "/listan/prov"){
+    if (!cfg) return json({error: "av"}, 404);
+    const st = await push(env, cfg.sub, {title: "Larmen funkar", body: "Så här säger Listan till när det är dags.", url: "./", tag: "li-prov"});
+    if (st === 404 || st === 410) await env.GS.delete("li:cfg");
+    return json({li: LI_V, ok: st >= 200 && st < 300, status: st});
+  }
+  if (path === "/listan/av"){ if (cfg) await env.GS.delete("li:cfg"); return json({li: LI_V, ok: true}); }
+  return json({error: "path"}, 404);
+}
+async function liTick(env){
+  if (!env.GS) return;
+  const cfg = await env.GS.get("li:cfg", "json");
+  if (!cfg || !cfg.sub || !Array.isArray(cfg.larm)) return;
+  const nu = Date.now(), dags = cfg.larm.filter(e => e.at <= nu + 20e3 && nu - e.at < 15 * 60e3);
+  if (!dags.length) return;
+  const sant = (await env.GS.get("li:sant", "json")) || {}, kvar = dags.filter(e => !sant[e.id]);
+  if (!kvar.length) return;
+  for (const e of kvar){
+    const st = await push(env, cfg.sub, {c: e.c, url: "./", tag: e.id});
+    if (st === 404 || st === 410){ await env.GS.delete("li:cfg"); return; }
+    sant[e.id] = nu;
+  }
+  for (const k in sant) if (nu - sant[k] > 3 * 864e5) delete sant[k];
+  await env.GS.put("li:sant", JSON.stringify(sant));
+}
 export default {
   async fetch(request, env, ctx){
     const cors = {
@@ -1356,6 +1404,7 @@ export default {
     if (url.pathname.startsWith("/push/")) return pushApi(request, env, url.pathname, json);
     if (url.pathname === "/onskelista" || url.pathname.startsWith("/onskelista/")) return wishApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
     if (url.pathname.startsWith("/komihag/")) return kiApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
+    if (url.pathname.startsWith("/listan/")) return liApi(request, env, url.pathname, json).catch(() => json({error: "fel"}, 500));
     if (url.pathname.startsWith("/kira/")) return kiraApi(request, env, ctx, url, json).catch(() => json({error: "fel"}, 500));
     if (!/^\/v1\.1\/devices(\/[A-Za-z0-9_-]+\/(commands|status))?$/.test(url.pathname)) return json({message: "not allowed"}, 403);
     const headers = new Headers();
@@ -1372,7 +1421,7 @@ export default {
   },
   async scheduled(event, env, ctx){
     const t = Number(event && event.scheduledTime) || Date.now();
-    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), jmMail(env, t).catch(() => {}), aiFyll(env, t).catch(() => {}), kiTick(env, t).catch(() => {}), krTick(env, t).catch(() => {})]);
+    const p = Promise.all([tick(env, t), olLucka(env, t).catch(() => {}), jmTick(env).catch(() => {}), jmMail(env, t).catch(() => {}), aiFyll(env, t).catch(() => {}), kiTick(env, t).catch(() => {}), krTick(env, t).catch(() => {}), liTick(env).catch(() => {})]);
     ctx.waitUntil(p); await p;
   }
 };
