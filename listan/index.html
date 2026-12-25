@@ -348,7 +348,7 @@ const Ordnare = (function () {
   const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
   return {ladda, dela, nycklar, plats, lika, rena};
 })();
-const FIL = 'data.enc?v=37cff496c7';
+const FIL = 'data.enc?v=241e8f376e';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
