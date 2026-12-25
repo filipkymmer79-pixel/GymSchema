@@ -1110,8 +1110,9 @@ Så läggs en ny lista in: `LISTAN_K=… python3 listan/tools/las.py oppna inneh
 - `bok` – orden för sorteringen: `k`, `x`, `p` (det man kan skriva; `*` betyder att början räcker och `!` att ordet måste stämma helt), `t` (vanlig tid) och `a` (ord som får följa med utan att räknas som något eget).
 
 - `ratt` – rättelser av rader som redan ligger i telefonen: `id`, `f` (fältet), `fran` och `till`. De görs en gång, och bara om raden är orörd.
+- `rensa` – en dag som ska börja om: `id` och `dag`. Listan för den dagen töms en gång och läggs in på nytt från `dagar`, och appen frågar inte om det som blev kvar från dagarna före. De ligger kvar under *Tidigare dagar*.
 
-Appen lägger bara in saker och delar vars `id` den inte har sett förut. Bockar och egna ändringar rörs aldrig, så en ändrad rad behöver ett nytt `id` eller en rättelse i `ratt`.
+Appen lägger bara in saker och delar vars `id` den inte har sett förut. Bockar och egna ändringar rörs aldrig, utom på en dag som står i `rensa`, så en ändrad rad behöver ett nytt `id` eller en rättelse i `ratt`.
 
 Kontrollerat i Chromium med iPhone-mått på 320, 375, 390, 420 och 430 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ta bort bocken, en hel del klar, lägga till huller om buller med Filips egna listor, ändra, flytta, varje dag, ta bort och ångra, en i taget, imorgon och andra dagar, att nya saker och rättelser kommer in utan att bockarna försvinner, dagsbytet klockan fyra, tidigare dagar, allt klart, utan nät, att inget går utanför skärmen och att knapparna är stora nog.
 
