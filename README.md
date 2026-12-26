@@ -1128,13 +1128,13 @@ Repot är öppet för alla, så listan, det som kommer varje dag och orden som s
 Så läggs en ny lista in: `LISTAN_K=… python3 listan/tools/las.py oppna innehall.json` (spara filen utanför repot), ändra, och sedan `… las innehall.json`, som låser och höjer versionen i `index.html` och `sw.js`. Klartexten är JSON:
 
 - `dagar` – datum → `namn` och `b`, delarna av dagen. En del har `id`, `t` (klockslag, tomt för en del utan tid), `n` (namn), `v` (villkoret som visas i stället för en tid) och `s`, sakerna: `id`, `x` (text), `n` (anteckning), `imp`, `kl` (eget klockslag), `m` (minuter), `tel`, `rut` (vilken daglig rad det är) och `av` (de dagliga rader som saken ersätter).
-- `rut` – det som kommer varje dag. Med `efter` hamnar en ny rad på rätt plats, också i dagar som redan finns i telefonen. `mall` – delarna i en vanlig dag. `extra` – det som bara gäller ett visst datum, med `efter` eller `forst` för platsen i delen och `av` om det ersätter en daglig rad.
-- `mal` – raderna under *Målen* längst ner, och `fot` – texten ovanför dem.
+- `rut` – det som kommer varje dag. Med `efter` hamnar en ny rad på rätt plats, också i dagar som redan finns i telefonen, om inte samma text redan står där. Med `fran` börjar raden ett visst datum, och med `vd` kommer den bara vissa veckodagar (0 är söndag). `mall` – delarna i en vanlig dag. `extra` – det som bara gäller ett visst datum, med `efter` eller `forst` för platsen i delen och `av` om det ersätter en daglig rad.
+- `mal` – grupperna under *Målen* längst ner, var och en som `[rubrik, [rader]]`, och `fot` – texten ovanför dem.
 - `aff` – texter som byts varje dag: `rut` (raden de visas under, även i *En i taget*), `fran` (första dagen) och `g` (grupperna). Varje dag visas en text ur varje grupp, och när gruppen är slut börjar den om.
 - `bok` – orden för sorteringen: `k`, `x`, `p` (det man kan skriva; `*` betyder att början räcker och `!` att ordet måste stämma helt), `t` (vanlig tid) och `a` (ord som får följa med utan att räknas som något eget).
 
 - `tid` – orden som avgör hur lång tid en sak brukar ta (`tar`), vad som kan vänta till imorgon (`vanta`), vad som aldrig föreslås (`kvar`) och vilka promenader som är med hunden (`hund`). De är reguljära uttryck.
-- `ratt` – rättelser av rader som redan ligger i telefonen: `id`, `f` (fältet), `fran` och `till`. De görs en gång, och bara om raden är orörd. Med `rut` i stället för `id` rättas en daglig rad, både i mallen och i kommande dagar.
+- `ratt` – rättelser av rader som redan ligger i telefonen: `id`, `f` (fältet), `fran` och `till`. De görs en gång, och bara om raden är orörd. Med `rut` i stället för `id` rättas en daglig rad, både i mallen och i kommande dagar. Med `x` gäller rättelsen bara rader som har den texten.
 - `byt` – en dag som läggs om fast den redan är igång: `id` och `dag`. Dagen läggs in på nytt från `dagar`, men det som är avbockat och det man själv har lagt till följer med.
 - `bort` – rader som har ersatts av en annan, som par av `id`: den gamla och den nya. Den gamla tas bort en gång. Är den redan avbockad får den vara kvar, och då läggs den nya inte in.
 - `rensa` – en dag som ska börja om: `id` och `dag`. Listan för den dagen töms en gång och läggs in på nytt från `dagar`, och appen frågar inte om det som blev kvar från dagarna före. De ligger kvar under *Tidigare dagar*.
