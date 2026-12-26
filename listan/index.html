@@ -86,6 +86,8 @@ ul{list-style:none}
 .x{font-weight:600;font-size:19px;line-height:25px;letter-spacing:-.005em;overflow-wrap:anywhere;text-wrap:pretty}
 .n{font-size:14.5px;line-height:20px;color:var(--mut);margin-top:1px;overflow-wrap:anywhere}
 .imp:not(.klar) .n{color:var(--rod);font-weight:600}
+.dagens{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:7px;font-size:16.5px;line-height:22px}
+.fomitt .dagens{font-weight:600;font-size:17px;line-height:22px;gap:5px;margin-top:10px}
 .klar .x{color:var(--mut);font-weight:500;text-decoration:line-through;text-decoration-thickness:1.5px}
 .nutag{display:block;font-weight:700;font-size:14px;line-height:19px}
 .hger{display:flex;align-items:center;gap:2px;position:relative;z-index:1;margin-left:-10px}
@@ -98,6 +100,9 @@ ul{list-style:none}
 .fal svg{width:26px;height:26px;fill:none;stroke:var(--bock);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
 .fal span{margin-left:auto;font-weight:500;font-size:14.5px}
 .fot{margin-top:34px;padding-top:18px;border-top:1px solid var(--linje);color:var(--mut);font-size:15px;line-height:22px}
+.fot h3{font-weight:700;font-size:16px;line-height:22px;color:var(--ink);margin-top:18px}
+.fot ul{list-style:none;margin:4px 0 0;padding:0}
+.fot li{padding:5px 0;font-size:16px;line-height:22px}
 .fot div{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
 .lank{min-height:44px;font-weight:600;font-size:15.5px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 
@@ -230,6 +235,7 @@ body:has(#fokus:not([hidden])) #rost{bottom:calc(206px + var(--sb))}
 #las button{width:100%;height:58px;border-radius:18px;margin-top:12px;background:#FFC94A;color:#12161C;font-weight:800;font-size:18px}
 #las small{display:block;min-height:24px;margin-top:10px;font-size:15px;font-weight:600}
 #hap{position:fixed;left:-99px;top:0;opacity:0;pointer-events:none}
+@media(max-height:640px){.fomitt .dagens{font-size:15px;line-height:19px;gap:3px;margin-top:6px}.verklig .fomitt:has(.dagens){justify-content:flex-start}.fomitt:has(.dagens) .foX{font-size:30px}.fomitt:has(.dagens) .foN{font-size:15px;line-height:20px;margin-top:6px}}
 @media(max-width:359px){.x{font-size:18px}#en{padding:0 11px;font-size:15px}.seg button{font-size:15px}#plus{flex-basis:50px}.rad{column-gap:14px}.rad+.rad::before{left:48px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -403,7 +409,7 @@ const Ordnare = (function () {
   const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
   return {ladda, dela, nycklar, plats, lika, rena};
 })();
-const FIL = 'data.enc?v=5ef324ed70';
+const FIL = 'data.enc?v=f5e17c8775';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -651,7 +657,7 @@ function klarTid(D, dag, utan) {                                          // nä
 const laggdags = () => S.sova || '23:30', laggMs = dag => tidMs(dag, laggdags());
 const vantar_ = s => { if (s.imp || s.kl) return 0; const x = s.x.toLowerCase(); if (KVAR.test(x) && !/^(städa|se |boka)/.test(x)) return 0; for (const [r, p] of VANTA) if (r.test(x)) return p; return tar(s) >= 20 ? 4 : 2; };
 let hinV = null;
-function hinnerForslag() { const q = ko(D, dag).filter(a => tar(a.s) >= 5 && vantar_(a.s) > 0).sort((a, b) => vantar_(b.s) - vantar_(a.s) || tar(b.s) - tar(a.s)), ut = new Set(), mal = laggMs(dag); for (const a of q) { if (klarTid(D, dag, ut) <= mal + 5 * MIN) break; ut.add(a.s.id); } return {alla: q, ut}; }
+function hinnerForslag() { const q = ko(D, dag).filter(a => tar(a.s) >= 5 && vantar_(a.s) > 0).sort((a, b) => !b.b.t - !a.b.t || vantar_(b.s) - vantar_(a.s) || tar(b.s) - tar(a.s)), ut = new Set(), mal = laggMs(dag); for (const a of q) { if (klarTid(D, dag, ut) <= mal + 5 * MIN) break; ut.add(a.s.id); } return {alla: q, ut}; }
 function hinnerRad() {                                                    // raden överst i listan
   const [k, n] = antal(D); if (vdag || n - k < 1) return ''; const t = klarTid(D, dag), sen = t > laggMs(dag) + 10 * MIN; return `<button class="hinner${sen ? ' sen' : ''}" data-a="hinner"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.4 2"/></svg><span>Klar ungefär ${visKl(t)}${sen ? '<small>Allt hinns inte till ' + vis(laggdags()) + '. Se vad som kan vänta</small>' : ''}</span></button>`;
 }
@@ -661,7 +667,7 @@ function hinnerArk(behall) {
   ${val.length ? `<h3>Det här kan vänta till imorgon</h3><ul class="forh">${val.map(a => `<li><button data-a="vanta" data-id="${esc(a.s.id)}" aria-pressed="${hinV.has(a.s.id)}"><span class="r">${BOCK}</span><span>${esc(a.s.x)}<small>${tidOrd(tar(a.s))}</small></span></button></li>`).join('')}</ul>` : ''}
   <div class="arkfot">${hinV.size ? `<p>${i ? 'Då är du klar ungefär ' + visKl(u) + '.' : 'Då är du klar ' + visKl(u) + ', fortfarande senare än ' + vis(laggdags()) + '.'}</p><button class="knapp" data-a="flyttavanta">Flytta ${saker(hinV.size)} till imorgon</button>` : `<button class="knapp" data-a="stang">${i ? 'Bra, du hinner allt' : 'Jag gör allt idag ändå'}</button>`}</div>`, true);
 }
-function flyttaVanta() { minns(); const till = hamta(dagAv(nu(), 1)), dg = dagAv(nu(), 1); let n = 0; for (const id of hinV) { const h = hittaSak(id); if (!h || h.dag !== dag) continue; h.b.s.splice(h.i, 1); const t = [...Ordnare.nycklar(h.s.x)].map(k => (Ordnare.plats(k) || [])[0])[0], p = plats({dg, kl: '', t: t || h.b.t || '14:00'}, till); h.s.k = 0; p.b.s.splice(p.i, 0, h.s); n++; } hinV = null; spara(); stangArk(); visat = null; rita(); sag(saker(n) + ' ligger nu på imorgon', true); }
+function flyttaVanta() { minns(); const till = hamta(dagAv(nu(), 1)), dg = dagAv(nu(), 1), dar = alla(till).filter(q => !q.k), hn = new Set(dar.flatMap(q => [...Ordnare.nycklar(q.x)])); let n = 0; for (const id of hinV) { const h = hittaSak(id); if (!h || h.dag !== dag) continue; h.b.s.splice(h.i, 1); { const ks = [...Ordnare.nycklar(h.s.x)]; if ((ks.length && ks.every(k => hn.has(k))) || dar.some(q => Ordnare.lika(q.x, h.s.x))) { n++; continue; } } const t = [...Ordnare.nycklar(h.s.x)].map(k => (Ordnare.plats(k) || [])[0])[0], p = plats({dg, kl: '', t: t || h.b.t || '14:00'}, till); h.s.k = 0; p.b.s.splice(p.i, 0, h.s); n++; } hinV = null; spara(); stangArk(); visat = null; rita(); sag(saker(n) + ' ligger nu på imorgon', true); }
 
 /* ---------- flera dagar i rad ---------- */
 function iRad(s) { const ks = [...Ordnare.nycklar(s.x)], lik = q => (s.rut && q.rut === s.rut) || (ks.length ? ks.some(k => Ordnare.nycklar(q.x).has(k)) : q.x === s.x); let n = 0; for (let i = 1; i < 60; i++) { const [y, m, d] = dag.split('-').map(Number), X = S.dagar[iso(new Date(y, m - 1, d - i))]; if (!X) break; const a = alla(X).filter(q => q.imp && lik(q)); if (!a.length || a.some(q => !q.k)) break; n++; } return n; }
@@ -778,25 +784,32 @@ const spara = () => { synkaLarm(); if (!LS.set('listan.v1', S)) sag('Telefonens 
 const minns = () => { fore = JSON.stringify(S); };
 const delFor = (D, hm) => { let r = null; const m = minut(hm); for (const b of D.b) if (b.t && minut(b.t) <= m && (!r || minut(b.t) >= minut(r.t))) r = b; return r || D.b.find(b => b.t) || D.b[0]; };
 const nySak = o => Object.assign({id: '', x: '', n: '', imp: 0, kl: '', k: 0}, o);
+const infoga = (D, e) => { const b = delFor(D, e.b), i = e.forst ? 0 : e.efter ? b.s.findIndex(s => s.rut === e.efter || s.id === e.efter) + 1 || b.s.length : b.s.length; b.s.splice(i, 0, nySak(Object.assign({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''}, e.m != null ? {m: e.m} : {}, e.rut ? {rut: e.rut} : {}, e.av ? {av: e.av} : {}))); };
 function skapaDag(dag) {
   const D = {n: '', b: P.mall.map(([t, n], i) => ({id: 'm' + i, t, n, s: []}))}, X = (P.extra || {})[dag];
-  for (const r of S.rut) delFor(D, r.b).s.push(nySak({id: dag + ':' + r.id, x: r.x, n: r.n || '', imp: r.imp || 0, kl: r.kl || '', rut: r.id}));
-  if (X) { D.n = X.namn || ''; for (const e of X.s) { const b = delFor(D, e.b), i = e.forst ? 0 : e.efter ? b.s.findIndex(s => s.rut === e.efter) + 1 || b.s.length : b.s.length; b.s.splice(i, 0, nySak({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''})); S.sett[e.id] = 1; } }
+  for (const r of S.rut) if (!(X && X.s.some(e => (e.av || []).includes(r.id)))) delFor(D, r.b).s.push(nySak({id: dag + ':' + r.id, x: r.x, n: r.n || '', imp: r.imp || 0, kl: r.kl || '', rut: r.id}));
+  if (X) { D.n = X.namn || ''; for (const e of X.s) { infoga(D, e); S.sett[e.id] = 1; } }
   return S.dagar[dag] = D;
 }
 const hamta = dag => { if (!S.dagar[dag]) { skapaDag(dag); spara(); } return S.dagar[dag]; };
 function nyttInnehall() {                                               // det som är nytt i det låsta innehållet läggs till, bockarna rörs inte
   // en dag som ska börja om: listan töms, och det som blev kvar från dagarna före frågas det inte om
   for (const r of P.rensa || []) if (!S.sett['rensa:' + r.id]) { S.sett['rensa:' + r.id] = 1; delete S.dagar[r.dag]; for (const b of ((P.dagar[r.dag] || {}).b || [])) { delete S.sett[r.dag + ':' + b.id]; for (const s of b.s) delete S.sett[s.id]; } for (const d of Object.keys(S.dagar)) if (d < r.dag) S.dagar[d].stangd = 1; if (dagAv(nu()) === r.dag) S.idag = r.dag; }
-  for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; S.rut.push(Object.assign({}, r)); }
-  for (const [dag, D] of Object.entries(P.dagar)) {
+  // en dag som läggs om fast den redan är igång: det som är avbockat och det han själv har lagt till följer med
+  const nu0 = dagAv(nu()), gamla = []; for (const r of P.byt || []) if (!S.sett['byt:' + r.id]) { S.sett['byt:' + r.id] = 1; const G = S.dagar[r.dag]; if (r.dag < nu0) continue; if (G && !G.stangd) gamla.push([r.dag, G]); delete S.dagar[r.dag]; for (const b of ((P.dagar[r.dag] || {}).b || [])) { delete S.sett[r.dag + ':' + b.id]; for (const s of b.s) delete S.sett[s.id]; } gamla.push([r.dag, null]); }
+  for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; const i = r.efter ? S.rut.findIndex(q => q.id === r.efter) : -1; S.rut.splice(i < 0 ? S.rut.length : i + 1, 0, Object.assign({}, r)); for (const [dg, DD] of Object.entries(S.dagar)) if (dg >= nu0 && !DD.stangd && DD.b.length && !alla(DD).some(s => s.rut === r.id || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id})); }
+  for (const [dag, D] of Object.entries(P.dagar)) { if (dag < nu0 && !S.dagar[dag]) continue;
     let m = S.dagar[dag]; if (!m) m = S.dagar[dag] = {n: D.namn || '', b: []};
     for (const b of D.b) { const nk = dag + ':' + b.id; let q = m.b.find(x => x.id === b.id); if (!q && !S.sett[nk]) { q = {id: b.id, t: b.t, n: b.n, v: b.v || '', s: []}; m.b.push(q); } S.sett[nk] = 1;
       b.s.forEach((s, j) => { if (S.sett[s.id]) return; S.sett[s.id] = 1; const till = q || m.b[m.b.length - 1], fram = b.s.slice(0, j).reverse().map(f => till.s.findIndex(x => x.id === f.id)).find(i => i >= 0); till.s.splice(fram == null ? 0 : fram + 1, 0, nySak(s)); }); }
     m.b.sort((a, b) => (a.t ? minut(a.t) : 1e4) - (b.t ? minut(b.t) : 1e4));
   }
-  for (const [dag, X] of Object.entries(P.extra || {})) { const D = S.dagar[dag]; if (!D) continue; if (X.namn) D.n = X.namn; for (const e of X.s) if (!S.sett[e.id]) { S.sett[e.id] = 1; delFor(D, e.b).s.push(nySak({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''})); } }
-  for (const r of P.ratt || []) if (!S.sett['ratt:' + r.id + r.till]) { S.sett['ratt:' + r.id + r.till] = 1; for (const D of Object.values(S.dagar)) for (const s of alla(D)) if (s.id === r.id && s[r.f] === r.fran) s[r.f] = r.till; }
+  for (const [dg, G] of gamla) { const DD = S.dagar[dg]; if (!DD) continue;
+    if (!G) { for (const b of DD.b) b.s = b.s.filter(s => !s.rut || S.rut.some(r => r.id === s.rut)); for (const s of alla(DD)) if (s.rut) { const r = S.rut.find(q => q.id === s.rut), o = P.rut.find(q => q.id === s.rut); if (r && o && r.x !== o.x && !(P.ratt || []).some(q => q.rut === r.id && q.fran === r.x)) s.x = r.x; } for (const r of S.rut) if (!alla(DD).some(s => s.rut === r.id || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id, efter: ''})); continue; }
+    for (const s of alla(G)) { const har = alla(DD), ks = [...Ordnare.nycklar(s.x)]; let lik = har.filter(q => q.id === s.id || (s.rut && (q.rut === s.rut || (q.av || []).includes(s.rut)))); if (!lik.length && !s.rut) lik = har.filter(q => !q.k && (Ordnare.lika(q.x, s.x) || (ks.length && ks.every(k => Ordnare.nycklar(q.x).has(k))))).slice(0, 1);
+      if (lik.length) { if (s.k) lik.forEach(q => { if (!q.k) q.k = s.k; }); } else if (!s.rut || S.rut.some(r => r.id === s.rut)) { const f = G.b.find(b => b.s.includes(s)), p = plats({dg, kl: s.kl, t: (Ordnare.plats(ks[0]) || [])[0] || (f && f.t) || '14:00'}, DD); p.b.s.splice(p.i, 0, s); } } }
+  for (const [dag, X] of Object.entries(P.extra || {})) { const D = S.dagar[dag]; if (!D) continue; if (X.namn) D.n = X.namn; for (const e of X.s) if (!S.sett[e.id]) { S.sett[e.id] = 1; if (!alla(D).some(q => !q.rut && !S.sett[q.id] && Ordnare.lika(q.x, e.x))) { for (const b of e.av ? D.b : []) b.s = b.s.filter(s => !(s.rut && !s.k && e.av.includes(s.rut))); infoga(D, e); } } }
+  for (const r of P.ratt || []) { const nk = 'ratt:' + (r.rut || r.id) + r.till; if (S.sett[nk]) continue; S.sett[nk] = 1; if (r.rut) for (const q of S.rut) if (q.id === r.rut && q[r.f] === r.fran) q[r.f] = r.till; for (const [dg, DD] of Object.entries(S.dagar)) for (const s of alla(DD)) if ((r.rut ? s.rut === r.rut && dg >= nu0 && !s.k : s.id === r.id) && s[r.f] === r.fran) s[r.f] = r.till; }
   const kl = Object.keys(S.dagar).sort(); while (kl.length > 60) delete S.dagar[kl.shift()];
   spara();
 }
@@ -810,6 +823,7 @@ function ko(D, dag) {                                                   // i vil
   const q = []; D.b.forEach((b, i) => b.s.forEach((s, j) => { if (!s.k) { const a = {s, b, i, j}; a.v = v(a); q.push(a); } }));
   return q.sort((a, b) => a.v - b.v || a.i - b.i || a.j - b.j);
 }
+const affen = (s, dg) => { const a = P.aff; if (!a || s.rut !== a.rut) return []; const n = Math.round((tidMs(dg, '12:00') - tidMs(a.fran, '12:00')) / DYGN); return a.g.map(g => g[((n % g.length) + g.length) % g.length]); }, affUl = (s, dg) => { const l = affen(s, dg); return l.length ? `<ul class="dagens">${l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''; };
 const rubrik = b => b.t ? `<b>${vis(b.t)}</b> ${esc(b.n)}` : `<b>${esc(b.n)}</b> ${esc(b.v || '')}`;
 function notis(s, idag, b) {
   const d = []; if (s.imp) d.push('Super viktigt'); if (s.kl) d.push(vis(s.kl) + (idag && !s.k ? ', ' + omTid(tidMs(dag, s.kl)) : '')); if (s.n) d.push(s.n); if (s.imp) { const r = iRad(s); if (r + (s.k ? 1 : 0) > 1) d.push((r + (s.k ? 1 : 0)) + ' dagar i rad'); } if (b) { const v = vaderNot(s, Math.max(tidMs(dag, s.kl || b.t || '14:00'), nu())); if (v) d.push(v); }
@@ -817,7 +831,7 @@ function notis(s, idag, b) {
 }
 function sakRad(s, nuId, idag, b) {
   const n = notis(s, idag, b), k = [s.k ? 'klar' : '', s.imp ? 'imp' : '', s.id === nuId ? 'nu' : '', s.id === nyss ? 'nyss' : ''].join(' ');
-  return `<li class="rad ${k}" data-id="${esc(s.id)}"><button class="ruta" role="checkbox" aria-checked="${!!s.k}" aria-label="${esc(s.x)}" data-a="bocka">${BOCK}</button><div>${s.id === nuId ? '<span class="nutag">Nu</span>' : ''}<div class="x">${esc(s.x)}</div>${n ? `<div class="n">${esc(n)}</div>` : ''}</div><div class="hger">${s.tel && !s.k ? `<a class="ring" href="tel:${esc(s.tel)}">Ring</a>` : ''}<button class="mer" data-a="sak" aria-label="Ändra ${esc(s.x)}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg></button></div></li>`;
+  return `<li class="rad ${k}" data-id="${esc(s.id)}"><button class="ruta" role="checkbox" aria-checked="${!!s.k}" aria-label="${esc(s.x)}" data-a="bocka">${BOCK}</button><div>${s.id === nuId ? '<span class="nutag">Nu</span>' : ''}<div class="x">${esc(s.x)}</div>${n ? `<div class="n">${esc(n)}</div>` : ''}${s.k ? '' : affUl(s, dag)}</div><div class="hger">${s.tel && !s.k ? `<a class="ring" href="tel:${esc(s.tel)}">Ring</a>` : ''}<button class="mer" data-a="sak" aria-label="Ändra ${esc(s.x)}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg></button></div></li>`;
 }
 function rita() {
   dag = dagAv(nu(), vdag); D = hamta(dag); const idag = !vdag, q = idag ? ko(D, dag) : [], nuId = q.length && q[0].v < 7 ? q[0].s.id : null, fok = document.activeElement && document.activeElement.closest('.rad');
@@ -825,7 +839,7 @@ function rita() {
   D.b.forEach((b, i) => { if (!b.s.length) return;
     if (b.s.every(s => s.k) && !oppna.has(b.id)) { fall++; h += `<button class="fal" data-a="fall" data-id="${esc(b.id)}"><i>${BOCK}</i><strong>${b.t ? vis(b.t) + ' ' : ''}${esc(b.n)}</strong><span>${b.s.length === 1 ? '1 klar' : b.s.length + ' klara'}</span></button>`; return; }
     h += `<section data-i="${i}"><h2 class="bh${!sek && !fall ? ' gomd' : ''}">${rubrik(b)}</h2><ul>${b.s.map(s => sakRad(s, nuId, idag, b)).join('')}</ul></section>`; sek++; });
-  h += `<div class="fot">${esc(P.fot || '')}<div><button class="lank" data-a="dagval">Välj dag</button><button class="lank" data-a="hist">Tidigare dagar</button><button class="lank" data-a="larm">Larm</button><button class="lank" data-a="kopiera">Kopiera listan</button><button class="lank" data-a="hjalp">Så funkar appen</button></div></div>`;
+  h += `<div class="fot">${esc(P.fot || '')}${(P.mal || []).length ? `<h3>Målen</h3><ul>${P.mal.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}<div><button class="lank" data-a="dagval">Välj dag</button><button class="lank" data-a="hist">Tidigare dagar</button><button class="lank" data-a="larm">Larm</button><button class="lank" data-a="kopiera">Kopiera listan</button><button class="lank" data-a="hjalp">Så funkar appen</button></div></div>`;
   if (h !== ritadH || nyss) { main.innerHTML = h; ritadH = h; } nyss = null;
   if (fok) { const e = $(`[data-id="${CSS.escape(fok.dataset.id)}"] .ruta`); if (e) e.focus({preventScroll: true}); }
   $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dag === Math.min(vdag, 1))));
@@ -898,8 +912,8 @@ function oppnaFokus() { delete fokus.dataset.l; UT = null; hallVaken(true); if (
 function stangFokus() { fokus.hidden = true; flingor = null; fStart = null; UT = null; ljudPa(false); hallVaken(false); try { speechSynthesis.cancel(); } catch (e) {} delete fokus.dataset.l; $('#stjd').width = 0; document.documentElement.classList.remove('last'); rita(); tillNu(false); }
 function ritaFokus() {
   D = hamta(dag); const q = ko(D, dag), a = q.find(a => !hoppa.has(a.s.id)), [k, n] = antal(D); let h;
-  if (a) { const s = a.s, no = notis(s, true, a.b), i = a.b.s.filter(x => x.k).length, m = tar(s); if (!fStart || fStart.id !== s.id) { fStart = {id: s.id, t: nu(), m, x: s.x}; const n2 = q.find(b => b !== a && !hoppa.has(b.s.id)); tala(s.x + (m >= 4 ? '. Ungefär ' + tidOrd(m).replace(' h', ' timmar').replace(' min', ' minuter') : '') + (n2 ? '. Sedan: ' + n2.s.x : '')); }
-    h = `<div class="fotop"><span>${a.b.t && innerWidth >= 400 ? vis(a.b.t) + ' ' : ''}${esc(a.b.n)}, ${i + 1} av ${a.b.s.length}</span><div class="foh">${kanTala() ? `<button data-a="frost" aria-pressed="${!!S.rost}" aria-label="Läs upp"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="vag" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/></svg></button>` : ''}<button data-a="fstang">Stäng</button></div></div><div class="fomitt"><div class="foX">${esc(s.x)}</div>${no ? `<div class="foN">${esc(no)}</div>` : ''}${m >= 4 ? '<div id="foT"><span></span><b><i></i></b></div>' : ''}</div><div class="fobot"><button class="klarknapp" data-a="fklar" data-id="${esc(s.id)}">Klar</button>${s.tel ? `<a class="ring" href="tel:${esc(s.tel)}">Ring</a>` : ''}<button class="hoppa" data-a="fhoppa" data-id="${esc(s.id)}">Hoppa över</button></div>`;
+  if (a) { const s = a.s, no = notis(s, true, a.b), i = a.b.s.filter(x => x.k).length, m = tar(s); if (!fStart || fStart.id !== s.id) { fStart = {id: s.id, t: nu(), m, x: s.x}; const n2 = q.find(b => b !== a && !hoppa.has(b.s.id)); tala(s.x + affen(s, dag).map(t => '. ' + t).join('') + (m >= 4 ? '. Ungefär ' + tidOrd(m).replace(' h', ' timmar').replace(' min', ' minuter') : '') + (n2 ? '. Sedan: ' + n2.s.x : '')); }
+    h = `<div class="fotop"><span>${a.b.t && innerWidth >= 400 ? vis(a.b.t) + ' ' : ''}${esc(a.b.n)}, ${i + 1} av ${a.b.s.length}</span><div class="foh">${kanTala() ? `<button data-a="frost" aria-pressed="${!!S.rost}" aria-label="Läs upp"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="vag" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/></svg></button>` : ''}<button data-a="fstang">Stäng</button></div></div><div class="fomitt"><div class="foX">${esc(s.x)}</div>${no ? `<div class="foN">${esc(no)}</div>` : ''}${affUl(s, dag)}${m >= 4 ? '<div id="foT"><span></span><b><i></i></b></div>' : ''}</div><div class="fobot"><button class="klarknapp" data-a="fklar" data-id="${esc(s.id)}">Klar</button>${s.tel ? `<a class="ring" href="tel:${esc(s.tel)}">Ring</a>` : ''}<button class="hoppa" data-a="fhoppa" data-id="${esc(s.id)}">Hoppa över</button></div>`;
   } else { const kvar = q.length; h = `<div class="fotop"><span>${k} av ${n}</span><button data-a="fstang">Stäng</button></div><div class="fomitt"><div class="foX">${kvar ? 'Du har hoppat över ' + saker(kvar) : 'Allt är klart'}</div><div class="foN">${kvar ? 'De ligger kvar i listan.' : 'Hela skogen lyser.'}</div></div><div class="fobot">${kvar ? '<button class="klarknapp" data-a="figen">Ta dem nu</button>' : ''}<button class="hoppa" data-a="fstang" style="grid-column:1/-1">Tillbaka till listan</button></div>`; if (!kvar) { sken = 1; visat = 1; driv(); } }
   $('#fo').innerHTML = h; fmala();
   const M = $('.fomitt'), X = $('.foX'), hog = () => M.lastElementChild.getBoundingClientRect().bottom - X.getBoundingClientRect().top; for (let f = parseFloat(getComputedStyle(X).fontSize); f > 21 && hog() > M.clientHeight - 6; f -= 2) X.style.fontSize = f - 2 + 'px'; rutT = 0;   // långa rader blir mindre så att allt får plats
@@ -948,17 +962,17 @@ function sakArk(id) {
   <button class="knapp" data-a="aspara">Spara</button><div class="par"><button class="knapp tva" data-a="upp">Flytta upp</button><button class="knapp tva" data-a="ner">Flytta ner</button></div>${h.dag === dagAv(nu()) ? '<button class="knapp tva" data-a="imorgon">Gör imorgon i stället</button>' : h.dag === dagAv(nu(), 1) ? '<button class="knapp tva" data-a="idag">Gör idag i stället</button>' : ''}<button class="knapp bort" data-a="tabort">Ta bort</button>`);
 }
 function sparaSak() {
-  const h = hittaSak(ank.id); if (!h) return; minns(); const {s, b, D: DD, i} = h, x = $('#aX').value.trim(); if (x) s.x = x; { const m = +$('#aM').value; if (m !== tar(s)) s.m = m; } s.n = $('#aN').value.trim(); s.imp = ank.imp ? 1 : 0;
+  const h = hittaSak(ank.id); if (!h) return; minns(); const {s, b, D: DD, i} = h, x = $('#aX').value.trim(), f0 = {x: s.x, n: s.n, imp: s.imp, kl: s.kl}; if (x) s.x = x; { const m = +$('#aM').value; if (m !== tar(s)) s.m = m; } s.n = $('#aN').value.trim(); s.imp = ank.imp ? 1 : 0;
   const nyD = $('#aD').value, annan = nyD && nyD !== h.dag, till = annan ? b : DD.b.find(q => q.id === $('#aB').value) || b; if (till !== b) { b.s.splice(i, 1); till.s.push(s); s.kl = ''; }
   if (ank.rut && !s.rut) { s.rut = 'u' + (++S.nr); S.rut.push({id: s.rut, b: till.t || '19:00', x: s.x, n: s.n, imp: s.imp, kl: s.kl}); for (const [dg, im] of kommande(h.dag)) delFor(im, till.t || '19:00').s.push(nySak({id: dg + ':' + s.rut, x: s.x, n: s.n, imp: s.imp, kl: s.kl, rut: s.rut})); }
   else if (!ank.rut && s.rut) { const r = s.rut; S.rut = S.rut.filter(q => q.id !== r); s.rut = ''; for (const [, im] of kommande(h.dag)) im.b.forEach(q => q.s = q.s.filter(z => z.rut !== r)); }
-  else if (s.rut) { const r = S.rut.find(q => q.id === s.rut); if (r) { r.x = s.x; r.n = s.n; r.imp = s.imp; if (till.t) r.b = till.t; r.kl = s.kl; } }
+  else if (s.rut) { const r = S.rut.find(q => q.id === s.rut); if (r) { for (const f of ['x', 'n', 'imp', 'kl']) if (s[f] !== f0[f]) r[f] = s[f]; if (till !== b && till.t) r.b = till.t; } }
   if (annan) return byteDag(nyD);
   spara(); stangArk(); rita(); sag('Sparat', true);
 }
 const kommande = utom => Object.entries(S.dagar).filter(([d]) => d > dagAv(nu()) && d !== utom);
 function flytta(d) { const h = hittaSak(ank.id); if (!h) return; const {b, i, s, D: DD} = h; b.s.splice(i, 1); if (i + d >= 0 && i + d <= b.s.length) b.s.splice(i + d, 0, s); else { const v = DD.b.filter(q => q.s.length || q === b), n = v[v.indexOf(b) + d]; if (n) d < 0 ? n.s.push(s) : n.s.unshift(s); else b.s.splice(i, 0, s); } spara(); rita(); const n = hittaSak(ank.id); $('#aB').value = n.b.id; const e = $(`[data-id="${CSS.escape(ank.id)}"]`); if (e) e.scrollIntoView({block: 'center'}); }
-function byteDag(plus) { const h = hittaSak(ank.id); if (!h) return; const dg = typeof plus === 'string' ? plus : dagAv(nu(), plus); if (typeof plus !== 'string') minns(); const till = hamta(dg), {s, b, i} = h; b.s.splice(i, 1); const ks = [...Ordnare.nycklar(s.x)], t = ks.length ? (Ordnare.plats(ks[0]) || [])[0] : ''; const f = {dg, kl: s.kl, t: t || b.t || '14:00'}, p = plats(f, till); s.k = 0; p.b.s.splice(p.i, 0, s); spara(); stangArk(); visat = null; rita(); sag('Flyttad till ' + (dg === dagAv(nu()) ? 'idag' : dg === dagAv(nu(), 1) ? 'imorgon' : dagNamn(dg)), true); }
+function byteDag(plus) { const h = hittaSak(ank.id); if (!h) return; const dg = typeof plus === 'string' ? plus : dagAv(nu(), plus); if (typeof plus !== 'string') minns(); const till = hamta(dg), {s, b, i} = h; b.s.splice(i, 1); const ks = [...Ordnare.nycklar(s.x)], t = ks.length ? (Ordnare.plats(ks[0]) || [])[0] : ''; const f = {dg, kl: s.kl, t: t || b.t || '14:00'}, p = plats(f, till), finns = alla(till).some(q => !q.k && q.x.toLowerCase() === s.x.toLowerCase()); s.k = 0; if (!finns) p.b.s.splice(p.i, 0, s); spara(); stangArk(); visat = null; rita(); sag((finns ? 'Står redan på ' : 'Flyttad till ') + (dg === dagAv(nu()) ? 'idag' : dg === dagAv(nu(), 1) ? 'imorgon' : dagNamn(dg)), true); }
 
 /* välj dag */
 function dagArk() {
