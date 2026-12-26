@@ -101,7 +101,8 @@ ul{list-style:none}
 .fal span{margin-left:auto;font-weight:500;font-size:14.5px}
 .fot{margin-top:34px;padding-top:18px;border-top:1px solid var(--linje);color:var(--mut);font-size:15px;line-height:22px}
 .fot h3{font-weight:700;font-size:16px;line-height:22px;color:var(--ink);margin-top:18px}
-.fot ul{list-style:none;margin:4px 0 0;padding:0}
+.fot h4{font-weight:600;font-size:15px;line-height:20px;color:var(--mut);margin-top:14px}
+.fot ul{list-style:none;margin:2px 0 0;padding:0}
 .fot li{padding:5px 0;font-size:16px;line-height:22px}
 .fot div{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
 .lank{min-height:44px;font-weight:600;font-size:15.5px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
@@ -409,7 +410,7 @@ const Ordnare = (function () {
   const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
   return {ladda, dela, nycklar, plats, lika, rena};
 })();
-const FIL = 'data.enc?v=d7e63b73f3';
+const FIL = 'data.enc?v=ad8c8d32c2';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -757,7 +758,7 @@ async function lasLarm(l) {                                               // tex
 const larmMinne = async () => { const c = await caches.open('listan-larm'); await c.put('larmnyckel', new Response(LS.get('listan.k', ''))); };   // så att telefonen kan låsa upp notisen när appen är stängd
 async function mol(vag, kropp) { const r = await fetch(MOLN + '/listan/' + vag, kropp ? {method: 'POST', headers: {'Content-Type': 'application/json', 'X-GS-Key': S.larm.k}, body: JSON.stringify(kropp)} : {}); let j = {}; try { j = await r.json(); } catch (e) {} if (!j.li) throw new Error(r.status === 403 || r.status === 404 ? 'gammal' : 'nät'); j.status_ = r.status; return j; }
 function larmen() {                                                       // allt med klockslag de närmaste sju dagarna, och en gång till efter tio minuter om det är super viktigt
-  const ut = [], t0 = nu(); for (let i = 0; i < 7; i++) { const dg = dagAv(t0, i), DD = S.dagar[dg], a = DD ? alla(DD).filter(s => s.kl && !s.k).map(s => [s.id, s]) : S.rut.map(r => [dg + ':' + r.id, r]).concat((((P && P.extra) || {})[dg] || {s: []}).s.map(e => [e.id, e])).filter(([, r]) => r.kl); for (const [id, s] of a) { const at = tidMs(dg, s.kl); if (at > t0 - MIN) ut.push({id: id + at.toString(36), at, t: s.x, b: vis(s.kl) + (s.imp ? '. Super viktigt' : '') + (s.n ? '. ' + s.n : '')}); if (s.imp && at + 10 * MIN > t0) ut.push({id: id + 'i' + at.toString(36), at: at + 10 * MIN, t: 'Är det gjort? ' + s.x, b: 'Bocka av i Listan, då slutar den fråga.'}); } }
+  const ut = [], t0 = nu(); for (let i = 0; i < 7; i++) { const dg = dagAv(t0, i), DD = S.dagar[dg], a = DD ? alla(DD).filter(s => s.kl && !s.k).map(s => [s.id, s]) : S.rut.filter(r => galler(r, dg)).map(r => [dg + ':' + r.id, r]).concat((((P && P.extra) || {})[dg] || {s: []}).s.map(e => [e.id, e])).filter(([, r]) => r.kl); for (const [id, s] of a) { const at = tidMs(dg, s.kl); if (at > t0 - MIN) ut.push({id: id + at.toString(36), at, t: s.x, b: vis(s.kl) + (s.imp ? '. Super viktigt' : '') + (s.n ? '. ' + s.n : '')}); if (s.imp && at + 10 * MIN > t0) ut.push({id: id + 'i' + at.toString(36), at: at + 10 * MIN, t: 'Är det gjort? ' + s.x, b: 'Bocka av i Listan, då slutar den fråga.'}); } }
   return ut.sort((a, b) => a.at - b.at).slice(0, 100);
 }
 function synkaLarm(genast) { if (!S.larm || !S.larm.pa) return; clearTimeout(larmT); larmT = setTimeout(async () => { const l = larmen(), h = liSmall(JSON.stringify(l)); if (h === S.larm.h && nu() - (S.larm.t || 0) < 12 * TIM) return; try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (!sub) { S.larm.pa = 0; return spara(); } await larmMinne(); const j = await mol('larm', {sub: sub.toJSON(), larm: await lasLarm(l)}); if (j.ok) { S.larm.h = h; S.larm.t = nu(); LS.set('listan.v1', S); } else if (j.error === 'upptagen') { S.larm.pa = 0; spara(); } } catch (e) {} }, genast ? 0 : 1800); }
@@ -784,10 +785,11 @@ const spara = () => { synkaLarm(); if (!LS.set('listan.v1', S)) sag('Telefonens 
 const minns = () => { fore = JSON.stringify(S); };
 const delFor = (D, hm) => { let r = null; const m = minut(hm); for (const b of D.b) if (b.t && minut(b.t) <= m && (!r || minut(b.t) >= minut(r.t))) r = b; return r || D.b.find(b => b.t) || D.b[0]; };
 const nySak = o => Object.assign({id: '', x: '', n: '', imp: 0, kl: '', k: 0}, o);
+const galler = (r, dg) => !(r.fran && dg < r.fran) && !(r.vd && !r.vd.includes(new Date(dg + 'T12:00').getDay()));          // gäller den dagliga raden just den dagen
 const infoga = (D, e) => { const b = delFor(D, e.b), i = e.forst ? 0 : e.efter ? b.s.findIndex(s => s.rut === e.efter || s.id === e.efter) + 1 || b.s.length : b.s.length; b.s.splice(i, 0, nySak(Object.assign({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''}, e.m != null ? {m: e.m} : {}, e.rut ? {rut: e.rut} : {}, e.av ? {av: e.av} : {}))); };
 function skapaDag(dag) {
   const D = {n: '', b: P.mall.map(([t, n], i) => ({id: 'm' + i, t, n, s: []}))}, X = (P.extra || {})[dag];
-  for (const r of S.rut) if (!(X && X.s.some(e => (e.av || []).includes(r.id)))) delFor(D, r.b).s.push(nySak({id: dag + ':' + r.id, x: r.x, n: r.n || '', imp: r.imp || 0, kl: r.kl || '', rut: r.id}));
+  for (const r of S.rut) if (galler(r, dag) && !(X && X.s.some(e => (e.av || []).includes(r.id)))) delFor(D, r.b).s.push(nySak({id: dag + ':' + r.id, x: r.x, n: r.n || '', imp: r.imp || 0, kl: r.kl || '', rut: r.id}));
   if (X) { D.n = X.namn || ''; for (const e of X.s) { infoga(D, e); S.sett[e.id] = 1; } }
   return S.dagar[dag] = D;
 }
@@ -797,7 +799,7 @@ function nyttInnehall() {                                               // det s
   for (const r of P.rensa || []) if (!S.sett['rensa:' + r.id]) { S.sett['rensa:' + r.id] = 1; delete S.dagar[r.dag]; for (const b of ((P.dagar[r.dag] || {}).b || [])) { delete S.sett[r.dag + ':' + b.id]; for (const s of b.s) delete S.sett[s.id]; } for (const d of Object.keys(S.dagar)) if (d < r.dag) S.dagar[d].stangd = 1; if (dagAv(nu()) === r.dag) S.idag = r.dag; }
   // en dag som läggs om fast den redan är igång: det som är avbockat och det han själv har lagt till följer med
   const nu0 = dagAv(nu()), gamla = []; for (const r of P.byt || []) if (!S.sett['byt:' + r.id]) { S.sett['byt:' + r.id] = 1; const G = S.dagar[r.dag]; if (r.dag < nu0) continue; if (G && !G.stangd) gamla.push([r.dag, G]); delete S.dagar[r.dag]; for (const b of ((P.dagar[r.dag] || {}).b || [])) { delete S.sett[r.dag + ':' + b.id]; for (const s of b.s) delete S.sett[s.id]; } gamla.push([r.dag, null]); }
-  for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; const i = r.efter ? S.rut.findIndex(q => q.id === r.efter) : -1; S.rut.splice(i < 0 ? S.rut.length : i + 1, 0, Object.assign({}, r)); for (const [dg, DD] of Object.entries(S.dagar)) if (dg >= nu0 && !DD.stangd && DD.b.length && !((P.dagar[dg] || {}).b || []).some(b => b.s.some(s => s.rut === r.id)) && !alla(DD).some(s => s.rut === r.id || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id})); }
+  for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; const i = r.efter ? S.rut.findIndex(q => q.id === r.efter) : -1; S.rut.splice(i < 0 ? S.rut.length : i + 1, 0, Object.assign({}, r)); for (const [dg, DD] of Object.entries(S.dagar)) if (dg >= nu0 && galler(r, dg) && !DD.stangd && DD.b.length && !((P.dagar[dg] || {}).b || []).some(b => b.s.some(s => s.rut === r.id)) && !alla(DD).some(s => s.rut === r.id || s.x === r.x || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id})); }
   for (const [gl, ny] of P.bort || []) if (!S.sett['bort:' + gl]) { S.sett['bort:' + gl] = 1; for (const DD of Object.values(S.dagar)) for (const b of DD.b) b.s = b.s.filter(s => { if (s.id !== gl) return true; if (s.k) S.sett[ny] = 1; return !!s.k; }); }     // en rad som har ersatts av en ny. Är den gamla redan avbockad får den vara, och den nya behövs inte
   for (const [dag, D] of Object.entries(P.dagar)) { if (dag < nu0 && !S.dagar[dag]) continue;
     let m = S.dagar[dag]; if (!m) m = S.dagar[dag] = {n: D.namn || '', b: []};
@@ -806,11 +808,11 @@ function nyttInnehall() {                                               // det s
     m.b.sort((a, b) => (a.t ? minut(a.t) : 1e4) - (b.t ? minut(b.t) : 1e4));
   }
   for (const [dg, G] of gamla) { const DD = S.dagar[dg]; if (!DD) continue;
-    if (!G) { for (const b of DD.b) b.s = b.s.filter(s => !s.rut || S.rut.some(r => r.id === s.rut)); for (const s of alla(DD)) if (s.rut) { const r = S.rut.find(q => q.id === s.rut), o = P.rut.find(q => q.id === s.rut); if (r && o && r.x !== o.x && !(P.ratt || []).some(q => q.rut === r.id && q.fran === r.x)) s.x = r.x; } for (const r of S.rut) if (!alla(DD).some(s => s.rut === r.id || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id, efter: ''})); continue; }
+    if (!G) { for (const b of DD.b) b.s = b.s.filter(s => !s.rut || S.rut.some(r => r.id === s.rut)); for (const s of alla(DD)) if (s.rut) { const r = S.rut.find(q => q.id === s.rut), o = P.rut.find(q => q.id === s.rut); if (r && o && r.x !== o.x && !(P.ratt || []).some(q => q.rut === r.id && q.fran === r.x)) s.x = r.x; } for (const r of S.rut) if (galler(r, dg) && !alla(DD).some(s => s.rut === r.id || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id, efter: ''})); continue; }
     for (const s of alla(G)) { const har = alla(DD), ks = [...Ordnare.nycklar(s.x)]; let lik = har.filter(q => q.id === s.id || (s.rut && (q.rut === s.rut || (q.av || []).includes(s.rut)))); if (!lik.length && !s.rut) lik = har.filter(q => !q.k && (Ordnare.lika(q.x, s.x) || (ks.length && ks.every(k => Ordnare.nycklar(q.x).has(k))))).slice(0, 1);
       if (lik.length) { if (s.k) lik.forEach(q => { if (!q.k) q.k = s.k; }); } else if (!s.rut || S.rut.some(r => r.id === s.rut)) { const f = G.b.find(b => b.s.includes(s)), p = plats({dg, kl: s.kl, t: (Ordnare.plats(ks[0]) || [])[0] || (f && f.t) || '14:00'}, DD); p.b.s.splice(p.i, 0, s); } } }
   for (const [dag, X] of Object.entries(P.extra || {})) { const D = S.dagar[dag]; if (!D) continue; if (X.namn) D.n = X.namn; for (const e of X.s) if (!S.sett[e.id]) { S.sett[e.id] = 1; if (!alla(D).some(q => !q.rut && !S.sett[q.id] && Ordnare.lika(q.x, e.x))) { for (const b of e.av ? D.b : []) b.s = b.s.filter(s => !(s.rut && !s.k && e.av.includes(s.rut))); infoga(D, e); } } }
-  for (const r of P.ratt || []) { const nk = 'ratt:' + (r.rut || r.id) + r.till; if (S.sett[nk]) continue; S.sett[nk] = 1; if (r.rut) for (const q of S.rut) if (q.id === r.rut && q[r.f] === r.fran) q[r.f] = r.till; for (const [dg, DD] of Object.entries(S.dagar)) for (const s of alla(DD)) if ((r.rut ? s.rut === r.rut && dg >= nu0 && !s.k : s.id === r.id) && s[r.f] === r.fran) s[r.f] = r.till; }
+  for (const r of P.ratt || []) { const nk = 'ratt:' + (r.rut || r.id) + r.till; if (S.sett[nk]) continue; S.sett[nk] = 1; if (r.rut) for (const q of S.rut) if (q.id === r.rut && (q[r.f] || '') === r.fran && (!r.x || q.x === r.x)) q[r.f] = r.till; for (const [dg, DD] of Object.entries(S.dagar)) for (const s of alla(DD)) if ((r.rut ? s.rut === r.rut && dg >= nu0 && !s.k : s.id === r.id) && s[r.f] === r.fran && (!r.x || s.x === r.x)) s[r.f] = r.till; }
   const kl = Object.keys(S.dagar).sort(); while (kl.length > 60) delete S.dagar[kl.shift()];
   spara();
 }
@@ -840,7 +842,7 @@ function rita() {
   D.b.forEach((b, i) => { if (!b.s.length) return;
     if (b.s.every(s => s.k) && !oppna.has(b.id)) { fall++; h += `<button class="fal" data-a="fall" data-id="${esc(b.id)}"><i>${BOCK}</i><strong>${b.t ? vis(b.t) + ' ' : ''}${esc(b.n)}</strong><span>${b.s.length === 1 ? '1 klar' : b.s.length + ' klara'}</span></button>`; return; }
     h += `<section data-i="${i}"><h2 class="bh${!sek && !fall ? ' gomd' : ''}">${rubrik(b)}</h2><ul>${b.s.map(s => sakRad(s, nuId, idag, b)).join('')}</ul></section>`; sek++; });
-  h += `<div class="fot">${esc(P.fot || '')}${(P.mal || []).length ? `<h3>Målen</h3><ul>${P.mal.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}<div><button class="lank" data-a="dagval">Välj dag</button><button class="lank" data-a="hist">Tidigare dagar</button><button class="lank" data-a="larm">Larm</button><button class="lank" data-a="kopiera">Kopiera listan</button><button class="lank" data-a="hjalp">Så funkar appen</button></div></div>`;
+  h += `<div class="fot">${esc(P.fot || '')}${(P.mal || []).length ? `<h3>Målen</h3>${P.mal.map(([r, l]) => `<h4>${esc(r)}</h4><ul>${l.map(m => `<li>${esc(m)}</li>`).join('')}</ul>`).join('')}` : ''}<div><button class="lank" data-a="dagval">Välj dag</button><button class="lank" data-a="hist">Tidigare dagar</button><button class="lank" data-a="larm">Larm</button><button class="lank" data-a="kopiera">Kopiera listan</button><button class="lank" data-a="hjalp">Så funkar appen</button></div></div>`;
   if (h !== ritadH || nyss) { main.innerHTML = h; ritadH = h; } nyss = null;
   if (fok) { const e = $(`[data-id="${CSS.escape(fok.dataset.id)}"] .ruta`); if (e) e.focus({preventScroll: true}); }
   $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.dag === Math.min(vdag, 1))));
@@ -957,9 +959,9 @@ function laggIn() { minns(); const v = forslag.filter(f => f.pa); for (const f o
 /* ändra en sak */
 let ank = null;
 function sakArk(id) {
-  const h = hittaSak(id); if (!h) return; const {s, D: DD, b} = h; ank = {id, imp: !!s.imp, rut: !!s.rut};
+  const h = hittaSak(id); if (!h) return; const {s, D: DD, b} = h; ank = {id, imp: !!s.imp, rut: !!s.rut}; const rvd = (S.rut.find(q => q.id === s.rut) || {}).vd;
   visaArk(`<h2>Ändra</h2><label class="falt"><span>Vad</span><input id="aX" value="${esc(s.x)}" autocomplete="off"></label><label class="falt"><span>Anteckning</span><input id="aN" value="${esc(s.n)}" autocomplete="off"></label><label class="falt"><span>Dag</span><select id="aD">${Array.from({length: 15}, (_, i) => dagAv(nu(), i)).concat(h.dag < dagAv(nu()) || h.dag > dagAv(nu(), 14) ? [h.dag] : []).map((d, i) => `<option value="${d}"${d === h.dag ? ' selected' : ''}>${esc(i < 15 ? langt(i) : stor(dagNamn(d)))}</option>`).join('')}</select></label><label class="falt" id="aBf"><span>När</span><select id="aB">${DD.b.map(q => `<option value="${esc(q.id)}"${q === b ? ' selected' : ''}>${q.t ? vis(q.t) + ' ' : ''}${esc(q.n)}</option>`).join('')}</select></label><label class="falt"><span>Tar ungefär</span><select id="aM">${[...new Set([0, 2, 5, 10, 15, 20, 30, 45, 60, 75, 90, 120, 150, 180, tar(s)])].sort((a, b) => a - b).map(m => `<option value="${m}"${m === tar(s) ? ' selected' : ''}>${m ? tidOrd(m) : 'Ingen egen tid, görs samtidigt'}</option>`).join('')}</select></label>
-  <div style="margin-top:12px"><button class="val" data-a="vImp" aria-pressed="${ank.imp}">Super viktigt<i></i></button><button class="val" data-a="vRut" aria-pressed="${ank.rut}">Kom tillbaka varje dag<i></i></button></div>
+  <div style="margin-top:12px"><button class="val" data-a="vImp" aria-pressed="${ank.imp}">Super viktigt<i></i></button><button class="val" data-a="vRut" aria-pressed="${ank.rut}">Kom tillbaka varje ${rvd ? rvd.length > 1 ? 'vecka' : VD[rvd[0]] : 'dag'}<i></i></button></div>
   <button class="knapp" data-a="aspara">Spara</button><div class="par"><button class="knapp tva" data-a="upp">Flytta upp</button><button class="knapp tva" data-a="ner">Flytta ner</button></div>${h.dag === dagAv(nu()) ? '<button class="knapp tva" data-a="imorgon">Gör imorgon i stället</button>' : h.dag === dagAv(nu(), 1) ? '<button class="knapp tva" data-a="idag">Gör idag i stället</button>' : ''}<button class="knapp bort" data-a="tabort">Ta bort</button>`);
 }
 function sparaSak() {
