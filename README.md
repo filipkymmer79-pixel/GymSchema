@@ -626,7 +626,7 @@ Klartexten är JSON:
 
 - `key` – namnet som bockarna sparas under på telefonen. Punkter som byts ut under dagen får nya `id`, så att gamla bockar inte följer med.
 - `title` och `event` (valfri nedräkning: `label`, `at` i millisekunder och `after`, texten som står efter namnet när tiden har gått).
-- `days` – varje dag har `id`, `date`, `name` och `items` i den ordning de ska göras. En punkt har `id` och `t`, och kan ha `time`, `ts` (klockslaget i millisekunder, för nedräkningen), `note`, `go` (`handla`) och `more` (`rows`: `RUN`, `OVER` eller `BEN`, samt `foot`).
+- `days` – varje dag har `id`, `date`, `name` och `items` i den ordning de ska göras. En punkt har `id` och `t`, och kan ha `time`, `ts` (klockslaget i millisekunder, för nedräkningen), `note`, `go` (`handla`) och `more` (`rows`: `RUN`, `OVER` eller `BEN`, samt `foot`). En dag utan `date` är en lista vid sidan av dagarna, till exempel *Längre fram*: den har ingen Nu-ruta och väljs aldrig av klockan.
 - `shop` – `eyebrow`, `callout` och `secs`, där varje del har `id`, `title`, `sub` och `items`. Delen med id `h-eget` tar emot varorna som läggs till i appen.
 
 Ikonen är ritad med Manrope (`vendor/manrope-OFL.txt`). Kontrollerat i Chromium på 320 och 390 px, ljust och mörkt, med och utan nyckel. Inte provat på en riktig iPhone.
