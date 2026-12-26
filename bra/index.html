@@ -292,6 +292,8 @@ html.mork .dra{background:#F7B718;color:#000}
 .vxrad .blomma{width:78px;height:78px}
 .vxrad b{display:block;font:400 23px/1.1 Capra}
 .vxrad>svg:last-child{width:22px;height:22px}
+.dubbel .bjudrad{grid-template-columns:52px minmax(0,1fr) 22px;padding:14px 16px 14px 18px!important}
+.dubbel .bjudrad .sp{width:52px;height:52px}
 .vxtopp{display:grid;grid-template-columns:minmax(0,1fr) min(136px,36vw);gap:10px;align-items:center}
 .vxtopp .blomma{width:min(136px,36vw);height:min(136px,36vw)}
 .mplan{margin-top:20px}
@@ -446,7 +448,7 @@ html.mork #toast{background:#fff;color:#000}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=2a29dff915", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=e01ef253d0"};
+const FIL={"data": "data.enc?v=5f7a9f19c6", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=e01ef253d0"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='bra.v1',LK='bra.k';
@@ -1040,7 +1042,7 @@ function ritaMat(){
   return `<section class="ikvall f-mat">${rund(r.p,'tallrik',r.n)}<h1>Mat</h1><div class="om"><small>I kväll</small><h2>${esc(r.n)}</h2><div class="knr">${r.tom?'':`<button class="kn" data-g="ratt|${r.id}">Visa receptet</button>`}<button class="kn tom" data-g="bytmiddag|${d.iso}">Byt</button></div></div></section>
   ${S.lagar&&RATT(S.lagar.id)?`<div class="inre f-mat" style="padding-top:18px"><button class="kn farg hel" data-g="laga|${S.lagar.id}">Fortsätt laga ${esc(liten(RATT(S.lagar.id).n))}</button></div>`:''}
   <div class="veckorad f-mat">${Array.from({length:7},(_,i)=>{const iso=plusDagar(mans,i),q=middagen(iso);return `<button class="${iso===d.iso?'nudag':''}" data-g="veckodag|${iso}" aria-label="${stor(DAGN[i+1])}: ${esc(q.n)}">${rund(q.p)}${DAGK[i+1]}</button>`}).join('')}</div>
-  <div class="dubbel"><button data-g="hjul">${sp('boll')}Låt hjulet välja</button><button data-g="kan">${sp('kiwi')}Kan jag äta …?</button>${vxRad()}</div>
+  <div class="dubbel"><button data-g="hjul">${sp('boll')}Låt hjulet välja</button><button data-g="kan">${sp('kiwi')}Kan jag äta …?</button>${vxRad()}${bjudRad()}</div>
   <div class="sokrad">${ik('sok')}<input type="search" placeholder="Sök bland ${D.mat.ratter.length} rätter" value="${esc(matSok)}" data-i="matsok" aria-label="Sök rätter" autocomplete="off"></div>
   <div class="chips f-mat">${FILT().map(([k,n])=>`<button class="val" aria-pressed="${matFilter===k}" data-g="matfilter|${k}">${esc(n)}</button>`).join('')}</div>
   <div class="ratter" id="ratter">${gridHtml(filtrera(matFilter,matSok))}</div>`;
@@ -1063,7 +1065,7 @@ G.bytmiddag=([iso])=>bytMiddag(iso||dagNu().iso);
 function visaRatt(id){
   const r=RATT(id);if(!r) return;
   oppna('sida',()=>{const L=delLista(r).slice().sort((a,b)=>b[0].t-a[0].t),M=ingredienser(r,S.pers),kan=[...M.keys()],mat=kan.filter(i=>!D.mat.r[i].sk),sk=kan.filter(i=>D.mat.r[i].sk),h=S.hj.includes(r.id);
-    return `<div class="rthero f-mat">${SP[r.p]?sp(r.p,'rundbild'):storImg(r.p,'rundbild',r.n)}</div><div class="rtinfo f-mat"><h1>${esc(r.n)}</h1><p>${esc(r.b)}</p><p style="color:inherit;font-weight:750">${r.lada?'45 minuter, fem till sex lådor':r.d.length?'Ungefär '+minuter(rattTid(r)):minuter(rattTid(r))}${rattVaxter(r).length>1?', '+rattVaxter(r).length+' växter':''}</p>${r.byt?`<p class="bytrad">${esc(r.byt)}</p>`:''}<div class="knr">${r.d.length?`<button class="kn farg" data-g="laga|${r.id}">Laga nu</button>`:`<button class="kn farg" data-g="atit|${r.id}">Åt den</button>`}<button class="rund tom" style="width:50px;height:50px" data-g="hjarta|${r.id}" aria-pressed="${h}" aria-label="Spara med hjärta">${ik(h?'hjartaf':'hjarta')}</button><button class="kn tom" data-g="planera|${r.id}">Planera</button></div></div>
+    return `<div class="rthero f-mat">${SP[r.p]?sp(r.p,'rundbild'):storImg(r.p,'rundbild',r.n)}</div><div class="rtinfo f-mat"><h1>${esc(r.n)}</h1><p>${esc(r.b)}</p><p style="color:inherit;font-weight:750">${r.lada?'45 minuter, fem till sex lådor':r.d.length?'Ungefär '+minuter(rattTid(r)):minuter(rattTid(r))}${rattVaxter(r).length>1?', '+rattVaxter(r).length+' växter':''}</p>${r.byt?`<p class="bytrad">${esc(r.byt)}</p>`:''}<div class="knr">${r.d.length?`<button class="kn farg" data-g="laga|${r.id}">Laga nu</button>`:`<button class="kn farg" data-g="atit|${r.id}">Åt den</button>`}<button class="rund tom" style="width:50px;height:50px" data-g="hjarta|${r.id}" aria-pressed="${h}" aria-label="Spara med hjärta">${ik(h?'hjartaf':'hjarta')}</button><button class="kn tom" data-g="planera|${r.id}">Planera</button>${D.bjud?`<button class="kn tom" data-g="skickaratt|${r.id}">${ik('dela')}${esc(D.bjud.r)}</button>`:''}</div></div>
     <div class="del f-mat"><div class="pers"><h2>Det här behövs</h2>${r.lada?'':`<div><button class="rund tom" data-g="pers|-1" aria-label="Färre portioner">${ik('minus')}</button><span>${S.pers}</span><button class="rund tom" data-g="pers|1" aria-label="Fler portioner">${ik('plus')}</button></div>`}</div>${mat.map(i=>`<div class="ing"><span>${esc(D.mat.r[i].n)}</span><span>${mangd(i,M.get(i))}</span></div>`).join('')}${sk.length?`<p style="padding-top:12px"><small>Från skafferiet: ${esc(sk.map(i=>liten(D.mat.r[i].n)).join(', '))}.</small></p>`:''}</div>
     <div class="del f-mat"><h2>Så gör du</h2>${L.map(([k])=>`<div class="delar"><h3>${esc(k.n)}<span>${minuter(k.t)}</span></h3><ol class="stegl">${k.s.map(s=>`<li><span>${s[0]}</span></li>`).join('')}</ol></div>`).join('')}${r.s?`<div class="delar" style="border:0">${L.length?'<h3>Sist</h3>':''}<ol class="stegl">${r.s.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol></div>`:''}</div>`},{namn:r.n});
 }
@@ -1072,6 +1074,14 @@ G.pers=([n])=>{S.pers=Math.max(1,Math.min(8,S.pers+ +n));spara();ritaLag()};
 G.atit=([id],el)=>{const r=RATT(id);atRatt(r,'r:'+id+dagNu().iso);iBurken('r:'+id+Date.now()%1e6,r.n,r.p,'mat',el);toast('I burken.')};
 G.planera=([id])=>{const d=dagNu();oppna('ark',()=>`<h2>Vilken dag?</h2><div style="display:grid;gap:0">${Array.from({length:7},(_,i)=>{const iso=plusDagar(d.iso,i),q=middagen(iso);return `<button class="traff" data-g="planerad|${id}|${iso}">${rund(q.p)}<span><b>${i===0?'I kväll':i===1?'I morgon':stor(DAGN[dagAv(iso).vd])}</b><br><small>${esc(q.n)}</small></span></button>`}).join('')}</div>`,{namn:'Vilken dag?'})};
 G.planerad=([id,iso])=>{stang();satMiddag(iso,id)};
+
+/* bjud in någon till bara maten: en egen app med eget lås. Länken till en rätt öppnar receptet direkt */
+const bjudLank=id=>D.bjud.u+'#'+(id?'ratt-'+id+'&':'')+'k='+D.bjud.k;
+const bjudRad=()=>D.bjud?`<button class="vxrad bjudrad" data-g="bjud">${sp('brev')}<span><b>${esc(D.bjud.t)}</b><small>${esc(D.bjud.d)}</small></span>${ik('fram')}</button>`:'';
+G.bjud=()=>oppna('ark',()=>`<h2>${esc(D.bjud.t)}</h2><p>${esc(D.bjud.p)}</p><div class="knr"><button class="kn farg hel" data-g="bjudskicka">${ik('dela')}Skicka länken</button><button class="kn tom" data-g="bjudkopia">${ik('kopia')}Kopiera länken</button>${lank(bjudLank(),'Titta först','kn tom')}</div>`,{klass:'f-mat',namn:D.bjud.t});
+G.bjudskicka=()=>dela(D.bjud.n,D.bjud.m+'\n'+bjudLank());
+G.bjudkopia=()=>kopiera(bjudLank(),'Länken är kopierad.');
+G.skickaratt=([id])=>{const r=RATT(id);dela(r.n,D.bjud.f.replace('%',liten(r.n))+'\n'+bjudLank(id))};
 
 /* laga: delarna börjar olika så att allt blir klart samtidigt */
 function tidslinje(r){
