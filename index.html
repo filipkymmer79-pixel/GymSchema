@@ -10984,7 +10984,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "23 dec 16.45" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "26 dec 16.05" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -12158,7 +12158,7 @@ const GU = [
     ["‹", "Igår", "Se hela gårdagen igen – gympasset, alla block med övningarna och vanorna – och bocka av det du gör i efterhand; det räknas på den dagen. Ta med till i dag lägger blocken överst på Idag som ett stort extra-block, bara den dagen. Välj dag i raden överst, upp till sex dagar bakåt. Dagen byter kl 04, så det du gör efter midnatt räknas på kvällen.", "pass", "#strip .dg-btn", "", "Knappen ‹ Igår sitter i veckorutan på Idag."],
     ["›", "I morgon", "Se hela morgondagen i förväg – gympasset med övningarna och vikterna som står på tur, och alla block med övningarna. Välj dag i raden överst, upp till sex dagar framåt, eller tryck på en dag som kommer i veckoraden. Bara att titta på: du bockar när dagen är här. Tillbaka till idag tar dig tillbaka.", "pass", "#strip .fw-btn", "", "Knappen I morgon › sitter bredvid ‹ Igår i veckorutan på Idag."],
     ["🎯", "Rutorna högst upp", "Den stora rutan är dagens pass i passets färg, och den runda knappen startar Kör passet. Under den: hur mycket som är klart, nästa set, Atlet i dag och hur länge passet tar. Varje flik har sina egna rutor.", "pass", "#rgHero"],
-    ["🏆", "Kärnan och nivåerna", "Kärnan är det du ska göra: de fyra gympassen, hållningen på 10 minuter varje dag och en rolig grej i veckan – ca 5 timmar i veckan. Allt annat är bonus, hopfällt under kärnan. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Tre gympass räcker också. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv. Bocka snabbt: tryck på cirkeln i Dagens plan så bockas hela blocket, eller Bocka hela kärnan – också i efterhand under I går.", "pass", "#kbLv", "#dpCard"],
+    ["🏆", "Kärnan och nivåerna", "Kärnan är det du ska göra: de fyra gympassen, hållningen på 10 minuter varje dag, Rörlighet på måndag och fredag och en rolig grej i veckan – ca 6 timmar i veckan. Allt annat är bonus, hopfällt under kärnan. Dagen är klar när kärnan är klar, och dagarna i schemat är desamma. Tre gympass räcker också. Klarar du kärnan 28 dagar i rad kan du gå upp en nivå: Kärnan, Atlet, Bruce Lee och Superhuman. Det är du som trycker – appen ändrar aldrig nivån själv. Bocka snabbt: tryck på cirkeln i Dagens plan så bockas hela blocket, eller Bocka hela kärnan – också i efterhand under I går.", "pass", "#kbLv", "#dpCard"],
     ["📋", "Dagens plan", "Allt du ska göra i dag i en lista direkt under den stora rutan på Idag – varje del i ordning, gympasset också, med minuter och bock. Tryck på en rad så hoppar appen dit och fäller ut övningarna.", "pass", "#dpCard"],
     ["🎉", "Veckans roliga grej", "En gång i veckan: hopp, boxning, Shaolin eller handstående. Du väljer i Dagens plan den dagen. Gör du något av det en annan dag är veckans roliga grej redan klar, och dagen blir en vilodag.", "pass", "#dpCard"],
     ["🥊", "Snabba slag", "Snabbhetsronden – Bruce Lees snabbhet sist i Skuggboxning: 6 × 10 s så snabba slag du kan, 30 s vila, med timer och röst. Den byter ut rond 3 – Slag i rörelse finns kvar i Slåss.", "pass", "#atCard"],
@@ -20558,6 +20558,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["26 dec", "Rörlighet i kärnan: på måndag och fredag, dina två vilodagar från gymmet, ligger Rörlighet (22 min) nu i kärnan. Gympassen och hoppen fanns redan där – rörligheten var det enda som saknades för att bli riktigt rörlig. Ca 45 minuter mer i veckan, ca 6 timmar i allt. Rörlighetstestet och splitmätaren visar hur det går.", ["Kärnan och nivåerna", "Tester: häng, rörlighet, split och balans"]],
   ["23 dec", "Lättare kärna: ca 5 timmar i veckan i stället för 12,5. Kärnan är de fyra gympassen med Snabbläge, hållningen på 10 minuter varje dag och en rolig grej i veckan. Allt annat är bonus och ligger hopfällt. Spara passet direkt efter övningarna. Tre gympass i veckan räcker också. Vill du ha tillbaka den stora kärnan byter du i rutan med nivåerna.", ["Kärnan och nivåerna", "Veckans roliga grej", "Hållningen varje dag"]],
   ["7 dec", "Logga med ett tryck: tryck på cirkeln på en rad i Dagens plan så bockas hela blocket – tryck igen så tas bocken bort. Bocka hela kärnan bockar allt i kärnan på en gång, med Ångra. Samma knapp finns under I går, så en dag som varit går att logga i efterhand. Dagarna i rad räknas på bockarna.", ["Kärnan och nivåerna", "Dagens plan"]],
   ["7 dec", "Mer Muhammad Ali: Slåss börjar med hopprepet som Ali – en rond på 3 min med timer och röst (studsa, växla fötter, Ali-shuffle) i stället för texten om hopprep. Fotarbetet har fått nivå 6, Som Ali: dansa, Ali-shuffle och luta dig bakåt undan jabben. Ingen extra tid – byt in, inte ovanpå.", ["Hopprep som Ali", "Fotarbete i sex nivåer"]],
@@ -28294,7 +28295,7 @@ atCoachLines = (f => function(){
     L.push("KÄRNAN OCH BONUS (från 6 december 2026): varje dag har en kärna – det Filip ska göra – och bonus: resten av blocken, som står kvar men bara görs om han har tid och lust och inte räknas. Dagen är klar när kärnan är klar. Dagarna i schemat är desamma. " +
       "Nivå " + st.lv + " av 4 (" + kbN(st.lv).name + "); kärnan klar " + kbDays(st.run) + " i rad; " + (st.lv >= 4 ? "högsta nivån." : st.open ? "nästa nivå är upplåst – han trycker själv på knappen i Atlet idag." : KB_RUN + " dagar i rad låser upp nästa nivå, och han trycker själv.") +
       " Nivåerna: " + [1, 2, 3, 4].map(n => n + " " + kbN(n).name).join(", ") + ". Lägg inte mer träning ovanpå kärnan – byt in i stället." +
-      (lkOn(ti) ? " Från 23 december 2026 är kärnan lättare på hans egen begäran, för att allt blev för mycket: de fyra gympassen med Snabbläge, hållningen på 10 min varje dag och en rolig grej i veckan (hopp, boxning, Shaolin eller handstående) – ca 5 h i veckan. Tre gympass räcker också. Föreslå inte mer än så." : "") + (bon.length ? " Bonus i dag: " + bon.join(", ") + "." : ""));
+      (lkOn(ti) ? " Från 23 december 2026 är kärnan lättare på hans egen begäran, för att allt blev för mycket: de fyra gympassen med Snabbläge, hållningen på 10 min varje dag och en rolig grej i veckan (hopp, boxning, Shaolin eller handstående) – ca 5 h i veckan. Från 26 december ligger också Rörlighet (22 min) i kärnan på måndag och fredag, för att han vill bli riktigt rörlig – ca 6 h i veckan. Tre gympass räcker också. Föreslå inte mer än så." : "") + (bon.length ? " Bonus i dag: " + bon.join(", ") + "." : ""));
   } catch(e){}
   return L;
 })(atCoachLines);
@@ -28954,11 +28955,50 @@ function lkImport(y){
 }
 if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {lkExport, lkImport, lkSet, lkKulSet, lkOn, lkReload: () => { lkS = null; kbMemo = null; }});
 
+/* ---------- Rörlighet i kärnan: måndag och fredag (26 dec 2026, lr39) ---------- */
+// Filip 25 dec: "vill fortfarande nå riktigt stor kropp, hoppa högt, bra rörlighet – pusha min kropp till max". Gympassen och hoppen
+// fanns redan i kärnan; rörligheten var det enda som saknades (Rörlighet låg bara som bonus på fredagen). Från 26 dec ligger Rörlighet
+// (22 min) i kärnan på måndag och fredag, de två vilodagarna från gymmet – ca 45 min mer i veckan. Byt in – lägg inte ovanpå: inget
+// annat blir större. Dagarna före ändras inte. Med den stora kärnan gäller nivåerna som förut.
+const RL_FROM = "2026-12-26";
+(function(){
+  const man = AT.dagar.find(x => x.k === "man");
+  if (!man || man.blocks.some(b => (typeof b === "string" ? b : b && b.id) === "rorlighet")) return;
+  const i = man.blocks.indexOf("hallning");
+  man.blocks.splice(i >= 0 ? i + 1 : man.blocks.length, 0, {id: "rorlighet", from: RL_FROM});
+})();
+// Den lättare kärnan: Rörlighet är kärna från RL_FROM (före det bonus, som det var)
+lkSplit = (f => function(r){
+  const o = f.apply(this, arguments);
+  try { if (o && o.date >= RL_FROM) o.blocks.forEach(b => { if (b && b.id === "rorlighet" && (b.kbLv || 4) > 1){ b.kbLv = 1; b.bonus = false; } }); } catch(e){}
+  return o;
+})(lkSplit);
+// Nivåerna: Rörlighet hör till Kärnan, inte längre till Superhuman
+try {
+  LK_NIVA[1].add = "De fyra gympassen med Snabbläge, hållningen på 10 minuter varje dag, Rörlighet på måndag och fredag och en rolig grej i veckan.";
+  LK_NIVA[4].add = LK_NIVA[4].add.replace("kalistenik, rörligheten, viktvästen", "kalistenik, viktvästen");
+  LK_NIVA[4].inn = LK_NIVA[4].inn.replace("kalistenik, rörligheten och viktvästen", "kalistenik och viktvästen");
+} catch(e){}
+// Raden i Idag på vilodagen: hållningen och Rörlighet, inte "bara hållningen"
+lkBanHTML = (f => function(nx){
+  const h = f.apply(this, arguments);
+  try {
+    if (!h || h.indexOf("<b>Vilodag.</b>") < 0) return h;
+    const day = atDay(today()), b = day && day.blocks.find(x => x && x.id === "rorlighet" && !x.bonus);
+    if (!b) return h;
+    const hm = lkHall(day.date) ? LK_HMIN : HALL_MIN;
+    return h.replace(/<b>Vilodag\.<\/b> Bara hållningen, \d+ minuter\./, "<b>Vilodag från gymmet.</b> Hållningen och Rörlighet, ca " + (hm + (+b.min || 22)) + " minuter.");
+  } catch(e){ return h; }
+})(lkBanHTML);
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {
+  rlDay: ds => { const d = atDay(ds); return d ? {label: d.label, core: d.blocks.filter(b => b && !b.bonus).map(b => b.id), bonus: d.blocks.filter(b => b && b.bonus).map(b => b.id), min: d.blocks.filter(b => b && !b.bonus).reduce((s, b) => s + (+b.min || 0), 0)} : null; },
+  rlWeek: () => kbWeekMin(), rlNiva: () => LK_NIVA.slice(1).map(n => ({name: n.name, add: n.add, inn: n.inn || ""}))});
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612231645, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612261605, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -28990,7 +29030,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "23 dec 16.45", BUILD_NOTE = "Lättare kärna: ca 5 timmar i veckan, resten är bonus";
+const BUILD = "26 dec 16.05", BUILD_NOTE = "Rörlighet i kärnan på måndag och fredag";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
