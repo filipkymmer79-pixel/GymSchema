@@ -1,7 +1,7 @@
 // Listan: sparar appen i telefonen så att den öppnas utan nät. Sidan hämtas färsk när det går, så nya versioner kommer av sig själva.
 // Innehållet sparas låst, precis som det ligger här. Bara appens egna minnen städas, för de andra apparna delar samma adress.
 // Bilderna till vyn ligger i ett eget minne, så att de bara hämtas en gång och inte vid varje ny version.
-const C = 'listan-1d109981a2', VY = 'listan-vy-9216114c', SKAL = ["./", "manifest-ios.webmanifest", "icon-180.png", "icon-192.png", "fonts/lexend.woff2"], LAST = 'data.enc?v=5ef324ed70';
+const C = 'listan-a1a39ff4e2', VY = 'listan-vy-9216114c', SKAL = ["./", "manifest-ios.webmanifest", "icon-180.png", "icon-192.png", "fonts/lexend.woff2"], LAST = 'data.enc?v=f5e17c8775';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll([...SKAL, LAST].map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(n => Promise.all(n.filter(x => x.startsWith('listan-') && x !== C && x !== VY && x !== 'listan-larm').map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 // Larmen kommer hit från mellanhanden, även när appen är stängd. Texten är låst och låses upp här i telefonen.
