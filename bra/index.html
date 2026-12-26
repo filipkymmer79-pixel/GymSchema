@@ -322,6 +322,16 @@ html.mork .dra{background:#F7B718;color:#000}
 .fall>.block>.par:first-child{padding-top:2px}
 .fall>.block>.par:last-child{border-bottom:0}
 .fall+.knr{margin-top:26px}
+.optopp>b{font:400 27px/1.1 Capra;letter-spacing:-.01em}
+.opbar{display:flex;gap:3px;margin:12px 0 4px}
+.opbar i{flex:1 1 0;height:13px;border-radius:4px;background:var(--linje)}
+.opbar .klar{background:var(--c)}
+.opbar .pagar{box-shadow:inset 0 0 0 2.5px var(--ring)}
+.opnast{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:12px;align-items:center;width:100%;min-height:48px;margin-top:9px;font-weight:750;line-height:1.28}
+.opnast small{display:block;font-weight:650;margin-bottom:1px}
+.opnast svg{width:22px;height:22px}
+.block .rad .tx .lapp{display:table;font-style:normal;margin:7px 0 3px}
+.rad .tx .opdag{color:var(--ring);font-weight:700}
 .lek{position:relative;flex:1 1 auto;min-height:300px;max-height:560px;margin:18px 0 0;touch-action:pan-y}
 .kort{position:absolute;inset:0 0 34px;transform-origin:50% 100%;border-radius:28px;background:var(--c);color:var(--ink);padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;will-change:transform;user-select:none;-webkit-user-select:none}
 .kort .sp{width:112px;height:112px}
@@ -432,7 +442,7 @@ html.mork #toast{background:#fff;color:#000}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=4ee2b476b5", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=616266fa8d"};
+const FIL={"data": "data.enc?v=6380f49b4e", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=616266fa8d"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='bra.v1',LK='bra.k';
@@ -457,7 +467,7 @@ const ms2=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600);return h?h+'
 const minuter=n=>n+(n===1?' minut':' minuter');
 
 /* ---- det som sparas ---- */
-const TOMT=()=>({v:1,lage:{},d:{},vecka:{},eng:{},kast:{},plan:{},pers:2,hj:[],hd:{av:[],klar:{},egna:[]},kop:{},kopEgna:[],lager:{},bok:{},mal:{},malEgna:[],video:{},vis:{dolj:[]},tim:[],sedd:{},alltid:[],kur:{},mage:{i:0,d:'',g:{},av:0},vx:{},mdag:null,ljud:1,tema:'auto'});
+const TOMT=()=>({v:1,lage:{},d:{},vecka:{},eng:{},kast:{},plan:{},pers:2,hj:[],hd:{av:[],klar:{},egna:[]},kop:{},kopEgna:[],lager:{},bok:{},mal:{},malEgna:[],video:{},vis:{dolj:[]},tim:[],sedd:{},alltid:[],kur:{},mage:{i:0,d:'',g:{},av:0},vx:{},mdag:null,op:{},ljud:1,tema:'auto'});
 const TESTLAGE=()=>{};
 function lasIn(){let s=null;try{s=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}S=Object.assign(TOMT(),s||{})}
 let sparFel=0;
@@ -965,6 +975,28 @@ G.mbborja=()=>{S.mdag={s:dagNu().iso,d:{}};spara();if(minNu()>=19*60) magdag();e
 G.mbskriv=()=>magdag();
 G.mbkop=()=>kopiera(mbText(),D.mt.kopierad);
 G.mbbort=()=>{const f=JSON.stringify(S.mdag);S.mdag=null;spara();ritaOm();toast(D.mt.borttagen,()=>{S.mdag=JSON.parse(f);spara();ritaOm()})};
+/* ---- en lång plan med steg som bockas av en gång. Texterna ligger i den låsta datan, D.op ---- */
+const opAlla=()=>D.op.gr.flatMap(g=>g[2]);
+const opNr=id=>opAlla().findIndex(s=>s[0]===id)+1;
+const opNast=()=>opAlla().find(s=>!S.op[s[0]])||null;
+const opNamn=s=>s[1]+(s[3]?', '+liten(s[3]):'');
+function opTopp(){
+  const A=opAlla(),k=A.filter(s=>S.op[s[0]]).length,n=opNast(),t=fy(D.op.t.antal,k,A.length);
+  return `<b>${esc(t)}</b><div class="opbar" role="img" aria-label="${esc(t)}">${A.map(s=>`<i class="${S.op[s[0]]?'klar':s===n?'pagar':''}"></i>`).join('')}</div>${n?`<button class="opnast" data-g="optill|${n[0]}"><span><small>${esc(D.op.t.nast)}</small>${opNr(n[0])}. ${esc(n[1])}</span>${ik('ner')}</button>`:`<p>${esc(D.op.t.slut)}</p>`}`;
+}
+const opTx=(s,i)=>`<b>${i}. ${esc(s[1])}</b>${s[3]?`<em class="lapp pa">${esc(s[3])}</em>`:''}${s[2]?`<small>${esc(s[2])}</small>`:''}${S.op[s[0]]?`<small class="opdag">${esc(fy(D.op.t.klart,datum(S.op[s[0]])))}</small>`:''}`;
+const opRad=(s,i)=>`<div class="rad ${S.op[s[0]]?'klar':''}" data-steg="${s[0]}">${ringKn(s[0],S.op[s[0]],i+'. '+opNamn(s),'opbock')}<div class="tx">${opTx(s,i)}</div></div>`;
+function opHtml(){let i=0;return `<div class="ruta optopp" id="optopp">${opTopp()}</div>${D.op.gr.map(([t,x,L])=>`<h2>${esc(t)}</h2>${x?`<p>${esc(x)}</p>`:''}<div>${L.map(s=>opRad(s,++i)).join('')}</div>`).join('')}<div class="knr"><button class="kn farg" data-g="opkop">${ik('kopia')}${esc(D.op.t.kop)}</button></div>`}
+const opText=()=>{let i=0;return `${D.op.t.rub}\n\n${D.op.gr.map(([t,x,L])=>`${t}\n${x?x+'\n':''}${L.map(s=>`${++i}. ${opNamn(s)}`).join('\n')}`).join('\n\n')}`};
+G.opbock=([id],el)=>{
+  const s=opAlla().find(s=>s[0]===id),i=opNr(id),pa=!S.op[id];if(!s) return;
+  if(pa) S.op[id]=dagNu().iso;else delete S.op[id];spara();
+  if(pa) iBurken('o:'+id,fy(D.op.t.burk,i,opNamn(s)),'tand','ansikte',el);else urBurken('o:'+id);
+  const r=el.closest('.rad');r.classList.toggle('klar',pa);el.setAttribute('aria-pressed',pa);$('.tx',r).innerHTML=opTx(s,i);$('#optopp').innerHTML=opTopp();
+  if(pa&&!opNast()) setTimeout(()=>{if(opNast()) return;Ljud.klang();toast(D.op.t.hurra)},900);
+};
+G.optill=([id])=>{const e=$(`[data-steg="${id}"]`);if(e) e.scrollIntoView({block:'center',behavior:lugntLage()?'auto':'smooth'})};
+G.opkop=()=>kopiera(opText(),D.op.t.kopierad);
 /* ---- Mat ---- */
 const RATT=id=>D.mat.ratter.find(r=>r.id===String(id))||Object.values(D.mat.helg||{}).find(r=>r.id===id);
 const delLista=r=>r.d.map(d=>Array.isArray(d)?[D.mat.k[d[0]],d[1],d[0]]:[D.mat.k[d],1,d]);
@@ -1152,7 +1184,7 @@ let alltSok='';
 function ritaAllt(){
   return `<header class="vit"><h1>Allt</h1></header><div class="sokrad" style="padding-top:16px">${ik('sok')}<input type="search" placeholder="Sök i allt" value="${esc(alltSok)}" data-i="alltsok" aria-label="Sök i allt" autocomplete="off"></div><div id="allt">${alltSok.trim().length>1?traffHtml(alltSok):bricksHtml()}</div>`;
 }
-const brick=(id,namn,ikon,foto)=>`<button class="bricka ${naste(id)} ${id==='videor'?'svart':''} ${id==='prime'?'bred':''} ${VITA.includes(id)?'ram':''}" data-g="avsnitt|${id}">${foto&&!SP[foto]?`<img class="rundbild" src="${bild(foto)}" alt="">`:sp(ikon)}<span>${esc(namn)}</span></button>`;
+const brick=(id,namn,ikon,foto)=>`<button class="bricka ${naste(id)} ${id==='videor'?'svart':''} ${id==='prime'?'bred':''} ${VITA.includes(id)?'ram':''}" data-g="avsnitt|${id}"${namn.includes('\u00ad')?' style="font-size:min(24px,5.8vw)"':''}>${foto&&!SP[foto]?`<img class="rundbild" src="${bild(foto)}" alt="">`:sp(ikon)}<span>${esc(namn)}</span></button>`;
 const bricksHtml=()=>`<button class="dra" data-g="lek"><span style="margin:0"><b>Dra en bra sak</b><span>Vet du inte vad du ska göra? Dra ett kort.</span></span>${sp('boll')}</button><div class="brickor">${D.avsnitt.map(a=>brick(a.id,a.kn||a.n,a.ik,a.p)).join('')}</div>`;
 
 /* block */
@@ -1183,6 +1215,8 @@ function blockHtml(b,sek){
     case 'ovn':{const o=D.ovn[a],f=(o.p&&o.p[0])||(o.set&&o.set[0][3][0])||(o.trappa&&o.trappa[2][0]);return `<button class="ovk" data-g="ovning|${a}">${storImg(f,'',o.n)}<span><b>${esc(o.n)}</b><small>${esc(o.lead)}</small></span>${ik('spela')}</button>`}
     case 'stad':{const vd=dagNu().vd;return Object.entries(D.stad).map(([n,[t,L]])=>`<h2>${stor(DAGN[n])}: ${esc(liten(t))}</h2>${+n===vd?'<p style="color:var(--ring);font-weight:750;margin-top:-6px">Det är i dag</p>':''}<ol class="stegl">${L.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol>`).join('')}
     case 'bocker':return bokHtml();
+    case 'op':return opHtml();
+    case 'lank':return `<div class="knr" style="margin-top:18px">${lank(c,esc(a),'kn tom')}</div>`;
     case 'magplan':return `<div id="magplan">${magplanHtml()}</div>`;
     case 'vaxter':return `<div style="margin-top:24px">${vxRad()}</div>`;
     case 'magbok':return magbokHtml();
@@ -1196,7 +1230,7 @@ function visaAvsnitt(id){
   const a=AVS(id);if(!a) return;const i=D.avsnitt.indexOf(a),n=D.avsnitt[(i+1)%D.avsnitt.length];
   oppna('sida',()=>`<section class="band ${a.p?'bild':''} ${naste(id)}" style="${a.p?'':'padding-top:calc(env(safe-area-inset-top) + 76px);'}${VITA.includes(id)&&id!=='hoppa'?'border-bottom:1.5px solid var(--linje)':''}">${a.p?storImg(a.p,'rundbild'):''}<h1 style="font-size:${a.n.length>24?38:a.n.length>14?46:58}px;max-width:${a.p?'12ch':'none'}">${esc(a.n)}</h1><p class="lead">${esc(a.lead)}</p></section><div class="block ${naste(id)}" style="padding-top:8px">${a.b.map(b=>blockHtml(b,id)).join('')}</div><button class="nastasida ${naste(n.id)}" data-g="nasta|${n.id}" ${VITA.includes(n.id)?'style="background:#E4E4E4;color:#000"':''}><span><small>Nästa</small>${esc(n.kn||n.n)}</span><span style="width:30px;height:30px">${ik('fram')}</span></button>`,{namn:a.n});
 }
-G.avsnitt=([id,f])=>{if(f) FALL.add(id+f);visaAvsnitt(id);if(f) setTimeout(()=>{const e=$$('.fall').find(x=>x.dataset.fall===id+f);if(e) e.scrollIntoView({block:'start'})},380)};
+G.avsnitt=([id,f])=>{if(f) FALL.add(id+f);visaAvsnitt(id);if(f) setTimeout(()=>{const e=$$('.fall').find(x=>x.dataset.fall===id+f),s=$$('[data-steg]').find(x=>x.dataset.steg===f);if(e) e.scrollIntoView({block:'start'});else if(s) s.scrollIntoView({block:'center'})},380)};
 G.nasta=([id])=>{stang();visaAvsnitt(id)};
 G.kopieratext=([sek])=>{const b=AVS(sek).b.find(b=>b[0]==='kopiera');kopiera(b[2],'Kopierat.')};
 G.sak=([sek,id],el)=>{const t=el.closest('.rad').querySelector('.tx').textContent;if(klar(id)) urBurken(id);else iBurken(id,t.length>70?t.slice(0,68)+' …':t,(AVS(sek)||{}).ik||'glad',sek,el);const k=klar(id);el.setAttribute('aria-pressed',k);el.closest('.rad').classList.toggle('klar',k)};
@@ -1204,8 +1238,8 @@ G.sak=([sek,id],el)=>{const t=el.closest('.rad').querySelector('.tx').textConten
 /* sök över allt */
 let INDEX=null;
 function byggIndex(){
-  const I=[],p=(t,u,g,i,sek)=>I.push({t:String(t).replace(/<[^>]+>/g,''),u:String(u||'').replace(/<[^>]+>/g,''),g,i,sek});
-  for(const a of D.avsnitt){p(a.n,a.lead,'avsnitt|'+a.id,a.ik,a.id);let h='',dit='avsnitt|'+a.id;for(const b of a.b){const v=villkor(b);if(v&&v.om&&!galler(v.om)) continue;if(b[0]==='h2'||b[0]==='h3'){h=b[1];continue}if(b[0]==='fall'){h=b[1];dit='avsnitt|'+a.id+'|'+h;continue}if(b[0]==='fallslut'){dit='avsnitt|'+a.id;continue}if(['item','p'].includes(b[0])) p(b[1],h||a.n,v&&v.r?'ratt|'+v.r:dit,a.ik,a.id);if(['rad','byt','akta','ruta'].includes(b[0])) p(b[1],b[2],dit,a.ik,a.id);if(b[0]==='tid') p(b[2],b[1],'avsnitt|'+a.id,a.ik,a.id);if(b[0]==='steg') b[1].forEach(s=>p(s,h||a.n,'avsnitt|'+a.id,a.ik,a.id));if(b[0]==='num') p(b[2],a.n,'avsnitt|'+a.id,a.ik,a.id);if(b[0]==='gar') p(b[2],b[3],b[4]||'avsnitt|'+a.id,b[1],a.id)}}
+  const I=[],ren=t=>String(t||'').replace(/<[^>]+>|\u00ad/g,''),p=(t,u,g,i,sek)=>I.push({t:ren(t),u:ren(u),g,i,sek});
+  for(const a of D.avsnitt){p(a.n,a.lead,'avsnitt|'+a.id,a.ik,a.id);let h='',dit='avsnitt|'+a.id;for(const b of a.b){const v=villkor(b);if(v&&v.om&&!galler(v.om)) continue;if(b[0]==='h2'||b[0]==='h3'){h=b[1];continue}if(b[0]==='fall'){h=b[1];dit='avsnitt|'+a.id+'|'+h;continue}if(b[0]==='fallslut'){dit='avsnitt|'+a.id;continue}if(['item','p'].includes(b[0])) p(b[1],h||a.n,v&&v.r?'ratt|'+v.r:dit,a.ik,a.id);if(['rad','byt','akta','ruta'].includes(b[0])) p(b[1],b[2],dit,a.ik,a.id);if(b[0]==='tid') p(b[2],b[1],'avsnitt|'+a.id,a.ik,a.id);if(b[0]==='steg') b[1].forEach(s=>p(s,h||a.n,'avsnitt|'+a.id,a.ik,a.id));if(b[0]==='num') p(b[2],a.n,'avsnitt|'+a.id,a.ik,a.id);if(b[0]==='gar') p(b[2],b[3],b[4]||'avsnitt|'+a.id,b[1],a.id);if(b[0]==='op') opAlla().forEach(s=>p(opNr(s[0])+'. '+opNamn(s),s[2],'avsnitt|'+a.id+'|'+s[0],a.ik,a.id))}}
   D.mt.sok.forEach(x=>p(...x));
   for(const r of D.mat.ratter) p(r.n,r.b,'ratt|'+r.id,r.p,'mat');
   for(const b of D.bok) p(b[1],[b[2],b[3]].filter(Boolean).join('. '),'bok|'+b[0],'bok','bocker');
