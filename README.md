@@ -1131,7 +1131,7 @@ Så läggs en ny lista in: `LISTAN_K=… python3 listan/tools/las.py oppna inneh
 - `tid` – orden som avgör hur lång tid en sak brukar ta (`tar`), vad som kan vänta till imorgon (`vanta`), vad som aldrig föreslås (`kvar`) och vilka promenader som är med hunden (`hund`). De är reguljära uttryck.
 - `ratt` – rättelser av rader som redan ligger i telefonen: `id`, `f` (fältet), `fran` och `till`. De görs en gång, och bara om raden är orörd. Med `rut` i stället för `id` rättas en daglig rad, både i mallen och i kommande dagar.
 - `byt` – en dag som läggs om fast den redan är igång: `id` och `dag`. Dagen läggs in på nytt från `dagar`, men det som är avbockat och det man själv har lagt till följer med.
-- `bort` – `id` på rader som har ersatts av en annan. De tas bort en gång, om de inte är avbockade.
+- `bort` – rader som har ersatts av en annan, som par av `id`: den gamla och den nya. Den gamla tas bort en gång. Är den redan avbockad får den vara kvar, och då läggs den nya inte in.
 - `rensa` – en dag som ska börja om: `id` och `dag`. Listan för den dagen töms en gång och läggs in på nytt från `dagar`, och appen frågar inte om det som blev kvar från dagarna före. De ligger kvar under *Tidigare dagar*.
 
 Appen lägger bara in saker och delar vars `id` den inte har sett förut. Bockar rörs aldrig, utom på en dag som står i `rensa`, så en ändrad rad behöver ett nytt `id` eller en rättelse i `ratt`.
