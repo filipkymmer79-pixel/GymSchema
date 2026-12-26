@@ -1065,9 +1065,9 @@ Allt som är bra att göra, äta och köpa på ett ställe: https://filipkymmer7
 
 - **Burken** är det som håller ihop appen. Allt som bockas av, var som helst i appen, blir en rund sak som flyger iväg och ramlar ner i dagens burk. Tryck på en sak i burken för att se vad den var, eller på glaset för att skaka om. Varje dag får en egen burk, och dagen byts klockan fyra på natten. Appen visar bara hur många saker som ligger i, aldrig rader av dagar i följd eller vad som saknas.
 - **Idag**: *Nu* visar en sak i taget, och listan under visar det som är på väg. Resten av dagen ligger bakom *Visa hela dagen*. *En dålig dag* byter ut allt mot fyra saker. Under finns ett litet steg om dagen, veckans räknare, en kortlek med bra saker att göra och egna saker, för en dag eller varje dag. Efter 21.30 blir sidan mörkblå och säger att det är dags att lägga bort telefonen.
-- **Mat**: dagens middag, veckans middagar, 70 rätter med bild, sök, filter och hjärtan, och ett hjul som väljer. Mängderna räknas om efter antal personer. *Laga nu* lägger delarna i tidsordning så att allt blir klart samtidigt, med timrar, och säger till när nästa del ska börja. *Kan jag äta …?* svarar efter en egen lista.
+- **Mat**: dagens middag, veckans middagar, 70 rätter med bild, sök, filter och hjärtan, och ett hjul som väljer. Mängderna räknas om efter antal portioner. *Laga nu* lägger delarna i tidsordning så att allt blir klart samtidigt, med timrar, och säger till när nästa del ska börja. *Kan jag äta …?* svarar efter en egen lista.
 - **Köp**: listan till mataffären räknas ut av de middagar som är valda och sorteras efter var i butiken varan står. Under *Saker* ligger det som ska köpas nu, det som ska köpas om det saknas, det som ska vänta och det som finns hemma.
-- **Allt**: alla avsnitt, sök över hela innehållet, övningar med bilder och timer, och ett bokverktyg som frågar vad man minns dagen efter och en vecka senare.
+- **Allt**: alla avsnitt, sök över hela innehållet, planer med steg som bockas av en gång, övningar med timer och oftast bilder, och ett bokverktyg som frågar vad man minns dagen efter och en vecka senare.
 - **Jag**: hyllan med alla burkar, vision board med egna bilder, mål, journal, *Läget* (det som styr vad appen visar), utseende, ljud, påminnelser som kalenderfil (`.ics`) och en kopia av allt att spara och läsa in.
 - **Lugn** nås med ett tryck från Idag och räknar ingenting.
 
@@ -1081,7 +1081,11 @@ Som i Prime och Soato: repot är öppet för alla, så inget av innehållet stå
 
 För att ändra innehållet: öppna filerna med nyckeln, ändra JSON eller bilder, och lås igen med `BRA_K=… python3 bra/tools/las.py innehall.json bilder/s bilder/l bra/`. Höj sedan `?v=` för de filer som har ändrats, både i `FIL` i `index.html` och i `LAST` i `sw.js`, annars visar telefonen den gamla versionen.
 
-Kontrollerat i Chromium med iPhone-mått på 320 och 390 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ångra, veckans räknare, dagsbytet klockan fyra, alla 70 recept och deras tidsordning, laga med timrar, hjulet, listan till mataffären och delningen, köp och ångra, sök, alla avsnitt, böckerna och frågorna dagen efter, övningarna, andningen, egna bilder, kalenderfilen (rader högst 75 byte), kopian ut, *Börja om* och kopian in igen, bakåtknappen, att allt öppnas utan nät, att inget går utanför skärmen och att ingenting hämtas utifrån.
+Planerna ligger i `planer`: `gr` (grupper med rubrik, en rad under och stegen), `ik` (ikonen i burken), `sek` (färgen) och `t` (texter som skiljer sig från `plantxt`). Ett steg är `[id, namn, förklaring, märke, knappar, [id på steget före, dagar emellan]]`, och de tre sista får utelämnas. Med dagar emellan visar steget den tidigaste dagen. Blocket `['op', planens namn]` visar planen i ett avsnitt. Alla `id` ska vara unika, för bockarna sparas tillsammans i `op`. En sak i `engang` med `op` är samma sak som steget och bockas av på båda ställena, och med `dold` göms den när steget är klart.
+
+En övning i `ovn` har `prog`: `[text, sekunder, 'håll' | 'vila' | 'andas', bilder]`. Utan bilder visas övningens `p`, och saknas de visas ikonen.
+
+Kontrollerat i Chromium med iPhone-mått på 320 till 430 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ångra, planerna och dagarna emellan stegen, veckans räknare, dagsbytet klockan fyra, alla 70 recept och deras tidsordning, laga med timrar, hjulet, listan till mataffären och delningen, köp och ångra, sök, alla avsnitt, böckerna och frågorna dagen efter, övningarna, andningen, egna bilder, kalenderfilen (rader högst 75 byte), kopian ut, *Börja om* och kopian in igen, bakåtknappen, att allt öppnas utan nät, att inget går utanför skärmen och att ingenting hämtas utifrån.
 
 **Inte provat:** en riktig iPhone – särskilt att nyckeln följer med till hemskärmen, delningsmenyn, ljudet och att skärmen hålls tänd under matlagningen.
 
