@@ -409,7 +409,7 @@ const Ordnare = (function () {
   const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
   return {ladda, dela, nycklar, plats, lika, rena};
 })();
-const FIL = 'data.enc?v=c55b0f5abd';
+const FIL = 'data.enc?v=ec8a0d47c5';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -797,8 +797,8 @@ function nyttInnehall() {                                               // det s
   for (const r of P.rensa || []) if (!S.sett['rensa:' + r.id]) { S.sett['rensa:' + r.id] = 1; delete S.dagar[r.dag]; for (const b of ((P.dagar[r.dag] || {}).b || [])) { delete S.sett[r.dag + ':' + b.id]; for (const s of b.s) delete S.sett[s.id]; } for (const d of Object.keys(S.dagar)) if (d < r.dag) S.dagar[d].stangd = 1; if (dagAv(nu()) === r.dag) S.idag = r.dag; }
   // en dag som läggs om fast den redan är igång: det som är avbockat och det han själv har lagt till följer med
   const nu0 = dagAv(nu()), gamla = []; for (const r of P.byt || []) if (!S.sett['byt:' + r.id]) { S.sett['byt:' + r.id] = 1; const G = S.dagar[r.dag]; if (r.dag < nu0) continue; if (G && !G.stangd) gamla.push([r.dag, G]); delete S.dagar[r.dag]; for (const b of ((P.dagar[r.dag] || {}).b || [])) { delete S.sett[r.dag + ':' + b.id]; for (const s of b.s) delete S.sett[s.id]; } gamla.push([r.dag, null]); }
-  for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; const i = r.efter ? S.rut.findIndex(q => q.id === r.efter) : -1; S.rut.splice(i < 0 ? S.rut.length : i + 1, 0, Object.assign({}, r)); for (const [dg, DD] of Object.entries(S.dagar)) if (dg >= nu0 && !DD.stangd && DD.b.length && !alla(DD).some(s => s.rut === r.id || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id})); }
-  for (const r of P.bort || []) if (!S.sett['bort:' + r]) { S.sett['bort:' + r] = 1; for (const DD of Object.values(S.dagar)) for (const b of DD.b) b.s = b.s.filter(s => s.id !== r || s.k); }     // en rad som har ersatts av en annan, om den inte är avbockad
+  for (const r of P.rut) if (!S.sett['r:' + r.id]) { S.sett['r:' + r.id] = 1; const i = r.efter ? S.rut.findIndex(q => q.id === r.efter) : -1; S.rut.splice(i < 0 ? S.rut.length : i + 1, 0, Object.assign({}, r)); for (const [dg, DD] of Object.entries(S.dagar)) if (dg >= nu0 && !DD.stangd && DD.b.length && !((P.dagar[dg] || {}).b || []).some(b => b.s.some(s => s.rut === r.id)) && !alla(DD).some(s => s.rut === r.id || (s.av || []).includes(r.id))) infoga(DD, Object.assign({}, r, {id: dg + ':' + r.id, rut: r.id})); }
+  for (const [gl, ny] of P.bort || []) if (!S.sett['bort:' + gl]) { S.sett['bort:' + gl] = 1; for (const DD of Object.values(S.dagar)) for (const b of DD.b) b.s = b.s.filter(s => { if (s.id !== gl) return true; if (s.k) S.sett[ny] = 1; return !!s.k; }); }     // en rad som har ersatts av en ny. Är den gamla redan avbockad får den vara, och den nya behövs inte
   for (const [dag, D] of Object.entries(P.dagar)) { if (dag < nu0 && !S.dagar[dag]) continue;
     let m = S.dagar[dag]; if (!m) m = S.dagar[dag] = {n: D.namn || '', b: []};
     for (const b of D.b) { const nk = dag + ':' + b.id; let q = m.b.find(x => x.id === b.id); if (!q && !S.sett[nk]) { q = {id: b.id, t: b.t, n: b.n, v: b.v || '', s: []}; m.b.push(q); } S.sett[nk] = 1;
