@@ -1,8 +1,8 @@
 // Allt bra: sparar appen i telefonen så att den öppnas utan nät. Sidan hämtas färsk när det går, så nya versioner kommer av sig själva.
 // Det privata innehållet och bilderna sparas låsta, precis som de ligger här.
-const C = 'bra-skal-10e3e4f95c', T = 'bra-last';
+const C = 'bra-skal-356c6e3901', T = 'bra-last';
 const SKAL = ['./', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'fonts/caprasimo.woff2', 'fonts/figtree.woff2'];
-const LAST = ["data.enc?v=2a29dff915", "s.enc?v=ce5587f668", "l.enc?v=e01ef253d0"];
+const LAST = ["data.enc?v=5f7a9f19c6", "s.enc?v=ce5587f668", "l.enc?v=e01ef253d0"];
 const full = u => new URL(u, location.href).href;
 self.addEventListener('install', e => { e.waitUntil((async () => {
   const c = await caches.open(C), t = await caches.open(T);

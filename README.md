@@ -1065,7 +1065,7 @@ Allt som är bra att göra, äta och köpa på ett ställe: https://filipkymmer7
 
 - **Burken** är det som håller ihop appen. Allt som bockas av, var som helst i appen, blir en rund sak som flyger iväg och ramlar ner i dagens burk. Tryck på en sak i burken för att se vad den var, eller på glaset för att skaka om. Varje dag får en egen burk, och dagen byts klockan fyra på natten. Appen visar bara hur många saker som ligger i, aldrig rader av dagar i följd eller vad som saknas.
 - **Idag**: *Nu* visar en sak i taget, och listan under visar det som är på väg. Resten av dagen ligger bakom *Visa hela dagen*. *En dålig dag* byter ut allt mot fyra saker. Under finns ett litet steg om dagen, veckans räknare, en kortlek med bra saker att göra och egna saker, för en dag eller varje dag. Efter 21.30 blir sidan mörkblå och säger att det är dags att lägga bort telefonen.
-- **Mat**: dagens middag, veckans middagar, 70 rätter med bild, sök, filter och hjärtan, och ett hjul som väljer. Mängderna räknas om efter antal portioner. *Laga nu* lägger delarna i tidsordning så att allt blir klart samtidigt, med timrar, och säger till när nästa del ska börja. *Kan jag äta …?* svarar efter en egen lista.
+- **Mat**: dagens middag, veckans middagar, 70 rätter med bild, sök, filter och hjärtan, och ett hjul som väljer. Mängderna räknas om efter antal portioner. *Laga nu* lägger delarna i tidsordning så att allt blir klart samtidigt, med timrar, och säger till när nästa del ska börja. *Kan jag äta …?* svarar efter en egen lista. *Bjud in* skickar länken till [Bra mat](#bra-mat), och på varje rätt går det att skicka receptet.
 - **Köp**: listan till mataffären räknas ut av de middagar som är valda och sorteras efter var i butiken varan står. Under *Saker* ligger det som ska köpas nu, det som ska köpas om det saknas, det som ska vänta och det som finns hemma.
 - **Allt**: alla avsnitt, sök över hela innehållet, planer med steg som bockas av en gång, övningar med timer och oftast bilder, och ett bokverktyg som frågar vad man minns dagen efter och en vecka senare.
 - **Jag**: hyllan med alla burkar, vision board med egna bilder, mål, journal, *Läget* (det som styr vad appen visar), utseende, ljud, påminnelser som kalenderfil (`.ics`) och en kopia av allt att spara och läsa in.
@@ -1088,6 +1088,22 @@ En övning i `ovn` har `prog`: `[text, sekunder, 'håll' | 'vila' | 'andas', bil
 Kontrollerat i Chromium med iPhone-mått på 320 till 430 px, ljust och mörkt: utan nyckel, med fel nyckel och med nyckel, bocka och ångra, planerna och dagarna emellan stegen, veckans räknare, dagsbytet klockan fyra, alla 70 recept och deras tidsordning, laga med timrar, hjulet, listan till mataffären och delningen, köp och ångra, sök, alla avsnitt, böckerna och frågorna dagen efter, övningarna, andningen, egna bilder, kalenderfilen (rader högst 75 byte), kopian ut, *Börja om* och kopian in igen, bakåtknappen, att allt öppnas utan nät, att inget går utanför skärmen och att ingenting hämtas utifrån.
 
 **Inte provat:** en riktig iPhone – särskilt att nyckeln följer med till hemskärmen, delningsmenyn, ljudet och att skärmen hålls tänd under matlagningen.
+
+## Bra mat
+
+Bara maten ur Allt bra, att bjuda in någon till: https://filipkymmer79-pixel.github.io/GymSchema/mat/ – den öppnas med en egen länk, som slutar på en egen nyckel efter `#k=`. Länken skickas från *Mat* i Allt bra. Den som får den ser rätterna, recepten och en inköpslista, och inget annat.
+
+- **Maten**: ett förslag om dagen, alla 75 rätter med bild, sök, filter, hjärtan och hjulet. Mängderna räknas om efter antal portioner, och *Laga nu* lägger delarna i tidsordning med timrar.
+- **Handla**: varorna till de rätter man har valt, sorterade efter var i butiken de står. En ny rätt gör de varor den behöver obockade igen.
+- **Skicka**: en rätt delas som en länk som öppnar receptet direkt (`#ratt-<id>&k=…`), och det man har gett ett hjärta går att skicka som lista.
+
+Recepten, bilderna och grundkoden kommer från Allt bra, men innehållet är ett eget urval där inget personligt följer med. Det ligger låst i `data.enc`, `s.enc` och `l.enc` på samma sätt som där, med en annan nyckel, så nycklarna öppnar inte varandras appar. Nyckeln står bara i länken, i Allt bras låsta innehåll (`bjud`) och i Filips privata Claude-artifact *Schema 17–19 nov* (`meta/mat`). Byt inte nyckel, för då slutar länken att fungera.
+
+Allt sparas bara på telefonen, i `mat.v1` och `mat.k`. Innehållspolicyn släpper bara fram filer från samma adress. Mappen är fristående, med egen `sw.js`, eget manifest och egna ikoner.
+
+Kontrollerat i Chromium med telefonmått på 320 till 430 px, ljust och mörkt: utan nyckel, med fel nyckel och med Allt bras nyckel, varje rätt, mängderna, filtren, delningen, direktlänkarna, inköpslistan och ångra, timrarna, bakåtknappen, hjulet, utan nät, och att inget personligt finns i innehållet.
+
+**Inte provat:** en riktig telefon.
 
 ## Listan
 

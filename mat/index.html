@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self';connect-src 'self' data:;form-action 'none';base-uri 'none'">
+<meta name="theme-color" content="#D6246E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bra mat">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>Bra mat</title>
+<script>
+// iPhone får ett manifest utan start_url. Då gäller adressen som den är när appen läggs på hemskärmen, med nyckeln efter #. Samma lösning som i Prime.
+(function(){var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),l=document.createElement('link');l.rel='manifest';l.href=ios?'manifest-ios.webmanifest':'manifest.webmanifest';document.head.appendChild(l);})();
+</script>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/caprasimo.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/figtree.woff2">
+<style>
+@font-face{font-family:Capra;src:url(fonts/caprasimo.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fig;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#fff;--fg:#000;--svag:#555;--linje:#DEDEDA;--yta:#F2F1ED;--c:#F7B718;--ink:#000;--ring:#8F6200;--bot:calc(76px + env(safe-area-inset-bottom));color-scheme:light}
+html.mork{--bg:#000;--fg:#fff;--svag:#B4B4B0;--linje:#2E2E2C;--yta:#1D1D1B;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+html{-webkit-text-size-adjust:100%}
+body{color:var(--fg);font:450 17px/1.4 Fig,"Helvetica Neue",Arial,sans-serif;overscroll-behavior-y:none;min-height:100dvh}
+body.last{overflow:hidden}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+h1,h2,.cap{font-family:Capra,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:58px;line-height:.98}
+h2{font-size:29px;line-height:1.08;overflow-wrap:break-word}
+h3{font-size:18px;line-height:1.25;font-weight:800}
+b,strong{font-weight:750}
+small{font-size:15px;color:var(--svag);line-height:1.36}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+input,textarea{font:inherit;font-size:17px;color:var(--fg);background:var(--yta);border:2px solid transparent;border-radius:14px;padding:12px 14px;width:100%;-webkit-appearance:none;appearance:none}
+textarea{resize:none;display:block}
+input::placeholder,textarea::placeholder{color:var(--svag);opacity:1}
+input:focus,textarea:focus{outline:0;border-color:var(--ring)}
+:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px}
+.sida:focus,.ark:focus,.skarm:focus{outline:0}
+img{display:block}
+svg{display:block}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#vy{padding-bottom:calc(var(--bot) + 22px);max-width:560px;margin:0 auto}
+#flikar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1.5px solid var(--linje);padding-bottom:env(safe-area-inset-bottom)}
+#flikar div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:75px}
+#flikar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:650;color:var(--svag);position:relative}
+#flikar i{width:46px;height:38px;border-radius:20px;display:grid;place-items:center;transition:background .2s,transform .35s cubic-bezier(.3,1.8,.5,1)}
+#flikar svg{width:27px;height:27px}
+#flikar [aria-current]{color:var(--fg);font-weight:800}
+#flikar [aria-current] i{background:var(--c);color:var(--ink)}
+#flikar .hopp i{animation:hopp .45s}
+#flikar em{position:absolute;top:5px;left:calc(50% + 11px);min-width:20px;height:20px;border-radius:10px;background:var(--fg);color:var(--bg);font:800 12px/20px Fig;text-align:center;padding:0 5px;font-style:normal}
+@keyframes hopp{35%{transform:translateY(-7px) scale(1.12)}}
+.inre{padding:0 22px}
+.del{padding:30px 22px 0}
+.del>h2{margin-bottom:12px}
+.del>h2+p{margin:-4px 0 14px;color:var(--svag)}
+.kn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 22px;border-radius:26px;background:var(--fg);color:var(--bg);font-weight:750;font-size:17px;line-height:1.15;text-align:center;text-decoration:none;transition:transform .12s}
+.kn:active,.rund:active,.bricka:active,.ratt:active{transform:scale(.96)}
+.kn.tom{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.kn.farg{background:var(--c);color:var(--ink)}
+.kn.liten{min-height:42px;padding:7px 16px;font-size:15.5px}
+.kn.hel{display:flex;width:100%}
+.kn svg{width:20px;height:20px;flex:0 0 auto}
+.kn[disabled]{opacity:.4}
+.knr{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rund{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);flex:0 0 auto;transition:transform .12s}
+.rund svg{width:23px;height:23px}
+.rund.tom{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.himmel{position:relative;overflow:hidden;background:var(--h);color:var(--hi);height:calc(446px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.himmel canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.himmel .ovan{position:relative;z-index:3;padding:16px 22px 0;pointer-events:none}
+.himmel .ovan>*{pointer-events:auto}
+.himmel .topp{display:flex;justify-content:space-between;align-items:flex-start;min-height:46px}
+.himmel .topp p{font-weight:700;font-size:17px;padding-top:11px;pointer-events:none}
+.himmel h1{font-size:calc(var(--ord,80)*1px);line-height:.92;margin:4px 0 0 -3px;pointer-events:none;white-space:nowrap;transform-origin:0 0}
+.himmel .bord{position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--hb)}
+.himmel .kropp{position:absolute;border-radius:50%;transition:none}
+.himmel .antal{position:absolute;left:22px;bottom:44px;z-index:3;width:120px;pointer-events:none}
+.himmel .antal b{display:block;font:400 82px/.86 Capra;letter-spacing:-.03em}
+.himmel .antal span{display:block;font-weight:700;font-size:17px;line-height:1.2;margin-top:6px}
+.himmel .glas{position:absolute;z-index:2;pointer-events:none;overflow:visible}
+.himmel .lugnkn{background:#6C1D45;color:#fff;width:auto;padding:0 17px 0 13px;border-radius:24px;display:inline-flex;gap:8px;align-items:center;font-weight:750;height:46px}
+.himmel .lugnkn svg{width:22px;height:22px}
+.minne{position:absolute;z-index:5;background:var(--fg);color:var(--bg);font-size:15px;font-weight:650;line-height:1.25;padding:9px 13px;border-radius:14px;max-width:210px;transform:translate(-50%,-100%);pointer-events:none;animation:in .18s}
+.nu{padding:20px 22px 22px;border-bottom:1.5px solid var(--linje);display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start}
+.nu .tid{font-weight:750;color:var(--ring);font-size:16px;grid-column:1/3}
+.nu h2{font-size:31px;text-wrap:balance}
+.nu p{grid-column:1;margin-top:5px;color:var(--svag)}
+.nu .bild{width:112px;height:112px;grid-row:2/4;grid-column:2}
+.nu .knr{grid-column:1/3}
+.nu.sent .bild{grid-row:1/3}
+.rundbild{border-radius:50%;object-fit:cover;background:var(--yta)}
+.vik{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;grid-column:1/3}
+.val{min-height:44px;padding:6px 17px;border-radius:23px;box-shadow:inset 0 0 0 2px var(--linje);font-weight:700}
+.val[aria-pressed=true]{background:var(--c);color:var(--ink);box-shadow:none}
+.lista{padding:0 22px}
+.rad{display:grid;grid-template-columns:34px 1fr auto;gap:0 13px;align-items:start;padding:13px 0;border-bottom:1.5px solid var(--linje)}
+.rad:last-child{border:0}
+.ring{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--ring);position:relative;transition:background .15s;flex:0 0 auto}
+.ring:before{content:"";position:absolute;inset:-9px}
+.ring svg{position:absolute;inset:7px;width:20px;height:20px;transform:scale(0) rotate(-30deg);transition:transform .28s cubic-bezier(.3,1.9,.5,1)}
+.ring[aria-pressed=true]{background:var(--c);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--c)}
+.ring[aria-pressed=true] svg{transform:none}
+html.mork .ring[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ring)}
+.rad .tx{padding-top:5px;min-width:0;display:block;width:100%}
+.rad .tx b{display:block;line-height:1.28;overflow-wrap:anywhere}
+.rad .tx small{display:block;margin-top:2px}
+.rad time,.rad .hoger{font-variant-numeric:tabular-nums;font-weight:650;color:var(--svag);padding-top:6px;font-size:15.5px;white-space:nowrap}
+.rad time svg{width:17px;height:17px;margin:3px 0 0 auto;opacity:.75;transition:transform .2s}
+.rad .tx[aria-expanded=true]+time svg{transform:rotate(180deg)}
+.rad.klar .tx b{color:var(--svag);font-weight:550}
+.mer{grid-column:2/4;overflow:hidden}
+.mer ol,.stegl{list-style:none;counter-reset:s;display:grid;gap:9px;padding:9px 0 3px}
+.mer li,.stegl li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16px;line-height:1.36}
+.mer li:before,.stegl li:before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--ink);font-weight:800;font-size:14px;line-height:26px;text-align:center}
+.stegl li{font-size:17px}
+.tunn{display:flex;align-items:center;gap:10px;font-weight:700;padding:12px 0;min-height:48px;text-decoration:none}
+.tunn svg{width:22px;height:22px;flex:0 0 auto}
+.gitter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+.vk{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14.5px;font-weight:650;line-height:1.18;text-align:center}
+.vk span{position:relative;width:84px;height:84px;display:grid;place-items:center}
+.vk span>svg.r{position:absolute;inset:0;width:84px;height:84px;transform:rotate(-90deg)}
+.vk span>.sp{width:52px;height:52px}
+.vk em{position:absolute;right:-3px;bottom:-1px;font:800 13px/22px Fig;background:var(--fg);color:var(--bg);border-radius:11px;padding:0 8px}
+.vk[aria-pressed=true] em{background:var(--c);color:var(--ink)}
+.sp{display:block}
+.fyll{background:var(--c);color:var(--ink);padding:22px;margin:30px 0 0}
+.fyll h2{font-size:27px}
+.fyll p{margin-top:6px}
+.fyll .kn{background:var(--ink);color:var(--c)}
+.fyll .kn.tom{background:none;color:var(--ink)}
+.band{position:relative;overflow:hidden;background:var(--c);color:var(--ink);padding:calc(env(safe-area-inset-top) + 26px) 22px 24px}
+.band h1{position:relative;z-index:1;overflow-wrap:break-word}
+.band .lead{position:relative;z-index:1;font-size:18px;line-height:1.34;margin-top:9px;max-width:31ch}
+.band .rundbild{position:absolute;right:-46px;top:-40px;width:218px;height:218px}
+.band.bild{padding-top:calc(env(safe-area-inset-top) + 142px)}
+#lager{position:relative;z-index:30}
+.sida{position:fixed;inset:0;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:hoger .3s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.sida>*{max-width:560px;margin-left:auto;margin-right:auto}
+.sida.ut{animation:hogerut .2s forwards}
+.sida .tillb{position:sticky;top:calc(env(safe-area-inset-top) + 12px);z-index:9;height:0;padding:0 14px}
+.sida .tillb .rund{background:#000;color:#fff;transition:transform .22s,opacity .22s}
+.sida.ner .tillb .rund{transform:translateY(-76px);opacity:0}
+html.mork .sida .tillb .rund{box-shadow:0 0 0 1.5px #555}
+@keyframes hoger{from{transform:translateX(100%)}}
+@keyframes hogerut{to{transform:translateX(100%)}}
+@keyframes upp{from{transform:translateY(100%)}}
+@keyframes upput{to{transform:translateY(100%)}}
+@keyframes in{from{opacity:0}}
+.skugga{position:fixed;inset:0;background:rgba(0,0,0,.5);animation:in .2s}
+.ark{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--fg);border-radius:24px 24px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));animation:upp .28s cubic-bezier(.2,.8,.2,1)}
+.ark.ut{animation:upput .18s forwards}
+.ark h2{margin-right:54px;margin-bottom:8px}
+.ark>.rund.stang{position:absolute;right:18px;top:18px;width:42px;height:42px}
+.ark label{display:block;font-weight:750;margin:16px 0 6px}
+.block{padding:0 22px}
+.block>h2{margin:30px 0 11px}
+.block>h3{margin:20px 0 7px}
+.block>p{margin:0 0 12px}
+.sida>.block>p:first-child{margin-top:18px}
+.block>.rad{padding:11px 0}
+.block .rad .tx{padding-top:4px;font-size:17px}
+.block .rad .tx b{display:inline}
+.block .akta,.block .ruta{padding:15px 17px 16px;margin:18px 0;border-radius:14px}
+.akta{background:#A3122E;color:#fff}
+.ruta{background:var(--yta)}
+.akta b,.ruta b{display:block;font-size:18px;font-weight:800;margin-bottom:2px}
+.par{padding:12px 0;border-bottom:1.5px solid var(--linje)}
+.par b{display:block}
+.tidrad{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:9px 0}
+.tidrad time{font-weight:800;font-variant-numeric:tabular-nums}
+.produkt{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin:18px 0}
+.produkt img{width:96px;height:190px;object-fit:cover;border-radius:14px}
+.produkt b{display:block;font-size:19px;line-height:1.2;margin-bottom:5px}
+.punkt{display:grid;grid-template-columns:12px 1fr;gap:13px;padding:8px 0;line-height:1.38}
+.punkt i{width:11px;height:11px;border-radius:50%;background:var(--ring);margin-top:7px}
+.kalla{padding:10px 0;border-bottom:1.5px solid var(--linje)}
+.nastasida{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--c);color:var(--ink);padding:22px;margin-top:38px!important;width:100%}
+.nastasida span{font:400 27px/1.05 Capra}
+.nastasida small{color:inherit;display:block;font:650 15.500px/1.3 Fig;margin-bottom:3px}
+.ikvall{position:relative;padding:calc(env(safe-area-inset-top) + 22px) 22px 26px;background:var(--c);color:var(--ink);overflow:hidden;min-height:calc(330px + env(safe-area-inset-top))}
+.ikvall h1{position:relative;z-index:1}
+.ikvall .tallrik{position:absolute;right:-58px;top:calc(env(safe-area-inset-top) + 18px);width:246px;height:246px}
+.ikvall .om{position:relative;z-index:1;margin-top:132px;max-width:270px}
+.ikvall .om small{color:inherit;font-weight:750;font-size:16px}
+.ikvall .om h2{margin-top:2px;font-size:28px;text-wrap:balance;max-width:214px}
+.ikvall .kn{background:var(--ink);color:var(--c)}
+.ikvall .kn.tom{background:none;color:var(--ink)}
+.veckorad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:18px 14px 4px}
+.veckorad button{display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:700;font-size:14px;color:var(--svag)}
+.veckorad .rundbild{width:100%;max-width:58px;aspect-ratio:1}
+.veckorad .nudag{color:var(--fg)}
+.veckorad .nudag .rundbild{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c)}
+.dubbel{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 22px 0}
+.dubbel button{background:var(--yta);border-radius:20px;padding:15px 16px 14px;font-weight:750;display:flex;flex-direction:column;gap:10px;line-height:1.2}
+.dubbel .sp{width:46px;height:46px}
+.sokrad{padding:26px 22px 0;position:relative}
+.sokrad svg{position:absolute;left:37px;bottom:14px;width:21px;height:21px;color:var(--svag)}
+.sokrad input{padding-left:46px;border-radius:26px;min-height:50px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 22px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips .val{flex:0 0 auto;white-space:nowrap}
+.ratter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 11px;padding:16px 18px 0}
+.ratt{text-align:center;font-weight:650;font-size:14.5px;line-height:1.18;display:flex;flex-direction:column;gap:8px;align-items:center;position:relative;transition:transform .12s}
+.ratt .rundbild,.ratt .sp{width:100%;height:auto;aspect-ratio:1}
+.ratt span{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;max-width:100%}
+.ratt svg:not(.sp){position:absolute;right:0;top:0;width:26px;height:26px;color:#D6246E}
+.rthero{position:relative;background:var(--c);height:calc(env(safe-area-inset-top) + 232px)}
+.rthero .rundbild{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 24px);width:min(300px,78vw);height:min(300px,78vw);transform:translateX(-50%)}
+.rtinfo{padding:calc(min(300px,78vw) - 190px) 22px 0;text-align:center}
+.rtinfo h1{font-size:37px;line-height:1.03;text-wrap:balance;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.rtinfo p{margin-top:8px;color:var(--svag)}
+.bytrad{margin-top:12px;font-weight:700;color:#C01B60}
+html.mork .bytrad{color:#FF8AB8}
+.rtinfo .knr{justify-content:center}
+.pers{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0 0 6px}
+.pers div{display:flex;align-items:center;gap:12px;font-weight:750}
+.pers .rund{width:42px;height:42px}
+.ing{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;border-bottom:1.5px solid var(--linje)}
+.ing span:last-child{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.delar{padding:16px 0 4px;border-bottom:1.5px solid var(--linje)}
+.delar h3{display:flex;justify-content:space-between;gap:10px;font-size:19px}
+.delar h3 span{color:var(--ring);font-weight:700;font-size:16px;white-space:nowrap}
+.delar.aktiv{box-shadow:-22px 0 0 -14px var(--c),-22px 0 0 -14px var(--c);}
+.lsteg{display:grid;grid-template-columns:34px 1fr;gap:13px;padding:11px 0;align-items:start}
+.lsteg p{padding-top:4px}
+.lsteg .kn{margin-top:9px;justify-self:start}
+.klockan{position:sticky;top:0;z-index:5;background:var(--c);color:var(--ink);padding:calc(env(safe-area-inset-top) + 12px) 22px 14px 74px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.klockan b{font:400 30px/1 Capra;font-variant-numeric:tabular-nums}
+.klockan span{font-weight:700;line-height:1.2}
+.hjulyta{position:relative;width:min(330px,84vw);aspect-ratio:1;margin:26px auto 0}
+.hjul{position:absolute;inset:0;border-radius:50%;background:var(--c)}
+.hjul img{position:absolute;width:31%;height:31%;left:34.5%;top:34.5%}
+.hjul:after{content:"";position:absolute;inset:39%;border-radius:50%;background:var(--bg)}
+.pekare{position:absolute;left:50%;top:-13px;width:34px;height:40px;transform:translateX(-50%);z-index:2;color:var(--fg)}
+.kansvar{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+.kansvar i{width:20px;height:20px;border-radius:50%;flex:0 0 auto;margin-top:5px;background:var(--k)}
+.kansvar b{display:block;font:400 25px/1.1 Capra;margin-bottom:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.2);border-radius:26px;padding:4px;margin-top:18px;position:relative;z-index:1}
+.seg button{min-height:44px;border-radius:22px;font-weight:750;text-align:center}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--c)}
+.vara{display:grid;grid-template-columns:34px 1fr auto;gap:13px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--linje);min-height:58px}
+.vara b{line-height:1.25}
+.vara span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vara small{display:block}
+.vara.klar b{color:var(--svag);font-weight:500;text-decoration:line-through;text-decoration-thickness:1.5px}
+.varg h3{padding:22px 0 5px;font-size:19px;color:var(--ring)}
+.sak{display:grid;grid-template-columns:70px 1fr;gap:4px 15px;padding:18px 0;border-bottom:1.5px solid var(--linje)}
+.sak .rundbild,.sak .sp{width:70px;height:70px;grid-row:1/3}
+.sak h3{font-size:18.5px;align-self:end}
+.sak p{color:var(--svag);font-size:16px;line-height:1.36}
+.sak .pris{grid-column:2;font-weight:750;margin-top:4px}
+.sak .knr{grid-column:2;margin-top:9px;gap:8px}
+.tillrad{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:16px}
+.dagval{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dagval button{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:14px}
+.dagval .rundbild{width:100%;max-width:44px;aspect-ratio:1;transition:opacity .15s,filter .15s}
+.dagval [aria-pressed=false]{color:var(--svag)}
+.dagval [aria-pressed=false] .rundbild{opacity:.28;filter:grayscale(1)}
+.vit{padding:calc(env(safe-area-inset-top) + 26px) 22px 0}
+.brickor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:22px 16px 0}
+.bricka{position:relative;overflow:hidden;border-radius:22px;background:var(--c);color:var(--ink);min-height:148px;padding:15px 15px 14px;display:flex;align-items:flex-end;font:400 24px/1.02 Capra;transition:transform .12s}
+.bricka .rundbild,.bricka .sp{position:absolute;right:-22px;top:-22px;width:112px;height:112px;background:none}
+.bricka .sp{right:-8px;top:-10px;width:92px;height:92px}
+.bricka span{position:relative;z-index:1;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;max-width:100%}
+.bricka.ram{box-shadow:inset 0 0 0 2px var(--linje)}
+html.mork .bricka.svart{box-shadow:inset 0 0 0 2px #555}
+.traff{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:center;padding:11px 0;border-bottom:1.5px solid var(--linje);width:100%}
+.traff .sp,.traff .rundbild{width:44px;height:44px}
+.traff mark{background:#F7B718;color:#000;border-radius:3px}
+.dra{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;width:calc(100% - 32px);margin:18px 16px 0;background:#000;color:#fff;border-radius:22px;padding:18px 20px;text-align:left}
+html.mork .dra{background:#F7B718;color:#000}
+.dra b{display:block;font:400 25px/1.05 Capra}
+.dra span{display:block;margin-top:4px}
+.dra .sp{width:64px;height:64px}
+.hyllor{display:flex;overflow-x:auto;padding:0 0 16px;scrollbar-width:none}
+.hyllor::-webkit-scrollbar{display:none}
+.hyllor button{flex:0 0 112px;text-align:center;font-weight:700;font-size:14.5px;line-height:1.2}
+.hyllor button:first-child{flex-basis:124px;padding-left:12px;background:linear-gradient(#C98E12,#C98E12) 0 122px/100% 13px no-repeat}
+.hyllor i{flex:1 0 20px;height:135px;border-bottom:13px solid #C98E12}
+.hyllor span{display:block;margin-top:7px}
+.hyllor canvas{width:112px;height:135px;display:block;border-bottom:13px solid #C98E12;padding:0 4px}
+.tavla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:16px}
+.tavla figure{text-align:center;position:relative}
+.tavla .rundbild{width:100%;aspect-ratio:1}
+.tavla figcaption{font:400 16px/1.08 Capra;margin-top:6px}
+.tavla .plus{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 2.5px currentColor;display:grid;place-items:center}
+.tavla .plus svg{width:34px;height:34px}
+.bubblor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mal{aspect-ratio:1;border-radius:50%;background:var(--yta);display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.14;padding:10px;position:relative;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+.mal.jobbar{background:var(--c);color:var(--ink)}
+.mal.klart{background:#F7B718;color:#000}
+.mal.klart:after{content:"";position:absolute;right:3px;top:3px;width:32px;height:32px;background:#000;border-radius:50%}
+.mal.klart svg{position:absolute;right:9px;top:9px;width:20px;height:20px;color:#F7B718;z-index:1}
+.vaxel{display:grid;grid-template-columns:1fr 58px;gap:14px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--linje);width:100%}
+.vaxel b{display:block;line-height:1.28}
+.vaxel i{width:58px;height:34px;border-radius:17px;background:var(--linje);position:relative;transition:background .18s}
+.vaxel i:after{content:"";position:absolute;left:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+.vaxel[aria-checked=true] i{background:var(--c)}
+.vaxel[aria-checked=true] i:after{transform:translateX(24px);background:var(--ink)}
+.dagb{padding:14px 0;border-bottom:1.5px solid var(--linje)}
+.dagb b{display:block;margin-bottom:3px}
+.bokk{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--linje);width:100%}
+.bokk b{display:block;line-height:1.25}
+.lapp{font-weight:750;font-size:14.5px;border-radius:14px;padding:4px 11px;background:var(--yta);white-space:nowrap}
+.lapp.pa{background:var(--c);color:var(--ink)}
+.skarm{position:fixed;inset:0;background:var(--c);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;animation:in .25s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 22px calc(22px + env(safe-area-inset-bottom))}
+.skarm>*{width:100%;max-width:516px;margin-left:auto;margin-right:auto}
+.skarm .topp{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;flex:0 0 auto}
+.skarm .rund{background:var(--ink);color:var(--c)}
+.skarm .kn{background:var(--ink);color:var(--c)}
+.skarm .kn.tom{background:none;color:var(--ink)}
+.lugnval{display:flex;gap:7px;flex-wrap:wrap}
+.lugnval button{min-height:44px;padding:5px 15px;border-radius:22px;font-weight:750;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.lugnval [aria-pressed=true]{background:#fff;color:#6C1D45;box-shadow:none}
+.mitten{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:18px 0}
+.andr{position:relative;width:min(270px,68vw);aspect-ratio:1;display:grid;place-items:center}
+.andr i{position:absolute;inset:0;border-radius:50%;background:#E681B4;transform:scale(.42)}
+.andr i+i{background:#fff;inset:8%}
+.andr b{position:relative;font:400 31px/1 Capra;color:#6C1D45}
+.stort{font:400 clamp(25px,8.200vw,35px)/1.1 Capra;text-wrap:balance;max-width:100%}
+.ringrad{display:grid;gap:8px;margin-top:14px}
+.ringrad a{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-decoration:none;font-weight:650;line-height:1.25;border-radius:18px;background:rgba(255,255,255,.14);padding:11px 16px}
+.ringrad a b{font:400 25px/1 Capra}
+.vb-bild{width:min(300px,76vw);height:min(300px,76vw);animation:zoom 7s linear both}
+@keyframes zoom{from{transform:scale(.94)}to{transform:scale(1.06)}}
+.byte{animation:byte .6s both}
+@keyframes byte{from{opacity:0;transform:translateY(14px)}}
+.prick{display:flex;gap:6px;justify-content:center}
+.prick i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.3}
+.prick i.pa{opacity:1}
+.tva{position:relative;width:min(290px,72vw);aspect-ratio:1}
+.tva img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px}
+.tva.rorl img+img{animation:blink 1.8s steps(1) infinite}
+@keyframes blink{0%{opacity:0}50%{opacity:1}}
+.nedr{font:400 92px/.9 Capra;font-variant-numeric:tabular-nums}
+.ovk{display:grid;grid-template-columns:104px 1fr auto;gap:15px;align-items:center;width:100%;padding:12px 0;border-bottom:1.5px solid var(--linje)}
+.ovk img{width:104px;height:84px;object-fit:cover;border-radius:14px}
+.ovk b{display:block;font-size:18.5px;line-height:1.2}
+.ovk svg{width:22px;height:22px}
+.ovk svg.sp{width:84px;height:84px;justify-self:center}
+.trappa{display:grid;grid-template-columns:118px 1fr;gap:15px;align-items:center;padding:9px 0}
+.trappa img{width:118px;height:96px;object-fit:cover;border-radius:14px}
+.trappa b{font:400 25px/1 Capra;color:var(--ring);display:block}
+#timrar{position:fixed;left:0;right:0;bottom:calc(var(--bot) + 8px);z-index:60;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+#timrar.lag{bottom:calc(14px + env(safe-area-inset-bottom))}
+#timrar button{pointer-events:auto;background:#000;color:#fff;border-radius:26px;min-height:48px;padding:5px 18px;font-weight:700;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 28px)}
+html.mork #timrar button{background:#fff;color:#000}
+#timrar b{font:400 22px/1 Capra;font-variant-numeric:tabular-nums}
+#timrar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#timrar .klar{background:#F7B718;color:#000;animation:puls .8s 8 alternate}
+@keyframes puls{to{transform:scale(1.04)}}
+#toast{position:fixed;left:50%;bottom:calc(var(--bot) + 14px);transform:translate(-50%,30px);z-index:70;background:#000;color:#fff;font-weight:650;line-height:1.3;padding:13px 19px;border-radius:22px;opacity:0;pointer-events:none;transition:.22s;max-width:min(430px,calc(100vw - 30px));display:flex;gap:14px;align-items:center;width:max-content}
+html.mork #toast{background:#fff;color:#000}
+#toast.pa{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{font-weight:800;text-decoration:underline;text-underline-offset:3px;min-height:30px}
+.flyg{position:fixed;z-index:65;left:0;top:0;width:44px;height:44px;pointer-events:none}
+.flyg>*{width:44px;height:44px;border-radius:50%}
+.lasskarm{min-height:100dvh;background:#F7B718;color:#000;padding:calc(env(safe-area-inset-top) + 40px) 24px 40px;display:flex;flex-direction:column;justify-content:flex-end}
+.lasskarm>*{max-width:480px;width:100%;margin-left:auto;margin-right:auto}
+.lasskarm svg{width:190px;height:auto;margin-bottom:auto}
+.lasskarm h1{font-size:62px;margin:24px auto 10px}
+.lasskarm input{background:#fff;color:#000;margin:18px auto 10px}
+.lasskarm .kn{background:#000;color:#F7B718}
+.tips{display:flex;gap:14px;align-items:flex-start;margin-top:16px}
+.tips i{font:400 26px/1 Capra;font-style:normal;width:28px;flex:0 0 auto}
+.tomt{padding:26px 0;color:var(--svag)}
+@media (max-width:350px){h1{font-size:50px}h2{font-size:26px}.rtinfo h1{font-size:30px}.stort{font-size:24px}.sida .band h1{font-size:min(50px,14vw)!important}.ratter{gap:18px 8px;padding:16px 14px 0}.ratt{font-size:13.5px}.vk span,.vk span>svg.r{width:74px;height:74px}.himmel .antal b{font-size:66px}.himmel .antal{width:96px}.ikvall .tallrik{width:206px;height:206px;right:-54px}.ikvall .om{margin-top:104px;max-width:232px}.mal{font-size:13.5px;padding:7px}.kort b{font-size:29px}.nu h2{font-size:27px}.nu .bild{width:88px;height:88px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body{font-size:18px}
+#flikar div{grid-template-columns:1fr 1fr}
+#flikar button{font-size:14px}
+.ikvall .rundbild{background:none}
+.ikvall .om{max-width:290px;margin-top:140px}
+.ikvall .tallrik{top:calc(env(safe-area-inset-top) + 70px);right:-70px}
+.dubbel button{font-size:17px}
+.ratter{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;padding:18px 20px 0}
+.ratt{font-size:17px;gap:9px;align-content:start}
+.ratt small{margin-top:-5px}
+.ratt svg:not(.sp){right:4px;top:4px;width:34px;height:34px;padding:6px;border-radius:50%;background:var(--bg)}
+.rtinfo .kn svg{width:20px;height:20px}
+.tvaknr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tvaknr .kn{width:100%;height:100%;padding:9px 8px;font-size:16px;gap:7px}
+.valdrad{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;border-bottom:1.5px solid var(--linje)}
+.valdrad .traff{border:0;grid-template-columns:58px minmax(0,1fr);padding:10px 0}
+.valdrad .traff .rundbild,.valdrad .traff .sp{width:58px;height:58px}
+.valdrad .traff b{line-height:1.22}
+.kryss{width:46px;height:46px;display:grid;place-items:center;color:var(--svag)}
+.kryss svg{width:22px;height:22px}
+.band .lead{max-width:none}
+.hejbord{position:relative;flex:0 0 auto;height:min(44dvh,360px);max-width:none!important;margin:calc(-14px - env(safe-area-inset-top)) -22px 26px!important;width:calc(100% + 44px)!important;overflow:hidden}
+.hejbord img{position:absolute;background:none}
+.hejbord .h0{width:min(66vw,300px);height:min(66vw,300px);right:-34px;top:18px}
+.hejbord .h1{width:min(46vw,210px);height:min(46vw,210px);left:-38px;top:-24px}
+.hejbord .h2{width:min(38vw,170px);height:min(38vw,170px);left:13vw;bottom:0}
+.lasskarm{background:#D6246E;color:#fff}
+.lasskarm .kn{background:#fff;color:#A8124F}
+.laslogga{margin-bottom:auto}
+.lasskarm .laslogga svg{width:150px;margin:0}
+.tomhandla{display:grid;justify-items:center;text-align:center;gap:14px;padding:34px 0 8px}
+.tomhandla .sp{width:120px;height:120px}
+@media (max-width:350px){.tvaknr .kn svg{display:none}.ikvall .tallrik{top:calc(env(safe-area-inset-top) + 62px)}.ratter{gap:22px 12px;padding:16px 14px 0}.ratt{font-size:15.5px}.ikvall .om{max-width:100%}}
+@media (min-width:520px){.ratter{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main id="vy"></main>
+<nav id="flikar" aria-label="Flikar" hidden><div></div></nav>
+<div id="lager"></div>
+<div id="timrar"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
+<script>
+'use strict';
+const FIL={"data": "data.enc?v=f84bba57b3", "s": "s.enc?v=779bffe6b3", "l": "l.enc?v=82e5bcf303"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS='mat.v1',LK='mat.k';
+let D=null,S=null,NYCKEL='',FLIK='mat';
+const tva=n=>String(n).padStart(2,'0');
+const DAGN=['','måndag','tisdag','onsdag','torsdag','fredag','lördag','söndag'],DAGK=['','Mån','Tis','Ons','Tors','Fre','Lör','Sön'],MANN=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+const stor=s=>s.charAt(0).toUpperCase()+s.slice(1), liten=s=>s.charAt(0).toLowerCase()+s.slice(1);
+
+/* ---- tid. En dag börjar klockan fyra på natten ---- */
+const isoAv=d=>`${d.getFullYear()}-${tva(d.getMonth()+1)}-${tva(d.getDate())}`;
+const dagAv=iso=>{const [y,m,d]=iso.split('-').map(Number),t=new Date(y,m-1,d,12);return {iso,vd:(t.getDay()+6)%7+1,t}};
+const dagNu=()=>dagAv(isoAv(new Date(Date.now()-4*36e5)));
+const plusDagar=(iso,n)=>{const t=dagAv(iso).t;t.setDate(t.getDate()+n);return isoAv(t)};
+const mellan=(a,b)=>Math.round((dagAv(b).t-dagAv(a).t)/864e5);
+const veckaAv=iso=>{const t=dagAv(iso).t;t.setDate(t.getDate()+4-((t.getDay()+6)%7+1));const j=new Date(t.getFullYear(),0,1,12);return t.getFullYear()+'-'+tva(Math.ceil((Math.round((t-j)/864e5)+1)/7))};
+const datum=iso=>{const t=dagAv(iso).t;return t.getDate()+' '+MANN[t.getMonth()]};
+const minNu=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();return m<240?m+1440:m};
+const minAv=t=>{const [h,m]=t.split(':').map(Number);return (h<4?h+24:h)*60+m};
+const klocka=(ms=Date.now())=>{const d=new Date(ms);return tva(d.getHours())+':'+tva(d.getMinutes())};
+const kl=(ms=Date.now())=>klocka(ms).replace(':','.');
+const ms2=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600);return h?h+':'+tva(Math.floor(s%3600/60))+':'+tva(s%60):Math.floor(s/60)+':'+tva(s%60)};
+const minuter=n=>n+(n===1?' minut':' minuter');
+
+/* ---- det som sparas ---- */
+const TOMT=()=>({v:1,pers:2,hj:[],valda:[],hd:{klar:{},egna:[]},f:{},tim:[],sedd:{},ljud:1});
+function lasIn(){let s=null;try{s=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}S=Object.assign(TOMT(),s||{})}
+let sparFel=0;
+function spara(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){if(!sparFel){sparFel=1;toast('Det gick inte att spara. Telefonen kan vara full.')}}}
+const lugntLage=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- ljud, gjort i telefonen ---- */
+const Ljud={ctx:null,
+  vakna(){if(!S||!S.ljud) return;try{this.ctx=this.ctx||new (window.AudioContext||window.webkitAudioContext)();if(this.ctx.state!=='running') this.ctx.resume()}catch(e){}},
+  ton(a,b,t,v,typ='sine',om=0){const c=this.ctx;if(!c||!S.ljud) return;const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+om;o.type=typ;o.frequency.setValueAtTime(a,s);o.frequency.exponentialRampToValueAtTime(b,s+t);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+t);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+t+.03)},
+  plopp(r=20){const f=760-r*15;this.ton(f*.5,f*1.3,.09,.26);this.ton(f*1.2,f*.7,.05,.07,'triangle',.05)},
+  tick(){this.ton(620,560,.045,.09,'triangle')},
+  klang(){[[659,0],[831,.17],[988,.34],[1319,.51]].forEach(([f,n])=>this.ton(f,f*.996,1.1,.2,'triangle',n))},
+  mjuk(upp){this.ton(upp?262:330,upp?330:262,.5,.05)}
+};
+/* håller skärmen tänd när det behövs */
+const Vaken={l:null,vill:0,async pa(){this.vill=1;try{this.l=await navigator.wakeLock.request('screen')}catch(e){}},av(){this.vill=0;try{this.l&&this.l.release()}catch(e){}this.l=null}};
+
+/* ---- bilder: låsta paket som öppnas i telefonen ---- */
+const Pack={s:null,l:null},bildUrl={};
+function lasPack(buf){const v=new DataView(buf),n=v.getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));return {buf,h,o:4+n}}
+function urlUr(p,namn){const P=Pack[p],i=P&&P.h[namn];if(!i) return '';const n=p+namn;return bildUrl[n]||(bildUrl[n]=URL.createObjectURL(new Blob([new Uint8Array(P.buf,P.o+i[0],i[1])],{type:'image/webp'})))}
+const bild=n=>urlUr('s',n)||urlUr('l',n);
+const storBild=n=>urlUr('l',n)||urlUr('s',n);
+// rund bild: foto om namnet finns i paketet, annars en ritad
+const rund=(n,k='',alt='')=>SP[n]?sp(n,k):`<img class="rundbild ${k}" src="${bild(n)}" alt="${esc(alt)}" decoding="async">`;
+const storImg=(n,k='',alt='')=>`<img class="${k}" src="${storBild(n)}" ${Pack.l?'':`data-l="${n}"`} alt="${esc(alt)}" decoding="async">`;
+const storaInne=()=>$$('img[data-l]').forEach(i=>{i.src=storBild(i.dataset.l);i.removeAttribute('data-l')});
+
+/* ---- tryck ---- */
+const G={},GI={},GE={};
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-g]');if(!el||el.disabled) return;Ljud.vakna();const [f,...a]=el.dataset.g.split('|');G[f]&&G[f](a,el,ev)});
+document.addEventListener('input',ev=>{const f=ev.target.dataset&&ev.target.dataset.i;if(f){const [n,...a]=f.split('|');GI[n]&&GI[n](ev.target.value,a,ev.target)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&LAG.length){stang();return} if(ev.key==='Enter'&&ev.target.dataset&&ev.target.dataset.e){ev.preventDefault();const [n,...a]=ev.target.dataset.e.split('|');G[n]&&G[n](a,ev.target,ev)}});
+
+/* ---- små meddelanden ---- */
+let toastT=0,toastF=null;
+function toast(t,angra){const e=$('#toast');e.innerHTML=`<span>${esc(t)}</span>`+(angra?'<button data-g="angra">Ångra</button>':'');toastF=angra||null;e.classList.add('pa');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('pa'),angra?5200:2800)}
+G.angra=()=>{const f=toastF;toastF=null;$('#toast').classList.remove('pa');f&&f()};
+
+/* ---- sidor ovanpå. Bakåt i telefonen stänger den översta ---- */
+const LAG=[];let egenPop=0,djupT=0,popT=0;
+// webbläsarens historik följer med: lika många steg som öppna sidor. Allt som händer i samma tryck räknas ihop.
+const djup=()=>(history.state&&history.state.lag)||0;
+function passa(){clearTimeout(djupT);djupT=setTimeout(()=>{if(egenPop) return;const d=djup()-LAG.length;if(d>0){egenPop=1;clearTimeout(popT);popT=setTimeout(()=>{egenPop=0;passa()},900);history.go(-d)}else for(let i=djup()+1;i<=LAG.length;i++) history.pushState({lag:i},'')},0)}
+function oppna(typ,rita,{klass='',vid=null,namn=''}={}){
+  const rot=document.createElement('div'),fran=document.activeElement;
+  rot.innerHTML=(typ==='ark'?'<div class="skugga" data-g="stang"></div>':'')+`<div class="${typ} ${klass}" role="dialog" aria-modal="true" tabindex="-1"${namn?` aria-label="${esc(namn)}"`:''}></div>`;
+  $('#lager').append(rot);const yta=rot.lastElementChild;
+  const l={typ,rot,yta,vid,fran,rita(){const y=yta.scrollTop,h=rita(yta,l);if(typeof h==='string') yta.innerHTML=(typ==='sida'?`<div class="tillb"><button class="rund" data-g="stang" aria-label="Tillbaka">${ik('bak')}</button></div>`:'')+h+(typ==='ark'?`<button class="rund stang" data-g="stang" aria-label="Stäng">${ik('stang')}</button>`:'');yta.scrollTop=y}};
+  if(typ==='sida'){let y0=0;yta.addEventListener('scroll',()=>{const y=yta.scrollTop;if(Math.abs(y-y0)<9) return;yta.classList.toggle('ner',y>y0&&y>90);y0=y},{passive:true})}
+  LAG.push(l);passa();l.rita();trogt();yta.focus({preventScroll:true});return l;
+}
+const trogt=()=>{const p=LAG.length>0;$('#vy').inert=p;$('#flikar').inert=p;document.body.classList.toggle('last',p);LAG.forEach((l,i)=>l.rot.inert=i<LAG.length-1);$('#timrar').classList.toggle('lag',p);temaFarg()};
+function tagBort(l){const i=LAG.indexOf(l);if(i<0) return;LAG.splice(i,1);l.vid&&l.vid();if(lugntLage()||l.typ==='skarm') l.rot.remove();else{l.yta.classList.add('ut');const s=$('.skugga',l.rot);s&&s.remove();setTimeout(()=>l.rot.remove(),210)}trogt();const o=LAG[LAG.length-1];o?o.rita&&0:rita(1);try{l.fran&&l.fran.isConnected&&l.fran.focus({preventScroll:true})}catch(e){}}
+function stang(){const l=LAG[LAG.length-1];if(!l) return;tagBort(l);passa()}
+const stangAlla=()=>{while(LAG.length) stang()};
+G.stang=()=>stang();
+addEventListener('popstate',e=>{if(egenPop){egenPop=0;clearTimeout(popT);passa();return}const n=(e.state&&e.state.lag)||0;while(LAG.length>n) tagBort(LAG[LAG.length-1]);if(LAG.length<n) passa()});
+const ritaLag=()=>{const l=LAG[LAG.length-1];l&&l.rita()};
+
+/* ---- timrar som räknar på klockan, så telefonen kan låsas ---- */
+let tickT=0;
+function startaTimer(id,namn,sek,vid=''){S.tim=S.tim.filter(t=>t.id!==id);S.tim.push({id,n:namn,slut:Date.now()+sek*1000,sek,vid});spara();timerRad();toast('Timern går: '+ms2(sek)+' kvar')}
+function timerRad(){
+  clearInterval(tickT);tickT=0;const r=$('#timrar');
+  const visa=()=>{const nu=Date.now(),sig=S.tim.map(t=>t.id+(t.slut<=nu)).join();
+    if(r.dataset.s!==sig){r.dataset.s=sig;r.innerHTML=S.tim.map(t=>`<button class="${t.slut<=nu?'klar':''}" data-g="timer|${esc(t.id)}"><b></b><span>${esc(t.n)}</span></button>`).join('')} // knapparna byts bara när något ändras, så att ett tryck aldrig försvinner
+    S.tim.forEach((t,i)=>{const b=r.children[i].firstChild,x=t.slut<=nu?'Klar':ms2((t.slut-nu)/1000);if(b.textContent!==x) b.textContent=x});
+    for(const t of S.tim) if(!t.ringt&&t.slut<=nu){t.ringt=1;spara();if(nu-t.slut<60000){Ljud.klang();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}if(t.vid&&TV[t.vid]) TV[t.vid](t)}
+    if(!S.tim.length){clearInterval(tickT);tickT=0}};
+  visa();if(S.tim.length) tickT=setInterval(visa,500);
+}
+const TV={};
+G.timer=([id])=>{const t=S.tim.find(t=>t.id===id);if(!t) return;if(t.slut<=Date.now()){S.tim=S.tim.filter(x=>x!==t);spara();timerRad();return}
+  oppna('ark',()=>{const k=(t.slut-Date.now())/1000;return `<h2>${esc(t.n)}</h2><p>${k>0?'Klar klockan '+kl(t.slut)+'.':'Tiden är ute.'}</p><div class="knr"><button class="kn" data-g="timer1|${esc(id)}">En minut till</button><button class="kn tom" data-g="timerbort|${esc(id)}">Stoppa timern</button></div>`},{namn:t.n})};
+G.timer1=([id])=>{const t=S.tim.find(t=>t.id===id);if(t){t.slut=Math.max(Date.now(),t.slut)+60000;t.ringt=0;spara();timerRad()}stang()};
+G.timerbort=([id])=>{S.tim=S.tim.filter(t=>t.id!==id);spara();timerRad();stang()};
+
+/* ---- dela och kopiera ---- */
+async function kopiera(t,sager='Kopierat.'){try{await navigator.clipboard.writeText(t);toast(sager)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=0;try{ok=document.execCommand('copy')}catch(e){}a.remove();toast(ok?sager:'Det gick inte att kopiera.')}}
+async function dela(titel,text){if(navigator.share){try{await navigator.share({title:titel,text});return}catch(e){if(e&&e.name==='AbortError') return}}kopiera(text,'Kopierat. Klistra in det där du vill ha det.')}
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/<[^>]+>/g,'').replace(/[’']/g,'');
+const blanda=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lank=(u,t,k='kn tom liten')=>`<a class="${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}${ik('ut')}</a>`;
+const ringKn=(id,pa,namn,g='bocka')=>`<button class="ring" aria-pressed="${!!pa}" aria-label="${pa?'Klart':'Markera som klart'}: ${esc(namn)}" data-g="${g}|${esc(id)}">${ik('bock')}</button>`;
+/* ---- ritade bilder: runda saker som hamnar i burken ---- */
+const varv=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n,i)).join('');
+const klyft=(n,r,farg,sw)=>{const a=Math.PI/n*.78,x=(r*Math.sin(a)).toFixed(1),y=(50-r*Math.cos(a)).toFixed(1);return varv(n,v=>`<path d="M50 ${50-7-n*.35}L${(50-+x).toFixed(1)} ${y}A${r} ${r} 0 0 1 ${(50+ +x).toFixed(1)} ${y}Z" fill="${farg}" stroke="${farg}" stroke-width="${sw}" stroke-linejoin="round" transform="rotate(${v} 50 50)"/>`)};
+const skiva=(f,r=50)=>`<circle cx="50" cy="50" r="${r}" fill="${f}"/>`;
+const linje=(d,f,w)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const SP={
+ agg:()=>skiva('#0B7A85')+`<path d="M51 13C67 10 74 24 82 32C92 43 85 56 83 66C80 82 64 80 53 87C40 93 30 82 22 74C10 63 17 52 15 42C12 25 32 17 51 13Z" fill="#fff"/><circle cx="50" cy="50" r="20" fill="#FFB400"/>`+linje('M39 46A13 13 0 0 1 48 38','#FFE08A',5),
+ shake:()=>skiva('#4A2A6A')+linje('M54 34L64 9','#FFDC3D',6)+`<path d="M29 32H71L65 84Q64 88 60 88H40Q36 88 35 84Z" fill="#FF9DC8"/><path d="M26 34Q26 22 37 25Q42 15 53 21Q65 17 67 26Q76 25 74 34Q73 39 66 38H33Q26 39 26 34Z" fill="#fff"/><circle cx="43" cy="55" r="4.5" fill="#D6246E"/><circle cx="56" cy="66" r="4.5" fill="#D6246E"/><circle cx="46" cy="76" r="3.4" fill="#D6246E"/>`,
+ hjarta:()=>skiva('#A3122E')+`<path d="M50 82C27 66 17 54 17 40A17 17 0 0 1 50 34A17 17 0 0 1 83 40C83 54 73 66 50 82Z" fill="#FF9BB0"/>`+linje('M28 41A8 8 0 0 1 35 33','#fff',5.5),
+ boll:()=>skiva('#CDE9F8')+['#E8362F','#FFC61A','#1E78D2'].map((f,i)=>`<path d="M50 50Q${50+34} ${50-22} 50 0A50 50 0 0 0 ${(50-50*Math.sin(Math.PI/3)).toFixed(1)} 25Q42 26 50 50Z" fill="${f}" transform="rotate(${i*120} 50 50)"/>`).join('')+skiva('#0A0A0A',7),
+ soppa:()=>skiva('#0B7A85')+skiva('#fff',43)+skiva('#F28A1C',37)+linje('M37 57Q32 42 46 38Q62 34 63 48Q63 58 53 57Q46 55 51 48','#fff',6.5)+`<g fill="#1F7A48"><ellipse cx="68" cy="66" rx="6.5" ry="3.6" transform="rotate(-35 68 66)"/><ellipse cx="31" cy="33" rx="6" ry="3.4" transform="rotate(30 31 33)"/><ellipse cx="60" cy="74" rx="5.5" ry="3.2" transform="rotate(12 60 74)"/></g>`,
+ havreskal:()=>skiva('#B03A7E')+skiva('#fff',43)+skiva('#EBD3A0',37)+[[34,34],[45,29],[31,46],[43,42],[36,57]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6.2" fill="#3C4C96"/><circle cx="${x}" cy="${y}" r="2" fill="#1B2657"/>`).join('')+[[62,38],[68,52],[58,63]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8.6" fill="#FFF6CF" stroke="#F0CE5B" stroke-width="2.6"/><path d="M${x-2.5} ${y}h5M${x} ${y-2.5}v5" stroke="#D9B443" stroke-width="1.7" stroke-linecap="round"/>`).join(''),
+ potsallad:()=>skiva('#1F7A48')+skiva('#fff',43)+`<path d="M20 53Q22 30 47 25Q58 24 56 34Q52 52 34 66Q22 72 20 53Z" fill="#FF8D74"/>`+linje('M27 52Q32 40 46 33M31 60Q40 50 50 38','#FFC3B4',3)+[[64,42],[74,54],[60,58],[68,70],[51,72]].map(([x,y],i)=>`<rect x="${x-7}" y="${y-6}" width="14" height="12" rx="4.5" fill="#FFD968" transform="rotate(${i*31} ${x} ${y})"/>`).join('')+linje('M57 46l6 5M66 60l7-3M58 66l4 5','#5B8F17',3),
+ bowl:()=>skiva('#4A2A6A')+skiva('#fff',43)+`<g stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M50 50V13A37 37 0 0 1 82 31.500Z" fill="#FF8D74"/><path d="M50 50L82 31.500A37 37 0 0 1 82 68.500Z" fill="#A9D860"/><path d="M50 50L82 68.500A37 37 0 0 1 18 68.500Z" fill="#F1EBDC"/><path d="M50 50L18 68.500A37 37 0 0 1 18 31.500Z" fill="#A3122E"/><path d="M50 50L18 31.500A37 37 0 0 1 50 13Z" fill="#F6E27A"/></g>`,
+ tallrik:()=>skiva('#fff')+`<circle cx="50" cy="50" r="48" fill="none" stroke="#D8D8D4" stroke-width="4"/><circle cx="50" cy="50" r="31" fill="none" stroke="#D8D8D4" stroke-width="4"/>`
+};
+const spSvg=n=>`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">${(SP[n]||SP.tallrik)()}</svg>`;
+const sp=(n,k='')=>`<svg class="sp ${k}" viewBox="0 0 100 100" aria-hidden="true">${(SP[n]||SP.tallrik)()}</svg>`;
+
+/* ---- små tecken ---- */
+const IK={
+ burk:'<path d="M7 3.5h10M8.200 3.500v2.300c0 .9-2.700 1.500-2.700 4v7.700a3 3 0 0 0 3 3h7a3 3 0 0 0 3-3V9.800c0-2.500-2.700-3.100-2.700-4V3.500"/><circle cx="9.800" cy="16.400" r="1.700" fill="currentColor"/><circle cx="14.400" cy="15.700" r="1.700" fill="currentColor"/><circle cx="11.700" cy="12.400" r="1.600" fill="currentColor"/>',
+ mat:'<circle cx="12" cy="12" r="5.200"/><path d="M3.500 4v4.200a1.700 1.700 0 0 0 1.700 1.700M3.500 10v10M20.500 4v16M20.500 4c-1.600 1.500-1.900 4.500-1.900 7.500h1.900"/>',
+ kasse:'<path d="M5.500 8.500h13l1 11a1.500 1.500 0 0 1-1.500 1.500H6a1.500 1.500 0 0 1-1.500-1.500zM8.700 11V7a3.300 3.300 0 0 1 6.600 0v4"/>',
+ allt:'<circle cx="7" cy="7" r="3.600" fill="currentColor"/><circle cx="17" cy="7" r="3.600"/><circle cx="7" cy="17" r="3.600"/><circle cx="17" cy="17" r="3.600" fill="currentColor"/>',
+ jag:'<circle cx="12" cy="8" r="4.200"/><path d="M4 20.500c.8-4.300 4-6 8-6s7.200 1.700 8 6"/>',
+ bock:'<path d="M5 12.700l4.600 4.500L19 7.300" stroke-width="3.400"/>',
+ stang:'<path d="M6 6l12 12M18 6L6 18" stroke-width="2.800"/>',
+ bak:'<path d="M14.800 5L8 12l6.800 7" stroke-width="2.800"/>',
+ fram:'<path d="M9.200 5l6.800 7-6.800 7" stroke-width="2.600"/>',
+ ner:'<path d="M5.500 9.200L12 15.800l6.500-6.600" stroke-width="2.600"/>',
+ plus:'<path d="M12 5v14M5 12h14" stroke-width="2.800"/>',
+ minus:'<path d="M5 12h14" stroke-width="2.800"/>',
+ sok:'<circle cx="10.500" cy="10.500" r="6"/><path d="M15.200 15.200L20 20" stroke-width="2.800"/>',
+ hjarta:'<path d="M12 20C6.500 16.200 3.800 13.200 3.800 9.500A4.200 4.200 0 0 1 12 8a4.200 4.200 0 0 1 8.200 1.500c0 3.700-2.700 6.700-8.200 10.500z"/>',
+ hjartaf:'<path d="M12 20C6.500 16.200 3.800 13.200 3.800 9.500A4.200 4.200 0 0 1 12 8a4.200 4.200 0 0 1 8.200 1.500c0 3.700-2.700 6.700-8.200 10.500z" fill="currentColor"/>',
+ spela:'<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>',
+ paus:'<path d="M8.500 6v12M15.500 6v12" stroke-width="3.800"/>',
+ dela:'<path d="M12 14.500V3.800M7.800 7.800L12 3.600l4.200 4.200M7 11H5.500v9.500h13V11H17"/>',
+ kopia:'<rect x="8.500" y="8.500" width="11" height="12" rx="2.500"/><path d="M15.500 5.500v-.200A1.800 1.800 0 0 0 13.700 3.500H6.300A1.800 1.800 0 0 0 4.500 5.300v8.900A1.800 1.800 0 0 0 5.500 15.800"/>',
+ ut:'<path d="M8 16L17.500 6.500M9.500 6h8.500v8.500" stroke-width="2.600"/>',
+ bort:'<path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 13h8.400L17 7"/>',
+ lugn:'<path d="M3 9.500c2.200-2.400 4-2.400 6 0s4 2.400 6 0 4-2.400 6 0M3 15.500c2.200-2.400 4-2.400 6 0s4 2.400 6 0 4-2.400 6 0" stroke-width="2.600"/>',
+ snurra:'<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M17.500 2.800v4.200h-4.200" stroke-width="2.600"/>',
+ las:'<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8.200 10.500V7.800a3.800 3.800 0 0 1 7.600 0v2.700"/>'
+};
+const ik=(n,s='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${s}>${IK[n]}</svg>`;
+/* ---- mängder och tider ---- */
+const RATT=id=>D.mat.ratter.find(r=>r.id===String(id))||Object.values(D.mat.helg||{}).find(r=>r.id===id);
+const delLista=r=>r.d.map(d=>Array.isArray(d)?[D.mat.k[d[0]],d[1],d[0]]:[D.mat.k[d],1,d]);
+const rattTid=r=>r.d.length?Math.max(...delLista(r).map(d=>d[0].t))+(r.s&&r.d.length>1?2:0):10;
+const PL={klyfta:'klyftor',skiva:'skivor',burk:'burkar',påse:'påsar',kruka:'krukor',bit:'bitar',flaska:'flaskor',knippe:'knippen'};
+const BRAK={.25:'¼',.5:'½',.75:'¾'};
+const tal=v=>{const h=Math.floor(v+.001),b=Math.round((v-h)*4)/4;return b===1?String(h+1):BRAK[b]?(h||'')+BRAK[b]:String(h)};
+function mangd(id,v,kop){
+  const e=D.mat.r[id].e;if(!e) return '';
+  if(e==='g'){v=kop?Math.ceil(v/50)*50:v<50?Math.round(v/5)*5:Math.round(v/10)*10;return v>=1000?(Math.round(v/100)/10).toString().replace('.',',')+' kg':v+' g'}
+  if(kop) v=Math.ceil(v-.01);if(e==='st') return tal(v)+(kop?' st':'');
+  return tal(v)+' '+(v>1&&PL[e]?PL[e]:e);
+}
+function ingredienser(r,pers){const M=new Map();const p=(id,m)=>M.set(id,(M.get(id)||0)+m*(r.lada?1:pers/2));for(const [k,f] of delLista(r)) for(const [id,m] of k.i) p(id,m*f);for(const [id,m] of r.x||[]) p(id,m);return M}
+/* laga: delarna börjar olika så att allt blir klart samtidigt */
+function tidslinje(r){
+  const L=delLista(r).map(d=>d[0]),T=Math.max(0,...L.map(k=>k.t)),ut=[];
+  L.forEach((k,ki)=>{let t=T-k.t;const sum=k.s.reduce((a,s)=>a+(s[1]||0),0),fria=k.s.filter(s=>!s[1]).length,rest=Math.max(0,k.t-sum);k.s.forEach((s,i)=>{ut.push({t:Math.round(t),ki,i,n:k.n,x:s[0],m:s[1]||0});t+=(s[1]||0)+(s[1]?(fria?0:i===0?rest:0):rest/fria)})});
+  (r.s||[]).forEach((s,i)=>ut.push({t:T,ki:99,i,n:'Sist',x:s,m:0}));
+  return {T,rader:ut.sort((a,b)=>a.t-b.t||a.ki-b.ki||a.i-b.i)};
+}
+G.laga=([id])=>laga(id);
+function laga(id){
+  const r=RATT(id),{T,rader}=tidslinje(r);if(!S.lagar||S.lagar.id!==id) S.lagar={id,start:Date.now(),k:{},sagt:{}};spara();const g=S.lagar;Vaken.pa();
+  const gatt=()=>(Date.now()-g.start)/60000,mal=()=>kl(g.start+T*60000);
+  const huvud=()=>{const kvar=T-gatt();return `<span>${kvar>0?'Klart ungefär':'Nu ska maten vara'}<br>${esc(liten(r.n)).length>26?'':esc(r.n)}</span><b>${kvar>0?mal():'klar'}</b>`};
+  const l=oppna('sida',()=>{const m=gatt();let sist=-1;return `<div class="klockan f-mat" style="width:100%">${huvud()}</div><div class="del f-mat" style="padding-top:18px"><p style="color:var(--svag)">Delarna börjar olika, så att allt blir klart samtidigt. Skärmen slocknar inte.</p>${rader.map((s,i)=>{const ny=s.t!==sist;sist=s.t;const k=g.k[i];return (ny?`<h3 class="lt" data-t="${s.t}" style="margin:20px 0 2px;color:var(--ring)">${s.t<=m?(s.t<=0?'Börja här':'Nu'):`Om ${minuter(Math.ceil(s.t-m))}, ${kl(g.start+s.t*60000)}`}</h3>`:'')+`<div class="lsteg ${k?'klar':''}" data-ls="${i}">${ringKn(i,k,s.x,'lagsteg')}<div><p style="${k?'color:var(--svag)':''}"><b>${esc(s.n)}.</b> ${s.x}</p>${s.m&&!k?`<button class="kn liten farg" data-g="lagtimer|${i}">Starta ${minuter(s.m)}</button>`:''}</div></div>`}).join('')}<div class="knr" style="margin-top:26px"><button class="kn farg hel" data-g="lagad">${ik('bock')}Maten är klar</button><button class="kn tom hel" data-g="lagbort">Avbryt</button></div></div>`},{namn:'Laga '+r.n,vid:()=>{clearInterval(iv);Vaken.av()}});
+  const iv=setInterval(()=>{if(!l.yta.isConnected) return clearInterval(iv);const m=gatt();$('.klockan',l.yta).innerHTML=huvud();$$('.lt',l.yta).forEach(h=>{const t=+h.dataset.t;h.textContent=t<=m?(t<=0?'Börja här':'Nu'):`Om ${minuter(Math.ceil(t-m))}, ${kl(g.start+t*60000)}`});rader.forEach((s,i)=>{if(s.t>0&&s.t<=m&&!g.sagt[i]&&!g.k[i]){g.sagt[i]=1;spara();if(m-s.t<1.5){Ljud.klang();toast('Dags för '+liten(s.n==='Sist'?'sista steget':s.n))}}})},1000);
+  G.lagsteg=([i])=>{g.k[i]=g.k[i]?0:1;spara();Ljud.tick();ritaLag()};
+  G.lagtimer=([i])=>{startaTimer('lag'+i,rader[i].n,rader[i].m*60)};
+  G.lagad=()=>{delete S.lagar;S.tim=S.tim.filter(t=>!t.id.startsWith('lag'));spara();timerRad();stangAlla();setTimeout(()=>{toast(D.text.smaklig);rita(1)},240)};
+  G.lagbort=()=>{const s=S.lagar;delete S.lagar;S.tim=S.tim.filter(t=>!t.id.startsWith('lag'));spara();timerRad();stang();rita(1)};
+}
+/* ---- Maten ---- */
+let matFilter='alla',matSok='';
+const FILT=()=>[['alla','Alla'],['hjarta','Mina hjärtan'],['middag','Middag'],['snabbt','Snabb middag'],...D.mat.kat];
+const passar=(r,f)=>f==='alla'||(f==='hjarta'?S.hj.includes(r.id):f==='middag'?!!r.m:f==='snabbt'?!!r.m&&rattTid(r)<25:r.k===f);
+const rtMinne={},rattText=r=>rtMinne[r.id]||(rtMinne[r.id]=norm(r.n+' '+r.b+' '+[...ingredienser(r,2).keys()].map(i=>D.mat.r[i].n).join(' ')));
+function filtrera(f,sok){const q=norm(sok).split(/\s+/).filter(Boolean);return D.mat.ratter.filter(r=>passar(r,f)&&(!q.length||q.every(w=>rattText(r).includes(w))))}
+const kortTid=r=>r.lada?'45 min':rattTid(r)+' min';
+const foto=(r,k,lat)=>SP[r.p]?sp(r.p,k):storImg(r.p,k,'').replace('decoding="async"',lat?'decoding="async" loading="lazy"':'decoding="async"');
+const rattKort=(r,g='ratt')=>`<button class="ratt" data-g="${g}|${r.id}">${foto(r,'rundbild',1)}${S.hj.includes(r.id)?ik('hjartaf'):''}<span>${esc(r.n)}</span><small>${kortTid(r)}</small></button>`;
+const gridHtml=(L,g)=>L.length?L.map(r=>rattKort(r,g)).join(''):`<p class="tomt" style="grid-column:1/-1">${matFilter==='hjarta'&&!matSok?'Tryck på hjärtat på en rätt, så hamnar den här.':'Ingen rätt passar. Prova ett annat ord.'}</p>`;
+
+/* dagens förslag: samma hela dagen, och Nytt förslag går igenom alla middagar innan någon kommer igen */
+const MIDD=()=>D.mat.ratter.filter(r=>r.m);
+function forslag(){const L=MIDD(),d=dagNu().iso;if(S.f.dag!==d||!RATT(S.f.id)){S.f={dag:d,id:L[(mellan('2026-01-01',d)*17%L.length+L.length)%L.length].id,sedda:[]};spara()}return RATT(S.f.id)}
+G.nytt=()=>{
+  const L=MIDD();S.f.sedda=[...(S.f.sedda||[]),S.f.id];if(S.f.sedda.length>=L.length) S.f.sedda=[S.f.id];
+  S.f.id=blanda(L.filter(r=>!S.f.sedda.includes(r.id)))[0].id;spara();
+  const t=$('.ikvall .tallrik'),in_=()=>{const r=forslag(),e=$('.ikvall');e.innerHTML=ikvall(r);const n=$('.tallrik',e);if(!lugntLage()) n.animate([{transform:'translateX(115%) rotate(-150deg)'},{transform:'none'}],{duration:430,easing:'cubic-bezier(.2,.85,.25,1)'})};
+  if(!t||lugntLage()) in_();else t.animate([{transform:'none'},{transform:'translateX(115%) rotate(150deg)'}],{duration:210,easing:'ease-in'}).onfinish=in_;
+};
+const ikvall=r=>`${foto(r,'rundbild tallrik')}<h1>${esc(D.text.namn)}</h1><div class="om"><small>${esc(D.text.forslag)}</small><h2>${esc(r.n)}</h2><div class="knr"><button class="kn" data-g="ratt|${r.id}">Visa receptet</button><button class="kn tom" data-g="nytt">Nytt förslag</button></div></div>`;
+function ritaMat(){
+  return `<section class="ikvall f-mat">${ikvall(forslag())}</section>
+  ${S.lagar&&RATT(S.lagar.id)?`<div class="inre f-mat" style="padding-top:18px"><button class="kn farg hel" data-g="laga|${S.lagar.id}">Fortsätt laga ${esc(liten(RATT(S.lagar.id).n))}</button></div>`:''}
+  <div class="dubbel"><button data-g="hjul">${sp('boll')}Låt hjulet välja</button><button data-g="onska">${sp('hjarta')}${esc(D.text.onska)}</button></div>
+  <div class="sokrad">${ik('sok')}<input type="search" placeholder="Sök bland ${D.mat.ratter.length} rätter" value="${esc(matSok)}" data-i="matsok" aria-label="Sök rätter" autocomplete="off"></div>
+  <div class="chips f-mat">${FILT().map(([k,n])=>`<button class="val" aria-pressed="${matFilter===k}" data-g="matfilter|${k}">${esc(n)}</button>`).join('')}</div>
+  <div class="ratter" id="ratter">${gridHtml(filtrera(matFilter,matSok))}</div>
+  ${HEMMA?'':`<div class="inre" style="padding-top:34px"><button class="kn tom hel" data-g="hem">Lägg appen på hemskärmen</button></div>`}`;
+}
+GI.matsok=v=>{matSok=v;$('#ratter').innerHTML=gridHtml(filtrera(matFilter,v))};
+G.matfilter=([f],el)=>{matFilter=f;$$('.val',el.parentNode).forEach(b=>b.setAttribute('aria-pressed',b===el));$('#ratter').innerHTML=gridHtml(filtrera(f,matSok))};
+G.ratt=([id])=>visaRatt(id);
+
+/* en rätt */
+const tidText=r=>r.lada?'45 minuter, fem till sex lådor':(r.d.length?'Ungefär ':'')+minuter(rattTid(r));
+const valjKn=(id,pa)=>`<button class="kn hel ${pa?'farg f-kop':'tom'}" aria-pressed="${pa}" data-g="valj|${id}">${ik(pa?'bock':'kasse')}${pa?'Ligger i Handla':'Lägg i Handla'}</button>`;
+function visaRatt(id){
+  const r=RATT(id);if(!r) return;
+  oppna('sida',()=>{const L=delLista(r).slice().sort((a,b)=>b[0].t-a[0].t),M=ingredienser(r,S.pers),kan=[...M.keys()],mat=kan.filter(i=>!D.mat.r[i].sk),sk=kan.filter(i=>D.mat.r[i].sk),h=S.hj.includes(r.id);
+    return `<div class="rthero f-mat">${foto(r,'rundbild')}</div><div class="rtinfo f-mat"><h1>${esc(r.n)}</h1><p>${esc(r.b)}</p><p style="color:inherit;font-weight:750">${tidText(r)}</p>${r.byt?`<p class="bytrad">${esc(r.byt)}</p>`:''}
+     <div class="knr">${r.d.length?`<button class="kn farg" data-g="laga|${r.id}">Laga nu</button>`:''}<button class="rund tom" style="width:50px;height:50px" data-g="hjarta|${r.id}" aria-pressed="${h}" aria-label="Spara med hjärta">${ik(h?'hjartaf':'hjarta')}</button></div>
+     <div class="tvaknr"><div id="valjkn">${valjKn(r.id,S.valda.includes(r.id))}</div><button class="kn tom" data-g="skicka|${r.id}">${ik('dela')}${esc(D.text.skicka)}</button></div></div>
+    <div class="del f-mat"><div class="pers"><h2>Det här behövs</h2>${r.lada?'':`<div><button class="rund tom" data-g="pers|-1" aria-label="Färre portioner">${ik('minus')}</button><span aria-label="${S.pers} portioner">${S.pers}</span><button class="rund tom" data-g="pers|1" aria-label="Fler portioner">${ik('plus')}</button></div>`}</div>${r.lada?'':`<small>${S.pers===1?'1 portion':S.pers+' portioner'}</small>`}${mat.map(i=>`<div class="ing"><span>${esc(D.mat.r[i].n)}</span><span>${mangd(i,M.get(i))}</span></div>`).join('')}${sk.length?`<p style="padding-top:12px"><small>Från skafferiet: ${esc(sk.map(i=>liten(D.mat.r[i].n)).join(', '))}.</small></p>`:''}</div>
+    <div class="del f-mat"><h2>Så gör du</h2>${L.map(([k])=>`<div class="delar"><h3>${esc(k.n)}<span>${minuter(k.t)}</span></h3><ol class="stegl">${k.s.map(s=>`<li><span>${s[0]}</span></li>`).join('')}</ol></div>`).join('')}${r.s?`<div class="delar" style="border:0">${L.length?'<h3>Sist</h3>':''}<ol class="stegl">${r.s.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol></div>`:''}</div>`},{namn:r.n});
+}
+G.hjarta=([id],el)=>{const i=S.hj.indexOf(id);i<0?S.hj.unshift(id):S.hj.splice(i,1);spara();const h=i<0;el.innerHTML=ik(h?'hjartaf':'hjarta');el.setAttribute('aria-pressed',h);if(h) Ljud.plopp(14)};
+G.pers=([n])=>{S.pers=Math.max(1,Math.min(8,S.pers+ +n));spara();ritaLag()};
+G.valj=([id])=>{const pa=valjRad(id);const y=$('#valjkn',LAG[LAG.length-1].yta);if(y) y.innerHTML=valjKn(id,pa);if(pa) Ljud.tick();toast(pa?'Varorna ligger i Handla.':'Borttagen från Handla.')};
+/* skicka en rätt eller det man har hjärtat. Länken öppnar receptet direkt */
+const lankTill=id=>D.bjud.u+'#'+(id?'ratt-'+id+'&':'')+'k='+NYCKEL;
+G.skicka=([id])=>{const r=RATT(id);dela(r.n,D.text.fraga.replace('%',liten(r.n))+'\n'+lankTill(id))};
+G.onska=()=>{const L=S.hj.map(RATT).filter(Boolean);if(!L.length){oppna('ark',()=>`<h2>Välj med hjärtat först</h2><p>Öppna en rätt och tryck på hjärtat. När du är klar trycker du här igen, så skickas listan.</p><div class="knr"><button class="kn" data-g="stang">Okej</button></div>`,{namn:'Välj med hjärtat först'});return}
+  dela(D.text.onska,D.text.onskad+'\n'+L.map(r=>'- '+r.n).join('\n'))};
+
+/* hjulet */
+G.hjul=()=>{
+  const nya=()=>blanda(MIDD().filter(r=>!SP[r.p])).slice(0,8);let L=nya(),v=0,vald=null,snurrar=0;
+  const l=oppna('sida',()=>`<section class="band f-mat" style="padding-top:calc(env(safe-area-inset-top) + 66px)"><h1 style="font-size:44px">Låt hjulet välja</h1></section><div class="hjulyta f-mat"><svg class="pekare" viewBox="0 0 34 40" aria-hidden="true"><path d="M4 4H30L17 36Z" fill="currentColor" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round"/></svg><div class="hjul" style="transform:rotate(${v}deg)">${L.map((r,i)=>`<img class="rundbild" src="${bild(r.p)}" alt="" style="transform:rotate(${i*45}deg) translateY(-107%) rotate(${-i*45}deg)">`).join('')}</div></div><div class="del f-mat" id="hjulsvar" style="text-align:center">${hj()}</div>`,{namn:'Låt hjulet välja'});
+  function hj(){return vald?`<h2>${esc(vald.n)}</h2><p style="color:var(--svag)">${esc(vald.b)}</p><div class="knr" style="justify-content:center"><button class="kn farg" data-g="ratt|${vald.id}">Visa receptet</button><button class="kn tom" data-g="hjulsnurr">Snurra igen</button></div>`:`<div class="knr" style="justify-content:center"><button class="kn farg" data-g="hjulsnurr" ${snurrar?'disabled':''}>${ik('snurra')}Snurra</button><button class="kn tom" data-g="hjulnya" ${snurrar?'disabled':''}>Byt rätter</button></div>`}
+  G.hjulsnurr=()=>{if(snurrar) return;snurrar=1;vald=null;const i=Math.floor(Math.random()*8),h=$('.hjul',l.yta),mal=v-(v%360)+360*5+(360-i*45)%360+(v%360>0?360:0)+(Math.random()*24-12);$('#hjulsvar').innerHTML=hj();const tid=lugntLage()?10:4200;h.style.transition=`transform ${tid}ms cubic-bezier(.12,.72,.14,1)`;h.style.transform=`rotate(${mal}deg)`;let sek=-1;const lyss=()=>{if(!snurrar||!h.isConnected) return;const m=new DOMMatrix(getComputedStyle(h).transform),a=(Math.atan2(m.b,m.a)*180/Math.PI+382.5)%360,s=Math.floor(a/45);if(s!==sek){sek=s;Ljud.tick()}requestAnimationFrame(lyss)};lyss();
+    setTimeout(()=>{snurrar=0;v=mal;vald=L[i];if(!l.yta.isConnected) return;Ljud.klang();$('#hjulsvar').innerHTML=hj()},tid+80)};
+  G.hjulnya=()=>{L=nya();v=0;l.rita()};
+};
+/* ---- Handla: varorna till de rätter man har valt ---- */
+function valjRad(id){ // lägger till eller tar bort en rätt. Varor som behövs till en ny rätt blir obockade igen
+  const i=S.valda.indexOf(id);if(i<0){S.valda.push(id);for(const v of ingredienser(RATT(id),2).keys()) delete S.hd.klar[v]}else S.valda.splice(i,1);
+  spara();marke();return i<0;
+}
+const valda=()=>S.valda.map(RATT).filter(Boolean);
+function matlista(){const M=new Map();for(const r of valda()) for(const [id,m] of ingredienser(r,S.pers)){const o=M.get(id)||{m:0,n:[]};o.m+=m;if(!o.n.includes(r.n)) o.n.push(r.n);M.set(id,o)}return M}
+const kvar=M=>[...M.keys()].filter(i=>!D.mat.r[i].sk&&!S.hd.klar[i]).length+S.hd.egna.filter(e=>!e.k).length;
+const varaHtml=(id,o)=>{const r=D.mat.r[id],k=S.hd.klar[id];return `<div class="vara f-kop ${k?'klar':''}">${ringKn(id,k,r.n,'vara')}<div><b>${esc(r.n)}</b>${S.valda.length>1?`<small>${esc(o.n.length>2?o.n.length+' rätter':o.n.join(' och '))}</small>`:''}</div><span>${r.sk?'':mangd(id,o.m,1)}</span></div>`};
+const egenVara=e=>`<div class="vara f-kop ${e.k?'klar':''}">${ringKn(e.id,e.k,e.t,'egenvara')}<b>${esc(e.t)}</b><button data-g="egenvarabort|${e.id}" aria-label="Ta bort ${esc(e.t)}" class="kryss">${ik('stang')}</button></div>`;
+function varorHtml(){
+  const M=matlista(),id=[...M.keys()],sk=id.filter(i=>D.mat.r[i].sk),n=kvar(M);
+  return `<div class="tillrad"><input id="nyvara" placeholder="Lägg till något eget" maxlength="60" autocomplete="off" enterkeyhint="done" data-e="nyvara" aria-label="Lägg till något eget"><button class="rund" style="width:50px;height:50px" data-g="nyvara" aria-label="Lägg till">${ik('plus')}</button></div>
+  ${S.hd.egna.length?`<div class="varg"><h3>Eget</h3>${S.hd.egna.map(egenVara).join('')}</div>`:''}
+  ${D.mat.sek.map(([s,namn])=>{const L=id.filter(i=>D.mat.r[i].s===s&&!D.mat.r[i].sk).sort((a,b)=>(S.hd.klar[a]?1:0)-(S.hd.klar[b]?1:0));return L.length?`<div class="varg"><h3>${esc(namn)}</h3>${L.map(i=>varaHtml(i,M.get(i))).join('')}</div>`:''}).join('')}
+  ${sk.length?`<div class="varg"><h3>Kolla att du har hemma</h3>${sk.map(i=>varaHtml(i,M.get(i))).join('')}</div>`:''}
+  ${id.length||S.hd.egna.length?`<div class="knr" style="margin-top:22px"><button class="kn farg hel" data-g="handlat">${ik('bock')}${n?'Klar med handlingen':'Allt är handlat'}</button><button class="kn tom hel" data-g="delalista">${ik('dela')}Skicka listan</button></div>`:''}`;
+}
+function ritaHandla(){
+  const V=valda();
+  return `<section class="band f-kop"><h1>Handla</h1>${V.length?'':`<p class="lead">Välj rätter, så räknar appen ut vad som ska köpas.</p>`}</section>
+  <div class="del f-kop">${V.length?`<h2>${V.length===1?'En rätt':V.length+' rätter'}</h2>`:''}${V.map(r=>`<div class="valdrad"><button class="traff" data-g="ratt|${r.id}">${rund(r.p)}<b>${esc(r.n)}</b></button><button class="kryss" data-g="bortrad|${r.id}" aria-label="Ta bort ${esc(r.n)}">${ik('stang')}</button></div>`).join('')}
+   <button class="kn ${V.length?'tom':'farg'} hel" style="margin-top:16px" data-g="valjfler">${ik('plus')}${V.length?'Lägg till en rätt':'Välj en rätt'}</button>
+   ${V.length?`<div class="pers" style="margin-top:20px"><b>Portioner per rätt</b><div><button class="rund tom" data-g="koppers|-1" aria-label="Färre portioner">${ik('minus')}</button><span>${S.pers}</span><button class="rund tom" data-g="koppers|1" aria-label="Fler portioner">${ik('plus')}</button></div></div>`:''}</div>
+  <div class="inre f-kop" id="varor">${varorHtml()}</div>`;
+}
+/* välj en rätt till listan */
+function valjRatt(titel,cb){
+  let f='middag',s='';const l=oppna('sida',()=>`<section class="band f-mat" style="padding-top:calc(env(safe-area-inset-top) + 66px)"><h1 style="font-size:40px">${esc(titel)}</h1></section><div class="sokrad">${ik('sok')}<input type="search" placeholder="Sök" data-i="valjsok" aria-label="Sök rätter" autocomplete="off"></div><div class="chips f-mat">${FILT().map(([k,n])=>`<button class="val" aria-pressed="${f===k}" data-g="valjf|${k}">${esc(n)}</button>`).join('')}</div><div class="ratter" id="valjr">${gridHtml(filtrera(f,s),'valjer')}</div>`,{namn:titel});
+  const u=()=>$('#valjr',l.yta).innerHTML=gridHtml(filtrera(f,s),'valjer');GI.valjsok=v=>{s=v;u()};G.valjf=([k],el)=>{f=k;$$('.val',el.parentNode).forEach(b=>b.setAttribute('aria-pressed',b===el));u()};G.valjer=([id])=>{stang();cb(id)};
+}
+G.valjfler=()=>valjRatt('Välj en rätt',id=>{if(!S.valda.includes(id)) valjRad(id);rita(1);toast(RATT(id).n+' ligger i Handla.')});
+G.bortrad=([id])=>{const i=S.valda.indexOf(id);valjRad(id);rita(1);toast('Borttagen.',()=>{S.valda.splice(i,0,id);spara();marke();rita(1)})};
+G.koppers=([n])=>{S.pers=Math.max(1,Math.min(8,S.pers+ +n));spara();rita(1)};
+G.vara=([id],el)=>{const k=S.hd.klar[id]=S.hd.klar[id]?0:1;spara();if(k) Ljud.tick();el.setAttribute('aria-pressed',!!k);el.closest('.vara').classList.toggle('klar',!!k)};
+G.egenvara=([id],el)=>{const e=S.hd.egna.find(e=>e.id===id);e.k=e.k?0:1;spara();if(e.k) Ljud.tick();el.setAttribute('aria-pressed',!!e.k);el.closest('.vara').classList.toggle('klar',!!e.k)};
+G.nyvara=()=>{const i=$('#nyvara'),t=i.value.trim();if(!t) return i.focus();S.hd.egna.push({id:'x'+Date.now().toString(36),t,k:0});spara();$('#varor').innerHTML=varorHtml();$('#nyvara').focus()};
+G.egenvarabort=([id])=>{const i=S.hd.egna.findIndex(e=>e.id===id),b=S.hd.egna.splice(i,1)[0];spara();$('#varor').innerHTML=varorHtml();toast('Borttagen.',()=>{S.hd.egna.splice(i,0,b);spara();rita(1)})};
+G.handlat=()=>{const f=JSON.stringify([S.hd,S.valda]);S.hd.klar={};S.hd.egna=S.hd.egna.filter(e=>!e.k);S.valda=[];spara();marke();rita();scrollTo(0,0);Ljud.klang();toast('Handlat. Listan är tom igen.',()=>{[S.hd,S.valda]=JSON.parse(f);spara();marke();rita(1)})};
+G.delalista=()=>{const M=matlista(),r=[];if(S.hd.egna.some(e=>!e.k)) r.push('EGET',...S.hd.egna.filter(e=>!e.k).map(e=>'- '+e.t),'');for(const [s,n] of D.mat.sek){const L=[...M.keys()].filter(i=>D.mat.r[i].s===s&&!D.mat.r[i].sk&&!S.hd.klar[i]);if(L.length) r.push(n.toUpperCase(),...L.map(i=>'- '+D.mat.r[i].n+', '+mangd(i,M.get(i).m,1)),'')}const sk=[...M.keys()].filter(i=>D.mat.r[i].sk&&!S.hd.klar[i]);if(sk.length) r.push('KOLLA HEMMA','- '+sk.map(i=>D.mat.r[i].n).join(', '));dela('Handla',r.join('\n').trim())};
+/* ---- starten ---- */
+const FLIKAR=[['mat','Maten','mat'],['handla','Handla','kasse']],RITA={mat:ritaMat,handla:ritaHandla},FFARG={mat:'mat',handla:'kop'};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),HEMMA=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+let ritadDag='';
+function rita(behall){
+  const y=scrollY,v=$('#vy');v.dataset.flik=FLIK;v.innerHTML=RITA[FLIK]();
+  $$('#flikar button').forEach(b=>{b.dataset.flik===FLIK?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});$('#flikar').className='f-'+FFARG[FLIK];
+  if(behall) scrollTo(0,y);ritadDag=dagNu().iso;temaFarg();
+}
+function marke(){const e=$('#flikar [data-flik=handla] em');if(e){const n=valda().length;e.textContent=n;e.hidden=!n}}
+const adress=()=>location.pathname+location.search+'#'+FLIK+'&k='+NYCKEL;
+function byt(flik){stangAlla();if(FLIK!==flik){FLIK=flik;history.replaceState(history.state,'',adress())}rita();scrollTo(0,0)}
+G.flik=([f])=>{if(f===FLIK&&!LAG.length&&scrollY>40){scrollTo({top:0,behavior:lugntLage()?'auto':'smooth'});return}byt(f)};
+function satTema(){document.documentElement.classList.toggle('mork',matchMedia('(prefers-color-scheme:dark)').matches);temaFarg()}
+function temaFarg(){const l=LAG[LAG.length-1],e=l&&l.typ!=='ark'?(l.typ==='skarm'?l.yta:$('.band,.rthero,.klockan',l.yta)):$('#vy>.band,#vy>.ikvall,.lasskarm'),c=getComputedStyle(e||document.body).backgroundColor;$('meta[name=theme-color]').content=c}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',satTema);
+function fargStil(){const e=document.createElement('style');e.textContent=Object.entries(D.farg).map(([k,[c,i,r,m]])=>`.f-${k}{--c:${c};--ink:${i};--ring:${r}}html.mork .f-${k}{--ring:${m}}`).join('');document.head.append(e)}
+
+/* låset: AES-GCM, nyckeln finns bara i länken och i telefonen */
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-s.length%4)%4)),c=>c.charCodeAt(0));
+async function las_(fil,k){const r=await fetch(fil);if(!r.ok) throw Error('nät');const b=await r.arrayBuffer();const n=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);try{return await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},n,b.slice(12))}catch(e){throw Error('nyckel')}}
+function visaLas(fel){
+  $('#flikar').hidden=true;
+  $('#vy').innerHTML=`<div class="lasskarm f-start"><div class="laslogga">${sp('agg')}</div><h1>Bra mat</h1><p style="font-size:19px">${fel==='nyckel'?'Länken stämmer inte. Klistra in hela länken igen.':fel==='nät'?'Appen behöver nät första gången. Kolla uppkopplingen och försök igen.':'Öppna appen med länken du har fått, eller klistra in den här.'}</p>${fel==='nät'?`<button class="kn hel" style="margin-top:20px" data-g="forsok">Försök igen</button>`:`<input id="lkod" placeholder="Klistra in länken" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Länken" data-e="lasupp"><button class="kn hel" data-g="lasupp">Öppna</button>`}</div>`;temaFarg();
+}
+G.forsok=()=>location.reload();
+G.lasupp=()=>{const t=$('#lkod').value.trim(),m=t.match(/k=([\w-]{22})/)||t.match(/^([\w-]{22})$/);if(!m){visaLas('nyckel');return}oppnaApp(m[1])};
+const djupRatt=()=>{const m=location.hash.match(/^#ratt-([a-z0-9]+)/);return m?m[1]:''};
+async function oppnaApp(k){
+  let d,s;try{[d,s]=await Promise.all([las_(FIL.data,k),las_(FIL.s,k)])}catch(e){visaLas(e.message==='nyckel'?'nyckel':'nät');return}
+  D=JSON.parse(new TextDecoder().decode(d));Pack.s=lasPack(s);NYCKEL=k;try{localStorage.setItem(LK,k)}catch(e){}
+  fargStil();const direkt=djupRatt(),h=location.hash.slice(1).split('&')[0];if(RITA[h]) FLIK=h;history.replaceState({lag:0},'',adress());
+  $('#flikar').hidden=false;$('#flikar div').innerHTML=FLIKAR.map(([i,n,k])=>`<button data-flik="${i}" data-g="flik|${i}"><i>${ik(k)}</i>${n}${i==='handla'?'<em hidden></em>':''}</button>`).join('');
+  S.valda=S.valda.filter(RATT);S.hj=S.hj.filter(RATT);rita();marke();timerRad();
+  if(direkt&&RATT(direkt)) visaRatt(direkt);else if(!S.sedd.hej) hej();
+  const tung=()=>las_(FIL.l,k).then(b=>{Pack.l=lasPack(b);storaInne()}).catch(()=>{});'requestIdleCallback' in window?requestIdleCallback(tung,{timeout:1500}):setTimeout(tung,600);
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+/* första gången */
+function hej(){
+  const L=D.text.hejbilder;
+  oppna('skarm',()=>`<div class="hejbord" aria-hidden="true">${L.map((p,i)=>`<img class="rundbild h${i}" src="${bild(p)}" alt="">`).join('')}</div><h1>${esc(D.text.hej)}</h1><p style="font-size:20px;margin-top:12px">${esc(D.text.hejd)}</p><div style="flex:1;min-height:22px"></div><button class="kn hel" data-g="hejklar">Titta på maten</button>`,{klass:'f-mat',namn:D.text.hej});
+  G.hejklar=()=>{S.sedd.hej=1;spara();stang()};
+}
+G.hem=()=>oppna('ark',()=>`<h2>Lägg appen på hemskärmen</h2>${(IOS?['Tryck på Dela, fyrkanten med pilen uppåt. Ser du den inte trycker du på de tre prickarna först.','Välj Lägg till på hemskärmen.','Öppna Bra mat därifrån.']:['Tryck på de tre prickarna i webbläsaren.','Välj Lägg till på startskärmen.','Öppna Bra mat därifrån.']).map((t,i)=>`<div class="tips"><i>${i+1}</i><span>${t}</span></div>`).join('')}`,{namn:'Lägg appen på hemskärmen'});
+/* ny dag, och en ny länk i samma flik */
+document.addEventListener('visibilitychange',()=>{if(!D||document.hidden) return;if(Vaken.vill) Vaken.pa();timerRad();if(!LAG.length&&ritadDag!==dagNu().iso&&FLIK==='mat') rita()});
+addEventListener('hashchange',()=>{const m=location.hash.match(/k=([\w-]{22})/);if(!m) return;if(m[1]!==NYCKEL){location.reload();return}const r=djupRatt();if(r&&D){history.replaceState({lag:0},'',adress());stangAlla();RATT(r)&&visaRatt(r)}});
+(function(){
+  lasIn();satTema();const m=location.hash.match(/k=([\w-]{22})/);let k=m?m[1]:'';if(!k) try{k=localStorage.getItem(LK)||''}catch(e){}
+  if(!crypto.subtle){visaLas('nät');return}
+  k?oppnaApp(k):visaLas();
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
