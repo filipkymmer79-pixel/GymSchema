@@ -146,7 +146,7 @@ a{color:var(--sky)}
 .qw.on .qt{text-decoration:line-through;color:var(--mu)}
 /* tabs */
 .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 10px);z-index:20;display:flex;gap:4px;padding:6px;border-radius:24px;background:rgba(21,24,34,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.45)}
-.tab{width:76px;height:54px;border-radius:18px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--mu);font-size:11px;font-weight:700}
+.tab{width:66px;height:54px;border-radius:18px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--mu);font-size:11px;font-weight:700}
 .tab svg{width:22px;height:22px}
 .tab.on{background:#232838;color:var(--tx)}
 /* sheet */
@@ -228,6 +228,66 @@ details.g .gb li{margin:5px 0}
 .pad button:active{background:var(--card2)}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+/* säkra: lösenord, läckor och synlighet */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.pst{display:grid;gap:7px;align-content:start;padding:11px 10px 10px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;min-width:0}
+.pst>span{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:12px;font-weight:750}
+.pst svg{width:16px;height:16px;flex:none}
+.pst b,.pst .num{white-space:nowrap}.pst b{font-size:14px;letter-spacing:-.01em}
+.pst .bar{margin:0}
+.pst.cur{border-color:rgba(255,123,107,.55);background:rgba(255,123,107,.08)}
+.pst.cur>span{color:#ffb3a8}
+.pst.ok>span{color:var(--mint)}
+.next.hot{background:linear-gradient(160deg,#241517,#141219)}
+.next.hot::after{background:linear-gradient(135deg,#ff7b6b,#ffc66b)}
+.next.hot .k{background:linear-gradient(135deg,#ff7b6b,#ffc66b);-webkit-background-clip:text;background-clip:text}
+.btn.hot{background:linear-gradient(135deg,#ff8f7f,#ffc66b);color:#2a0f0a;border:0}
+.kmap{position:relative;border-radius:var(--r2);background:radial-gradient(70% 60% at 50% 42%,#1c1620,#10121a 75%);border:1px solid var(--line);overflow:hidden;padding-bottom:18px;text-align:center}
+.kmap canvas{display:block;width:100%;height:290px}
+.kmap .big{font-size:54px;font-weight:850;letter-spacing:-.05em;line-height:1}
+.kmap .lb{margin:4px 24px 0;font-size:16px;font-weight:650;line-height:1.3}
+.kmap .sm{margin:6px 26px 0;color:var(--mu);font-size:14px}
+.kmap.safe{background:radial-gradient(70% 60% at 50% 42%,#12241f,#10121a 75%)}
+.meter{display:flex;align-items:center;gap:12px;margin:14px 18px 0;text-align:left;font-size:13px;color:var(--mu);font-weight:700}
+.meter .bar{flex:1;height:8px;margin:0}
+.meter .bar>i{transition:width .7s cubic-bezier(.2,.9,.25,1)}
+.pill.st-open{background:rgba(255,123,107,.14);color:var(--coral)}
+.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-top:8px}
+.fold .gi{color:var(--mu)}
+.fold::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.fold.on::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.foldb{margin:8px 0 14px}
+.runh{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:13px;font-weight:750;color:var(--mu)}
+.runh .bar{flex:1;height:6px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{padding:3px 9px;border-radius:99px;background:var(--card2);font-size:12.5px;font-weight:650;color:#c9cedb}
+.tag.bad{background:rgba(255,123,107,.16);color:#ffb9af}
+details.leak summary{align-items:flex-start;padding:14px}
+details.leak summary::after{margin-top:7px;flex:none}
+details.leak .lm{flex:1;min-width:0}
+details.leak .lm b{font-size:16px} details.leak .lm small{display:block;color:var(--mu);font-size:13px;font-weight:600;margin-top:1px}
+details.leak.fixed{opacity:.6}
+.gi.bad{background:rgba(255,123,107,.14);color:var(--coral)} .gi.good{background:rgba(124,243,210,.12);color:var(--mint)}
+.mrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .em{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.mrow .em svg{width:15px;height:15px;flex:none;color:var(--mu)}
+.mrow.on .em{color:var(--mu);text-decoration:line-through}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.how figure{margin:0;min-width:0}
+.how figcaption{margin-top:7px;font-size:12.5px;line-height:1.35;color:#c9cedb}
+.hp{position:relative;height:128px;border-radius:16px;background:#0c0e14;border:1.5px solid var(--line2);padding:16px 10px 10px;display:grid;gap:8px;align-content:start;overflow:hidden}
+.hp i{display:block;border-radius:6px;background:#262b3a}
+.hp .hl{height:9px;width:62%} .hp .hl.s{width:82%;background:#1f2431}
+.hp .hf{height:17px;border:1px solid #343b4e;background:#151822}
+.hp .hf.y{background:#4a4420;border-color:#8d7f2c}
+.hp .hm{height:26px;width:36px;border-radius:7px;background:linear-gradient(135deg,#9fd8ff,#b9a2ff)}
+.hp .hs{position:absolute;left:6px;right:6px;bottom:6px;padding:7px;border-radius:12px;background:#232838}
+.tap{position:relative;justify-self:start;font-size:10.5px;line-height:1.2;font-weight:750;color:#9fd8ff}
+.tap.btnn{display:block;padding:7px 6px;border-radius:9px;background:var(--grad);color:#07120f;text-align:center;justify-self:stretch}
+.tap::after{content:"";position:absolute;right:-4px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid #fff;animation:tapp 1.8s infinite}
+@keyframes tapp{0%,55%{transform:scale(1.25);opacity:0}70%{transform:scale(1);opacity:1}85%{transform:scale(.82);opacity:1}100%{opacity:0}}
+.wordp{margin:14px 0;padding:18px 14px;border-radius:16px;background:#0c0e14;border:1px solid var(--line2);font:700 20px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;overflow-wrap:anywhere;letter-spacing:-.01em}
 /* toast */
 #toast{position:fixed;left:50%;top:calc(var(--safe-t) + 12px);transform:translateX(-50%);z-index:60;pointer-events:none;width:calc(100% - 32px);max-width:480px}
 .toast{margin:0 auto;padding:13px 16px;border-radius:16px;background:rgba(28,32,44,.96);border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.5);font-weight:650;font-size:15px;text-align:center;animation:tin .3s cubic-bezier(.2,.9,.25,1)}
@@ -239,7 +299,7 @@ body.curtain #app,body.curtain .sheet,body.curtain .tabs{filter:blur(22px);opaci
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
 .kv dt{color:var(--mu)} .kv dd{margin:0;word-break:break-word}
 .hr{height:1px;background:var(--line);margin:16px 0}
-@media (max-width:370px){.hero{grid-template-columns:120px 1fr}.ring{width:120px;height:120px}.ring .pc{font-size:32px}.tab{width:68px}}
+@media (max-width:370px){.hero{grid-template-columns:120px 1fr}.ring{width:120px;height:120px}.ring .pc{font-size:32px}.tab{width:58px}.tabs{gap:2px}.kmap .big{font-size:46px}.pst{padding:10px 8px 9px}.pst svg{width:14px;height:14px}.pst b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -294,14 +354,17 @@ const I = {
   scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 8h14M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg>',
   map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4M8.5 11h5M11 8.5v5"/></svg>',
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+  key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4.5"/><path d="M11.3 11.3L20 20M16.5 16.5l2.5-2.5"/></svg>',
+  siren: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18v-5a6 6 0 0 1 12 0v5M4 21h16v-3H4zM12 3V1.5M4.5 6L3.3 5M19.5 6l1.2-1"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></svg>',
   globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></svg>'
 };
 
 /* ---------- tillstånd ---------- */
-let KEY = null, KEYRAW = null, D = null, S = null, view = "home", filter = "alla", q = "", sugMail = "", sugMore = {}, sheet = null, hiddenAt = 0, saving = null;
+let KEY = null, KEYRAW = null, D = null, S = null, view = "home", filter = "alla", q = "", sugMail = "", sugMore = {}, seg = "pw", openG = {}, WORDS = null, WP = "", sheet = null, hiddenAt = 0, saving = null;
 let cfg = (() => { try { return Object.assign({auto: 5, curtain: true}, JSON.parse(lsGet(LS.cfg) || "{}")); } catch (e) { return {auto: 5, curtain: true}; } })();
 const saveCfg = () => lsSet(LS.cfg, JSON.stringify(cfg));
-const blank = () => ({v: 1, acc: {}, custom: [], added: {}, dismissed: {}, quick: {}, me: {}, log: [], streak: {d: "", n: 0}, intro: 0});
+const blank = () => ({v: 1, acc: {}, custom: [], added: {}, dismissed: {}, quick: {}, me: {}, log: [], streak: {d: "", n: 0}, intro: 0, sec: {}, leak: {}, leakc: [], web: {}, run: null, nyt: 0});
 
 /* ---------- kryptering ---------- */
 const importKey = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
@@ -315,11 +378,11 @@ async function openWith(raw){
   let key; try { key = await importKey(unb64u(raw)); } catch (e) { throw new Error("badkey"); }
   const env = await fetchData();
   let data; try { data = await decrypt(key, env, AAD); } catch (e) { throw new Error("badkey"); }
-  KEY = key; KEYRAW = raw; D = data;
+  KEY = key; KEYRAW = raw; D = data; TG = null;
   const st = lsGet(LS.state);
   if (st){ try { S = Object.assign(blank(), await decrypt(KEY, JSON.parse(st), AAD_ST)); } catch (e) { S = blank(); } } else S = blank();
 }
-function save(){ clearTimeout(saving); saving = setTimeout(async () => { if (!KEY || !S) return; try { lsSet(LS.state, JSON.stringify(await encrypt(KEY, S, AAD_ST))); } catch (e) {} }, 120); }
+function save(now){ TG = null; clearTimeout(saving); const go = async () => { if (!KEY || !S) return; try { lsSet(LS.state, JSON.stringify(await encrypt(KEY, S, AAD_ST))); } catch (e) {} }; if (now) go(); else saving = setTimeout(go, 120); }
 
 /* ---------- modellen ---------- */
 const GENERIC = {
@@ -329,11 +392,11 @@ const GENERIC = {
 /* egna konton sorteras efter hur privata de är: dejting först, webbutiker och jobbsök sist */
 const GORDER = {dejting: 15, socialt: 28, forum: 31, verktyg: 48, ai: 55, spel: 62, ovrigt: 64, pengar: 75, jobb: 86, butiker: 88};
 function customSvc(c){
-  const name = c.n || "Konto", site = c.d ? "https://" + c.d : "";
+  const name = c.n || "Konto", kn = know(c.n), site = c.d ? "https://" + c.d : "", to = c.to || kn.to || "";
   return {id: "c-" + c.id, n: name, g: c.g || "ovrigt", c: hueColor(name), o: GORDER[c.g] || 64, f: c.f || ("Tillagt av dig " + fmt(c.t || Date.now()) + "."), h: c.h || "", acc: [{id: "1", l: "", e: c.e || "", u: c.u || ""}],
-    exp: Object.assign({}, GENERIC.exp, {u: site}), dl: Object.assign({}, GENERIC.dl, {u: site}),
-    gd: {how: "mail", to: c.to || "", u: c.to ? "" : "https://www.google.com/search?q=" + encodeURIComponent(name + (c.d ? " " + c.d : "") + " privacy policy contact email"), n: c.to ? "" : "Leta upp deras mejladress för integritetsfrågor (privacy) i integritetspolicyn och skriv in den.", x: ""},
-    src: [], custom: true};
+    exp: Object.assign({}, GENERIC.exp, {u: site}), dl: Object.assign({}, GENERIC.dl, {u: kn.d || site}, kn.ds ? {s: [kn.ds]} : {}, kn.df > 2 ? {n: "Går det inte att radera själv: hoppa vidare och skicka GDPR-kravet."} : {}),
+    gd: {how: !to && kn.fm ? "form" : "mail", to, u: to ? "" : kn.fm || "https://www.google.com/search?q=" + encodeURIComponent(name + (c.d ? " " + c.d : "") + (kn.sv ? " integritetspolicy personuppgiftsansvarig mejl" : " privacy policy contact email")), n: to ? "" : kn.fm ? "Öppna deras formulär och klistra in texten." : "Leta upp deras mejladress för personuppgifter i integritetspolicyn och skriv in den.", x: ""},
+    src: [], sv: !!(kn.sv || /\.se$/.test(c.d || "")), custom: true};
 }
 function items(){
   const out = [];
@@ -354,7 +417,7 @@ function stepsOf(it){
   const a = st(it.key);
   if (it.flow === "own") return ["own0", "own1", "own2"];
   if (it.flow === "mail") return ["sok", "rensa", "beslut"];
-  if (it.flow === "hide") return ["hide", "koll"];
+  if (it.flow === "hide") return a.kv ? ["hide", "koll", "mail", "svar"] : ["hide", "koll"];
   if (a.na) return ["req", "got2", "mail", "svar"];
   return (it.svc.sub ? ["sub"] : []).concat(["exp", "got", "del", "mail", "svar"]);
 }
@@ -383,10 +446,10 @@ function progress(){
 /* förslag från genomsökningen av mejlen: de som varken är tillagda eller bortvalda */
 const openSug = () => (D.suggest || []).filter(x => !S.added[x[0]] && !(S.dismissed || {})[x[0]]);
 const sugMailOf = x => (x.length > 4 && x[4]) || (D.me.emails || [])[0] || "";
-function addSug(x){
+function addSug(x, quiet){
   // femte fältet är kontots mejladress när den är känd ("" = okänd, till exempel en läcka)
   const c = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), n: x[0], g: x[1], e: x.length > 4 ? x[4] : (D.me.emails || [])[0] || "", u: "", to: "", t: Date.now(), f: x[2], d: x[3] || ""};
-  S.custom.push(c); S.added[x[0]] = Date.now(); logIt(x[0] + ": tillagt");
+  S.custom.push(c); S.added[x[0]] = Date.now(); if (!quiet) logIt(x[0] + ": tillagt");
 }
 /* Spara allt först: konton där datan inte är begärd än, och filer som är på väg */
 function batchLists(){
@@ -407,6 +470,68 @@ function bumpStreak(){
 }
 const streakNow = () => { const s = S.streak || {}; return s.d === ymd(Date.now()) || s.d === ymd(Date.now() - DAY) ? s.n : 0; };
 
+/* ---------- säkra: alla ställen där samma lösenord kan gälla ----------
+   Vilka ställena är, i vilken ordning de tas och alla länkar ligger i den låsta listan (D.sec). Här finns bara motorn. Inga lösenord sparas någonstans. */
+const NOSEC = {k: {}, m: {}, keys: [], mail1: {}, mailk: {}, gw: {}, leaks: [], lk: null, web: [], locks: [], un: [], how: "", hn: ""};
+const X = () => D.sec || NOSEC;
+const know = n => X().k[n] || {};
+const sget = id => S.sec[id] || {};
+function sput(id, f, on){ const o = S.sec[id] || (S.sec[id] = {}); if (on) o[f] = Date.now(); else delete o[f]; if (!Object.keys(o).length) delete S.sec[id]; }
+let TG = null;
+function targets(){
+  if (TG) return TG;
+  const out = [], seen = new Set(), sugs = new Map((D.suggest || []).map(x => [x[0], x])), M = X().m;
+  const push = (id, o) => { if (seen.has(id)) return; seen.add(id); const m = M[id] || {}; out.push(Object.assign({id, t: m.t || 3, o: m.o != null ? m.o : 1000 + out.length, why: m.why || ""}, o)); };
+  for (const k of X().keys) push("k/" + k.id, {n: k.n, sub: k.e || "", c: k.c, fg: k.fg, g: "nyckel", k: Object.assign({st: k.st, nd: k.nd}, k.k), mail: k.e || ""});
+  me().emails.forEach((e, i) => { const a = String(e).trim(), id = "m/" + a.toLowerCase(); if (a) push(id, {n: a.split("@")[0], sub: a, c: "#ea4335", g: "mejl", k: X().mail1[id] || X().mailk, mail: a, t: (M[id] || {}).t || 2, o: M[id] ? M[id].o : 500 + i}); });
+  for (const it of items()) if (it.flow === "account"){
+    const sug = it.custom && sugs.get(it.name), id = sug ? "g/" + it.name : it.custom ? it.key : "s/" + it.key;
+    push(id, {n: it.name, sub: [it.label, accEmail(it)].filter(Boolean).join(" · "), c: it.svc.c, fg: it.svc.fg, g: it.g, k: it.custom ? know(it.name) : know("s:" + it.svc.id), mail: accEmail(it), item: it.key, gone: status(it) === "done"});
+  }
+  for (const x of D.suggest || []) if (!S.added[x[0]]) push("g/" + x[0], {n: x[0], sub: sugMailOf(x), c: hueColor(x[0]), g: x[1], k: know(x[0]), mail: sugMailOf(x), sug: x});
+  return TG = out.sort((a, b) => a.t - b.t || a.o - b.o);
+}
+const target = id => targets().find(t => t.id === id);
+const nopw = t => { const s = sget(t.id); return !!(s.no || (t.k.nl && !s.has)); };
+const closed = t => !!(t.gone || sget(t.id).pw || nopw(t));
+const stuck = t => !!sget(t.id).x && !closed(t);
+const fillm = (s, t) => String(s || "").replace(/\{m\}/g, t.mail || "mejlen på kontot");
+function tsteps(t){
+  const k = t.k || {};
+  if (k.st) return k.st.map(s => Object.assign({}, s, {b: fillm(s.b, t), u: s.u ? s.u.replace(/\{m\}/g, encodeURIComponent(t.mail || "")) : ""}));
+  const a = [{i: "pw", t: "Byt lösenordet", b: k.pt || (k.pw ? "Logga in om sidan ber om det. När du ska välja ett nytt lösenord: ta förslaget från telefonen." : "Öppna sajten och tryck Logga in → Glömt lösenord. Länken kommer till " + (t.mail || "mejlen på kontot") + "."), u: k.pw || (k.pt ? "" : k.w || "")}];
+  if (k.fa || k.ft) a.push({i: "fa", t: "Slå på tvåstegsverifiering", b: k.ft || "Leta efter 2FA eller Two-factor under säkerhet i inställningarna.", u: k.fa || "", l: k.fa && k.fh ? "Hjälpsida på engelska" : ""});
+  return a;
+}
+const full = t => !!(t.gone || nopw(t) || tsteps(t).every(s => sget(t.id)[s.i]));
+/* skyddet räknas så att nycklarna väger mest: 60 delar för dem, 30 för de viktiga kontona och 10 för resten */
+function guard(){
+  const T = targets(), by = n => T.filter(t => t.t === n), t1 = by(1), t2 = by(2), t3 = by(3), part = l => l.length ? l.filter(closed).length / l.length : 1;
+  let a = 0, b = 0; for (const t of t1){ const st = tsteps(t); b += st.length; a += t.gone || nopw(t) ? st.length : st.filter(s => sget(t.id)[s.i]).length; }
+  const doors = T.filter(t => !t.k.nd), open = doors.filter(t => !closed(t)).length;
+  return {T, t1, t2, t3, doors: doors.length, open, k1: t1.filter(full).length, pct: Math.round((b ? a / b : 1) * 60 + part(t2) * 30 + part(t3) * 10)};
+}
+const doorTxt = n => n === 1 ? "1 ställe" : n + " ställen";
+const runList = () => targets().filter(t => !full(t) && !sget(t.id).x && !(sheet && sheet.skip && sheet.skip[t.id]));
+/* läckor: de som ligger i listan och de han lagt in själv */
+const allLeaks = () => (S.leakc || []).map(l => Object.assign({w: l.pw ? ["lösenord"] : [], t: "Inlagd av dig " + fmt(l.at) + ".", do: l.pw ? ["Byt lösenordet där, och överallt där du haft samma."] : [], own: 1}, l)).concat(X().leaks);
+/* sökningar på sig själv: namnet, adresserna och användarnamnen */
+function selfTerms(){
+  const m = me(), a = [['"' + m.name + '"', m.name]], seen = new Set();
+  if (m.city) a.push(['"' + m.name + '" ' + m.city, m.name + " " + m.city]);
+  if (m.phone) a.push(['"' + m.phone + '"', m.phone]);
+  const add = t => { const k = String(t || "").trim(); if (k.length < 4 || seen.has(k.toLowerCase())) return; seen.add(k.toLowerCase()); a.push(['"' + k + '"', k]); };
+  m.emails.forEach(e => add(e)); m.emails.forEach(e => add(String(e).split("@")[0])); X().un.forEach(add);
+  for (const it of items()) add(accUser(it));
+  return a;
+}
+const webOn = w => !!(S.web[w.id] || (w.q && S.quick[w.q]));
+function webStat(){
+  const hide = items().filter(i => i.flow === "hide" && status(i) !== "skip"), l = X().web.concat(X().locks.filter(w => !w.opt));
+  return {hide, done: hide.filter(i => status(i) === "done").length + l.filter(webOn).length, total: hide.length + l.length};
+}
+function saveStat(){ const its = items().filter(i => i.flow === "account" && status(i) !== "skip"); return {done: its.filter(i => st(i.key).s.got || st(i.key).s.got2 || status(i) === "done").length, total: its.length}; }
+
 /* ---------- stegen ---------- */
 function stepDef(it, id){
   const s = it.svc, ex = s.exp || GENERIC.exp, dl = s.dl || GENERIC.dl, gd = s.gd || {};
@@ -420,7 +545,8 @@ function stepDef(it, id){
     case "del": { const a = st(it.key); let b = li(dl.s) + meta(dl.w, dl.n);
       if (a.s.del && dl.d){ const until = a.s.del + dl.d * DAY, left = daysLeft(until); b += left > 0 ? '<div class="info warn" style="margin-top:10px"><b>Logga inte in förrän ' + fmt(until) + ".</b> " + left + " dagar kvar.</div>" : '<div class="info ok" style="margin-top:10px">Väntetiden är slut. Kontot ska vara raderat nu.</div>'; }
       return {t: "Radera kontot", b, a: open(dl.u)}; }
-    case "mail": return {t: st(it.key).na ? "Kräv att allt raderas" : "Skicka GDPR-kravet", b: "<p>" + (st(it.key).na ? "När du har fått datan kräver du att allt raderas." : "Kravet tar det som raderingen missar: backuper, loggar, gamla konton och AI-träning. De måste svara inom en månad.") + "</p>" + (gd.n ? '<p class="muted">' + esc(gd.n) + "</p>" : ""), a: '<button class="btn sm pri" data-a="compose" data-k="' + esc(it.key) + '" data-kind="erase">' + I.mail + " Skriv kravet</button>"};
+    case "mail": if (it.flow === "hide") return {t: "Kräv att de raderar dig", b: "<p>Skicka kravet på svenska. De ska svara inom en månad. Säger de nej klagar du hos IMY.</p>" + (gd.n ? '<p class="muted">' + esc(gd.n) + "</p>" : ""), a: '<button class="btn sm pri" data-a="compose" data-k="' + esc(it.key) + '" data-kind="erase">' + I.mail + " Skriv kravet</button>"};
+      return {t: st(it.key).na ? "Kräv att allt raderas" : "Skicka GDPR-kravet", b: "<p>" + (st(it.key).na ? "När du har fått datan kräver du att allt raderas." : "Kravet tar det som raderingen missar: backuper, loggar, gamla konton och AI-träning. De måste svara inom en månad.") + "</p>" + (gd.n ? '<p class="muted">' + esc(gd.n) + "</p>" : ""), a: '<button class="btn sm pri" data-a="compose" data-k="' + esc(it.key) + '" data-kind="erase">' + I.mail + " Skriv kravet</button>"};
     case "svar": { const due = dueOf(it); let b = "<p>Bocka av när de har bekräftat att allt är raderat.</p>";
       if (due){ const left = daysLeft(due); b += left >= 0 ? '<div class="info" style="margin-top:10px">Svar senast <b>' + fmt(due) + "</b> · " + (left === 0 ? "i dag" : left + " dagar kvar") + ".</div>" : '<div class="info bad" style="margin-top:10px">Svaret skulle ha kommit ' + fmt(due) + ". Skicka en påminnelse, eller klaga hos IMY.</div>"; }
       return {t: "Svar och bekräftelse", b, a: (due ? '<button class="btn sm" data-a="cal" data-k="' + esc(it.key) + '">' + I.cal + " Påminn mig</button>" : "") + '<button class="btn sm" data-a="compose" data-k="' + esc(it.key) + '" data-kind="remind">Påminnelse</button><button class="btn sm" data-a="imy" data-k="' + esc(it.key) + '">Klaga hos IMY</button><button class="btn sm ghost" data-a="tr">Översätt ett svar</button>'}; }
@@ -430,8 +556,8 @@ function stepDef(it, id){
     case "sok": { const addr = it.acc.e; return {t: "Leta efter konton i mejlen", b: "<p>Öppna Gmail med <b>" + esc(addr) + "</b>, klistra in sökningen och gå igenom träffarna. Varje tjänst som skickat ”välkommen” eller ”bekräfta” är ett konto.</p>" + codeBox(s.q || ""), a: '<a class="btn sm" href="googlegmail://">Öppna Gmail-appen</a>'}; }
     case "rensa": return {t: "Lägg in kontona du hittar", b: "<p>Lägg till varje konto du hittar, så hamnar det i listan med samma steg.</p>", a: '<button class="btn sm" data-a="add">' + I.plus + " Lägg till konto</button>"};
     case "beslut": return s.keep ? {t: "Behåll adressen", b: "<p>Den här adressen behåller du. Bocka av när du har gått igenom den.</p>"} : {t: "Behåll eller ta bort adressen", b: "<p>Ska adressen bort: ladda ner allt med Google Takeout först, och ta bort Google-kontot sist av allt. Kolla att inga konton du behåller loggar in med den.</p>", a: open("https://takeout.google.com", "Google Takeout") + open("https://support.google.com/accounts/answer/32046", "Så tar du bort kontot")};
-    case "hide": return {t: "Dölj dig", b: "<p>" + esc((s.hide || {}).s || "") + "</p><p class=\"muted\">Sajterna har utgivningsbevis, så GDPR gäller inte fullt ut. Men de låter dig dölja dig, oftast med BankID.</p>", a: open((s.hide || {}).u)};
-    case "koll": return {t: "Kolla att du är borta", b: "<p>Sök på ditt namn på sajten en vecka senare. Syns du kvar: gör om steget eller kontakta dem.</p>"};
+    case "hide": return {t: "Ta bort dig", b: "<p>" + esc((s.hide || {}).s || "") + "</p>", a: open((s.hide || {}).u)};
+    case "koll": { const kv = st(it.key).kv; return {t: "Kolla att du är borta", b: "<p>Sök på ditt namn på sajten en vecka senare.</p>" + (kv || !s.ub ? "" : '<p class="muted">' + esc(X().hn || "") + "</p>"), a: kv ? "" : '<button class="btn sm" data-a="kv" data-k="' + esc(it.key) + '">Jag syns fortfarande</button>'}; }
   }
   return {t: id, b: ""};
 }
@@ -439,19 +565,31 @@ const codeBox = t => '<div class="code"><code>' + esc(t) + '</code><button class
 
 /* ---------- breven ---------- */
 function ids(it, o){
-  const m = me(), lines = [];
-  lines.push("Name: " + m.name);
+  const m = me(), lines = [], sv = !!it.svc.sv, L = sv ? {n: "Namn: ", e: "Mejladress: ", es: "Mejladresser: ", p: "Telefon: ", u: "Användarnamn: "} : {n: "Name: ", e: "Email address: ", es: "Email addresses: ", p: "Phone: ", u: "Username: "};
+  lines.push(L.n + m.name);
   let mails = [];
-  if (it.svc.joint) mails = it.svc.acc.map(a => a.e).filter(Boolean); // ett krav för alla konton hos tjänsten
+  if (it.flow === "hide") mails = m.emails.slice(0, 1); // en sajt som visar honom ska inte få alla adresser
+  else if (it.svc.joint) mails = it.svc.acc.map(a => a.e).filter(Boolean); // ett krav för alla konton hos tjänsten
   else { const e = accEmail(it); if (e) mails.push(e); }
   if (o.all || !mails.length) m.emails.forEach(e => { if (!mails.includes(e)) mails.push(e); });
-  lines.push((mails.length > 1 ? "Email addresses: " : "Email address: ") + mails.join(", "));
-  if (o.phone && m.phone) lines.push("Phone: " + m.phone);
-  const u = accUser(it); if (u) lines.push("Username: " + u);
-  if (m.city) lines.push("Country: Sweden (" + m.city + ")");
+  lines.push((mails.length > 1 ? L.es : L.e) + mails.join(", "));
+  if (o.phone && m.phone) lines.push(L.p + m.phone);
+  const u = accUser(it); if (u) lines.push(L.u + u);
+  if (m.city) lines.push(sv ? "Ort: " + m.city : "Country: Sweden (" + m.city + ")");
   return lines.join("\n");
 }
+function letterSv(kind, it, o){
+  const svc = it.svc.n.replace(/\s*\(.*?\)\s*/g, " ").trim(), m = me(), now = Date.now(), a = st(it.key), dat = t => fmt(t).replace(/ \d{4}$/, "") + " " + new Date(t).getFullYear();
+  const x = it.svc.gd && it.svc.gd.x ? it.svc.gd.x + "\n\n" : "", sign = "Med vänliga hälsningar\n" + m.name + "\n" + dat(now), mine = "Mina uppgifter:\n" + ids(it, o) + "\n\n";
+  const tid = "Enligt artikel 12.3 ska ni svara utan onödigt dröjsmål och senast inom en månad. Behöver ni bekräfta vem jag är: svara på det här mejlet och skriv exakt vad ni behöver.\n\n", imy = "Får jag inget fullständigt svar inom en månad klagar jag hos Integritetsskyddsmyndigheten (IMY).\n\n";
+  if (kind === "access") return {s: "Begäran om registerutdrag enligt artikel 15 GDPR – " + svc, b: "Hej,\n\nJag begär en kopia av alla personuppgifter ni har om mig enligt artikel 15 i dataskyddsförordningen (GDPR), i ett vanligt elektroniskt format (artikel 20). Jag kommer inte in på mitt konto och kan därför inte hämta dem själv.\n\nTa med allt som är kopplat till uppgifterna nedan: profil, köp, meddelanden, bilder, inloggningar och det ni har räknat ut om mig. Tala också om varför ni har uppgifterna, vilka ni har lämnat ut dem till och hur länge ni sparar dem (artikel 15.1).\n\nRadera ingenting innan ni har skickat kopian. Jag begär radering i ett eget mejl efteråt.\n\n" + tid + mine + imy + sign};
+  if (kind === "remind"){ const sent = a.s.mail || a.s.req || now; return {s: "Påminnelse: min GDPR-begäran " + dat(sent) + " – " + svc, b: "Hej,\n\nDen " + dat(sent) + " skickade jag en begäran enligt GDPR (" + (a.s.mail ? "radering, artikel 17" : "registerutdrag, artikel 15") + "). Mer än en månad har gått och jag har inte fått ett fullständigt svar.\n\nEnligt artikel 12.3 ska ni svara inom en månad. Svara inom 7 dagar. Annars klagar jag hos Integritetsskyddsmyndigheten (IMY) utan att höra av mig igen.\n\n" + mine + sign}; }
+  return {s: "Begäran om radering enligt artikel 17 GDPR – " + svc, b: "Hej,\n\nJag begär att ni raderar alla personuppgifter ni har om mig enligt artikel 17 i dataskyddsförordningen (GDPR). Jag återkallar alla samtycken jag har lämnat (artikel 7.3) och invänder mot all behandling som grundas på berättigat intresse, även profilering, reklam och träning av AI-modeller (artikel 21).\n\n" +
+    (it.flow === "hide" ? "" : "Radera alla konton som är kopplade till uppgifterna nedan, även gamla och inaktiva, och alla kopior i säkerhetskopior och loggar.\n\n") + x + (o.u18 ? "En del av uppgifterna samlades in när jag var under 18 år. Då ska ni radera dem utan onödigt dröjsmål enligt artikel 17.1 f.\n\n" : "") +
+    "Jag vill också att ni:\n1. Bekräftar skriftligt när raderingen är klar.\n2. Talar om exakt vilka uppgifter ni eventuellt behåller, med vilken rättslig grund (artikel 17.3) och hur länge.\n3. Meddelar alla ni har lämnat ut mina uppgifter till om raderingen och talar om för mig vilka de är (artikel 19).\n\n" + tid + mine + imy + sign};
+}
 function letter(kind, it, o){
+  if (it.svc.sv) return letterSv(kind, it, o);
   const svc = it.svc.n.replace(/\s*\(.*?\)\s*/g, " ").trim(), m = me(), now = Date.now(), a = st(it.key);
   const x = it.svc.gd && it.svc.gd.x ? it.svc.gd.x + "\n\n" : "";
   const minor = o.u18 ? "Some of this data was collected when I was under 18. Under Article 17(1)(f) GDPR you must erase it without undue delay.\n\n" : "";
@@ -480,7 +618,7 @@ const SUM = {
 };
 
 /* ---------- vyer ---------- */
-const tabsHtml = () => '<nav class="tabs">' + [["home", "Översikt", I.home], ["list", "Konton", I.list], ["guide", "Guide", I.book], ["more", "Mer", I.more]].map(t => '<button class="tab' + (view === t[0] ? " on" : "") + '" data-a="tab" data-v="' + t[0] + '">' + t[2] + "<span>" + t[1] + "</span></button>").join("") + "</nav>";
+const tabsHtml = () => '<nav class="tabs">' + [["home", "Översikt", I.home], ["safe", "Säkra", I.key], ["list", "Konton", I.list], ["guide", "Guide", I.book], ["more", "Mer", I.more]].map(t => '<button class="tab' + (view === t[0] ? " on" : "") + '" data-a="tab" data-v="' + t[0] + '">' + t[2] + "<span>" + t[1] + "</span></button>").join("") + "</nav>";
 const avatar = (it, big) => '<span class="av' + (big ? " big" : "") + '" style="--c:' + esc(it.svc.c || hueColor(it.name)) + (it.svc.fg ? ";--fg:" + esc(it.svc.fg) : "") + '">' + esc(initials(it.name)) + "</span>";
 function hint(it){
   const s = status(it), due = dueOf(it);
@@ -520,7 +658,10 @@ function homeView(){
   let h = '<header class="top"><div class="brand">' + I.logo + 'Spårlös</div><button class="iconbtn" data-a="lock" aria-label="Lås">' + I.lock + "</button></header>";
   h += '<section class="hero"><div class="ring">' + ringSvg(p.pct) + '<div class="in"><div><div class="pc num">' + p.pct + '<small>%</small></div><div class="lvl">' + level(p.pct) + "</div></div></div></div>" +
     '<div class="hstat"><div><b class="num">' + p.done + "</b>av " + p.total + " konton borta</div>" + '<div><b class="num">' + (p.wait + p.late) + "</b>väntar på svar</div>" + (p.late ? '<div style="color:var(--coral)"><b class="num">' + p.late + "</b>svar dröjer</div>" : '<div><b class="num">' + p.active + "</b>pågår</div>") + (sk ? '<div><b class="num">' + sk + "</b>" + (sk === 1 ? "dag" : "dagar") + " i rad</div>" : "") + "</div></section>";
-  if (nm) h += '<section class="next"><div class="k">' + esc(nm.k) + "</div><h3>" + esc(nm.t) + "</h3>" + (nm.d ? "<p>" + esc(nm.d) + "</p>" : "") + '<div class="btns"><button class="btn pri" data-a="open" data-k="' + esc(nm.it.key) + '">Öppna</button></div></section>';
+  const g = guard(), sv = saveStat(), wb = webStat(), hot = g.t1.find(t => !full(t) && !stuck(t)), pc = (a, b) => b ? Math.round(a / b * 100) : 100;
+  h += '<div class="path">' + [["safe", "pw", "Säkra", g.pct, I.key, !!hot], ["batch", "", "Spara", pc(sv.done, sv.total), I.usb], ["list", "", "Radera", p.pct, I.ghost], ["safe", "syns", "Göm", pc(wb.done, wb.total), I.eye]].map(s => '<button class="pst' + (s[5] ? " cur" : s[3] >= 100 ? " ok" : "") + '" data-a="goto" data-v="' + s[0] + '" data-g="' + s[1] + '"><span class="num">' + s[4] + s[3] + " %</span><b>" + s[2] + '</b><i class="bar"><i style="width:' + s[3] + '%"></i></i></button>').join("") + "</div>";
+  if (hot && D.sec) h += '<section class="next hot"><div class="k">Gör det här först</div><h3>' + esc(tsteps(hot).find(x => !sget(hot.id)[x.i]).t) + ": " + esc(hot.n) + "</h3><p>" + esc(hot.why) + " Samma lösenord kan fungera på " + doorTxt(g.open) + '.</p><div class="btns"><button class="btn hot" data-a="run">' + (g.k1 || g.pct > 12 ? "Fortsätt" : "Börja") + "</button></div></section>";
+  else if (nm) h += '<section class="next"><div class="k">' + esc(nm.k) + "</div><h3>" + esc(nm.t) + "</h3>" + (nm.d ? "<p>" + esc(nm.d) + "</p>" : "") + '<div class="btns"><button class="btn pri" data-a="open" data-k="' + esc(nm.it.key) + '">Öppna</button></div></section>';
   else h += '<section class="next"><div class="k">Klart</div><h3>Du är spårlös</h3><p>Varje konto på listan är borta eller bekräftat. Kolla Guiden för det som ingen radering fixar.</p></section>';
   const ns = openSug().length;
   if (ns) h += '<button class="card batch" data-a="gosug"><span class="gi" style="background:rgba(185,162,255,.12);color:var(--lilac)">' + I.search + '</span><span class="meta"><b>' + ns + ' fler konton hittade</b><small>Från hela din Gmail. Välj vilka som ska bort.</small></span><span class="btn sm">Visa</span></button>';
@@ -551,7 +692,7 @@ function listView(){
     const gi = its.filter(i => i.g === g[0]); const vis = gi.filter(match);
     if (!vis.length) continue; any = true;
     const gd = gi.filter(i => ["done", "skip"].includes(status(i))).length;
-    h += '<div class="gh"><h3>' + esc(g[1]) + '</h3><span class="num">' + gd + " / " + gi.length + '</span></div><div class="list">' + vis.map(card).join("") + "</div>";
+    h += '<div class="gh"><h3>' + esc(g[1]) + '</h3><span class="num">' + gd + " / " + gi.length + '</span></div><div class="list">' + (vis.length > 12 && !ql && !openG["l:" + g[0]] ? vis.slice(0, 8) : vis).map(card).join("") + "</div>" + (vis.length > 12 && !ql ? '<button class="btn sm ghost sugmore" style="margin-top:8px" data-a="fold" data-g="l:' + esc(g[0]) + '">' + (openG["l:" + g[0]] ? "Visa färre" : "Visa alla " + vis.length) + "</button>" : "");
     if (g[0] === "forum" && filter === "alla" && !ql) h += '<div class="sug" style="margin-top:8px"><span class="grow small">Fler forum eller skumma sidor du minns? Lägg till dem, så får de samma steg.</span><button class="btn sm" data-a="add" data-g="forum">' + I.plus + " Lägg till</button></div>";
   }
   if (!any) h += '<div class="empty">Inga konton här.</div>';
@@ -561,6 +702,7 @@ function listView(){
     if (sugMail && !mails.includes(sugMail)) sugMail = "";
     const sug = sugMail ? sugAll.filter(x => sugMailOf(x) === sugMail) : sugAll;
     h += '<div class="sec" id="sug"><h2>Fler konton i din Gmail</h2><span>' + sugAll.length + '</span></div><p class="muted small" style="margin:-2px 2px 10px">Det här hittade Claude när mejlen söktes igenom. + lägger in kontot med alla steg. × om du vill behålla det.</p>';
+    const allg = openSug().filter(x => !/ehåll om/.test(x[2])).length; if (allg > 1) h += '<div class="btns" style="margin:0 0 10px"><button class="btn sm pri" data-a="addsugall">' + I.plus + " Allt ska bort: lägg in alla " + allg + "</button></div>";
     if (mails.length > 1) h += '<div class="chips" style="margin-bottom:6px">' + [["", "Alla " + sugAll.length]].concat(mails.map(m => [m, m.split("@")[0] + " · " + sugAll.filter(x => sugMailOf(x) === m).length])).map(c => '<button class="chip' + (sugMail === c[0] ? " on" : "") + '" data-a="sugmail" data-m="' + esc(c[0]) + '">' + esc(c[1]) + "</button>").join("") + "</div>";
     for (const g of D.groups){
       const gs = sug.filter(x => x[1] === g[0]); if (!gs.length) continue;
@@ -575,7 +717,7 @@ function listView(){
 }
 function guideView(){
   const m = me(), GS = (D.services.find(s => s.flow === "mail") || {}).q || "";
-  const fill = b => String(b).replace(/\{\{GS\}\}/g, codeBox(GS)).replace(/\{\{EMAILS\}\}/g, esc(m.emails.join(", "))).replace(/\{\{EXT\}\}/g, I.ext);
+  const fill = b => String(b).replace(/\{\{GS\}\}/g, codeBox(GS)).replace(/\{\{EMAILS\}\}/g, esc(m.emails.join(", "))).replace(/\{\{EXT\}\}/g, I.ext).replace(/\{\{HOW\}\}/g, X().how || "");
   const sec = (icon, title, body, open) => '<details class="g"' + (open ? " open" : "") + '><summary><span class="gi">' + icon + "</span>" + title + '</summary><div class="gb">' + body + "</div></details>";
   let h = '<header class="top"><h1>Guide</h1></header>';
   // Texterna ligger i den låsta listan, så att inget om kontona syns i den öppna koden.
@@ -600,17 +742,149 @@ function moreView(){
   h += '<div class="sec"><h2>Säkerhetskopia</h2></div><div class="card"><p class="muted small" style="margin:0 0 4px">Allt du bockar av sparas bara i den här telefonen, krypterat. Spara en kopia ibland, till exempel på USB-minnet. Kopian går bara att läsa med din nyckel.</p><div class="btns"><button class="btn" data-a="backup">Spara en kopia</button><button class="btn" data-a="restore">Läs in en kopia</button></div><input type="file" id="restorefile" accept=".json,application/json" hidden></div>';
   h += '<div class="sec"><h2>Logg</h2>' + (S.log.length ? '<button class="btn sm" data-a="copylog">' + I.copy + " Kopiera</button>" : "<span>0</span>") + "</div>";
   h += '<div class="card">' + (S.log.length ? '<div class="log">' + S.log.slice(0, 120).map(l => "<div><time>" + fmt(l[0]) + "</time><span>" + esc(l[1]) + "</span></div>").join("") + "</div>" : '<div class="muted small">Här hamnar allt du gör, med datum. Det är ditt bevis om du behöver klaga.</div>') + "</div>";
-  h += '<div class="sec"><h2>Om appen</h2></div><div class="card small"><dl class="kv"><dt>Listan</dt><dd>' + (D.services.length + (S.custom || []).length) + " tjänster, uppdaterad " + fmt(D.at) + '</dd><dt>Lagring</dt><dd>Bara i den här telefonen, krypterat</dd><dt>Nätet</dt><dd>Appen hämtar bara sin egen krypterade lista. Länkarna öppnar sidorna i Safari.</dd></dl><div class="hr"></div><button class="btn warn sm" data-a="forget">Glöm nyckeln på den här telefonen</button></div>';
+  h += '<div class="sec"><h2>Om appen</h2></div><div class="card small"><dl class="kv"><dt>Listan</dt><dd>' + (D.services.length + (S.custom || []).length) + " tjänster, uppdaterad " + fmt(D.at) + '</dd><dt>Lagring</dt><dd>Bara i den här telefonen, krypterat</dd><dt>Nätet</dt><dd>Appen hämtar bara sin egen krypterade lista. Länkarna öppnar sidorna i Safari.</dd><dt>Länkar</dt><dd>En del kommer från öppna listor: justdeleteme.xyz, datenanfragen.de, 2fa.directory och Apples lista över sidor för lösenordsbyte.</dd></dl><div class="hr"></div><button class="btn warn sm" data-a="forget">Glöm nyckeln på den här telefonen</button></div>';
   return h;
 }
 function render(){
   if (!D) return;
-  const v = view === "list" ? listView() : view === "guide" ? guideView() : view === "more" ? moreView() : homeView();
+  TG = null;
+  const v = view === "safe" ? safeView() : view === "list" ? listView() : view === "guide" ? guideView() : view === "more" ? moreView() : homeView();
   $("#app").innerHTML = v + tabsHtml();
   const qi = $("#q"); if (qi){ qi.addEventListener("input", e => { q = e.target.value; const pos = e.target.selectionStart; render(); const n = $("#q"); if (n){ n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }); }
   const au = $("#auto"); if (au) au.addEventListener("change", e => { cfg.auto = +e.target.value; saveCfg(); toast("Sparat"); });
   const rf = $("#restorefile"); if (rf) rf.addEventListener("change", restore);
+  if (view === "safe" && seg === "pw") drawMap();
   if (sheet) renderSheet();
+}
+
+/* ---------- säkra: vyer ---------- */
+const av2 = (t, cls) => '<span class="av' + (cls ? " " + cls : "") + '" style="--c:' + esc(t.c || hueColor(t.n)) + (t.fg ? ";--fg:" + esc(t.fg) : "") + '">' + esc(t.g === "mejl" ? "@" : initials(t.n)) + "</span>";
+function tpill(t){
+  const s = sget(t.id);
+  const p = t.gone ? ["done", "Borta"] : nopw(t) ? ["done", "Inget lösenord"] : full(t) ? ["done", "Säkrad"] : s.x ? ["skip", "Kommer inte in"] : s.pw ? ["wait", "Bytt"] : t.k.nd ? ["active", "Att göra"] : ["open", "Byt"];
+  return '<span class="pill st-' + p[0] + '">' + p[1] + "</span>";
+}
+function srow(t){
+  const st = tsteps(t), n = st.filter(s => sget(t.id)[s.i]).length, ok = full(t);
+  return '<button class="acc' + (ok ? " done" : "") + '" data-a="sec" data-k="' + esc(t.id) + '">' + av2(t) + '<span class="meta"><b>' + esc(t.n) + "</b>" + (t.sub && t.sub !== t.n ? "<small>" + esc(t.sub) + "</small>" : "") + (!ok && st.length > 1 ? '<i class="bar"><i style="width:' + Math.round(n / st.length * 100) + '%"></i></i>' : "") + "</span>" + tpill(t) + "</button>";
+}
+const segBtn = (v, t) => '<button class="' + (seg === v ? "on" : "") + '" data-a="seg" data-v="' + v + '">' + t + "</button>";
+function safeView(){
+  let h = '<header class="top"><h1>Säkra</h1><button class="iconbtn" data-a="lock" aria-label="Lås">' + I.lock + "</button></header>";
+  h += '<div class="seg" style="margin-bottom:12px">' + segBtn("pw", "Lösenord") + segBtn("leak", "Läckor") + segBtn("syns", "Syns") + "</div>";
+  return h + (seg === "leak" ? leakView() : seg === "syns" ? webView() : pwView());
+}
+function pwView(){
+  const g = guard(), nx = runList()[0], ck = I.check.replace("<svg", '<svg width="16" height="16"');
+  let h = '<section class="kmap' + (g.open ? "" : " safe") + '"><canvas id="kmap" role="img" aria-label="' + (g.open ? "Samma lösenord kan fungera på " + doorTxt(g.open) : "Det gamla lösenordet fungerar ingenstans") + '"></canvas>' +
+    (g.open ? '<div class="big num">' + g.open + '</div><p class="lb">ställen där samma lösenord kan fungera</p><p class="sm">' + (g.k1 < g.t1.length ? "Ta de " + g.t1.length + " nycklarna först. När mejlen är säker kan ingen annan återställa resten." : "Nycklarna är säkrade. Det värsta är över.") + "</p>" : '<p class="lb">Ditt gamla lösenord fungerar ingenstans</p>') +
+    '<div class="meter"><span>Skydd</span><i class="bar"><i style="width:' + g.pct + '%"></i></i><span class="num">' + g.pct + " %</span></div></section>";
+  if (nx) h += '<div class="btns"><button class="btn wide ' + (nx.t === 1 ? "hot" : "pri") + '" data-a="run">' + I.key.replace("<svg", '<svg width="18" height="18"') + " " + (g.pct > 12 || g.k1 ? "Fortsätt" : "Börja") + ": " + esc(nx.n) + "</button></div>";
+  h += '<details class="g"><summary><span class="gi">' + I.eye + '</span>Visa hur man byter</summary><div class="gb">' + X().how + "</div></details>";
+  h += '<div class="sec"><h2>Nycklarna</h2><span class="num">' + g.k1 + " av " + g.t1.length + '</span></div><div class="list">' + g.t1.map(srow).join("") + "</div>";
+  const acc = g.t2.filter(t => t.g !== "mejl"), mails = g.t2.filter(t => t.g === "mejl");
+  const block = (id, title, sub, l, icon) => { if (!l.length) return ""; const on = !!openG[id], dn = l.filter(closed).length, rest = l.filter(t => !closed(t)).concat(l.filter(closed));
+    return '<button class="fold' + (on ? " on" : "") + '" data-a="fold" data-g="' + esc(id) + '" aria-expanded="' + on + '"><span class="gi' + (dn === l.length ? " good" : "") + '">' + (dn === l.length ? I.check : icon) + '</span><span class="meta"><b>' + esc(title) + "</b><small>" + (sub ? esc(sub) + " · " : "") + dn + " av " + l.length + ' klara</small></span></button>' + (on ? '<div class="list foldb">' + rest.map(srow).join("") + "</div>" : ""); };
+  h += '<div class="sec"><h2>Viktiga konton</h2><span class="num">' + g.t2.filter(closed).length + " av " + g.t2.length + "</span></div>";
+  h += block("t2", "Pengar, chattar och hemmet", "", acc, I.shield) + block("t2m", "Dina andra mejladresser", "", mails, I.mail);
+  h += '<div class="sec"><h2>Resten</h2><span class="num">' + g.t3.filter(closed).length + " av " + g.t3.length + '</span></div><p class="muted small" style="margin:-2px 2px 4px">Byt inte på alla för hand. Radera det du inte använder, så är det löst. En del är bara nyhetsbrev utan konto.</p>';
+  for (const gr of D.groups) h += block("g:" + gr[0], gr[1], "", g.t3.filter(t => t.g === gr[0]), I.list);
+  return h;
+}
+function leakView(){
+  const L = allLeaks(), pw = L.filter(l => l.pw && !l.may).length, lk = X().lk, ck = I.check, ms = me().emails;
+  let h = '<section class="kmap" style="padding:22px 0 20px"><div class="big num">' + L.length + '</div><p class="lb">läckor du kan vara med i</p><p class="sm">' + (pw ? "Lösenordet var med i minst " + pw + " av dem. Därför måste det bytas." : "Inga lösenord i de säkra.") + "</p></section>";
+  h += '<div class="sec"><h2>Det här har läckt</h2><button class="btn sm" data-a="leakadd">' + I.plus + " Lägg till</button></div>";
+  h += L.map(l => { const on = !!S.leak[l.id]; return '<details class="g leak' + (on ? " fixed" : "") + '"><summary><span class="gi ' + (on ? "good" : l.pw || l.ch ? "bad" : "") + '">' + (on ? I.check : I.drop) + '</span><span class="lm"><b>' + esc(l.n) + "</b><small>" + esc([l.d, l.may ? "osäkert om du är med" : "", l.e ? l.e.split("@")[0] : ""].filter(Boolean).join(" · ")) + '</small><span class="tags">' + l.w.map(w => '<span class="tag' + (w === "lösenord" ? " bad" : "") + '">' + esc(w) + "</span>").join("") + '</span></span></summary><div class="gb"><p>' + esc(l.t) + "</p>" + (l.do.length ? "<ul>" + l.do.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") + '<div class="btns"><button class="btn sm' + (on ? "" : " pri") + '" data-a="leakdone" data-k="' + esc(l.id) + '">' + (on ? "Ångra" : ck.replace("<svg", '<svg width="16" height="16"') + " Det är fixat") + "</button>" + (l.own ? '<button class="btn sm ghost" data-a="leakdel" data-k="' + esc(l.id) + '">Ta bort</button>' : "") + "</div></div></details>"; }).join("");
+  if (!lk) return h;
+  const dn = ms.filter(e => S.leak["m:" + e.toLowerCase()]).length;
+  h += '<div class="info warn" style="margin-top:10px">' + esc(lk.more) + "</div>";
+  h += '<div class="sec"><h2>Kolla alla dina adresser</h2><span class="num">' + dn + " av " + ms.length + '</span></div><div class="card"><ol class="sum">' + lk.steps.map(x => "<li>" + esc(x) + "</li>").join("") + '</ol><div class="btns"><a class="btn pri" href="' + esc(lk.u) + '" target="_blank" rel="noopener noreferrer">' + esc(lk.un) + " " + I.ext + '</a></div><p class="tiny" style="margin:10px 0 0"><a href="' + esc(lk.u2) + '" target="_blank" rel="noopener noreferrer">' + esc(lk.u2n) + '</a></p><div class="hr"></div>' +
+    ms.map(e => { const on = !!S.leak["m:" + e.toLowerCase()]; return '<div class="mrow' + (on ? " on" : "") + '"><button class="em" data-a="copy" data-t="' + esc(e) + '">' + I.copy + "<span>" + esc(e) + '</span></button><button class="cb' + (on ? " on" : "") + '" data-a="leakdone" data-k="m:' + esc(e.toLowerCase()) + '" aria-label="Kollad">' + ck + "</button></div>"; }).join("") + "</div>";
+  h += '<div class="sec"><h2>' + esc(lk.pt) + '</h2></div><div class="card"><p class="small" style="margin:0">' + esc(lk.pb) + '</p><div class="btns"><a class="btn sm" href="' + esc(lk.pu) + '" target="_blank" rel="noopener noreferrer">Öppna ' + I.ext + "</a></div></div>";
+  return h;
+}
+function tickRow(id, t, b, u, on, lab){
+  return '<div class="qw' + (on ? " on" : "") + '"><button class="cb' + (on ? " on" : "") + '" data-a="web" data-id="' + esc(id) + '" aria-label="Bocka av">' + I.check + '</button><div class="grow"><div class="qt" style="font-weight:700">' + esc(t) + "</div>" + (b ? '<div class="muted small">' + esc(b) + "</div>" : "") + (u ? '<div class="btns" style="margin-top:8px"><a class="btn sm" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + (lab || "Öppna") + " " + I.ext + "</a></div>" : "") + "</div></div>";
+}
+function webView(){
+  const w = webStat(), T = selfTerms(), dn = T.filter(t => S.web["q:" + t[1].toLowerCase()]).length, on = !!openG.self, lim = on ? T.length : 5;
+  let h = '<section class="kmap' + (w.done === w.total ? " safe" : "") + '" style="padding:22px 0 20px"><div class="big num">' + w.done + '<span style="font-size:24px;color:var(--mu)"> av ' + w.total + '</span></div><p class="lb">spår av dig borttagna</p><p class="sm">Sajter som visar var du bor, träffar på Google och spärrar mot att någon använder ditt namn.</p></section>';
+  h += '<div class="sec"><h2>Sajter som visar dig</h2><span class="num">' + w.hide.filter(i => status(i) === "done").length + " av " + w.hide.length + '</span></div><div class="list">' + w.hide.map(card).join("") + "</div>";
+  h += '<div class="sec"><h2>Sök dig själv</h2><span class="num">' + dn + " av " + T.length + '</span></div><div class="card"><p class="muted small" style="margin:0 0 4px">Så hittar du gamla profiler och inlägg. Tryck på en rad så öppnas sökningen. Hittar du ett konto: lägg till det, så får det egna steg.</p>' +
+    T.slice(0, lim).map(t => { const k = "q:" + t[1].toLowerCase(), o = !!S.web[k]; return '<div class="mrow' + (o ? " on" : "") + '"><a class="em" style="color:inherit;text-decoration:none" href="https://www.google.com/search?q=' + encodeURIComponent(t[0]) + '" target="_blank" rel="noopener noreferrer">' + I.search + "<span>" + esc(t[1]) + '</span></a><button class="cb' + (o ? " on" : "") + '" data-a="web" data-id="' + esc(k) + '" aria-label="Sökt">' + I.check + "</button></div>"; }).join("") +
+    '<div class="btns">' + (T.length > 5 ? '<button class="btn sm ghost" data-a="fold" data-g="self">' + (on ? "Visa färre" : "Visa alla " + T.length) + "</button>" : "") + '<button class="btn sm" data-a="add">' + I.plus + " Lägg till konto</button></div></div>";
+  h += '<div class="sec"><h2>Bort från sökmotorerna</h2></div><div class="card">' + X().web.map(x => tickRow(x.id, x.t, x.b, x.u, webOn(x))).join("") + "</div>";
+  h += '<div class="sec"><h2>Skydda ditt namn</h2></div><div class="card">' + X().locks.map(x => tickRow(x.id, x.t, x.b, x.u, webOn(x))).join("") + "</div>";
+  return h;
+}
+/* bladet för ett ställe, och samma blad i kör-läget där nästa kommer av sig självt */
+function secSheet(id, run){
+  const g = guard(), t = target(id);
+  if (!t) return '<div class="ph"><h2>Klart för nu</h2><button class="iconbtn close" data-a="close" aria-label="Stäng">' + I.x + '</button></div><div class="info ok">' + (g.open ? "Du har gått igenom allt du kan just nu. " + doorTxt(g.open) + " kvar som du hoppat över eller inte kommer in på." : "Ditt gamla lösenord fungerar ingenstans längre.") + '</div><div class="btns"><button class="btn pri wide" data-a="close">Stäng</button></div>';
+  const s = sget(id), st = tsteps(t), cur = st.find(x => !s[x.i]), why = t.why || X().gw[t.g] || "", ck = I.check.replace("<svg", '<svg width="16" height="16"');
+  let h = "";
+  if (run){ const l = t.t === 1 ? g.t1 : t.t === 2 ? g.t2 : g.t3, n = l.filter(full).length; h += '<div class="runh"><span>' + ["", "Nycklarna", "Viktiga konton", "Resten"][t.t] + '</span><i class="bar"><i style="width:' + Math.round(n / l.length * 100) + '%"></i></i><span class="num">' + n + " av " + l.length + "</span></div>"; }
+  h += '<div class="ph">' + av2(t, "big") + '<div class="grow"><h2 style="overflow-wrap:anywhere">' + esc(t.n) + "</h2>" + (t.sub && t.sub !== t.n ? '<div class="muted small">' + esc(t.sub) + "</div>" : "") + '<div style="margin-top:6px">' + tpill(t) + '</div></div><button class="iconbtn close" data-a="close" aria-label="Stäng">' + I.x + "</button></div>";
+  if (why) h += '<div class="info">' + esc(why) + "</div>";
+  if (t.gone) h += '<div class="info ok">Kontot är borta, så här finns inget att byta.</div>';
+  else if (nopw(t)) h += '<div class="info ok">Du loggar in med ' + esc(s.no || !t.k.nl ? "något annat än ett lösenord" : t.k.nl) + " här, så det finns inget lösenord att byta." + (t.k.nl === "Google" || t.k.nl === "Apple" ? " Kontot är lika säkert som ditt " + t.k.nl + "-konto." : "") + '</div><div class="btns"><button class="btn sm" data-a="thas" data-k="' + esc(id) + '">Jag har ett lösenord här</button></div>';
+  else {
+    h += '<div class="steps" style="margin-top:16px">' + st.map((x, i) => { const d = s[x.i];
+      return '<div class="step' + (d ? " done" : x === cur ? " cur" : "") + '"><button class="sn" data-a="sstep" data-k="' + esc(id) + '" data-s="' + x.i + '" aria-label="' + (d ? "Ångra" : "Bocka av") + '">' + (d ? I.check : i + 1) + '</button><div class="sb"><h4>' + esc(x.t) + "</h4><p>" + esc(x.b) + "</p>" +
+        (d ? '<div class="when">' + I.check.replace("<svg", '<svg width="14" height="14"') + " Klart " + fmt(d) + '<button class="undo" data-a="sstep" data-k="' + esc(id) + '" data-s="' + x.i + '">Ångra</button></div>' :
+          '<div class="btns">' + (x.w ? '<button class="btn sm" data-a="words">' + I.key + " Gör ett lösenord</button>" : "") + (x.u ? '<a class="btn sm' + (x === cur ? " pri" : "") + '" data-a="went" data-k="' + esc(id) + '" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">' + esc(x.l || "Öppna") + " " + I.ext + "</a>" : "") + '<button class="btn sm' + (x === cur && !x.u ? " pri" : "") + '" data-a="sstep" data-k="' + esc(id) + '" data-s="' + x.i + '">' + ck + " Klart</button></div>") + "</div></div>"; }).join("") + "</div>";
+    if (!t.k.st) h += '<details class="g" style="margin-top:0"><summary><span class="gi">' + I.eye + '</span>Visa hur man byter</summary><div class="gb">' + X().how + "</div></details>";
+    if (t.k.x) h += '<div class="info" style="margin-top:10px">' + esc(t.k.x) + "</div>";
+    if (s.x) h += '<div class="info warn" style="margin-top:10px">Du kommer inte in här. Använd inte adressen eller lösenordet någon annanstans.</div>';
+  }
+  h += '<div class="btns">' + (run ? '<button class="btn" data-a="tskip" data-k="' + esc(id) + '">Hoppa över</button>' : "") +
+    (!t.gone && !nopw(t) && !t.k.nd ? (s.pw ? "" : (t.g === "mejl" ? "" : '<button class="btn ghost" data-a="tno" data-k="' + esc(id) + '">Har inget lösenord här</button>') + '<button class="btn ghost" data-a="tx" data-k="' + esc(id) + '">' + (s.x ? "Jag kom in" : "Kommer inte in") + "</button>") : "") +
+    (t.item ? '<button class="btn ghost" data-a="open" data-k="' + esc(t.item) + '">Radera kontot</button>' : t.sug ? '<button class="btn ghost" data-a="tdel" data-k="' + esc(id) + '">Radera kontot i stället</button>' : "") + "</div>";
+  return h;
+}
+function wordsSheet(){
+  return '<div class="ph"><div class="grow"><h2>Lösenord du minns</h2><div class="muted small">Fem slumpade ord. Långt men lätt att komma ihåg.</div></div><button class="iconbtn close" data-a="back" aria-label="Stäng">' + I.x + '</button></div><div class="wordp" id="wordp">' + esc(WP || "…") + '</div><div class="btns"><button class="btn" data-a="wnew">Ge mig ett nytt</button><button class="btn pri" data-a="copy" data-t="' + esc(WP) + '">' + I.copy + ' Kopiera</button></div>' +
+    '<div class="info" style="margin-top:14px">Skriv det på en lapp hemma tills du kan det. Appen sparar det inte, så det försvinner när du stänger.</div>';
+}
+function leakAddSheet(){
+  return '<div class="ph"><h2>Lägg till en läcka</h2><button class="iconbtn close" data-a="close" aria-label="Stäng">' + I.x + '</button></div><label class="fld"><span>Sajt</span><input class="inp" id="lk-n" placeholder="Namnet på sajten"></label><label class="fld"><span>När (om du vet)</span><input class="inp" id="lk-d" placeholder="maj 2019"></label>' +
+    '<button class="tog' + (sheet.pw ? " on" : "") + '" style="margin-top:12px" data-a="lkpw"><span class="grow"><b>Lösenordet läckte också</b><br><span class="muted small">Står det Passwords på sidan var det med.</span></span><span class="sw"></span></button><div class="btns"><button class="btn pri wide" data-a="leaksave">Lägg till</button></div>';
+}
+function newsSheet(){
+  const g = guard();
+  return '<div style="text-align:center;padding:8px 4px 4px"><div style="width:72px;height:72px;margin:0 auto 10px">' + I.logo + '</div><h2 style="margin:0 0 6px;font-size:26px;letter-spacing:-.03em">Nytt: Säkra</h2><p class="muted" style="margin:0 0 16px">Med samma lösenord överallt räcker en enda läcka för att komma in på upp till ' + doorTxt(g.open) + '. Nu stänger vi dem, i rätt ordning.</p></div><div class="steps"><div class="step"><span class="sn">1</span><div class="sb"><h4>Lösenord</h4><p>' + g.t1.length + ' nycklar först, en i taget. Appen visar sidan och säger vad du trycker på.</p></div></div><div class="step"><span class="sn">2</span><div class="sb"><h4>Läckor</h4><p>Vad som läckt om dig, och hur du kollar alla dina adresser.</p></div></div><div class="step"><span class="sn">3</span><div class="sb"><h4>Syns</h4><p>Bort från sajter som visar var du bor, från Google, och spärrar så att ingen använder ditt namn.</p></div></div></div><div class="info ok">Appen sparar aldrig några lösenord. Bara vad du bockat av, krypterat i den här telefonen.</div><div class="btns"><button class="btn hot wide" data-a="newsok">Börja med nycklarna</button></div><div class="btns"><button class="btn ghost wide" data-a="newslater">Inte nu</button></div>';
+}
+/* kartan: nyckeln i mitten och en linje till varje dörr den öppnar */
+let mapWas = null, mapRaf = 0;
+function drawMap(){
+  cancelAnimationFrame(mapRaf);
+  const cv = $("#kmap"); if (!cv) return;
+  const T = targets().filter(t => !t.k.nd), W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
+  const dpr = Math.min(3, window.devicePixelRatio || 1), cx = W / 2, cy = H / 2 + 2, rx = W / 2 - 12, ry = H / 2 - 12, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d"), cnt = {1: 0, 2: 0, 3: 0}, tot = {1: 0, 2: 0, 3: 0}; T.forEach(t => tot[t.t]++);
+  const N = T.map(t => { const i = cnt[t.t]++, a = (i + .5) / tot[t.t] * Math.PI * 2 - Math.PI / 2, f = t.t === 1 ? .4 : t.t === 2 ? .6 + (i % 2) * .09 : .8 + ((i * 37) % 11) / 55;
+    return {id: t.id, t: t.t, x: cx + Math.cos(a) * rx * f, y: cy + Math.sin(a) * ry * f, shut: closed(t), stuck: stuck(t), l: t.t === 1 ? (t.g === "mejl" ? "@" : initials(t.n)) : "", ph: (i * 53 % 100) / 100}; });
+  const now = new Set(N.filter(n => n.shut).map(n => n.id)), fresh = mapWas ? new Set([...now].filter(id => !mapWas.has(id))) : new Set(), open = N.filter(n => !n.shut).length; mapWas = now;
+  const base = document.createElement("canvas"); base.width = cv.width; base.height = cv.height; const b = base.getContext("2d"); b.scale(dpr, dpr);
+  const line = (c, n, k, al) => { c.strokeStyle = n.stuck ? "rgba(255,198,107," + al + ")" : "rgba(255,123,107," + al + ")"; c.lineWidth = n.t === 1 ? 2 : n.t === 2 ? 1 : .7; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + (n.x - cx) * k, cy + (n.y - cy) * k); c.stroke(); };
+  const AL = {1: .8, 2: .32, 3: .13};
+  const node = (c, n) => { const r = n.t === 1 ? 13 : n.t === 2 ? 3.6 : 1.9; c.fillStyle = n.shut ? (n.t === 3 ? "rgba(124,243,210,.5)" : "#7cf3d2") : n.stuck ? "#ffc66b" : "#ff7b6b"; c.beginPath(); c.arc(n.x, n.y, r, 0, 7); c.fill();
+    if (n.l){ c.fillStyle = n.shut ? "#06231b" : "#2a0f0a"; c.font = "800 11px -apple-system,system-ui,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n.l, n.x, n.y + .5); } };
+  for (const n of N) if (!n.shut) line(b, n, 1, AL[n.t]);
+  for (const n of N) node(b, n);
+  b.beginPath(); b.arc(cx, cy, 25, 0, 7); const gr = b.createLinearGradient(cx - 25, cy - 25, cx + 25, cy + 25); gr.addColorStop(0, open ? "#ff7b6b" : "#7cf3d2"); gr.addColorStop(1, open ? "#ffc66b" : "#b9a2ff"); b.fillStyle = "#10121a"; b.fill(); b.beginPath(); b.arc(cx, cy, 23, 0, 7); b.fillStyle = gr; b.fill();
+  b.strokeStyle = "#1a0d0b"; b.lineWidth = 3; b.lineCap = "round"; b.beginPath(); b.arc(cx - 5, cy - 5, 5.5, 0, 7); b.moveTo(cx - 1, cy - 1); b.lineTo(cx + 10, cy + 10); b.moveTo(cx + 6, cy + 6); b.lineTo(cx + 9.5, cy + 2.5); b.stroke();
+  const t0 = performance.now(), run = N.filter(n => !n.shut && n.t < 3);
+  (function tick(ts){
+    if (!cv.isConnected) return;
+    const e = (ts || performance.now()) - t0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(base, 0, 0); g.scale(dpr, dpr);
+    if (calm) return;
+    if (fresh.size && e < 900) for (const n of N) if (fresh.has(n.id)){ const k = 1 - Math.min(1, e / 700); if (k > 0) line(g, n, k, .9); g.strokeStyle = "rgba(124,243,210," + (1 - e / 900) + ")"; g.lineWidth = 2; g.beginPath(); g.arc(n.x, n.y, 6 + e / 28, 0, 7); g.stroke(); }
+    g.fillStyle = "#ffd9a8"; for (const n of run){ const k = (e / 2600 + n.ph) % 1, from = 26 / Math.hypot(n.x - cx, n.y - cy), p = from + (1 - from) * k; g.globalAlpha = Math.sin(k * Math.PI) * (n.t === 1 ? .95 : .55); g.beginPath(); g.arc(cx + (n.x - cx) * p, cy + (n.y - cy) * p, n.t === 1 ? 2.2 : 1.3, 0, 7); g.fill(); } g.globalAlpha = 1;
+    if (run.length || (fresh.size && e < 900)) mapRaf = requestAnimationFrame(tick);
+  })();
 }
 
 /* ---------- blad ---------- */
@@ -627,11 +901,16 @@ function renderSheet(){
   else if (sheet.t === "confirm") inner = confirmSheet();
   else if (sheet.t === "batch") inner = batchSheet();
   else if (sheet.t === "cal") inner = calSheet();
+  else if (sheet.t === "sec" || sheet.t === "run") inner = secSheet(sheet.k, sheet.t === "run");
+  else if (sheet.t === "words") inner = wordsSheet();
+  else if (sheet.t === "leakadd") inner = leakAddSheet();
+  else if (sheet.t === "news") inner = newsSheet();
   const keep = box.querySelector(".panel"), top = keep ? keep.scrollTop : 0, same = keep && keep.dataset.id === sheetId();
   box.innerHTML = '<div class="sheet" data-a="bg"><div class="panel" data-id="' + esc(sheetId()) + '"' + (same ? ' style="animation:none"' : "") + '><div class="grab"></div>' + inner + "</div></div>";
   if (same) box.querySelector(".panel").scrollTop = top;
   if (same) box.querySelector(".sheet").style.animation = "none";
 }
+function endRun(){ WP = ""; if (S && S.run){ S.run = null; save(); } }
 const sheetId = () => sheet ? sheet.t + ":" + (sheet.k || "") : "";
 function accSheet(k){
   const it = byKey(k); if (!it) return "<p>Kontot finns inte längre.</p>";
@@ -645,6 +924,7 @@ function accSheet(k){
     h += '<div class="lab">Kontot</div><div class="card"><label class="fld" style="margin:0"><span>Mejl på kontot</span><input class="inp" data-f="e" data-k="' + esc(k) + '" value="' + esc(accEmail(it)) + '" placeholder="Vet du inte? Lämna tomt" inputmode="email" autocapitalize="off"></label><label class="fld"><span>Användarnamn</span><input class="inp" data-f="u" data-k="' + esc(k) + '" value="' + esc(accUser(it)) + '" autocapitalize="off"></label></div>';
     h += '<button class="tog' + (a.na ? " on" : "") + '" style="margin-top:10px" data-a="na" data-k="' + esc(k) + '"><span class="grow"><b>Jag kommer inte in på kontot</b><br><span class="muted small">Då begär du ut datan med GDPR först och kräver radering efteråt.</span></span><span class="sw"></span></button>';
   }
+  if (it.flow === "account" && D.sec && s !== "done"){ const t = targets().find(x => x.item === k); if (t && !nopw(t)){ const q0 = !!sget(t.id).pw; h += '<button class="tog' + (q0 ? " on" : "") + '" style="margin-top:10px" data-a="sec" data-k="' + esc(t.id) + '"><span class="grow"><b>' + (q0 ? "Lösenordet är bytt" : "Lösenordet är inte bytt") + '</b><br><span class="muted small">' + (q0 ? "Tryck för att se resten av skyddet." : "Byt det först om raderingen dröjer. Tryck för stegen.") + "</span></span>" + (q0 ? I.check.replace("<svg", '<svg width="20" height="20" style="color:var(--mint)"') : I.key.replace("<svg", '<svg width="20" height="20" style="color:var(--coral)"')) + "</button>"; } }
   h += '<div class="lab">Steg för steg</div><div class="steps">';
   steps.forEach((id, i) => {
     const d = stepDef(it, id), done = a.s[id];
@@ -659,23 +939,23 @@ function accSheet(k){
 }
 function composeSheet(){
   const it = byKey(sheet.k); if (!it) return "";
-  const kind = sheet.kind || "erase", o = sheet.o || (sheet.o = {u18: !!it.svc.u18, phone: false, all: !accEmail(it)});
+  const kind = sheet.kind || "erase", o = sheet.o || (sheet.o = {u18: !!it.svc.u18, phone: false, all: it.flow !== "hide" && !accEmail(it)});
   const gd = it.svc.gd || {}, a = st(it.key), L = letter(kind, it, o);
   const to = a.to != null && a.to !== "" ? a.to : (gd.to || "");
-  const full = "Subject: " + L.s + "\n\n" + L.b;
-  let h = '<div class="ph"><div class="grow"><h2>GDPR-krav till ' + esc(it.name) + '</h2><div class="muted small">Skickas på engelska, då går det fortast. Här står vad det betyder.</div></div><button class="iconbtn close" data-a="close" aria-label="Stäng">' + I.x + "</button></div>";
+  const full = (it.svc.sv ? "Ämne: " : "Subject: ") + L.s + "\n\n" + L.b;
+  let h = '<div class="ph"><div class="grow"><h2>GDPR-krav till ' + esc(it.name) + '</h2><div class="muted small">' + (it.svc.sv ? "Skickas på svenska. Här är det viktigaste." : "Skickas på engelska, då går det fortast. Här står vad det betyder.") + '</div></div><button class="iconbtn close" data-a="close" aria-label="Stäng">' + I.x + "</button></div>";
   h += '<div class="seg">' + [["erase", "Radera"], ["access", "Begär ut"], ["remind", "Påminnelse"]].map(x => '<button class="' + (kind === x[0] ? "on" : "") + '" data-a="kind" data-kind="' + x[0] + '">' + x[1] + "</button>").join("") + "</div>";
   h += '<div class="lab">Det här står i mejlet</div><ul class="sum">' + SUM[kind].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>";
   h += '<div class="lab">Val</div>';
-  h += '<button class="tog' + (o.u18 ? " on" : "") + '" data-a="opt" data-o="u18"><span class="grow"><b>Kontot skapades när jag var under 18</b><br><span class="muted small">Då har du extra stark rätt till radering (artikel 17.1 f). Välj bara om det stämmer.</span></span><span class="sw"></span></button>';
-  h += '<button class="tog' + (o.all ? " on" : "") + '" style="margin-top:8px" data-a="opt" data-o="all"><span class="grow"><b>Ta med alla mina mejladresser</b><br><span class="muted small">Bra om du inte vet vilken adress kontot har.</span></span><span class="sw"></span></button>';
+  if (it.flow !== "hide") h += '<button class="tog' + (o.u18 ? " on" : "") + '" data-a="opt" data-o="u18"><span class="grow"><b>Kontot skapades när jag var under 18</b><br><span class="muted small">Då har du extra stark rätt till radering (artikel 17.1 f). Välj bara om det stämmer.</span></span><span class="sw"></span></button>';
+  if (it.flow !== "hide") h += '<button class="tog' + (o.all ? " on" : "") + '" style="margin-top:8px" data-a="opt" data-o="all"><span class="grow"><b>Ta med alla mina mejladresser</b><br><span class="muted small">Bra om du inte vet vilken adress kontot har.</span></span><span class="sw"></span></button>';
   h += '<button class="tog' + (o.phone ? " on" : "") + '" style="margin-top:8px" data-a="opt" data-o="phone"><span class="grow"><b>Ta med mitt telefonnummer</b><br><span class="muted small">' + (me().phone ? esc(me().phone) : "Skriv in numret under Mer först.") + '</span></span><span class="sw"></span></button>';
   if (gd.how === "form"){
     h += '<div class="lab">Så skickar du</div><div class="info">' + esc(gd.n || "") + '</div><div class="btns"><button class="btn pri" data-a="copyletter">' + I.copy + ' Kopiera texten</button>' + (gd.u ? '<a class="btn" href="' + esc(gd.u) + '" target="_blank" rel="noopener noreferrer">Öppna formuläret ' + I.ext + "</a>" : "") + "</div>";
   } else {
     h += '<div class="lab">Till</div><input class="inp" data-f="to" data-k="' + esc(it.key) + '" value="' + esc(to) + '" placeholder="Mejladress" inputmode="email" autocapitalize="off">' + (gd.n ? '<p class="muted small" style="margin:8px 2px 0">' + esc(gd.n) + "</p>" : "") + (!to && gd.u ? '<div class="btns"><a class="btn sm" href="' + esc(gd.u) + '" target="_blank" rel="noopener noreferrer">Leta upp adressen ' + I.ext + "</a></div>" : "");
     const em = accEmail(it);
-    h += '<div class="info" style="margin-top:10px">Skicka från <b>' + esc(em || "adressen kontot har") + "</b>. Står det en annan adress i Från: byt den i Gmail.</div>";
+    h += '<div class="info" style="margin-top:10px">Skicka från <b>' + esc(em || (it.flow === "hide" ? me().emails[0] : "adressen kontot har")) + "</b>. Står det en annan adress i Från: byt den i Gmail.</div>";
     h += '<div class="btns"><a class="btn pri" href="' + esc(gmailLink(to, L)) + '">' + I.mail + ' Gmail-appen</a><a class="btn" href="' + esc(mailtoLink(to, L)) + '">Mail</a><button class="btn" data-a="copyletter">' + I.copy + " Kopiera</button></div>";
     h += '<p class="tiny muted" style="margin:8px 2px 0">Öppnas inte Gmail-appen? <a href="' + esc(gmailWeb(to, L)) + '" target="_blank" rel="noopener noreferrer">Öppna Gmail i webbläsaren</a>.</p>';
   }
@@ -744,6 +1024,32 @@ function pinSetSheet(){
 function confirmSheet(){
   return '<div class="ph"><h2>' + esc(sheet.title) + '</h2><button class="iconbtn close" data-a="close" aria-label="Stäng">' + I.x + '</button></div><p>' + esc(sheet.text) + '</p><div class="btns"><button class="btn warn" data-a="confirmok">' + esc(sheet.ok) + '</button><button class="btn ghost" data-a="close">Avbryt</button></div>';
 }
+/* kör-läget: nästa ställe kommer av sig självt */
+function runNext(){
+  const skip = sheet && sheet.skip || {}; sheet = {t: "run", skip}; TG = null;
+  const n = runList()[0]; sheet.k = n ? n.id : ""; S.run = n ? {k: n.id, t: Date.now(), run: true} : null; save(); renderSheet();
+}
+function secStep(id, i){
+  const t = target(id); if (!t) return; const on = !sget(id)[i], was = full(t), before = guard().open, step = tsteps(t).find(x => x.i === i);
+  sput(id, i, on); if (on){ sput(id, "x", false); bumpStreak(); logIt(t.n + ": " + (step ? step.t : i)); }
+  save();
+  if (on && !was && full(target(id))) return secDone(id, before);
+  if (on && i === "pw" && !t.k.nd) toast("Bytt. " + doorTxt(guard().open) + " kvar.", 3200);
+  render(); renderSheet();
+}
+function secDone(id, before){
+  const el = document.querySelector(".panel .ph .av"); if (el) vanish(el.getBoundingClientRect(), "#7cf3d2");
+  save(); const g = guard(), keys = g.k1 === g.t1.length, t = target(id), was = sheet && sheet.t === "run";
+  toast(t && t.t === 1 && keys ? "Alla nycklar är säkrade. Det värsta är över." : (t ? t.n : "") + " är säkrat. " + doorTxt(g.open) + " kvar.", 3200);
+  try { navigator.vibrate && navigator.vibrate([20, 40, 30]); } catch (e) {}
+  render(); if (was) setTimeout(() => { if (sheet && sheet.t === "run") runNext(); }, 650); else renderSheet();
+}
+function rnd(n){ const a = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n; do crypto.getRandomValues(a); while (a[0] >= lim); return a[0] % n; }
+async function newWords(){
+  try { if (!WORDS) WORDS = await (await fetch("ord.json")).json(); } catch (e) { toast("Kunde inte hämta orden. Kolla nätet."); return; }
+  const w = []; while (w.length < 5){ const x = WORDS[rnd(WORDS.length)]; if (!w.includes(x)) w.push(x); }
+  WP = w.map((x, i) => i ? x : x[0].toUpperCase() + x.slice(1)).join("-") + "-" + (10 + rnd(90)); renderSheet();
+}
 const pinPad = (n, act) => '<div class="pinrow" id="pinrow">' + Array.from({length: 6}, (_, i) => '<i class="' + (i < n ? "f" : "") + '"></i>').join("") + '</div><div class="pad">' + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].map(d => d ? '<button data-a="' + act + '" data-d="' + d + '">' + d + "</button>" : "<span></span>").join("") + "</div>";
 
 /* ---------- händelser ---------- */
@@ -804,17 +1110,17 @@ async function backup(){
 function restore(e){
   const f = e.target.files && e.target.files[0]; if (!f) return;
   const r = new FileReader();
-  r.onload = async () => { try { const env = JSON.parse(r.result); const o = await decrypt(KEY, env, AAD_BK); sheet = {t: "confirm", title: "Läsa in kopian?", text: "Det du bockat av i telefonen nu ersätts med kopian (" + (o.log && o.log[0] ? "senast " + fmt(o.log[0][0]) : "utan logg") + ").", ok: "Läs in", fn: () => { S = Object.assign(blank(), o); logIt("Läste in en säkerhetskopia"); save(); sheet = null; render(); toast("Kopian är inläst"); }}; renderSheet(); } catch (x) { toast("Kopian går inte att läsa med den här nyckeln"); } };
+  r.onload = async () => { try { const env = JSON.parse(r.result); const o = await decrypt(KEY, env, AAD_BK); sheet = {t: "confirm", title: "Läsa in kopian?", text: "Det du bockat av i telefonen nu ersätts med kopian (" + (o.log && o.log[0] ? "senast " + fmt(o.log[0][0]) : "utan logg") + ").", ok: "Läs in", fn: () => { S = Object.assign(blank(), o); logIt("Läste in en säkerhetskopia"); save(); sheet = null; renderSheet(); render(); toast("Kopian är inläst"); }}; renderSheet(); } catch (x) { toast("Kopian går inte att läsa med den här nyckeln"); } };
   r.readAsText(f); e.target.value = "";
 }
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-a]"); if (!el) return;
   const A = el.dataset.a, k = el.dataset.k;
-  if (A === "bg"){ if (e.target === el){ sheet = null; renderSheet(); } return; }
+  if (A === "bg"){ if (e.target === el){ endRun(); sheet = null; renderSheet(); } return; }
   switch (A){
     case "tab": view = el.dataset.v; sheet = null; renderSheet(); render(); scrollTo(0, 0); break;
     case "open": sheet = {t: "acc", k}; renderSheet(); break;
-    case "close": sheet = null; renderSheet(); break;
+    case "close": endRun(); sheet = null; renderSheet(); break;
     case "lock": lock(); break;
     case "filter": filter = el.dataset.f; render(); break;
     case "step": { const a = st(k); setStep(k, el.dataset.s, !a.s[el.dataset.s]); break; }
@@ -825,7 +1131,7 @@ document.addEventListener("click", async e => {
     case "compose": sheet = {t: "compose", k, kind: el.dataset.kind || "erase", back: sheet}; renderSheet(); document.querySelector(".panel").scrollTop = 0; break;
     case "kind": sheet.kind = el.dataset.kind; renderSheet(); break;
     case "opt": sheet.o[el.dataset.o] = !sheet.o[el.dataset.o]; renderSheet(); break;
-    case "copyletter": { const it = byKey(sheet.k), L = letter(sheet.kind, it, sheet.o); copy(byKey(sheet.k).svc.gd && byKey(sheet.k).svc.gd.how === "form" ? L.b : "Subject: " + L.s + "\n\n" + L.b); break; }
+    case "copyletter": { const it = byKey(sheet.k), L = letter(sheet.kind, it, sheet.o); copy(byKey(sheet.k).svc.gd && byKey(sheet.k).svc.gd.how === "form" ? L.b : (it.svc.sv ? "Ämne: " : "Subject: ") + L.s + "\n\n" + L.b); break; }
     case "sent": { const it = byKey(sheet.k), kind = sheet.kind, a = st(sheet.k), before = status(it);
       if (kind === "remind"){ a.rem = Date.now(); logIt(it.name + ": påminnelse skickad"); }
       else { const sid = kind === "access" ? "req" : "mail"; if (kind === "access" && !a.na) a.na = true; a.s[sid] = Date.now(); bumpStreak(); logIt(it.name + ": " + (kind === "access" ? "begäran om ut-data skickad" : "GDPR-krav skickat")); }
@@ -833,7 +1139,7 @@ document.addEventListener("click", async e => {
       const due = dueOf(it); if (due && kind !== "remind") toast("Svar senast " + fmt(due) + ". Tryck Påminn mig för en kalenderhändelse.", 3600); break; }
     case "cal": sheet = {t: "cal", k, back: sheet}; renderSheet(); break;
     case "ics": icsFor(byKey(k)); break;
-    case "back": sheet = sheet && sheet.back ? sheet.back : null; renderSheet(); break;
+    case "back": WP = ""; sheet = sheet && sheet.back ? sheet.back : null; renderSheet(); break;
     case "batch": sheet = {t: "batch"}; renderSheet(); break;
     case "bstep": setStep(k, el.dataset.s, true); break;
     case "copylog": copy(S.log.map(l => ymd(l[0]) + " " + new Date(l[0]).toTimeString().slice(0, 5) + "  " + l[1]).join("\n")); break;
@@ -850,7 +1156,7 @@ document.addEventListener("click", async e => {
     case "addsug": { const x = (D.suggest || []).find(y => y[0] === el.dataset.n); if (!x) break; addSug(x); save(); render(); toast(x[0] + " ligger nu i listan"); break; }
     case "sugmail": sugMail = el.dataset.m; sugMore = {}; render(); break;
     case "sugmore": sugMore[el.dataset.g] = 1; render(); break;
-    case "addsuggroup": { const xs = openSug().filter(x => x[1] === el.dataset.g && (!sugMail || sugMailOf(x) === sugMail)); xs.forEach(addSug); save(); render(); toast(xs.length + " konton ligger nu i listan"); break; }
+    case "addsuggroup": { const xs = openSug().filter(x => x[1] === el.dataset.g && (!sugMail || sugMailOf(x) === sugMail)); xs.forEach(x => addSug(x, true)); if (xs.length) logIt(xs.length + " konton tillagda"); save(); render(); toast(xs.length + " konton ligger nu i listan"); break; }
     case "dropsug": { (S.dismissed || (S.dismissed = {}))[el.dataset.n] = Date.now(); save(); render(); break; }
     case "undrop": { S.dismissed = {}; save(); render(); toast("Alla förslag visas igen"); break; }
     case "gosug": { view = "list"; filter = "alla"; q = ""; sheet = null; renderSheet(); render(); setTimeout(() => { const s = $("#sug"); if (s) scrollTo(0, s.getBoundingClientRect().top + scrollY - 12); }, 60); break; }
@@ -867,7 +1173,31 @@ document.addEventListener("click", async e => {
     case "restore": $("#restorefile").click(); break;
     case "forget": sheet = {t: "confirm", title: "Glömma nyckeln?", text: "Appen låses och nyckeln tas bort från telefonen. Det du bockat av går bara att läsa igen med samma nyckel. Spara en kopia först om du är osäker.", ok: "Glöm nyckeln", fn: () => { lsDel(LS.key); lsDel(LS.wrap); cfg.pin = 0; saveCfg(); KEY = null; KEYRAW = null; D = null; S = null; sheet = null; renderSheet(); showKey(); }}; renderSheet(); break;
     case "confirmok": if (sheet && sheet.fn) sheet.fn(); break;
-    case "introok": S.intro = Date.now(); save(); sheet = null; renderSheet(); break;
+    case "introok": S.intro = Date.now(); save(); sheet = null; if (D.sec && !S.nyt) sheet = {t: "news"}; renderSheet(); break;
+    case "newsok": S.nyt = Date.now(); view = "safe"; seg = "pw"; sheet = null; runNext(); render(); scrollTo(0, 0); break;
+    case "newslater": S.nyt = Date.now(); save(); sheet = null; renderSheet(); render(); break;
+    case "goto": if (el.dataset.v === "batch"){ sheet = {t: "batch"}; renderSheet(); break; } view = el.dataset.v; if (el.dataset.g) seg = el.dataset.g; sheet = null; renderSheet(); render(); scrollTo(0, 0); break;
+    case "seg": seg = el.dataset.v; render(); scrollTo(0, 0); break;
+    case "fold": openG[el.dataset.g] = !openG[el.dataset.g]; render(); break;
+    case "sec": sheet = {t: "sec", k}; renderSheet(); break;
+    case "run": sheet = null; runNext(); break;
+    case "went": S.run = {k, t: Date.now(), run: sheet && sheet.t === "run"}; save(true); break;
+    case "sstep": secStep(k, el.dataset.s); break;
+    case "tskip": (sheet.skip || (sheet.skip = {}))[k] = 1; runNext(); break;
+    case "tno": sput(k, "no", true); secDone(k); break;
+    case "thas": sput(k, "no", false); sput(k, "has", true); save(); render(); renderSheet(); break;
+    case "tx": sput(k, "x", !sget(k).x); save(); if (sget(k).x && sheet && sheet.t === "run") runNext(); else { render(); renderSheet(); } break;
+    case "tdel": { const t = target(k); if (!t || !t.sug) break; addSug(t.sug); save(); const c = S.custom[S.custom.length - 1]; sheet = {t: "acc", k: "c/" + c.id}; render(); renderSheet(); break; }
+    case "words": sheet = {t: "words", back: sheet}; newWords(); break;
+    case "wnew": newWords(); break;
+    case "leakadd": sheet = {t: "leakadd"}; renderSheet(); break;
+    case "lkpw": { const n = $("#lk-n").value, d = $("#lk-d").value; sheet.pw = !sheet.pw; renderSheet(); $("#lk-n").value = n; $("#lk-d").value = d; break; }
+    case "leaksave": { const n = ($("#lk-n").value || "").trim(); if (!n){ toast("Skriv namnet på sajten"); break; } S.leakc.unshift({id: "u" + Date.now().toString(36), n, d: $("#lk-d").value.trim(), pw: sheet.pw ? 1 : 0, at: Date.now()}); logIt("Läcka tillagd: " + n); save(); sheet = null; renderSheet(); render(); toast(n + " ligger nu bland läckorna"); break; }
+    case "leakdel": S.leakc = S.leakc.filter(l => l.id !== k); delete S.leak[k]; save(); render(); break;
+    case "leakdone": if (S.leak[k]) delete S.leak[k]; else { S.leak[k] = Date.now(); bumpStreak(); toast(k.startsWith("m:") ? "Adressen är kollad" : "Snyggt. En läcka mindre att tänka på."); } save(); render(); break;
+    case "web": { const id = el.dataset.id, w = X().web.concat(X().locks).find(x => x.id === id), was = w ? webOn(w) : !!S.web[id]; if (was){ delete S.web[id]; if (w && w.q) delete S.quick[w.q]; } else { S.web[id] = Date.now(); bumpStreak(); if (w) logIt(w.t + ": klart"); toast("Klart. Ett spår mindre."); } save(); render(); break; }
+    case "kv": st(k).kv = Date.now(); save(); render(); renderSheet(); break;
+    case "addsugall": { const xs = openSug().filter(x => !/ehåll om/.test(x[2])); sheet = {t: "confirm", title: "Lägga in " + xs.length + " konton?", text: "De hamnar i listan med egna steg. Det du kanske vill behålla ligger kvar som förslag.", ok: "Lägg in alla", fn: () => { xs.forEach(x => addSug(x, true)); logIt(xs.length + " konton tillagda"); save(); sheet = null; renderSheet(); render(); toast(xs.length + " konton ligger nu i listan"); }}; renderSheet(); break; }
   }
 });
 document.addEventListener("input", e => {
@@ -906,12 +1236,14 @@ document.addEventListener("click", async e => {
   }
 });
 function lock(){
-  KEY = null; D = null; S = null; sheet = null; $("#sheets").innerHTML = "";
+  KEY = null; D = null; S = null; sheet = null; TG = null; WP = ""; mapWas = null; $("#sheets").innerHTML = "";
   if (lsGet(LS.wrap)) showPin("Spårlös är låst"); else lockShell('<h1>Låst</h1><p>Sätt en PIN-kod under Mer, så behövs den för att öppna appen.</p><div class="btns" style="justify-content:center"><button class="btn pri" id="reopen">Öppna</button></div>'), $("#reopen").onclick = boot;
 }
 function boot2(){
+  const r = S.run; if (r && Date.now() - r.t < 2 * 36e5 && D.sec) sheet = {t: r.run ? "run" : "sec", k: r.k, skip: {}};
   render();
   if (!S.intro){ sheet = {t: "intro"}; renderSheet(); }
+  else if (D.sec && !S.nyt && !sheet){ sheet = {t: "news"}; renderSheet(); }
 }
 async function boot(){
   const m = /[#&]nyckel=([A-Za-z0-9_-]{40,})/.exec(location.hash);
@@ -923,7 +1255,7 @@ async function boot(){
   showKey();
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden){ hiddenAt = Date.now(); if (cfg.curtain) document.body.classList.add("curtain"); }
+  if (document.hidden){ hiddenAt = Date.now(); if (S) save(true); if (cfg.curtain) document.body.classList.add("curtain"); }
   else { document.body.classList.remove("curtain"); if (D && +cfg.auto && hiddenAt && Date.now() - hiddenAt > cfg.auto * 60e3) lock(); else if (D) render(); }
 });
 window.addEventListener("pagehide", () => { if (cfg.curtain) document.body.classList.add("curtain"); });
