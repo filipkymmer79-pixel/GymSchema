@@ -410,7 +410,7 @@ const Ordnare = (function () {
   const plats = k => { const b = BOK.find(b => b.k === k); return b ? (Array.isArray(b.t) ? b.t : [b.t]) : null; };
   return {ladda, dela, nycklar, plats, lika, rena};
 })();
-const FIL = 'data.enc?v=9e57180fe6';
+const FIL = 'data.enc?v=9b1007ea68';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -786,7 +786,7 @@ const minns = () => { fore = JSON.stringify(S); };
 const delFor = (D, hm) => { let r = null; const m = minut(hm); for (const b of D.b) if (b.t && minut(b.t) <= m && (!r || minut(b.t) >= minut(r.t))) r = b; return r || D.b.find(b => b.t) || D.b[0]; };
 const nySak = o => Object.assign({id: '', x: '', n: '', imp: 0, kl: '', k: 0}, o);
 const galler = (r, dg) => !(r.fran && dg < r.fran) && !(r.vd && !r.vd.includes(new Date(dg + 'T12:00').getDay()));          // gäller den dagliga raden just den dagen
-const infoga = (D, e) => { const b = delFor(D, e.b), i = e.forst ? 0 : e.efter ? b.s.findIndex(s => s.rut === e.efter || s.id === e.efter) + 1 || b.s.length : b.s.length; b.s.splice(i, 0, nySak(Object.assign({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''}, e.m != null ? {m: e.m} : {}, e.rut ? {rut: e.rut} : {}, e.av ? {av: e.av} : {}))); };
+const infoga = (D, e) => { const b = delFor(D, e.b), i = e.forst ? 0 : e.efter ? b.s.findIndex(s => s.rut === e.efter || s.id === e.efter) + 1 || b.s.length : b.s.length; b.s.splice(i, 0, nySak(Object.assign({id: e.id, x: e.x, n: e.n || '', imp: e.imp || 0, kl: e.kl || ''}, e.m != null ? {m: e.m} : {}, e.rut ? {rut: e.rut} : {}, e.av ? {av: e.av} : {}, e.tel ? {tel: e.tel} : {}))); };
 function skapaDag(dag) {
   const D = {n: '', b: P.mall.map(([t, n], i) => ({id: 'm' + i, t, n, s: []}))}, X = (P.extra || {})[dag];
   for (const r of S.rut) if (galler(r, dag) && !(X && X.s.some(e => (e.av || []).includes(r.id)))) delFor(D, r.b).s.push(nySak({id: dag + ':' + r.id, x: r.x, n: r.n || '', imp: r.imp || 0, kl: r.kl || '', rut: r.id}));
