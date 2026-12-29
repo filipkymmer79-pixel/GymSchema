@@ -437,6 +437,20 @@ html.mork #toast{background:#fff;color:#000}
 .tomt{padding:26px 0;color:var(--svag)}
 @media (max-width:350px){h1{font-size:50px}h2{font-size:26px}.rtinfo h1{font-size:30px}.stort{font-size:24px}.sida .band h1{font-size:min(50px,14vw)!important}.ratter{gap:18px 8px;padding:16px 14px 0}.ratt{font-size:13.5px}.vk span,.vk span>svg.r{width:74px;height:74px}.himmel .antal b{font-size:66px}.himmel .antal{width:96px}.ikvall .tallrik{width:206px;height:206px;right:-54px}.ikvall .om{margin-top:104px;max-width:232px}.mal{font-size:13.5px;padding:7px}.kort b{font-size:29px}.nu h2{font-size:27px}.nu .bild{width:88px;height:88px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.kopg>summary h2{font-size:22px}
+.kopg>summary small{display:block;color:var(--svag);font-size:15.5px;margin-top:1px}
+.kopg>.block{padding:0 0 8px}
+.kopg .sak:last-child{border-bottom:0}
+.kopg:last-of-type{border-bottom:0}
+.hela{padding:0}
+.hela>summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:start;padding:12px 0;cursor:pointer;list-style:none}
+.hela>summary::-webkit-details-marker{display:none}
+.hela>summary svg{width:24px;height:24px;margin-top:2px;color:var(--svag);transition:transform .2s}
+.hela[open]>summary svg{transform:rotate(180deg)}
+.hela .tidrad{grid-template-columns:52px 1fr;padding:6px 0}
+.hela .tidrad.rad{display:block}
+.hela .tidrad.rad time{display:block;color:var(--ring)}
+.hela .tidrad:last-child{padding-bottom:16px}
 </style>
 </head>
 <body>
@@ -448,7 +462,7 @@ html.mork #toast{background:#fff;color:#000}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=921348073b", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=e01ef253d0"};
+const FIL={"data": "data.enc?v=f7d86c4c16", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=e01ef253d0"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='bra.v1',LK='bra.k';
@@ -652,6 +666,22 @@ const SP={
  ratt:()=>skiva('#2F4858')+`<circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-width="9.500"/>`+linje('M20 45Q50 38 80 45','#fff',8)+linje('M50 50V80','#fff',9)+skiva('#FFC61A',11.5),
  mik:()=>skiva('#FF9DC8')+`<path d="M50 60V80M36 85H64" stroke="#4A2A6A" stroke-width="6.500" stroke-linecap="round"/><path d="M29 46A21 21 0 0 0 71 46" fill="none" stroke="#4A2A6A" stroke-width="6" stroke-linecap="round" transform="translate(0 2)"/><rect x="37" y="13" width="26" height="45" rx="13" fill="#4A2A6A"/>`+linje('M45 25H55M45 34H55M45 43H55','#FF9DC8',3.6),
  bastu:()=>skiva('#E9C79A')+`<path d="M28 48Q50 10 72 48" fill="none" stroke="#5E2F12" stroke-width="5.500"/><path d="M59 52L82 21" stroke="#FFF6E6" stroke-width="7" stroke-linecap="round"/><path d="M25 46H75L69.500 80Q68.500 86 62.500 86H37.500Q31.500 86 30.500 80Z" fill="#8A4B1F"/><ellipse cx="50" cy="47" rx="25" ry="6.500" fill="#9ED3E6"/>`+linje('M29.500 60Q50 65 70.500 60','#5E2F12',5)+linje('M32 74Q50 79 68 74','#5E2F12',5),
+ paket:()=>skiva('#F28A1C')+`<path d="M20 38L50 24L80 38V70L50 84L20 70Z" fill="#FFE1B8"/>`+linje('M20 38L50 52L80 38M50 52V84M35 31L65 45V56','#9A4B00',4.5),
+ lada:()=>skiva('#0B7A85')+`<rect x="21" y="42" width="58" height="36" rx="8" fill="#CFEFF2"/><path d="M28 66Q40 54 52 64T72 60V68Q72 72 68 72H32Q28 72 28 68Z" fill="#7FC241"/><rect x="16" y="31" width="68" height="14" rx="5" fill="#fff"/><circle cx="50" cy="38" r="4" fill="#0B7A85"/>`,
+ mugg:()=>skiva('#1F4E5F')+`<path d="M68 40H74Q85 40 85 51V54Q85 67 68 67" fill="none" stroke="#E69A62" stroke-width="7"/><path d="M22 27H69V72Q69 81 60 81H31Q22 81 22 72Z" fill="#C9682F"/><ellipse cx="45.500" cy="27" rx="23.500" ry="6" fill="#F0B183"/><g fill="#E69A62">${[[32,44],[45,44],[58,44],[38,56],[52,56],[32,68],[45,68],[58,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>`,
+ matt:()=>skiva('#E681B4')+linje('M43 51L72 22','#fff',8)+linje('M66 64L80 42','#fff',6)+`<circle cx="32" cy="62" r="16" fill="#fff"/><circle cx="32" cy="62" r="9" fill="#D9DDE3"/><circle cx="61" cy="72" r="10" fill="#fff"/><circle cx="61" cy="72" r="5" fill="#D9DDE3"/>`,
+ tunga:()=>skiva('#FF9BB0')+linje('M30 80L34 36Q36 20 50 20Q64 20 66 36L70 80','#B4561F',8.5)+linje('M43 29Q46 26.500 50 26.500','#F0B183',3),
+ rulle:()=>skiva('#FFC61A')+`<g transform="rotate(-24 50 50)"><rect x="17" y="35" width="66" height="30" rx="15" fill="#0A0A0A"/><ellipse cx="72" cy="50" rx="10" ry="15" fill="#4A4A4A"/><ellipse cx="72" cy="50" rx="4.500" ry="7" fill="#FFC61A"/></g>`,
+ brada:()=>skiva('#1F7A48')+`<circle cx="50" cy="65" r="15" fill="#F5D9A8"/><circle cx="50" cy="65" r="5.500" fill="#1F7A48"/>`+linje('M17 58L83 38','#E0AE7C',9.5),
+ tennis:()=>skiva('#C6D92B')+linje('M21 13Q46 50 21 87M79 13Q54 50 79 87','#fff',6),
+ grepp:()=>skiva('#A3122E')+`<circle cx="50" cy="31" r="11" fill="none" stroke="#fff" stroke-width="5"/>`+linje('M41 41L28 78M59 41L72 78','#FFD24A',11),
+ vast:()=>skiva('#B5C21F')+`<path d="M30 20H40V30Q50 37 60 30V20H70L76 41V77Q76 82 71 82H29Q24 82 24 77V41Z" fill="#26300A"/><rect x="33" y="47" width="34" height="24" rx="4" fill="#DDE66B"/>`+linje('M34 55H66M34 63H66','#26300A',2.6),
+ horlur:()=>skiva('#0A0A0A')+`<path d="M22 34a12 12 0 1 1 20 9v28a5 5 0 0 1-10 0V46a12 12 0 0 1-10-12Z" fill="#fff"/><path d="M78 34a12 12 0 1 0-20 9v28a5 5 0 0 0 10 0V46a12 12 0 0 0 10-12Z" fill="#fff"/><circle cx="33" cy="34" r="4.500" fill="#0A0A0A"/><circle cx="67" cy="34" r="4.500" fill="#0A0A0A"/>`,
+ panel:()=>skiva('#2F4858')+`<rect x="23" y="23" width="54" height="54" rx="10" fill="#fff"/><rect x="29.500" y="29.500" width="41" height="41" rx="6" fill="#0A0A0A"/><circle cx="41" cy="42" r="6" fill="#FFC61A"/><rect x="51" y="37" width="14" height="10" rx="3" fill="#7DB8FF"/><rect x="35" y="55" width="30" height="9" rx="4.500" fill="#8CC63F"/>`,
+ nfc:()=>skiva('#7B55C7')+linje('M55 35Q66 45 66 58M63 25Q79 39 79 58','#fff',6)+`<circle cx="36" cy="59" r="18" fill="#fff"/><circle cx="36" cy="59" r="6.500" fill="#7B55C7"/>`,
+ prat:()=>skiva('#4A2A6A')+`<path d="M25 26H75Q84 26 84 35V57Q84 66 75 66H52L36 80V66H25Q16 66 16 57V35Q16 26 25 26Z" fill="#fff"/><g fill="#4A2A6A"><circle cx="35" cy="46" r="4.600"/><circle cx="50" cy="46" r="4.600"/><circle cx="65" cy="46" r="4.600"/></g>`,
+ tacke:()=>skiva('#8FA1F2')+`<rect x="19" y="27" width="62" height="49" rx="9" fill="#fff"/><path d="M19 43.500H81M19 59.500H81M39.500 27V76M60.500 27V76" stroke="#8FA1F2" stroke-width="4"/>`,
+ dorr:()=>skiva('#8CC63F')+`<rect x="31" y="17" width="38" height="67" rx="3" fill="#fff"/><g fill="none" stroke="#B9CDA0" stroke-width="3"><rect x="38" y="25" width="24" height="21" rx="1.500"/><rect x="38" y="55" width="24" height="21" rx="1.500"/></g><circle cx="62.500" cy="50.500" r="3.200" fill="#2B4A10"/>`,
  ren:()=>skiva('#1668C4')+linje('M26 53L43 69L75 33','#fff',13),
  tallrik:()=>skiva('#fff')+`<circle cx="50" cy="50" r="48" fill="none" stroke="#D8D8D4" stroke-width="4"/><circle cx="50" cy="50" r="31" fill="none" stroke="#D8D8D4" stroke-width="4"/>`
 };
@@ -1171,18 +1201,23 @@ function varorHtml(M=matlista()){
 }
 /* sakerna */
 const sakGaller=k=>galler(k.om),vantaNu=k=>galler(k.nar);
-function nuSaker(){return [...D.kop.nu.filter(sakGaller),...D.kop.vanta.filter(vantaNu),...D.kop.saknas.filter(k=>S.lager['m-'+k.id]),...D.kop.hemma.filter(h=>S.lager[h.id]).map(h=>({...h,d:h.m,slut:1})),...S.kopEgna.map(e=>({...e,egen:1,ik:'kasse'}))]}
-const pris=k=>k.pris?`${k.fran?'från ':''}${k.pris} kr`:'';
+const sovTill=id=>(S.sov||{})[id]||'',sover=k=>sovTill(k.id)>dagNu().iso;
+const allaNu=()=>[...D.kop.nu.filter(sakGaller),...D.kop.vanta.filter(vantaNu),...D.kop.saknas.filter(k=>S.lager['m-'+k.id]),...D.kop.hemma.filter(h=>S.lager[h.id]).map(h=>({...h,d:h.m,slut:1})),...S.kopEgna.map(e=>({...e,egen:1,ik:'kasse'}))];
+function nuSaker(){return allaNu().filter(k=>!sover(k))}
+const kronor=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+' kr';
+const pris=k=>k.pris?`${k.fran?'från ':''}${kronor(k.pris)}`:'';
 function sakHtml(k,typ){
-  const kopt=S.kop[k.id];return `<div class="sak f-kop">${k.p?storImg(k.p,'rundbild'):sp(k.ik||'kasse')}<h3>${esc(k.t)}</h3><p>${esc(k.d||'')}</p>${k.pris||k.b?`<span class="pris">${[pris(k),k.b].filter(Boolean).map(esc).join(/^[a-zåäö]/.test(k.b||'')?' på ':' hos ')}</span>`:''}<div class="knr">${typ==='nu'?`<button class="kn liten farg" data-g="kopt|${esc(k.id)}">${ik('bock')}Köpt</button>`:''}${typ==='saknas'?`<button class="kn liten farg" data-g="saknar|${k.id}" aria-label="Nej, jag saknar ${esc(k.t)}">Nej</button><button class="kn liten tom" data-g="har|${k.id}" aria-label="Ja, jag har ${esc(k.t)}">Ja</button>`:''}${k.u?lank(k.u,'Visa'):''}${k.egen?`<button class="kn liten tom" data-g="egensakbort|${k.id}">Ta bort</button>`:''}</div></div>`;
+  const kopt=S.kop[k.id];return `<div class="sak f-kop">${k.p?storImg(k.p,'rundbild'):sp(k.ik||'kasse')}<h3>${esc(k.t)}</h3><p>${esc(k.d||'')}</p>${k.pris||k.b?`<span class="pris">${[pris(k),k.b].filter(Boolean).map(esc).join(/^[a-zåäö]/.test(k.b||'')?' på ':' hos ')}</span>`:''}<div class="knr">${typ==='nu'?`<button class="kn liten farg" data-g="kopt|${esc(k.id)}">${ik('bock')}${esc(k.kn||'Köpt')}</button>`:''}${typ==='saknas'?`<button class="kn liten farg" data-g="saknar|${k.id}" aria-label="Nej, jag saknar ${esc(k.t)}">Nej</button><button class="kn liten tom" data-g="har|${k.id}" aria-label="Ja, jag har ${esc(k.t)}">Ja</button>`:''}${k.u?lank(k.u,'Visa'):''}${typ==='nu'&&k.pris>=500&&k.gr!=='slut'?`<button class="kn liten tom" data-g="sovpa|${esc(k.id)}">Vänta en vecka</button>`:''}${k.egen?`<button class="kn liten tom" data-g="egensakbort|${k.id}">Ta bort</button>`:''}</div></div>`;
 }
 function narText(n){if(n.efter) return 'Efter '+datum(plusDagar(n.efter,-1));if(n.fran) return 'I '+MANN[+n.fran.slice(0,2)-1];return ''}
+const kopGrupp=L=>D.kop.gr.map(([g,n,pa])=>{const M=L.filter(k=>(k.gr||'')===g),s=M.reduce((a,k)=>a+(k.pris||0),0),id='kop:'+g;if(!M.length) return '';if(pa&&!kopVikt.has(g)){kopVikt.add(g);FALL.add(id)}return `<details class="fall kopg" data-fall="${id}" ${FALL.has(id)?'open':''}><summary><span><h2>${esc(n)}</h2><small>${M.length} ${M.length===1?'sak':'saker'}${s?', '+kronor(s):''}</small></span>${ik('ner')}</summary><div class="block">${M.map(k=>sakHtml(k,'nu')).join('')}</div></details>`}).join('');
+const kopVikt=new Set();
 function sakerHtml(){
-  const L=nuSaker().filter(k=>!S.kop[k.id]||k.slut),sum=L.reduce((a,k)=>a+(k.pris||0),0),kopta=[...D.kop.nu,...D.kop.vanta,...D.kop.saknas,...S.kopEgna].filter(k=>S.kop[k.id]),v=D.kop.vanta.filter(k=>!vantaNu(k)&&!S.kop[k.id]);
-  return `<div class="del f-kop"><h2>Köp nu</h2>${L.length?`${sum?`<p>Ungefär ${sum} kronor.</p>`:''}${L.map(k=>sakHtml(k,'nu')).join('')}`:'<p>Du har allt du behöver just nu.</p>'}
+  const L=nuSaker().filter(k=>!S.kop[k.id]||k.slut),sum=L.reduce((a,k)=>a+(k.pris||0),0),kopta=[...D.kop.nu,...D.kop.vanta,...D.kop.saknas,...S.kopEgna].filter(k=>S.kop[k.id]),v=D.kop.vanta.filter(k=>!vantaNu(k)&&!S.kop[k.id]),z=allaNu().filter(k=>sover(k)&&!S.kop[k.id]);
+  return `<div class="del f-kop"><h2>Köp nu</h2>${L.length?`${sum?`<p>Ungefär ${kronor(sum).replace(' kr',' kronor')}.${L.some(k=>k.gr==='betala')?' Betala räkningarna först och köp sedan en sak i taget.':''}</p>`:''}${kopGrupp(L)}`:'<p>Du har allt du behöver just nu.</p>'}
    <div class="tillrad"><input id="nysak" placeholder="Något eget du ska köpa" maxlength="80" autocomplete="off" enterkeyhint="done" data-e="nysak" aria-label="Något eget du ska köpa"><button class="rund" style="width:50px;height:50px" data-g="nysak" aria-label="Lägg till">${ik('plus')}</button></div></div>
   <div class="del f-kop"><h2>Har du det här?</h2><p>Köp bara om du saknar det.</p>${D.kop.saknas.filter(k=>!S.lager['m-'+k.id]&&!S.kop[k.id]).map(k=>sakHtml(k,'saknas')).join('')||'<p>Klart.</p>'}</div>
-  ${v.length?`<div class="del f-kop"><h2>Vänta med</h2><p>De hamnar under Köp nu av sig själva när det är dags.</p>${v.map(k=>`<div class="traff" style="cursor:default">${sp(k.ik)}<span><b>${esc(k.t)}</b><br><small>${esc(k.d)}</small></span></div>`).join('')}</div>`:''}
+  ${v.length||z.length?`<div class="del f-kop"><h2>Vänta med</h2><p>De hamnar under Köp nu av sig själva när det är dags.</p>${z.map(k=>`<div class="sak f-kop">${sp(k.ik||'kasse')}<h3>${esc(k.t)}</h3><p>Kommer tillbaka ${datum(sovTill(k.id))}. Vill du ha den då också köper du den.</p><div class="knr"><button class="kn liten tom" data-g="sovav|${esc(k.id)}">Ta tillbaka nu</button></div></div>`).join('')}${v.map(k=>`<div class="traff" style="cursor:default">${sp(k.ik)}<span><b>${esc(k.t)}</b><br><small>${esc(k.d)}</small></span></div>`).join('')}</div>`:''}
   <div class="del f-kop"><h2>Det du redan har</h2><p>Tryck på Slut när något tar slut.</p>${D.kop.hemma.map(h=>`<div class="vara" style="grid-template-columns:44px 1fr auto">${sp(h.ik)}<div><b>${esc(h.t)}</b><small>${esc(h.m)}</small></div><button class="val" aria-pressed="${!!S.lager[h.id]}" data-g="slut|${h.id}">Slut</button></div>`).join('')}</div>
   <div class="del f-kop"><h2>Hoppa över</h2>${D.kop.hoppa.filter(h=>galler(h[2])).map(h=>`<div class="par"><b>${esc(h[0])}</b><small>${esc(h[1])}</small></div>`).join('')}</div>
   ${kopta.length?`<div class="del f-kop"><h2>Klart</h2>${kopta.map(k=>`<div class="vara klar">${ringKn(k.id,1,k.t,'okopt')}<b>${esc(k.t)}</b><span>${k.pris?k.pris+' kr':''}</span></div>`).join('')}</div>`:''}`;
@@ -1199,11 +1234,13 @@ G.egenvarabort=([id])=>{const i=S.hd.egna.findIndex(e=>e.id===id),b=S.hd.egna.sp
 G.handlat=(a,el)=>{const gammal=JSON.stringify(S.hd);S.hd.klar={};S.hd.egna=S.hd.egna.filter(e=>!e.k);spara();veckoPlus('handla',0,el);rita(1);scrollTo(0,0);toast('Handlat. Listan är tom igen.',()=>{S.hd=JSON.parse(gammal);veckoMinus('handla');spara();rita(1)})};
 G.delalista=()=>{const M=matlista(),r=[];if(S.hd.egna.some(e=>!e.k)) r.push('EGET',...S.hd.egna.filter(e=>!e.k).map(e=>'- '+e.t),'');for(const [s,n] of D.mat.sek){const L=[...M.keys()].filter(i=>D.mat.r[i].s===s&&!D.mat.r[i].sk&&!S.hd.klar[i]);if(L.length) r.push(n.toUpperCase(),...L.map(i=>'- '+D.mat.r[i].n+', '+mangd(i,M.get(i).m,1)),'')}const sk=[...M.keys()].filter(i=>D.mat.r[i].sk&&!S.hd.klar[i]);if(sk.length) r.push('KOLLA HEMMA','- '+sk.map(i=>D.mat.r[i].n).join(', '));dela('Handla',r.join('\n').trim())};
 G.kopt=([id],el)=>{const h=D.kop.hemma.find(h=>h.id===id);if(h){delete S.lager[id];iBurken('k:'+id+Date.now()%1e6,'Köpte '+liten(h.t),h.ik,'kop',el);spara();rita(1);toast('Köpt.',()=>{S.lager[id]=1;spara();rita(1)});return}const k=nuSaker().find(k=>k.id===id);S.kop[id]=1;iBurken('k:'+id,k.egen?k.t:'Köpte '+k.t,k.ik||'bubbla','kop',el);spara();setTimeout(()=>rita(1),lugntLage()?0:380);toast('Köpt.',()=>{delete S.kop[id];urBurken('k:'+id);spara();rita(1)})};
+G.sovpa=([id])=>{S.sov=S.sov||{};S.sov[id]=plusDagar(dagNu().iso,7);spara();rita(1);toast('Den kommer tillbaka '+datum(S.sov[id])+'.',()=>{delete S.sov[id];spara();rita(1)})};
+G.sovav=([id])=>{if(S.sov) delete S.sov[id];spara();rita(1)};
 G.okopt=([id])=>{delete S.kop[id];urBurken('k:'+id);spara();rita(1)};
-G.saknar=([id])=>{S.lager['m-'+id]=1;spara();rita(1);toast('Den står under Köp nu.',()=>{delete S.lager['m-'+id];spara();rita(1)})};
+G.saknar=([id])=>{FALL.add('kop:');S.lager['m-'+id]=1;spara();rita(1);toast('Den står under Köp nu.',()=>{delete S.lager['m-'+id];spara();rita(1)})};
 G.har=([id])=>{S.kop[id]=1;spara();rita(1);toast('Bra, då är den klar.',()=>{delete S.kop[id];spara();rita(1)})};
-G.slut=([id])=>{S.lager[id]=S.lager[id]?0:1;spara();rita(1);if(S.lager[id]) toast('Den står under Köp nu.')};
-G.nysak=()=>{const i=$('#nysak'),t=i.value.trim();if(!t) return i.focus();S.kopEgna.push({id:'y'+Date.now().toString(36),t,d:''});spara();rita(1)};
+G.slut=([id])=>{FALL.add('kop:');S.lager[id]=S.lager[id]?0:1;spara();rita(1);if(S.lager[id]) toast('Den står under Köp nu.')};
+G.nysak=()=>{const i=$('#nysak'),t=i.value.trim();if(!t) return i.focus();FALL.add('kop:');S.kopEgna.push({id:'y'+Date.now().toString(36),t,d:''});spara();rita(1)};
 G.egensakbort=([id])=>{const i=S.kopEgna.findIndex(e=>e.id===id),b=S.kopEgna.splice(i,1)[0];spara();rita(1);toast('Borttagen.',()=>{S.kopEgna.splice(i,0,b);spara();rita(1)})};
 const kopMarke=()=>{};
 /* ---- Allt: varje del, sök, böcker och videor ---- */
@@ -1319,7 +1356,7 @@ G.bokfraga=()=>{let visa=0;const l=oppna('ark',()=>{const F=bokFragor();if(!F.le
 
 /* ---- videor ---- */
 let vidFilter='';
-const videoHtml=()=>D.videor.map(([g,L])=>`<h2>${esc(g)}</h2>${L.map(([n,t])=>`<div class="par"><b>${esc(n)}</b>${t}</div>`).join('')}`).join('');
+const videoHtml=()=>D.videor.map(([g,L])=>`<h2>${esc(g)}</h2>${L.map(([n,t,h])=>h?`<details class="par hela"><summary><span><b>${esc(n)}</b>${t}</span>${ik('ner')}</summary>${h.map(([a,b])=>`<div class="tidrad ${/^\d/.test(a)?'':'rad'}"><time>${esc(a)}</time><span>${esc(b)}</span></div>`).join('')}</details>`:`<div class="par"><b>${esc(n)}</b>${t}</div>`).join('')}`).join('');
 /* ---- Jag: hyllan, vision board, mål, journal, läget och inställningar ---- */
 async function delaFil(blob,namn,typ,titel){
   const f=new File([blob],namn,{type:typ});
