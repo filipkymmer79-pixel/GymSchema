@@ -401,6 +401,7 @@ html.mork .dra{background:#F7B718;color:#000}
 .prick i.pa{opacity:1}
 .tva{position:relative;width:min(290px,72vw);aspect-ratio:1}
 .tva img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px}
+@media (max-height:640px){.tva{width:min(230px,33vh)}.mitten{gap:11px;padding:8px 0}.nedr{font-size:66px}}
 .tva.rorl img+img{animation:blink 1.8s steps(1) infinite}
 @keyframes blink{0%{opacity:0}50%{opacity:1}}
 .nedr{font:400 92px/.9 Capra;font-variant-numeric:tabular-nums}
@@ -440,6 +441,7 @@ html.mork #toast{background:#fff;color:#000}
 .kopg>summary h2{font-size:22px}
 .kopg>summary small{display:block;color:var(--svag);font-size:15.5px;margin-top:1px}
 .kopg>.block{padding:0 0 8px}
+.kopg>.block>p{color:var(--svag);padding-bottom:4px}
 .kopg .sak:last-child{border-bottom:0}
 .kopg:last-of-type{border-bottom:0}
 .hela{padding:0}
@@ -462,7 +464,7 @@ html.mork #toast{background:#fff;color:#000}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=f7d86c4c16", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=e01ef253d0"};
+const FIL={"data": "data.enc?v=8559119342", "s": "s.enc?v=ce5587f668", "l": "l.enc?v=a86cca90e4"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='bra.v1',LK='bra.k';
@@ -484,7 +486,7 @@ const minAv=t=>{const [h,m]=t.split(':').map(Number);return (h<4?h+24:h)*60+m};
 const klocka=(ms=Date.now())=>{const d=new Date(ms);return tva(d.getHours())+':'+tva(d.getMinutes())};
 const kl=(ms=Date.now())=>klocka(ms).replace(':','.');
 const ms2=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600);return h?h+':'+tva(Math.floor(s%3600/60))+':'+tva(s%60):Math.floor(s/60)+':'+tva(s%60)};
-const minuter=n=>n+(n===1?' minut':' minuter');
+const minuter=n=>n>0&&n<1?Math.round(n*60)+' sekunder':n+(n===1?' minut':' minuter');
 
 /* ---- det som sparas ---- */
 const TOMT=()=>({v:1,lage:{},d:{},vecka:{},eng:{},kast:{},plan:{},pers:3,hj:[],hd:{av:[],klar:{},egna:[]},kop:{},kopEgna:[],lager:{},bok:{},mal:{},malEgna:[],video:{},vis:{dolj:[]},tim:[],sedd:{},alltid:[],kur:{},mage:{i:0,d:'',g:{},av:0},vx:{},mdag:null,op:{},ljud:1,tema:'auto'});
@@ -682,6 +684,16 @@ const SP={
  prat:()=>skiva('#4A2A6A')+`<path d="M25 26H75Q84 26 84 35V57Q84 66 75 66H52L36 80V66H25Q16 66 16 57V35Q16 26 25 26Z" fill="#fff"/><g fill="#4A2A6A"><circle cx="35" cy="46" r="4.600"/><circle cx="50" cy="46" r="4.600"/><circle cx="65" cy="46" r="4.600"/></g>`,
  tacke:()=>skiva('#8FA1F2')+`<rect x="19" y="27" width="62" height="49" rx="9" fill="#fff"/><path d="M19 43.500H81M19 59.500H81M39.500 27V76M60.500 27V76" stroke="#8FA1F2" stroke-width="4"/>`,
  dorr:()=>skiva('#8CC63F')+`<rect x="31" y="17" width="38" height="67" rx="3" fill="#fff"/><g fill="none" stroke="#B9CDA0" stroke-width="3"><rect x="38" y="25" width="24" height="21" rx="1.500"/><rect x="38" y="55" width="24" height="21" rx="1.500"/></g><circle cx="62.500" cy="50.500" r="3.200" fill="#2B4A10"/>`,
+
+ shakebla:()=>skiva('#F7B718')+linje('M57 37L68 9','#0B7A85',5.5)+`<path d="M27 32H73L67 82Q66 88 60 88H40Q34 88 33 82Z" fill="#fff"/><path d="M30.500 44H69.500L64.700 80Q64.200 84 60 84H40Q35.800 84 35.300 80Z" fill="#5B8FE8"/><circle cx="43" cy="57" r="3.600" fill="#3C4C96"/><circle cx="56" cy="65" r="3.600" fill="#3C4C96"/><circle cx="47" cy="74" r="3" fill="#3C4C96"/>`,
+ burkbla:()=>skiva('#8FD3F4')+`<rect x="30" y="20" width="40" height="13" rx="4" fill="#0A0A0A"/><rect x="26" y="35" width="48" height="46" rx="10" fill="#fff"/><path d="M26 55Q38 48 50 55T74 55V71Q74 81 64 81H36Q26 81 26 71Z" fill="#1F55D6"/>`,
+ burkrod:()=>skiva('#F9B09B')+`<rect x="30" y="20" width="40" height="13" rx="4" fill="#5E2F12"/><rect x="26" y="35" width="48" height="46" rx="10" fill="#fff"/><path d="M26 55Q38 48 50 55T74 55V71Q74 81 64 81H36Q26 81 26 71Z" fill="#D8412B"/>`,
+ kanna:()=>skiva('#D6246E')+`<path d="M70 38H76Q86 38 86 49V56Q86 67 76 67H69" fill="none" stroke="#fff" stroke-width="7"/><path d="M19 27L31 32V22H69Q72 22 72 26V76Q72 83 65 83H37Q30 83 30 76V41Z" fill="#DDE3E8"/><path d="M38 28V77" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`+linje('M58 40H66M61 50H66M58 60H66M61 70H66','#7F8C96',3.2),
+ mask:()=>skiva('#8FA1F2')+linje('M8 47L24 44M92 47L76 44','#0A0A0A',6)+`<path d="M21 38Q50 26 79 38Q86 41 85 50Q83 67 67 67Q56 67 50 57Q44 67 33 67Q17 67 15 50Q14 41 21 38Z" fill="#0A0A0A"/>`+linje('M26 50Q33 57 41 50M59 50Q67 57 74 50','#8FA1F2',3.6),
+ plagg:()=>skiva('#efe4cc')+`<path d="M36 25Q50 13 64 25L82 37L75 58L68 54V81H32V54L25 58L18 37Z" fill="#16233f" stroke="#16233f" stroke-width="4" stroke-linejoin="round"/><path d="M39 28Q50 41 61 28Q50 20 39 28Z" fill="#efe4cc"/>`+linje('M40 81V68Q50 63 60 68V81','#efe4cc',3.4)+linje('M46 37V46M54 37V46','#efe4cc',2.8),
+ nal:()=>skiva('#1F7A48')+linje('M26 76L68 28','#fff',6)+`<ellipse cx="70.500" cy="25" rx="4" ry="8.500" transform="rotate(41 70.500 25)" fill="none" stroke="#fff" stroke-width="4.200"/>`+linje('M72 24Q92 42 72 56T56 82','#FFC61A',4),
+ lapp:()=>skiva('#d22f3c')+`<path d="M24 34H76V66H24Z" fill="#fff"/>`+linje('M30 40V60M70 40V60','#d22f3c',2.6)+linje('M40 46H60M43 54H57','#16233f',4),
+ stampel:()=>skiva('#1668C4')+`<circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="6"/>`+linje('M43 65V36H52Q60 36 60 43.500T52 51H43M52 51L61 65','#fff',6),
  ren:()=>skiva('#1668C4')+linje('M26 53L43 69L75 33','#fff',13),
  tallrik:()=>skiva('#fff')+`<circle cx="50" cy="50" r="48" fill="none" stroke="#D8D8D4" stroke-width="4"/><circle cx="50" cy="50" r="31" fill="none" stroke="#D8D8D4" stroke-width="4"/>`
 };
@@ -1058,10 +1070,11 @@ const tal=v=>{const h=Math.floor(v+.001),b=Math.round((v-h)*4)/4;return b===1?St
 function mangd(id,v,kop){
   const e=D.mat.r[id].e;if(!e) return '';
   if(e==='g'){v=kop?Math.ceil(v/50)*50:v<50?Math.round(v/5)*5:Math.round(v/10)*10;return v>=1000?(Math.round(v/100)/10).toString().replace('.',',')+' kg':v+' g'}
+  if(kop&&e==='dl'&&v>=10&&D.mat.r[id].s==='mejeri') return (Math.ceil(v/5)/2).toString().replace('.',',')+' liter';
   if(kop) v=Math.ceil(v-.01);if(e==='st') return tal(v)+(kop?' st':'');
   return tal(v)+' '+(v>1&&PL[e]?PL[e]:e);
 }
-function ingredienser(r,pers){const M=new Map();const p=(id,m)=>M.set(id,(M.get(id)||0)+m*(r.lada?1:pers/2));for(const [k,f] of delLista(r)) for(const [id,m] of k.i) p(id,m*f);for(const [id,m] of r.x||[]) p(id,m);return M}
+function ingredienser(r,pers){const M=new Map();const p=(id,m)=>M.set(id,(M.get(id)||0)+m*(r.lada||r.en?1:pers/2));for(const [k,f] of delLista(r)) for(const [id,m] of k.i) p(id,m*f);for(const [id,m] of r.x||[]) p(id,m);return M}
 let matFilter='alla',matSok='';
 const FILT=()=>[['alla','Alla'],['hjarta','Mina hjärtan'],['magen',D.mt.filt],['snabbt','Under 25 minuter'],...D.mat.kat];
 function filtrera(f,sok){const q=norm(sok).split(/\s+/).filter(Boolean),L=D.mat.ratter.filter(r=>(f==='alla'||(f==='hjarta'?S.hj.includes(r.id):f==='snabbt'?rattTid(r)<25:f==='magen'?magRatt(r):r.k===f))&&(!q.length||q.every(w=>rattText(r).includes(w))));return f==='magen'?L.sort((a,b)=>(b.k==='mage')-(a.k==='mage')||rattVaxter(b).length-rattVaxter(a).length):L}
@@ -1085,8 +1098,8 @@ G.veckodag=([iso])=>{const q=middagen(iso);oppna('ark',()=>`<h2>${stor(DAGN[dagA
 // stänger det översta och öppnar något annat
 G.bytlag=([f,...a],el)=>{stang();G[f](a,el)};
 function valjRatt(titel,cb){
-  let f='alla',s='';const l=oppna('sida',()=>`<section class="band f-mat" style="padding-top:calc(env(safe-area-inset-top) + 66px)"><h1 style="font-size:40px">${esc(titel)}</h1></section><div class="sokrad">${ik('sok')}<input type="search" placeholder="Sök" data-i="valjsok" aria-label="Sök rätter" autocomplete="off"></div><div class="chips f-mat">${FILT().map(([k,n])=>`<button class="val" aria-pressed="${f===k}" data-g="valjf|${k}">${esc(n)}</button>`).join('')}</div><div class="ratter" id="valjr">${gridHtml(filtrera(f,s),'valjer')}</div>`,{namn:titel});
-  const u=()=>$('#valjr',l.yta).innerHTML=gridHtml(filtrera(f,s),'valjer');GI.valjsok=v=>{s=v;u()};G.valjf=([k],el)=>{f=k;$$('.val',el.parentNode).forEach(b=>b.setAttribute('aria-pressed',b===el));u()};G.valjer=([id])=>{stang();cb(id)};
+  let f='alla',s='';const filt=()=>filtrera(f,s).filter(r=>!r.en),l=oppna('sida',()=>`<section class="band f-mat" style="padding-top:calc(env(safe-area-inset-top) + 66px)"><h1 style="font-size:40px">${esc(titel)}</h1></section><div class="sokrad">${ik('sok')}<input type="search" placeholder="Sök" data-i="valjsok" aria-label="Sök rätter" autocomplete="off"></div><div class="chips f-mat">${FILT().map(([k,n])=>`<button class="val" aria-pressed="${f===k}" data-g="valjf|${k}">${esc(n)}</button>`).join('')}</div><div class="ratter" id="valjr">${gridHtml(filt(),'valjer')}</div>`,{namn:titel});
+  const u=()=>$('#valjr',l.yta).innerHTML=gridHtml(filt(),'valjer');GI.valjsok=v=>{s=v;u()};G.valjf=([k],el)=>{f=k;$$('.val',el.parentNode).forEach(b=>b.setAttribute('aria-pressed',b===el));u()};G.valjer=([id])=>{stang();cb(id)};
 }
 function satMiddag(iso,id){const f=S.plan[iso];S.plan[iso]=id;spara();const n=dagAv(iso);if(!LAG.length) rita(1);toast(`${iso===dagNu().iso?'I kväll':stor(DAGN[n.vd])}: ${RATT(id).n}`,()=>{if(f) S.plan[iso]=f;else delete S.plan[iso];spara();rita(1)})}
 const bytMiddag=iso=>valjRatt(iso===dagNu().iso?'Middag i kväll':'Middag på '+DAGN[dagAv(iso).vd],id=>satMiddag(iso,id));
@@ -1096,9 +1109,9 @@ G.bytmiddag=([iso])=>bytMiddag(iso||dagNu().iso);
 function visaRatt(id){
   const r=RATT(id);if(!r) return;
   oppna('sida',()=>{const L=delLista(r).slice().sort((a,b)=>b[0].t-a[0].t),M=ingredienser(r,S.pers),kan=[...M.keys()],mat=kan.filter(i=>!D.mat.r[i].sk),sk=kan.filter(i=>D.mat.r[i].sk),h=S.hj.includes(r.id);
-    return `<div class="rthero f-mat">${SP[r.p]?sp(r.p,'rundbild'):storImg(r.p,'rundbild',r.n)}</div><div class="rtinfo f-mat"><h1>${esc(r.n)}</h1><p>${esc(r.b)}</p><p style="color:inherit;font-weight:750">${r.lada?'45 minuter, fem till sex lådor':r.d.length?'Ungefär '+minuter(rattTid(r)):minuter(rattTid(r))}${rattVaxter(r).length>1?', '+rattVaxter(r).length+' växter':''}</p>${r.byt?`<p class="bytrad">${esc(r.byt)}</p>`:''}<div class="knr">${r.d.length?`<button class="kn farg" data-g="laga|${r.id}">Laga nu</button>`:`<button class="kn farg" data-g="atit|${r.id}">Åt den</button>`}<button class="rund tom" style="width:50px;height:50px" data-g="hjarta|${r.id}" aria-pressed="${h}" aria-label="Spara med hjärta">${ik(h?'hjartaf':'hjarta')}</button><button class="kn tom" data-g="planera|${r.id}">Planera</button>${D.bjud?`<button class="kn tom" data-g="skickaratt|${r.id}">${ik('dela')}${esc(D.bjud.r)}</button>`:''}</div></div>
-    <div class="del f-mat"><div class="pers"><h2>Det här behövs</h2>${r.lada?'':`<div><button class="rund tom" data-g="pers|-1" aria-label="Färre portioner">${ik('minus')}</button><span>${S.pers}</span><button class="rund tom" data-g="pers|1" aria-label="Fler portioner">${ik('plus')}</button></div>`}</div>${mat.map(i=>`<div class="ing"><span>${esc(D.mat.r[i].n)}</span><span>${mangd(i,M.get(i))}</span></div>`).join('')}${sk.length?`<p style="padding-top:12px"><small>Från skafferiet: ${esc(sk.map(i=>liten(D.mat.r[i].n)).join(', '))}.</small></p>`:''}</div>
-    <div class="del f-mat"><h2>Så gör du</h2>${L.map(([k])=>`<div class="delar"><h3>${esc(k.n)}<span>${minuter(k.t)}</span></h3><ol class="stegl">${k.s.map(s=>`<li><span>${s[0]}</span></li>`).join('')}</ol></div>`).join('')}${r.s?`<div class="delar" style="border:0">${L.length?'<h3>Sist</h3>':''}<ol class="stegl">${r.s.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol></div>`:''}</div>`},{namn:r.n});
+    return `<div class="rthero f-mat">${SP[r.p]?sp(r.p,'rundbild'):storImg(r.p,'rundbild',r.n)}</div><div class="rtinfo f-mat"><h1>${esc(r.n)}</h1><p>${esc(r.b)}</p><p style="color:inherit;font-weight:750">${r.lada?'45 minuter, fem till sex lådor':r.en?minuter(rattTid(r))+', en kanna på ungefär en liter':r.d.length?'Ungefär '+minuter(rattTid(r)):minuter(rattTid(r))}${rattVaxter(r).length>1?', '+rattVaxter(r).length+' växter':''}</p>${r.byt?`<p class="bytrad">${esc(r.byt)}</p>`:''}<div class="knr">${r.d.length?`<button class="kn farg" data-g="laga|${r.id}">${r.en?'Mixa nu':'Laga nu'}</button>`:`<button class="kn farg" data-g="atit|${r.id}">Åt den</button>`}<button class="rund tom" style="width:50px;height:50px" data-g="hjarta|${r.id}" aria-pressed="${h}" aria-label="Spara med hjärta">${ik(h?'hjartaf':'hjarta')}</button>${r.en?`<button class="kn tom" data-g="kopgr|${r.id}">Köp det som saknas</button>`:`<button class="kn tom" data-g="planera|${r.id}">Planera</button>`}${D.bjud&&!r.en&&!r.egen?`<button class="kn tom" data-g="skickaratt|${r.id}">${ik('dela')}${esc(D.bjud.r)}</button>`:''}</div></div>
+    <div class="del f-mat"><div class="pers"><h2>Det här behövs</h2>${r.lada||r.en?'':`<div><button class="rund tom" data-g="pers|-1" aria-label="Färre portioner">${ik('minus')}</button><span>${S.pers}</span><button class="rund tom" data-g="pers|1" aria-label="Fler portioner">${ik('plus')}</button></div>`}</div>${mat.map(i=>`<div class="ing"><span>${esc(D.mat.r[i].n)}</span><span>${mangd(i,M.get(i))}</span></div>`).join('')}${sk.length?`<p style="padding-top:12px"><small>Från skafferiet: ${esc(sk.map(i=>liten(D.mat.r[i].n)).join(', '))}.</small></p>`:''}</div>
+    <div class="del f-mat"><h2>Så gör du</h2>${L.map(([k])=>`<div class="delar"><h3>${esc(k.n)}<span>${minuter(k.t)}</span></h3><ol class="stegl">${k.s.map(s=>`<li><span>${s[0]}</span></li>`).join('')}</ol></div>`).join('')}${r.s?`<div class="delar" style="border:0">${L.length?'<h3>Sist</h3>':''}<ol class="stegl">${r.s.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol></div>`:''}</div>${r.mer?`<div class="del f-mat"><h2>Bra att veta</h2>${r.mer.map(([a,t])=>`<div class="par"><b>${esc(a)}</b><small>${esc(t)}</small></div>`).join('')}</div>`:''}`},{namn:r.n});
 }
 G.hjarta=([id],el)=>{const i=S.hj.indexOf(id);i<0?S.hj.unshift(id):S.hj.splice(i,1);spara();const h=i<0;el.innerHTML=ik(h?'hjartaf':'hjarta');el.setAttribute('aria-pressed',h);if(h) Ljud.plopp(14)};
 G.pers=([n])=>{S.pers=Math.max(1,Math.min(8,S.pers+ +n));spara();ritaLag()};
@@ -1117,6 +1130,7 @@ G.skickaratt=([id])=>{const r=RATT(id);dela(r.n,D.bjud.f.replace('%',liten(r.n))
 /* laga: delarna börjar olika så att allt blir klart samtidigt */
 function tidslinje(r){
   const L=delLista(r).map(d=>d[0]),T=Math.max(0,...L.map(k=>k.t)),ut=[];
+  if(r.en) return {T:0,rader:L.flatMap((k,ki)=>k.s.map((s,i)=>({t:0,ki,i,n:k.n,x:s[0],m:s[1]||0})))};
   L.forEach((k,ki)=>{let t=T-k.t;const sum=k.s.reduce((a,s)=>a+(s[1]||0),0),fria=k.s.filter(s=>!s[1]).length,rest=Math.max(0,k.t-sum);k.s.forEach((s,i)=>{ut.push({t:Math.round(t),ki,i,n:k.n,x:s[0],m:s[1]||0});t+=(s[1]||0)+(s[1]?(fria?0:i===0?rest:0):rest/fria)})});
   (r.s||[]).forEach((s,i)=>ut.push({t:T,ki:99,i,n:'Sist',x:s,m:0}));
   return {T,rader:ut.sort((a,b)=>a.t-b.t||a.ki-b.ki||a.i-b.i)};
@@ -1125,8 +1139,8 @@ G.laga=([id])=>laga(id);
 function laga(id){
   const r=RATT(id),{T,rader}=tidslinje(r);if(!S.lagar||S.lagar.id!==id) S.lagar={id,start:Date.now(),k:{},sagt:{}};spara();const g=S.lagar;Vaken.pa();
   const gatt=()=>(Date.now()-g.start)/60000,mal=()=>kl(g.start+T*60000);
-  const huvud=()=>{const kvar=T-gatt();return `<span>${kvar>0?'Klart ungefär':'Nu ska maten vara'}<br>${esc(liten(r.n)).length>26?'':esc(r.n)}</span><b>${kvar>0?mal():'klar'}</b>`};
-  const l=oppna('sida',()=>{const m=gatt();let sist=-1;return `<div class="klockan f-mat" style="width:100%">${huvud()}</div><div class="del f-mat" style="padding-top:18px"><p style="color:var(--svag)">Delarna börjar olika, så att allt blir klart samtidigt. Skärmen slocknar inte.</p>${rader.map((s,i)=>{const ny=s.t!==sist;sist=s.t;const k=g.k[i];return (ny?`<h3 class="lt" data-t="${s.t}" style="margin:20px 0 2px;color:var(--ring)">${s.t<=m?(s.t<=0?'Börja här':'Nu'):`Om ${minuter(Math.ceil(s.t-m))}, ${kl(g.start+s.t*60000)}`}</h3>`:'')+`<div class="lsteg ${k?'klar':''}" data-ls="${i}">${ringKn(i,k,s.x,'lagsteg')}<div><p style="${k?'color:var(--svag)':''}"><b>${esc(s.n)}.</b> ${s.x}</p>${s.m&&!k?`<button class="kn liten farg" data-g="lagtimer|${i}">Starta ${minuter(s.m)}</button>`:''}</div></div>`}).join('')}<div class="knr" style="margin-top:26px"><button class="kn farg hel" data-g="lagad">${ik('bock')}Maten är klar</button><button class="kn tom hel" data-g="lagbort">Avbryt</button></div></div>`},{namn:'Laga '+r.n,vid:()=>{clearInterval(iv);Vaken.av()}});
+  const huvud=()=>{if(r.en) return `<span>${esc(r.n)}<br>Ta en i taget</span><b>${rader.filter((s,i)=>g.k[i]).length} av ${rader.length}</b>`;const kvar=T-gatt();return `<span>${kvar>0?'Klart ungefär':'Nu ska maten vara'}<br>${esc(liten(r.n)).length>26?'':esc(r.n)}</span><b>${kvar>0?mal():'klar'}</b>`};
+  const l=oppna('sida',()=>{const m=gatt();let sist=-1;return `<div class="klockan f-mat" style="width:100%">${huvud()}</div><div class="del f-mat" style="padding-top:18px"><p style="color:var(--svag)">${r.en?'Mät upp allt i en del innan du mixar.':'Delarna börjar olika, så att allt blir klart samtidigt.'} Skärmen slocknar inte.</p>${rader.map((s,i)=>{const ny=s.t!==sist;sist=s.t;const k=g.k[i];return (ny?`<h3 class="lt" data-t="${s.t}" style="margin:20px 0 2px;color:var(--ring)">${s.t<=m?(s.t<=0?'Börja här':'Nu'):`Om ${minuter(Math.ceil(s.t-m))}, ${kl(g.start+s.t*60000)}`}</h3>`:'')+`<div class="lsteg ${k?'klar':''}" data-ls="${i}">${ringKn(i,k,s.x,'lagsteg')}<div><p style="${k?'color:var(--svag)':''}">${r.en?'':`<b>${esc(s.n)}.</b> `}${s.x}</p>${s.m&&!k?`<button class="kn liten farg" data-g="lagtimer|${i}">Starta ${minuter(s.m)}</button>`:''}</div></div>`}).join('')}<div class="knr" style="margin-top:26px"><button class="kn farg hel" data-g="lagad">${ik('bock')}${r.en?esc(r.n)+' är klar':'Maten är klar'}</button><button class="kn tom hel" data-g="lagbort">Avbryt</button></div></div>`},{namn:'Laga '+r.n,vid:()=>{clearInterval(iv);Vaken.av()}});
   const iv=setInterval(()=>{if(!l.yta.isConnected) return clearInterval(iv);const m=gatt();$('.klockan',l.yta).innerHTML=huvud();$$('.lt',l.yta).forEach(h=>{const t=+h.dataset.t;h.textContent=t<=m?(t<=0?'Börja här':'Nu'):`Om ${minuter(Math.ceil(t-m))}, ${kl(g.start+t*60000)}`});rader.forEach((s,i)=>{if(s.t>0&&s.t<=m&&!g.sagt[i]&&!g.k[i]){g.sagt[i]=1;spara();if(m-s.t<1.5){Ljud.klang();toast('Dags för '+liten(s.n==='Sist'?'sista steget':s.n))}}})},1000);
   G.lagsteg=([i])=>{g.k[i]=g.k[i]?0:1;spara();Ljud.tick();ritaLag()};
   G.lagtimer=([i])=>{startaTimer('lag'+i,rader[i].n,rader[i].m*60)};
@@ -1179,16 +1193,18 @@ function matlista(){
   const M=new Map(),dagar=kopDagar(),lagg=(id,m,nar)=>{const o=M.get(id)||{m:0,n:new Set()};o.m+=m;o.n.add(nar);M.set(id,o)};
   for(const iso of dagar){const r=middagen(iso);for(const [id,m] of ingredienser(r,S.pers)) lagg(id,m,r.lada?'matlådorna':DAGN[dagAv(iso).vd])}
   if(dagar.length&&!S.hd.utanbas) for(const [id,m] of D.mat.bas) lagg(id,m*dagar.length/7,'');
+  if(dagar.length&&!S.hd.utanshake) for(const [id,m] of D.mat.shake) lagg(id,m*dagar.length/7,'shaken');
   return M;
 }
 const matKvar=M=>[...M.keys()].filter(i=>!D.mat.r[i].sk&&!S.hd.klar[i]).length+S.hd.egna.filter(e=>!e.k).length;
-const varaHtml=(id,o)=>{const r=D.mat.r[id],k=S.hd.klar[id],n=[...o.n].filter(Boolean),B=o.n.has('')?['frukost','mellanmål']:[],V=[...(n.length>3?[n.length+' middagar']:n),...B];return `<div class="vara f-kop ${k?'klar':''}" data-vara="${id}">${ringKn(id,k,r.n,'vara')}<div><b>${esc(r.n)}</b><small>${esc(stor(V.length>1?V.slice(0,-1).join(', ')+' och '+V[V.length-1]:V[0]))}</small></div><span>${r.sk?'':mangd(id,o.m,1)}</span></div>`};
+const varaHtml=(id,o)=>{const r=D.mat.r[id],k=S.hd.klar[id],n=[...o.n].filter(x=>x&&x!=='shaken'),B=[...(o.n.has('')?['frukost','mellanmål']:[]),...(o.n.has('shaken')?['shaken']:[])],V=[...(n.length>3?[n.length+' middagar']:n),...B];return `<div class="vara f-kop ${k?'klar':''}" data-vara="${id}">${ringKn(id,k,r.n,'vara')}<div><b>${esc(r.n)}</b><small>${esc(stor(V.length>1?V.slice(0,-1).join(', ')+' och '+V[V.length-1]:V[0]))}</small></div><span>${r.sk?'':mangd(id,o.m,1)}</span></div>`};
 const egenVara=e=>`<div class="vara f-kop ${e.k?'klar':''}">${ringKn(e.id,e.k,e.t,'egenvara')}<b>${esc(e.t)}</b><button data-g="egenvarabort|${e.id}" aria-label="Ta bort ${esc(e.t)}" style="width:44px;height:44px;display:grid;place-items:center;color:var(--svag)"><span style="width:22px;height:22px;display:block">${ik('stang')}</span></button></div>`;
 function matHtml(){
   const M=matlista(),d=dagNu();
   return `<div class="del f-kop"><h2>Vilka middagar?</h2><div class="dagval">${listDagar().map(iso=>{const r=middagen(iso),pa=!S.hd.av.includes(iso);return `<button aria-pressed="${pa}" data-g="kopdag|${iso}" aria-label="${stor(DAGN[dagAv(iso).vd])}: ${esc(r.n)}">${rund(r.p)}${iso===d.iso?'I dag':DAGK[dagAv(iso).vd]}</button>`}).join('')}</div>
    <div class="pers" style="margin-top:16px"><span><b>Portioner per middag</b><small style="display:block">${esc(D.text.port)}</small></span><div><button class="rund tom" data-g="koppers|-1" aria-label="Färre portioner">${ik('minus')}</button><span>${S.pers}</span><button class="rund tom" data-g="koppers|1" aria-label="Fler portioner">${ik('plus')}</button></div></div>
-   <button class="vaxel" role="switch" aria-checked="${!S.hd.utanbas}" data-g="kopbas" style="border:0;padding:10px 0"><b>Frukost, lunch och mellanmål också</b><i></i></button></div>
+   <button class="vaxel" role="switch" aria-checked="${!S.hd.utanbas}" data-g="kopbas" style="border:0;padding:10px 0"><b>Frukost, lunch och mellanmål också</b><i></i></button>
+   <button class="vaxel" role="switch" aria-checked="${!S.hd.utanshake}" data-g="kopshake" style="border:0;padding:10px 0"><b>Shaken varje dag också</b><i></i></button></div>
   <div class="inre f-kop" id="varor">${varorHtml(M)}</div>`;
 }
 function varorHtml(M=matlista()){
@@ -1205,12 +1221,12 @@ const sovTill=id=>(S.sov||{})[id]||'',sover=k=>sovTill(k.id)>dagNu().iso;
 const allaNu=()=>[...D.kop.nu.filter(sakGaller),...D.kop.vanta.filter(vantaNu),...D.kop.saknas.filter(k=>S.lager['m-'+k.id]),...D.kop.hemma.filter(h=>S.lager[h.id]).map(h=>({...h,d:h.m,slut:1})),...S.kopEgna.map(e=>({...e,egen:1,ik:'kasse'}))];
 function nuSaker(){return allaNu().filter(k=>!sover(k))}
 const kronor=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+' kr';
-const pris=k=>k.pris?`${k.fran?'från ':''}${kronor(k.pris)}`:'';
+const pris=k=>k.pris?`${k.fran?'från ':k.ca?'ungefär ':''}${kronor(k.pris)}`:'';
 function sakHtml(k,typ){
   const kopt=S.kop[k.id];return `<div class="sak f-kop">${k.p?storImg(k.p,'rundbild'):sp(k.ik||'kasse')}<h3>${esc(k.t)}</h3><p>${esc(k.d||'')}</p>${k.pris||k.b?`<span class="pris">${[pris(k),k.b].filter(Boolean).map(esc).join(/^[a-zåäö]/.test(k.b||'')?' på ':' hos ')}</span>`:''}<div class="knr">${typ==='nu'?`<button class="kn liten farg" data-g="kopt|${esc(k.id)}">${ik('bock')}${esc(k.kn||'Köpt')}</button>`:''}${typ==='saknas'?`<button class="kn liten farg" data-g="saknar|${k.id}" aria-label="Nej, jag saknar ${esc(k.t)}">Nej</button><button class="kn liten tom" data-g="har|${k.id}" aria-label="Ja, jag har ${esc(k.t)}">Ja</button>`:''}${k.u?lank(k.u,'Visa'):''}${typ==='nu'&&k.pris>=500&&k.gr!=='slut'?`<button class="kn liten tom" data-g="sovpa|${esc(k.id)}">Vänta en vecka</button>`:''}${k.egen?`<button class="kn liten tom" data-g="egensakbort|${k.id}">Ta bort</button>`:''}</div></div>`;
 }
 function narText(n){if(n.efter) return 'Efter '+datum(plusDagar(n.efter,-1));if(n.fran) return 'I '+MANN[+n.fran.slice(0,2)-1];return ''}
-const kopGrupp=L=>D.kop.gr.map(([g,n,pa])=>{const M=L.filter(k=>(k.gr||'')===g),s=M.reduce((a,k)=>a+(k.pris||0),0),id='kop:'+g;if(!M.length) return '';if(pa&&!kopVikt.has(g)){kopVikt.add(g);FALL.add(id)}return `<details class="fall kopg" data-fall="${id}" ${FALL.has(id)?'open':''}><summary><span><h2>${esc(n)}</h2><small>${M.length} ${M.length===1?'sak':'saker'}${s?', '+kronor(s):''}</small></span>${ik('ner')}</summary><div class="block">${M.map(k=>sakHtml(k,'nu')).join('')}</div></details>`}).join('');
+const kopGrupp=L=>D.kop.gr.map(([g,n,pa,not_])=>{const M=L.filter(k=>(k.gr||'')===g),s=M.reduce((a,k)=>a+(k.pris||0),0),id='kop:'+g;if(!M.length) return '';if(pa&&!kopVikt.has(g)){kopVikt.add(g);FALL.add(id)}return `<details class="fall kopg" data-fall="${id}" ${FALL.has(id)?'open':''}><summary><span><h2>${esc(n)}</h2><small>${M.length} ${M.length===1?'sak':'saker'}${s?', '+kronor(s):''}</small></span>${ik('ner')}</summary><div class="block">${not_?`<p>${esc(not_)}</p>`:''}${M.map(k=>sakHtml(k,'nu')).join('')}</div></details>`}).join('');
 const kopVikt=new Set();
 function sakerHtml(){
   const L=nuSaker().filter(k=>!S.kop[k.id]||k.slut),sum=L.reduce((a,k)=>a+(k.pris||0),0),kopta=[...D.kop.nu,...D.kop.vanta,...D.kop.saknas,...S.kopEgna].filter(k=>S.kop[k.id]),v=D.kop.vanta.filter(k=>!vantaNu(k)&&!S.kop[k.id]),z=allaNu().filter(k=>sover(k)&&!S.kop[k.id]);
@@ -1226,6 +1242,7 @@ function ritaKop(){return `<section class="band f-kop"><h1>Köp</h1><div class="
 G.kopdel=([d])=>{kopDel=d;rita();scrollTo(0,0)};
 G.kopdag=([iso])=>{const a=S.hd.av,i=a.indexOf(iso);i<0?a.push(iso):a.splice(i,1);S.hd.av=a.filter(x=>x>=dagNu().iso);spara();rita(1)};
 G.koppers=([n])=>{S.pers=Math.max(1,Math.min(8,S.pers+ +n));spara();rita(1)};
+G.kopshake=()=>{S.hd.utanshake=S.hd.utanshake?0:1;spara();rita(1)};
 G.kopbas=()=>{S.hd.utanbas=S.hd.utanbas?0:1;spara();rita(1)};
 G.vara=([id],el)=>{const k=S.hd.klar[id]=S.hd.klar[id]?0:1;spara();if(k) Ljud.tick();el.setAttribute('aria-pressed',!!k);el.closest('.vara').classList.toggle('klar',!!k);kopMarke()};
 G.egenvara=([id],el)=>{const e=S.hd.egna.find(e=>e.id===id);e.k=e.k?0:1;spara();if(e.k) Ljud.tick();el.setAttribute('aria-pressed',!!e.k);el.closest('.vara').classList.toggle('klar',!!e.k);kopMarke()};
@@ -1235,6 +1252,8 @@ G.handlat=(a,el)=>{const gammal=JSON.stringify(S.hd);S.hd.klar={};S.hd.egna=S.hd
 G.delalista=()=>{const M=matlista(),r=[];if(S.hd.egna.some(e=>!e.k)) r.push('EGET',...S.hd.egna.filter(e=>!e.k).map(e=>'- '+e.t),'');for(const [s,n] of D.mat.sek){const L=[...M.keys()].filter(i=>D.mat.r[i].s===s&&!D.mat.r[i].sk&&!S.hd.klar[i]);if(L.length) r.push(n.toUpperCase(),...L.map(i=>'- '+D.mat.r[i].n+', '+mangd(i,M.get(i).m,1)),'')}const sk=[...M.keys()].filter(i=>D.mat.r[i].sk&&!S.hd.klar[i]);if(sk.length) r.push('KOLLA HEMMA','- '+sk.map(i=>D.mat.r[i].n).join(', '));dela('Handla',r.join('\n').trim())};
 G.kopt=([id],el)=>{const h=D.kop.hemma.find(h=>h.id===id);if(h){delete S.lager[id];iBurken('k:'+id+Date.now()%1e6,'Köpte '+liten(h.t),h.ik,'kop',el);spara();rita(1);toast('Köpt.',()=>{S.lager[id]=1;spara();rita(1)});return}const k=nuSaker().find(k=>k.id===id);S.kop[id]=1;iBurken('k:'+id,k.egen?k.t:'Köpte '+k.t,k.ik||'bubbla','kop',el);spara();setTimeout(()=>rita(1),lugntLage()?0:380);toast('Köpt.',()=>{delete S.kop[id];urBurken('k:'+id);spara();rita(1)})};
 G.sovpa=([id])=>{S.sov=S.sov||{};S.sov[id]=plusDagar(dagNu().iso,7);spara();rita(1);toast('Den kommer tillbaka '+datum(S.sov[id])+'.',()=>{delete S.sov[id];spara();rita(1)})};
+// öppnar en grupp i köplistan, till exempel från receptet
+G.kopgr=([g])=>{FALL.add('kop:'+g);kopVikt.add(g);kopDel='saker';byt('kop');setTimeout(()=>{const e=$$('.kopg').find(x=>x.dataset.fall==='kop:'+g);if(e) e.scrollIntoView({block:'start'})},380)};
 G.sovav=([id])=>{if(S.sov) delete S.sov[id];spara();rita(1)};
 G.okopt=([id])=>{delete S.kop[id];urBurken('k:'+id);spara();rita(1)};
 G.saknar=([id])=>{FALL.add('kop:');S.lager['m-'+id]=1;spara();rita(1);toast('Den står under Köp nu.',()=>{delete S.lager['m-'+id];spara();rita(1)})};
@@ -1296,7 +1315,7 @@ function visaAvsnitt(id){
   const a=AVS(id);if(!a) return;const i=D.avsnitt.indexOf(a),n=D.avsnitt[(i+1)%D.avsnitt.length];
   oppna('sida',()=>`<section class="band ${a.p?'bild':''} ${naste(id)}" style="${a.p?'':'padding-top:calc(env(safe-area-inset-top) + 76px);'}${VITA.includes(id)&&id!=='hoppa'?'border-bottom:1.5px solid var(--linje)':''}">${a.p?storImg(a.p,'rundbild'):''}<h1 style="font-size:${a.n.length>24?38:a.n.length>14?46:58}px;max-width:${a.p?'12ch':'none'}">${esc(a.n)}</h1><p class="lead">${esc(a.lead)}</p></section><div class="block ${naste(id)}" style="padding-top:8px">${a.b.map(b=>blockHtml(b,id)).join('')}</div><button class="nastasida ${naste(n.id)}" data-g="nasta|${n.id}" ${VITA.includes(n.id)?'style="background:#E4E4E4;color:#000"':''}><span><small>Nästa</small>${esc(n.kn||n.n)}</span><span style="width:30px;height:30px">${ik('fram')}</span></button>`,{namn:a.n});
 }
-G.avsnitt=([id,f])=>{if(f) FALL.add(id+f);visaAvsnitt(id);if(f) setTimeout(()=>{const e=$$('.fall').find(x=>x.dataset.fall===id+f),s=$$('[data-steg]').find(x=>x.dataset.steg===f);if(e) e.scrollIntoView({block:'start'});else if(s) s.scrollIntoView({block:'center'})},380)};
+G.avsnitt=([id,f])=>{if(f) FALL.add(id+f);visaAvsnitt(id);if(f) setTimeout(()=>{const e=$$('.fall').find(x=>x.dataset.fall===id+f),s=$$('[data-steg]').find(x=>x.dataset.steg===f);if(e) e.scrollIntoView({block:'start'});else if(s) s.scrollIntoView({block:'center'});else{const h=$$('.sida h2').find(x=>x.textContent===f);if(h) h.scrollIntoView({block:'start'})}},380)};
 G.nasta=([id])=>{stang();visaAvsnitt(id)};
 G.kopieratext=([sek])=>{const b=AVS(sek).b.find(b=>b[0]==='kopiera');kopiera(b[2],'Kopierat.')};
 G.sak=([sek,id],el)=>{const t=el.closest('.rad').querySelector('.tx').textContent;if(klar(id)) urBurken(id);else iBurken(id,t.length>70?t.slice(0,68)+' …':t,(AVS(sek)||{}).ik||'glad',sek,el);const k=klar(id);el.setAttribute('aria-pressed',k);el.closest('.rad').classList.toggle('klar',k)};
