@@ -6149,6 +6149,60 @@ button.kb-ck::after{content:"";position:absolute;inset:-9px}
 .ev-libi{font-size:24px}
 .fc-slot .ev-fcl{margin-top:8px}
 @media (max-width:359px){ .ev-it{grid-template-columns:92px minmax(0,1fr)} }
+/* ---------- Muskelkartan, Muskler och fett, Ljudet när vilan är slut (29 dec 2026, lr40) ---------- */
+:root{--kp-fat:#C75F1E;--kp-no:#B4420F}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--kp-fat:#F09A5A;--kp-no:#FF9E70}}
+:root[data-theme="dark"]{--kp-fat:#F09A5A;--kp-no:#FF9E70}
+.km-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.km-seg{margin-top:10px}
+.km-seg button{min-height:44px}
+.km-sub{font-size:13px;font-weight:600;color:var(--muted);text-align:center;margin:12px 0 2px}
+.km-svg{display:block;width:100%;max-width:300px;margin:0 auto}
+.km-cols{display:grid;gap:14px;margin-top:14px}
+.km-h{font-weight:700;font-size:14px;margin-bottom:2px}
+.km-l{list-style:none;margin:0;padding:0}
+.km-l li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 0;font-size:14px}
+.km-l li>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.km-l li b{font-size:13px;color:var(--muted);min-width:58px;text-align:right;white-space:nowrap}
+.km-b{display:block;height:8px;border-radius:5px;background:var(--surface2);position:relative;overflow:hidden}
+.km-b::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:5px;background:var(--blue)}
+.km-low .km-b::after{background:var(--muted)}
+.km-fin{margin-top:14px;text-align:center}
+.km-fin .km-svg{max-width:190px}
+.km-fin small{display:block;font-size:14px;font-weight:700;margin-top:6px}
+.km-hist{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.km-hist b{display:block;font-size:14px}
+.km-hist small{color:var(--muted);font-size:13px;line-height:1.35}
+@media (prefers-reduced-motion: no-preference){.km-on{animation:kmOn .55s ease-out both}}
+@keyframes kmOn{from{fill-opacity:0}to{fill-opacity:var(--o)}}
+.mt-grid.kp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mt-f.kp-f{grid-template-columns:minmax(0,1fr) auto}
+.kp-grid .kp-ok small{color:var(--good);font-weight:700}
+.kp-grid .kp-no small{color:var(--kp-no);font-weight:700}
+.kp-ch{margin-top:10px}
+.kp-leg{font-size:12.5px;margin-top:4px}
+.kp-lm{color:var(--good)}
+.kp-lf{color:var(--kp-fat);font-weight:800}
+.kp-tip{margin:2px 0 12px}
+.kp-all{margin-top:10px}
+.kp-all summary{cursor:pointer;font-size:14px;font-weight:600;padding:6px 0}
+.kp-all ul{list-style:none;margin:0;padding:0}
+.kp-all li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.kp-all li span{flex:1;min-width:0}
+.kp-all li small{color:var(--muted);white-space:nowrap}
+.kp-all .kp-arm{width:auto;padding:0 10px;font-size:13px;font-weight:700}
+#q17Ov[data-kind="vilolarm"]{z-index:99}
+.ra-l{display:grid;gap:8px}
+.ra-o{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1px 12px;width:100%;box-sizing:border-box;min-height:58px;padding:11px 14px;border:0;border-radius:14px;background:var(--surface2);color:var(--ink);font:inherit;text-align:left;position:relative;cursor:pointer}
+.ra-o b{font-size:15px;font-weight:700}
+.ra-o small{grid-column:1;color:var(--muted);font-size:13px;line-height:1.3}
+.ra-ck,.ra-plus{grid-column:2;grid-row:1 / span 2;font-weight:800;font-size:17px}
+.ra-ck{visibility:hidden}
+.ra-o[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.ra-o[aria-checked="true"] .ra-ck{visibility:visible}
+.ra-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ra-o:focus-visible,.ra-new:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.ra-lnk{display:block;margin:12px auto 0;min-height:44px}
 </style>
 
 <div class="app">
@@ -7394,6 +7448,7 @@ class LocalDB {
     n += sjImport(data.skjut);   // 22 nov: schemat framflyttat (skjut21.js)
     n += kbImport(data.niva);   // 6 dec: kärnan och nivåerna (lr36m)
     n += lkImport(data.latt);   // 23 dec: den lättare kärnan (lr38)
+    n += kpImport(data.muskler);   // 29 dec: muskler och fett (lr40)
     n += egImport(data.egna);   // 21 nov: egna övningar (egna20.js)
     n += q19Import(data.ar);   // 21 nov: årets plan (sist19.js)
     n += q17Import(data.anteckningar);   // 21 nov: anteckningarna (mer17.js)
@@ -7437,7 +7492,7 @@ function initDb(){
 
 /* ---------- Backup ---------- */
 function backupBlob(){
-  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport()};
+  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport(), muskler: kpExport()};
   return new Blob([JSON.stringify(data, null, 1)], {type: "application/json"});
 }
 async function exportBackup(){
@@ -10984,7 +11039,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "26 dec 16.05" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "29 dec 13.08" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -12185,6 +12240,7 @@ const GU = [
     ["🛞", "Viktratten", "Tryck på siffran för vikt eller reps i Kör passet, så kommer en ratt där du snurrar fram rätt siffra. Plus och minus finns kvar.", "pass", '#v-pass [data-fk="open"]', "", "Finns i Kör passet på en gymdag."],
     ["📷", "Reps-räknare med kameran", "Kameran räknar repsen och säger till om du inte går hela vägen eller sänker för fort. Tryck Räkna reps vid setet i Kör passet, så fylls antalet i. Rutan här öppnar en lista där du kan prova.", "pass", '#v-pass [data-fk="open"]'],
     ["⏱", "Vila med timer och röst", "Bocka ett set så startar vilan. Rösten säger när det är dags och vad nästa set är.", "pass", "#v-pass article.ex .set [data-chk]"],
+    ["🔔", "Ljudet när vilan är slut", "Pip, boxningsgong, klocka, trumma, siren, ett eget ljud eller inget alls.", "pass", ""],
     ["🗣", "Ord under vilan", "Under vilan visar appen ett ord på svenska. Säg det högt på franska eller japanska, tryck Visa och lyssna och hör om det blev rätt. Det du kunde kommer tillbaka efter 1, 2, 4, 8 och 16 dagar, och högst tio nya ord om dagen. Visa var öppnar språkvalet.", "pass", ""],
     ["⚡", "Snabbläge – supersets", "Övningarna i par med mindre vila när du har bråttom.", "pass", "#v-pass .ss-card .mn-sw"],
     ["🔁", "Upptagen? Byt", "Kör något annat först, fråga om du får köra mellan, eller byt övning i dag.", "pass", "#v-pass .bz-link"],
@@ -12256,7 +12312,7 @@ const GU = [
     ["📈", "Belastning", "En siffra per vecka för gym, löpning och spänst. Appen säger till när något ökar mer än en tredjedel mot snittet av de tre veckorna före.", "framsteg", "#s7Load"],
     ["🏋", "Tomma gymmet", "Efter passet trycker du hur fullt gymmet var: tomt, lagom, fullt eller kö. Efter sex pass visar Framsteg vilka dagar och tider det brukar vara tommast.", "framsteg", "#f24Gym", "", "Kommer när du har tryckt hur fullt det var efter ett pass."],
     ["🏃", "Löprundan på kartan", "Tryck på en runda under Löpning, så ritas rutten från klockan på en karta med tempot för varje kilometer.", "framsteg", "#v-framsteg .k7-run", "", "Rundorna syns när klockan är kopplad och har en löprunda."],
-    ["🫀", "Muskelkartan", "Vilka muskler som fått set den här veckan.", "framsteg", "#v-framsteg .mmap"],
+    ["🫀", "Muskelkartan", "Kroppen lyser där du tränat: passet, veckan, månaden eller året – med det du tränat mest och minst. Visas också när passet är klart och när du öppnar ett pass i Historik.", "framsteg", "#kmCard"],
     ["📊", "Sömn mot lyft", "Hur passen går efter korta och långa nätter: varje pass mot förra gången, delat efter sömnen natten före.", "framsteg", "#k5SL"],
     ["🎯", "Månadens utmaning", "En ny utmaning varje månad: alla gympass, hållningen 25 dagar, 8 rekord eller vatten 25 dagar – med en stapel och hur mycket som är kvar.", "framsteg", "#m12Ch"],
     ["⏳", "Nedräkning", "Räkna ner till något du ser fram emot – en resa, en tävling eller sommaren. Dagarna står under Framsteg.", "framsteg", '#m12Fram [data-m12="ned"]'],
@@ -12280,6 +12336,7 @@ const GU = [
     ["⚖️", "Vikt och prognos", "Väg dig 2–3 morgnar i veckan. Takt, graf och när du når målet.", "vikt/vikt", "#wForm"],
     ["🎯", "Viktmål med datum", "Till exempel 80 kg till juni – appen säger om det är realistiskt och ställer in maten.", "vikt/vikt", "#v-vikt .vm"],
     ["📏", "Kroppsmått", "Midja, bröst, arm och lår en gång i månaden – muskler eller fett?", "vikt/vikt", "#v-vikt .mt"],
+    ["💪", "Muskler och fett", "Muskelmassa och fettprocent över tid, inte bara vikten. Skriv in siffrorna från en InBody-våg eller en smart våg, så ser du om du bygger muskler.", "vikt/vikt", "#kpCard"],
     ["🥤", "Shake-storlek", "Råd om shaken ska bli större eller mindre utifrån vågen.", "vikt/vikt", "#v-vikt .shakeadv", "", "Syns när du vägt dig några gånger."],
     ["⚖️", "Vikten står still", "Går veckosnittet ner eller står still två veckor i rad föreslår appen 200 kcal mer i shaken – med en knapp som ändrar storleken.", "vikt/vikt", "#m4Drop-v", "#v-vikt .shakeadv", "Kortet visas bara när vikten har stått still eller gått ner två veckor i rad."],
     ["🔥", "Kalorier och protein", "Dagens mål räknas från vikten, klockan och viktmålet.", "vikt/mat", "#kcCard"],
@@ -20558,6 +20615,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["29 dec", "Tre saker som folk önskar sig i en gymapp: Muskelkartan visar passet, veckan, månaden och året – musklerna lyser upp när passet är klart och i Historik. Muskler och fett: muskelmassa och fettprocent över tid från en InBody-våg eller smart våg, inte bara vikten. Och du väljer själv ljudet när vilan är slut – gong, klocka, trumma, siren eller ett eget ljud.", ["Muskelkartan", "Muskler och fett", "Ljudet när vilan är slut"]],
   ["26 dec", "Rörlighet i kärnan: på måndag och fredag, dina två vilodagar från gymmet, ligger Rörlighet (22 min) nu i kärnan. Gympassen och hoppen fanns redan där – rörligheten var det enda som saknades för att bli riktigt rörlig. Ca 45 minuter mer i veckan, ca 6 timmar i allt. Rörlighetstestet och splitmätaren visar hur det går.", ["Kärnan och nivåerna", "Tester: häng, rörlighet, split och balans"]],
   ["23 dec", "Lättare kärna: ca 5 timmar i veckan i stället för 12,5. Kärnan är de fyra gympassen med Snabbläge, hållningen på 10 minuter varje dag och en rolig grej i veckan. Allt annat är bonus och ligger hopfällt. Spara passet direkt efter övningarna. Tre gympass i veckan räcker också. Vill du ha tillbaka den stora kärnan byter du i rutan med nivåerna.", ["Kärnan och nivåerna", "Veckans roliga grej", "Hållningen varje dag"]],
   ["7 dec", "Logga med ett tryck: tryck på cirkeln på en rad i Dagens plan så bockas hela blocket – tryck igen så tas bocken bort. Bocka hela kärnan bockar allt i kärnan på en gång, med Ångra. Samma knapp finns under I går, så en dag som varit går att logga i efterhand. Dagarna i rad räknas på bockarna.", ["Kärnan och nivåerna", "Dagens plan"]],
@@ -28994,11 +29052,305 @@ if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window._
   rlDay: ds => { const d = atDay(ds); return d ? {label: d.label, core: d.blocks.filter(b => b && !b.bonus).map(b => b.id), bonus: d.blocks.filter(b => b && b.bonus).map(b => b.id), min: d.blocks.filter(b => b && !b.bonus).reduce((s, b) => s + (+b.min || 0), 0)} : null; },
   rlWeek: () => kbWeekMin(), rlNiva: () => LK_NIVA.slice(1).map(n => ({name: n.name, add: n.add, inn: n.inn || ""}))});
 
+/* ---------- Muskelkartan: passet, veckan, månaden och året (29 dec 2026, lr40a) ---------- */
+// Ur kommentarerna på ett inlägg om vad folk vill ha i en gymapp: en karta per pass där musklerna du tränat
+// lyser upp, och vilka du tränat mest den här veckan, månaden och året – som en värmekarta för musklerna.
+// Muskelkartan i Framsteg var bara veckan. Nu väljer du Passet, Veckan, Månaden eller Året. Kartan visas också när passet är
+// klart, och när du öppnar ett pass i Historik. Huvudmuskler räknas som ett set, hjälpmuskler som ett halvt.
+const KM_KEY = "gymschema.karta.v1", KM_P = [["pass", "Passet"], ["vecka", "Veckan"], ["manad", "Månaden"], ["ar", "Året"]];
+let kmP = (() => { try { const v = localStorage.getItem(KM_KEY); return KM_P.some(x => x[0] === v) ? v : "vecka"; } catch(e){ return "vecka"; } })();
+const kmN = n => String(Math.round(n * 2) / 2).replace(".", ",");
+function kmAdd(out, k, n){ const m = MUSC[k]; if (!m || !(n > 0)) return; m[0].forEach(x => { out[x] = (out[x] || 0) + n; }); m[1].forEach(x => { out[x] = (out[x] || 0) + n * 0.5; }); }
+function kmSets(list, withDraft){
+  const out = {};
+  (list || []).forEach(s => (s.exercises || []).forEach(e => kmAdd(out, e.k, (e.sets || []).length)));
+  if (withDraft) kmDraft(out);
+  return out;
+}
+function kmDraft(out){
+  let n = 0;
+  if (draft && draft.started && !justSaved) Object.keys(draft.sets || {}).forEach(k => { const d = draft.sets[k].filter(x => x.done).length; if (d){ kmAdd(out, k, d); n += d; } });
+  return n;
+}
+const kmCnt = (list, dr) => (list || []).reduce((a, s) => a + (s.exercises || []).reduce((b, e) => b + (e.sets || []).length, 0), 0) + (dr ? kmDraft({}) : 0);
+const kmLast = () => sessions.reduce((a, s) => (!a || s.date > a.date) && (s.exercises || []).length ? s : a, null);
+// Kartan för en vald tid: musklerna, texten under rubriken och hur många veckor det är (snittet per vecka)
+function kmData(p){
+  const t = today(), ds = iso(t);
+  if (p === "pass"){
+    const o = {}, n = kmDraft(o);
+    if (n) return {m: o, n, sub: "Det pågående passet", wk: 0, rel: true};
+    const s = kmLast(); if (!s) return {m: {}, n: 0, sub: "Inget pass loggat än", wk: 0, rel: true};
+    return {m: kmSets([s]), n: kmCnt([s]), sub: sessNames(s)[0] + " · " + (s.date === ds ? "i dag" : dLong(s.date)), wk: 0, rel: true, s};
+  }
+  if (p === "vecka"){ const ws = weekStart(t), we = addDays(ws, 7); const l = sessions.filter(s => { const d = parseIso(s.date); return d >= ws && d < we; }); return {m: kmSets(l, true), n: kmCnt(l, true), sub: "Den här veckan", wk: 1}; }
+  const days = p === "manad" ? 30 : 365, from = addDays(t, -(days - 1));
+  const list = sessions.filter(s => parseIso(s.date) >= from && s.date <= ds), first = list.reduce((a, s) => !a || s.date < a ? s.date : a, null);
+  // snittet räknas från första passet i tiden – inte från innan du började
+  const span = first ? Math.min(days, Math.round((t - parseIso(first)) / 864e5) + 1) : days, wk = Math.max(1, span / 7);
+  const since = first && span < days - 6 ? "Sedan " + dLong(first) : p === "manad" ? "Senaste 30 dagarna" : "Senaste året";
+  return {m: kmSets(list, true), n: kmCnt(list, true), sub: since, wk};
+}
+// 0 = inget, annars hur starkt muskeln lyser: passet jämfört med den mest tränade muskeln, annars set per vecka (10+ är målet)
+const kmOp = (n, D, max) => !(n > 0) ? 0 : D.rel ? 0.28 + 0.72 * Math.min(1, n / max) : (x => x < 5 ? 0.32 : x < 10 ? 0.62 : 1)(n / D.wk);
+function kmSvg(op, label, small){
+  const side = (dx, V, base) => '<g transform="translate(' + dx + ',0)">' + MK48.body.map(d => '<path d="' + d + '" fill="var(--mk-b)"/>').join("") +
+    base.map(k => (V[k] || []).map(d => '<path d="' + d + '" fill="var(--mk-m)" stroke="var(--mk-l)" stroke-width="0.9" stroke-linejoin="round"/>').join("")).join("") +
+    Object.keys(V).map(k => op[k] > 0 ? V[k].map(d => '<path d="' + d + '" class="km-on" style="--o:' + op[k].toFixed(2) + '" fill="var(--blue)" fill-opacity="' + op[k].toFixed(2) + '" stroke="var(--mk-l)" stroke-width="0.9" stroke-linejoin="round" data-km-m="' + k + '"/>').join("") : "").join("") +
+    (V === MK48.f ? MK48.abs : "") + '</g>';
+  return MK48.svg0.replace(/aria-label="[^"]*"/, 'aria-label="' + esc(label) + '"').replace('class="mk48"', 'class="mk48 km-svg' + (small ? " km-small" : "") + '"') + side(0, MK48.f, MK48.bf) + side(104, MK48.b, MK48.bb) + MK48.lab + '</svg>';
+}
+function kmMapOf(m, D, label, small){
+  const max = Object.keys(m).reduce((a, k) => Math.max(a, m[k]), 0), op = {};
+  Object.keys(m).forEach(k => { op[k] = kmOp(m[k], D, max); });
+  return kmSvg(op, label, small);
+}
+const kmNames = (m, n) => Object.keys(m).filter(k => m[k] > 0 && MNAMES[k]).sort((a, b) => m[b] - m[a]).slice(0, n).map(k => MNAMES[k].toLowerCase());
+const kmList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " och " + a[a.length - 1];
+function kmInProg(){ const o = {}; ORDER.forEach(t => PROGRAM[t].ex.forEach(e => { const mm = MUSC[e.k]; if (mm) mm[0].concat(mm[1]).forEach(x => { o[x] = 1; }); })); return o; }
+function kmCardHTML(){
+  const D = kmData(kmP), m = D.m, tot = D.n;
+  const seg = '<div class="bxseg km-seg" role="group" aria-label="Vilken tid">' + KM_P.map(x => '<button type="button" data-km="' + x[0] + '" aria-pressed="' + (x[0] === kmP) + '">' + x[1] + '</button>').join("") + '</div>';
+  const right = D.rel || D.wk <= 1.01 ? tot + " set" : "ca " + Math.round(tot / D.wk) + " set i veckan";
+  const val = n => D.rel || D.wk <= 1.01 ? kmN(n) + " set" : kmN(n / D.wk) + "/vecka";
+  const ks = Object.keys(m).filter(k => m[k] > 0 && MNAMES[k]).sort((a, b) => m[b] - m[a]), max = ks.length ? m[ks[0]] : 0;
+  const row = k => '<li><span>' + esc(MNAMES[k]) + '</span><i class="km-b" style="--w:' + (max ? Math.max(4, Math.round(100 * (m[k] || 0) / max)) : 0) + '%"></i><b class="num">' + val(m[k] || 0) + '</b></li>';
+  const prog = kmInProg(), low = Object.keys(prog).filter(k => MNAMES[k] && k !== "sida" && ks.slice(0, 5).indexOf(k) < 0).sort((a, b) => (m[a] || 0) - (m[b] || 0)).slice(0, 3);
+  let body;
+  if (!ks.length) body = '<div class="mhint" style="margin-top:8px">' + (kmP === "pass" ? "När du kört ett pass lyser musklerna du tränat upp här." : "Kroppen lyser upp när du loggar set.") + '</div>';
+  else body = '<div class="km-cols"><div><div class="km-h">Mest tränat</div><ol class="km-l">' + ks.slice(0, 5).map(row).join("") + '</ol></div>' +
+    (kmP === "pass" ? "" : '<div><div class="km-h">Minst tränat</div><ol class="km-l km-low">' + low.map(row).join("") + '</ol></div>') + '</div>';
+  return '<div class="card km" id="kmCard"><div class="km-top"><b>Muskelkartan</b><span class="lead num">' + (ks.length ? right : "") + '</span></div>' + seg +
+    '<div class="km-sub">' + esc(D.sub) + '</div>' + kmMapOf(m, D, "Muskelkartan, " + D.sub) +
+    (ks.length ? '<div class="mleg">' + (D.rel ? '<span><i style="opacity:.35"></i>Färre set</span><span><i></i>Flest set</span>' : '<span><i style="opacity:.32"></i>1–4 set i veckan</span><span><i style="opacity:.62"></i>5–9</span><span><i></i>10+ ✓</span>') + '</div>' : '') + body +
+    '<div class="mhint" style="margin-top:8px">' + (kmP === "pass" ? "Hjälpmuskler räknas som ett halvt set." : "Sikta på 10+ set per muskel och vecka. Hjälpmuskler räknas som ett halvt set.") + '</div></div>';
+}
+muscleMapHTML = (f => function(){ try { return kmCardHTML(); } catch(e){ return f.apply(this, arguments); } })(muscleMapHTML);
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-km]"); if (!b || !KM_P.some(x => x[0] === b.dataset.km)) return;
+  kmP = b.dataset.km; try { localStorage.setItem(KM_KEY, kmP); } catch(err){}
+  const c = $("kmCard"); if (c) c.outerHTML = kmCardHTML();
+  const n = document.querySelector('#kmCard [data-km="' + kmP + '"]'); if (n) try { n.focus({preventScroll: true}); } catch(err){}
+});
+
+/* ----- passet är klart: musklerna du tränade lyser upp på den stora skärmen ----- */
+moPassDone = (f => function(r){
+  const o = f.apply(this, arguments);
+  // passet sparas i databasen strax innan – finns det inte i listan än, titta igen om en stund
+  const add = again => {
+    try {
+      const s = r && r.exercises ? r : r && r.id ? sessions.find(x => x.id === r.id) : null;
+      if (!s){ if (again) setTimeout(() => add(false), 400); return; }
+      const m = kmSets([s]), names = kmNames(m, 3), card = document.querySelector("#moFin .mo-card"), st = card && card.querySelector(".mo-st");
+      if (!names.length || !st || card.querySelector(".km-fin")) return;
+      st.insertAdjacentHTML("afterend", '<div class="km-fin">' + kmMapOf(m, {rel: true}, "Musklerna du tränade") + '<small>Du tränade ' + esc(kmList(names)) + '</small></div>');
+      const el = $("moFin"); if (el && !moRM()){ clearTimeout(el._t); el._t = setTimeout(() => { el.classList.add("out"); el._t = setTimeout(() => { el.hidden = true; el.classList.remove("on", "out"); }, 450); }, 4600); }
+    } catch(e){}
+  };
+  add(true);
+  return o;
+})(moPassDone);
+
+/* ----- Historik: kartan för passet du öppnar ----- */
+renderHist = (f => function(){
+  const r = f.apply(this, arguments);
+  try {
+    if (openHist){
+      const s = sessions.find(x => x.id === openHist), b = document.querySelector('#v-historik [data-open="' + openHist + '"]'), h = b && b.closest(".hcard") && b.closest(".hcard").querySelector(".hbody");
+      const m = s ? kmSets([s]) : {}, names = kmNames(m, 4);
+      if (h && names.length && !h.querySelector(".km-hist")) h.insertAdjacentHTML("afterbegin", '<div class="km-hist">' + kmMapOf(m, {rel: true}, "Musklerna i passet", true) + '<div><b>Musklerna</b><small>' + esc(kmList(names)) + '</small></div></div>');
+    }
+  } catch(e){}
+  return r;
+})(renderHist);
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {kmData, kmSets, kmSet: p => { kmP = p; }, kmCardHTML, kmNames: m => kmNames(m, 5), kmSessions: () => sessions.length});
+
+/* ---------- Muskler och fett: muskelmassan och fettprocenten över tid (29 dec 2026, lr40b) ---------- */
+// Ur kommentarerna på ett inlägg om vad folk vill ha i en gymapp: "InBody import + recomp trend – muscle mass and
+// body fat % over time, not just weight going up/down". Siffrorna från en InBody-våg (gymmet) eller en smart våg hemma skrivs in en
+// gång i månaden. Kortet säger om det du går upp är muskler eller fett, och kurvan visar båda från första mätningen. Fettet i kilo
+// räknas ut från vikten (den du skriver in, annars vägningen samma vecka). Sparas i telefonen och följer med i backupen.
+const KP_KEY = "gymschema.kroppsm.v1";
+function kpOk(x){ return !!(x && typeof x === "object" && /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") && (x.m == null || (x.m >= 10 && x.m <= 120)) && (x.f == null || (x.f >= 2 && x.f <= 70)) && (x.w == null || (x.w >= 30 && x.w <= 250)) && (x.m != null || x.f != null)); }
+let kpL = (() => { try { const v = store(KP_KEY); return Array.isArray(v) ? v.filter(kpOk).sort((a, b) => a.d < b.d ? -1 : 1) : []; } catch(e){ return []; } })();
+const kpSave = () => store(KP_KEY, kpL);
+const kpW = x => x.w != null ? x.w : mtWeightAt(x.d);
+const kpFat = x => { const w = kpW(x); return x.f != null && w != null ? w * x.f / 100 : null; };
+const kpD = (a, b) => a != null && b != null ? Math.round((b - a) * 10) / 10 : null;
+function kpVerdict(a, b){
+  const V = (lvl, ic, t) => '<div class="gm-v' + (lvl ? " " + lvl : "") + '"><span aria-hidden="true">' + ic + '</span><span>' + t + '</span></div>';
+  const days = (parseIso(b.d) - parseIso(a.d)) / 864e5;
+  if (days < 14) return '<div class="small">Om du går åt rätt håll syns när det gått två veckor mellan mätningarna.</div>';
+  const dm = kpD(a.m, b.m), dk = kpD(kpFat(a), kpFat(b)), dp = kpD(a.f, b.f), fat = dk != null ? dk : dp, unit = dk != null ? " kg" : " procentenheter";
+  const since = " sedan " + malDay(a.d);
+  if (dm == null || fat == null) return '<div class="small">Skriv in både muskelmassa och fettprocent, så säger kortet om du går åt rätt håll.</div>';
+  const M = malSign(dm) + " kg muskler", F = malSign(fat) + unit + " fett", lim = dk != null ? Math.max(0.5, dm * 1.5) : 1.5;
+  if (dm >= 0.2 && fat <= 0) return V("good", "💪", (fat < 0 ? "<b>Muskler upp, fett ner.</b> " : "<b>Muskler upp, fettet som förut.</b> ") + M + (fat < 0 ? " och " + F : "") + since + ". Bättre än så blir det inte.");
+  if (dm >= 0.2 && fat <= lim) return V("good", "💪", "<b>Du bygger muskler.</b> " + M + " och " + F + since + ". Lite fett är normalt när du går upp i vikt.");
+  if (dm >= 0.2) return V("warn", "!", "<b>Mer fett än muskler.</b> " + M + " och " + F + since + ". Ta bort ca 150 kcal om dagen – ett halvt shakeglas.");
+  if (fat <= -0.2) return V("", "i", "<b>Du tappar fett men bygger inga muskler.</b> " + M + " och " + F + since + ". Ät mer och kör varje set nära gränsen.");
+  return V("", "i", "<b>Nästan samma som förut.</b> " + M + " och " + F + since + ". Ät upp till kalorimålet och höj vikterna.");
+}
+function kpChart(){
+  const L = kpL.filter(x => x.m != null), a = L[0]; if (L.length < 2) return "";
+  const t = x => parseIso(x.d).getTime(), fa = kpFat(a), mus = L.map(x => ({t: t(x), y: Math.round((x.m - a.m) * 10) / 10}));
+  const fat = fa != null ? L.map(x => ({t: t(x), y: kpFat(x)})).filter(p => p.y != null).map(p => ({t: p.t, y: Math.round((p.y - fa) * 10) / 10})) : [];
+  return '<div class="kp-ch">' + lineChart({pts: mus, color: "var(--good)", unit: "kg", extra: fat.length > 1 ? [{pts: fat, color: "var(--kp-fat)", dash: "5 4"}] : [], label: "Ändring i muskler och fett"}) +
+    '<div class="lead kp-leg"><span class="kp-lm">●</span> Muskler' + (fat.length > 1 ? ' &nbsp; <span class="kp-lf">- -</span> Fett' : '') + ' · kg sedan ' + esc(malDay(a.d)) + '</div></div>';
+}
+function kpCardHTML(){
+  const head = '<div class="gm-top"><b>Muskler och fett</b><span class="rk-s">inte bara vikten</span></div>', n = kpL.length;
+  const btn = (t, g) => readOnly ? "" : '<button type="button" class="btn sm' + (g ? " ghost" : "") + '" data-kp="open">＋ ' + t + '</button>';
+  if (!n) return '<div class="card mt kp" id="kpCard">' + head + '<p class="small">Vågen visar bara vikten. En InBody-våg på gymmet, eller en smart våg hemma, visar muskelmassa och fettprocent. Skriv in siffrorna en gång i månaden, så ser du om du bygger muskler eller fett.</p>' + btn("Lägg in siffrorna") + '</div>';
+  const a = kpL[0], b = kpL[n - 1], two = n > 1, dm = two ? kpD(a.m, b.m) : null, dp = two ? kpD(a.f, b.f) : null, dk = two ? kpD(kpFat(a), kpFat(b)) : null;
+  const tile = (l, v, u, d, ok) => '<div class="mt-c' + (d == null || ok == null ? "" : ok ? " kp-ok" : " kp-no") + '" style="--c:' + (u === "kg" && l === "Muskler" ? "var(--good)" : "var(--kp-fat)") + '"><span>' + l + '</span><b class="num">' + (v == null ? "–" : fmt(v, 1)) + '</b><small>' + (d == null ? u : malSign(d) + " " + u) + '</small></div>';
+  const days = Math.round((today() - parseIso(b.d)) / 864e5);
+  return '<div class="card mt kp" id="kpCard">' + head + '<div class="mt-grid kp-grid">' + tile("Muskler", b.m, "kg", dm, dm == null ? null : dm >= 0.2 ? true : dm <= -0.2 ? false : null) +
+    tile("Fett", b.f, "%", dp, dp == null ? null : dp <= -0.3 ? true : dp >= 1 ? false : null) + tile("Fett", kpFat(b), "kg", dk, null) + '</div>' +
+    (two ? '<div class="small">Ändring sedan ' + esc(malDay(a.d)) + '.</div>' + kpVerdict(a, b) + kpChart() : '<div class="small">Mät igen om en månad, på samma våg och på morgonen. Då ser du om det är muskler eller fett.</div>') +
+    '<div class="mt-next"><span class="small">Senast ' + esc(dLong(b.d)) + (days >= 28 ? ' – dags igen.' : '.') + '</span>' + btn("Ny mätning", days < 28) + '</div>' +
+    '<details class="kp-all"><summary>Alla mätningar (' + n + ')</summary><ul>' + kpL.slice().reverse().map(x => '<li><span><b class="num">' + (x.m != null ? fmt(x.m, 1) + " kg" : "–") + '</b> muskler · <b class="num">' + (x.f != null ? fmt(x.f, 1) + " %" : "–") + '</b> fett</span><small>' + esc(dLong(x.d)) + '</small>' + (readOnly ? "" : '<button type="button" class="x" data-kp="del" data-d="' + x.d + '" aria-label="Ta bort mätningen ' + esc(dLong(x.d)) + '">×</button>') + '</li>').join("") + '</ul></details></div>';
+}
+function kpOpen(){
+  const w = weights.length ? weights[weights.length - 1] : null, last = kpL[kpL.length - 1], ph = (v, d) => v != null ? fmt(v, 1) : d;
+  const f = (id, l, h, p, v) => '<label class="card mt-f kp-f"><span class="mt-t"><b>' + l + '</b><small>' + h + '</small></span><span class="mt-in"><input id="' + id + '" inputmode="decimal" autocomplete="off" placeholder="' + p + '"' + (v ? ' value="' + v + '"' : '') + '></span></label>';
+  q17Sheet("kropp", "Muskler och fett", q17Top("Muskler och fett") +
+    '<p class="small kp-tip">Siffrorna står på pappret från InBody-vågen, eller i appen till din smarta våg. Mät på samma våg varje gång, på morgonen före frukost.</p>' +
+    f("kpM", "Muskelmassa", "kg – InBody kallar det skelettmuskelmassa (SMM)", ph(last && last.m, "29,5")) +
+    f("kpF", "Fettprocent", "% – InBody kallar det PBF", ph(last && last.f, "14")) +
+    f("kpV", "Vikt", "kg – från samma mätning", ph(w && w.kg, "63,0")) +
+    '<label class="mal-f"><span>Datum</span><input type="date" id="kpDate" value="' + iso(today()) + '" max="' + iso(today()) + '"></label>' +
+    '<button type="button" class="btn" data-kp="save">Spara</button>');
+  const i = $("kpM"); if (i) setTimeout(() => { try { i.focus({preventScroll: true}); } catch(e){} }, 60);
+}
+function kpKeep(){
+  const g = id => num(($(id) || {}).value), d = ($("kpDate") || {}).value, m = g("kpM"), f = g("kpF"), w = g("kpV");
+  const x = {d: /^\d{4}-\d{2}-\d{2}$/.test(d || "") && d <= iso(today()) ? d : iso(today())};
+  if (m != null) x.m = Math.round(m * 10) / 10; if (f != null) x.f = Math.round(f * 10) / 10; if (w != null) x.w = Math.round(w * 10) / 10;
+  if (x.m == null && x.f == null){ toast("Skriv in muskelmassa eller fettprocent"); return; }
+  if (!kpOk(x)){ toast(m != null && (m < 10 || m > 120) ? "Kolla muskelmassan – i kilo" : f != null && (f < 2 || f > 70) ? "Kolla fettprocenten" : "Kolla vikten – i kilo"); return; }
+  const i = kpL.findIndex(y => y.d === x.d); if (i >= 0) kpL[i] = Object.assign({}, kpL[i], x); else kpL.push(x);
+  kpL.sort((a, b) => a.d < b.d ? -1 : 1); kpSave();
+  // vikten från mätningen hamnar också bland vägningarna, om du inte redan vägt dig den dagen
+  if (x.w != null && db && !readOnly && !weights.some(y => y.date === x.d)) try { Promise.resolve(db.doc("weights/" + x.d).set({date: x.d, kg: x.w, ts: Date.now()})).catch(() => {}); } catch(e){}
+  q17Close(); if (view === "vikt") renderVikt(); toast(kpL.length > 1 ? "Sparat – se kortet Muskler och fett" : "Sparat – mät igen om en månad");
+}
+let kpDel = null;
+mattCardHTML = (f => function(){ const h = f.apply(this, arguments); try { return h + kpCardHTML(); } catch(e){ return h; } })(mattCardHTML);
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-kp]"); if (!b) return;
+  const a = b.dataset.kp;
+  if (a === "open"){ kpOpen(); return; }
+  if (a === "save"){ kpKeep(); return; }
+  if (a === "del"){
+    const d = b.dataset.d;
+    if (kpDel !== d){ kpDel = d; b.classList.add("kp-arm"); b.textContent = "Ta bort?"; setTimeout(() => { if (kpDel === d){ kpDel = null; if (b.isConnected){ b.classList.remove("kp-arm"); b.textContent = "×"; } } }, 3500); return; }
+    kpDel = null; kpL = kpL.filter(x => x.d !== d); kpSave(); if (view === "vikt") renderVikt(); toast("Borttagen");
+  }
+});
+function kpExport(){ return kpL.length ? {v: 1, l: kpL} : null; }
+function kpImport(y){
+  try {
+    if (!y || typeof y !== "object" || y.v !== 1 || !Array.isArray(y.l)) return 0;
+    let n = 0; y.l.filter(kpOk).forEach(x => { if (!kpL.some(z => z.d === x.d)){ kpL.push(x); n++; } });
+    if (!n) return 0;
+    kpL.sort((a, b) => a.d < b.d ? -1 : 1); kpSave(); return 1;
+  } catch(e){ return 0; }
+}
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {kpList: () => kpL, kpSet: l => { kpL = l; kpSave(); }, kpOpen, kpExport, kpImport, kpVerdict, kpCardHTML});
+
+/* ---------- Ljudet när vilan är slut: välj eget larm (29 dec 2026, lr40c) ---------- */
+// Ur kommentarerna på ett inlägg om vad folk vill ha i en gymapp: "a rest timer with custom alarms".
+// Vilotimern pep alltid likadant. Nu väljer du pip, boxningsgong, klocka, trumma, siren, ett eget ljud (en ljudfil från telefonen)
+// eller inget ljud alls – rösten säger nästa set som förut. Tryck i listan för att välja och höra. Finns i Kör passet under vilan
+// och i Allt. Den egna ljudfilen sparas bara i telefonen (IndexedDB gymschema-ljud).
+const RA_KEY = "gymschema.vilolarm.v1";
+const RA_O = [["pip", "Pip", "Två korta pip, som förut"], ["gong", "Boxningsgong", "Som mellan ronderna"], ["klocka", "Klocka", "Tre mjuka klanger"],
+  ["trumma", "Trumma", "Tre dova slag"], ["siren", "Siren", "Hörs även när det är högljutt på gymmet"], ["inget", "Inget ljud", "Bara rösten, om den är på"]];
+let raS = (() => { const v = store(RA_KEY); return v && typeof v === "object" && (RA_O.some(x => x[0] === v.k) || v.k === "eget") ? v : {k: "pip"}; })(), raBuf = null, raIn = false, raLoading = null;
+const raName = () => raS.k === "eget" ? (raS.n || "Eget ljud") : (RA_O.find(x => x[0] === raS.k) || RA_O[0])[1];
+function raDB(){ return new Promise((res, rej) => { const r = indexedDB.open("gymschema-ljud", 1); r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains("k")) r.result.createObjectStore("k"); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+const raDecode = ab => new Promise((res, rej) => { try { const p = audio.decodeAudioData(ab.slice(0), res, rej); if (p && p.then) p.then(res, rej); } catch(e){ rej(e); } });
+// Det egna ljudet läses in när det behövs (när vilan startar eller när du väljer det)
+function raLoad(){
+  if (raBuf || raS.k !== "eget" || !audio) return Promise.resolve(raBuf);
+  return raLoading || (raLoading = raDB().then(db => atReq(db.transaction("k").objectStore("k").get("vila")).then(x => { try { db.close(); } catch(e){} return x; }))
+    .then(x => x && x.buf ? raDecode(x.buf) : null).then(b => { raBuf = b; return b; }).catch(() => null).then(b => { raLoading = null; return b; }));
+}
+const raBeep = beep;
+function raPlay(k){
+  try {
+    ensureAudio(); if (!audio) return;
+    const t0 = audio.currentTime + 0.03;
+    const tone = (f, at, len, type, vol, f2) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0 + at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + at + len);
+      g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len); o.connect(g); g.connect(audio.destination); o.start(t0 + at); o.stop(t0 + at + len + 0.05); };
+    if (k === "gong") bell(2);
+    else if (k === "klocka") [[1318.5, 0], [1046.5, 0.34], [880, 0.68]].forEach(x => { tone(x[0], x[1], 1.2, "sine", 0.32); tone(x[0] * 2, x[1], 0.6, "sine", 0.08); });
+    else if (k === "trumma") [0, 0.24, 0.48].forEach(at => { tone(150, at, 0.3, "sine", 0.7, 45); tone(320, at, 0.05, "triangle", 0.25, 120); });
+    else if (k === "siren") for (let i = 0; i < 6; i++) tone(i % 2 ? 960 : 700, i * 0.22, 0.2, "square", 0.13);
+    else if (k === "eget" && raBuf){ const s = audio.createBufferSource(), g = audio.createGain(); s.buffer = raBuf; g.gain.value = 0.9; s.connect(g); g.connect(audio.destination); s.start(0, 0, Math.min(raBuf.duration, 10)); }
+    else if (k !== "inget") raBeep();
+  } catch(e){}
+}
+// Slutet av vilan: tick() piper själv – när ett annat ljud är valt spelas det i stället (rösten och vibrationen är som förut)
+beep = (f => function(){ if (raIn && raS.k !== "pip"){ raIn = false; raPlay(raS.k); return; } return f.apply(this, arguments); })(beep);
+tick = (f => function(){ raIn = tEnd - Date.now() <= 0 && !$("timer").classList.contains("go"); try { return f.apply(this, arguments); } finally { raIn = false; } })(tick);
+startTimer = (f => function(){ if (raS.k === "eget" && !raBuf){ try { ensureAudio(); raLoad(); } catch(e){} } return f.apply(this, arguments); })(startTimer);
+
+function raRowsHTML(){
+  const opt = x => '<button type="button" class="ra-o" role="radio" aria-checked="' + (raS.k === x[0]) + '" data-ra="set" data-k="' + x[0] + '"><b>' + x[1] + '</b><small>' + x[2] + '</small><span class="ra-ck" aria-hidden="true">✓</span></button>';
+  const own = raS.n || raS.has;
+  return RA_O.slice(0, 5).map(opt).join("") +
+    (own ? '<button type="button" class="ra-o" role="radio" aria-checked="' + (raS.k === "eget") + '" data-ra="set" data-k="eget"><b>Eget ljud</b><small>' + esc(raS.n || "Din ljudfil") + '</small><span class="ra-ck" aria-hidden="true">✓</span></button>' : '') +
+    '<label class="ra-o ra-new"><b>' + (own ? "Byt eget ljud" : "Eget ljud") + '</b><small>Välj en ljudfil i telefonen, till exempel en bit av en låt. Högst 10 sekunder spelas.</small><span class="ra-plus" aria-hidden="true">＋</span><input type="file" accept="audio/*" class="ra-file" aria-label="Välj en ljudfil"></label>' + opt(RA_O[5]);
+}
+function raSheet(){
+  q17Sheet("vilolarm", "Ljudet när vilan är slut", q17Top("Ljudet när vilan är slut") + '<p class="small kp-tip">Tryck för att välja och höra. Är mobilen låst kommer i stället en notis med telefonens eget ljud, om du slagit på den under Påminnelser i mobilen.</p>' +
+    '<div class="ra-l" id="raL" role="radiogroup" aria-label="Ljudet när vilan är slut">' + raRowsHTML() + '</div>');
+  if (raS.k === "eget"){ ensureAudio(); raLoad(); }
+}
+function raPaint(){
+  const l = $("raL"); if (l) l.innerHTML = raRowsHTML();
+  document.querySelectorAll('[data-ra="open"] .ra-nm').forEach(x => { x.textContent = raName(); });
+}
+async function raFile(file){
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024){ toast("Filen är för stor – välj en på högst 5 MB"); return; }
+  try {
+    ensureAudio(); if (!audio) throw new Error("ljud");
+    const buf = await file.arrayBuffer(), b = await raDecode(buf);
+    const d = await raDB(); await atReq(d.transaction("k", "readwrite").objectStore("k").put({buf, type: file.type || "", name: file.name || ""}, "vila")); try { d.close(); } catch(e){}
+    raBuf = b; raS = {k: "eget", n: String(file.name || "").replace(/\.[a-z0-9]{2,5}$/i, "").slice(0, 60), has: 1}; store(RA_KEY, raS);
+    raPaint(); raPlay("eget"); toast("Ditt ljud är valt");
+  } catch(e){ toast(e && /quota/i.test(String(e.name || e.message || "")) ? "Telefonen har inte plats för ljudet" : "Ljudfilen gick inte att läsa – prova en MP3 eller M4A"); }
+}
+fkRestHTML = (f => function(){
+  const h = f.apply(this, arguments);
+  try {
+    const m = 'data-fk="go">Kör nu ›</button></div>', i = h.indexOf(m); if (i < 0) return h;
+    return h.slice(0, i + m.length) + '<button type="button" class="linkbtn ra-lnk" data-ra="open">🔔 Ljud: <span class="ra-nm">' + esc(raName()) + '</span></button>' + h.slice(i + m.length);
+  } catch(e){ return h; }
+})(fkRestHTML);
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-ra]"); if (!b) return;
+  if (b.dataset.ra === "open"){ e.preventDefault(); raSheet(); return; }
+  if (b.dataset.ra === "set"){
+    const k = b.dataset.k; if (k !== "eget" && !RA_O.some(x => x[0] === k)) return;
+    raS = Object.assign({}, raS, {k}); store(RA_KEY, raS); raPaint();
+    if (k === "eget"){ ensureAudio(); raLoad().then(b2 => { if (b2) raPlay("eget"); else toast("Ljudet finns inte kvar – välj filen igen"); }); return; }
+    if (k !== "inget") raPlay(k); else toast("Bara rösten säger till");
+    const n = document.querySelector('#raL [data-k="' + k + '"]'); if (n) try { n.focus({preventScroll: true}); } catch(err){}
+  }
+});
+document.addEventListener("change", e => { const i = e.target; if (i && i.classList && i.classList.contains("ra-file")){ const f = i.files && i.files[0]; i.value = ""; raFile(f); } });
+try { Q17_OPEN["Ljudet när vilan är slut"] = raSheet; } catch(e){}
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {raSheet, raState: () => ({k: raS.k, n: raS.n, buf: !!raBuf, dur: raBuf ? raBuf.duration : 0}), raPlay, raLoad: () => raLoad().then(b => !!b), raFile, raTick: () => { startTimer(1, "test", ""); }});
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612261605, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612291308, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -29030,7 +29382,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "26 dec 16.05", BUILD_NOTE = "Rörlighet i kärnan på måndag och fredag";
+const BUILD = "29 dec 13.08", BUILD_NOTE = "Muskelkartan, Muskler och fett, och eget ljud när vilan är slut";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
