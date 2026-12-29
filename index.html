@@ -6203,6 +6203,88 @@ button.kb-ck::after{content:"";position:absolute;inset:-9px}
 .ra-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .ra-o:focus-visible,.ra-new:focus-within{outline:2px solid var(--blue);outline-offset:2px}
 .ra-lnk{display:block;margin:12px auto 0;min-height:44px}
+/* ---------- Skriv vad du åt, egna rätter, veckan i mat (29 dec 2026, lr41) ---------- */
+.fm-card{display:flex;flex-direction:column;gap:10px}
+.fm-t{font-size:17px}
+.fm-card form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;margin:0}
+.fm-card textarea{grid-column:1 / -1}
+.fm-card textarea,.fm-new input,.fm-new textarea,.fm-more input,.fm-sq,.fm-dish input,.fm-self input{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:11px;font:inherit;font-size:16px;color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+.fm-card textarea,.fm-new textarea{resize:none;line-height:1.35}
+.fm-card form .btn{margin:0}
+.fm-adv{background:var(--good-bg,var(--surface2));border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}
+.fm-own{margin:0}
+.fm-lnk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fm-lnk .btn{margin:0;width:100%;justify-content:center;padding-left:6px;padding-right:6px;white-space:nowrap}
+.fm-tip{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:2px;font-size:14px;line-height:1.4}
+.fm-tip b{font-size:13px;color:var(--muted)}
+.fm-mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fm-mac span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-mac b{font-size:18px;white-space:nowrap}
+.fm-mac small{font-size:12px;color:var(--muted);font-weight:600}
+.fm-mac .fd-bar{height:6px;margin-top:5px}
+.fm-miss{margin-top:-4px}
+.fm-src{margin:0 2px}
+.fm-list,.fm-ol{list-style:none;margin:0;padding:4px 14px}
+.fm-i{padding:12px 0;border-top:1px solid var(--line)}
+.fm-i:first-child,.fm-ol li:first-child{border-top:0}
+.fm-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fm-h b{flex:1;font-size:16px;min-width:0;overflow-wrap:anywhere}
+.fm-h .fm-byt{margin:0;padding:8px 4px;min-height:36px}
+.fm-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-top:4px}
+.fm-g{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--muted)}
+.fm-g input{width:74px;box-sizing:border-box;border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:10px 8px;font:inherit;font-size:17px;font-weight:700;text-align:right;color:var(--ink)}
+.fm-v{font-size:14px;line-height:1.35}
+.fm-v small{display:block;color:var(--muted);font-size:13px}
+.fm-i .fd-chips{margin-top:9px;align-items:center}
+.fm-i .fd-chips .mchip,.fm-cats .mchip,.fm-own .mchip{min-height:36px;padding:7px 12px}
+.fm-no .fm-h b{color:var(--muted)}
+.fm-no .fm-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fm-no .fm-acts .btn{margin:0}
+.fm-no p{margin:6px 0 0}
+.fm-self{display:grid;gap:8px;margin-top:4px}
+.fm-self .btn{justify-self:start;margin:0}
+.fm-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fm-four label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.fm-four input{padding:10px 8px}
+.fm-net{display:grid;gap:6px;margin-top:8px}
+.fm-net button{display:grid;gap:2px;text-align:left;border:0;border-radius:12px;background:var(--surface2);color:var(--ink);font:inherit;padding:10px 12px;min-height:44px;cursor:pointer}
+.fm-net b{font-size:14.5px}
+.fm-net small,.fm-o small{color:var(--muted);font-size:13px;line-height:1.35}
+.fm-more{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:0}
+.fm-more .btn{margin:0;align-self:stretch}
+.fm-dish{display:grid;gap:10px}
+.fm-dish label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.fm-dish label span{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.fm-dish input{width:96px;text-align:right;font-weight:700}
+.fm-dish p{margin:0}
+#q17Ov[data-kind="mat"]{padding-bottom:0}
+.fm-foot{position:sticky;bottom:0;background:var(--ground);padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);margin-top:auto;display:grid;gap:8px;z-index:2}
+.fm-foot .btn{margin:0;width:100%;justify-content:center}
+.fm-foot .fm-more .btn{width:auto}
+.fm-sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fm-sum b{font-size:22px}
+.fm-sum span{font-size:13.5px;color:var(--muted);font-weight:600}
+.fm-asdish{justify-self:center;min-height:36px}
+.fm-new{display:grid;gap:8px}
+.fm-new .btn{margin:0;justify-self:start}
+.fm-h2{font-weight:700;margin:2px 2px -6px}
+.fm-ol li{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.fm-o{flex:1;min-width:0;display:grid;gap:2px;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:11px 0;min-height:52px;cursor:pointer}
+.fm-o b{font-size:15.5px;overflow-wrap:anywhere}
+.fm-arm.x{width:auto!important;padding:0 10px!important;font-size:13px!important;white-space:nowrap}
+.fm-cats{margin:0}
+.fm-wk{margin-top:8px}
+.fm-wk li{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto}
+.fm-wk li b{min-width:104px;color:var(--ink)}
+.fm-wk li small{color:var(--muted);font-weight:600}
+.fm-src2{list-style:none;margin:8px 0 0;padding:0}
+.fm-src2 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.fm-src2 li:first-child{border-top:0}
+.fm-src2 small{grid-column:1 / -1;color:var(--muted);font-size:13px}
+.fm-bn{font-size:30px;font-weight:800;margin:4px 0}
+.fm-bn small{font-size:14px;color:var(--muted);font-weight:600}
+.fm-o:focus-visible,.fm-net button:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px;border-radius:12px}
+.fm-more .btn.ghost{background:var(--surface)}
 </style>
 
 <div class="app">
@@ -7449,6 +7531,7 @@ class LocalDB {
     n += kbImport(data.niva);   // 6 dec: kärnan och nivåerna (lr36m)
     n += lkImport(data.latt);   // 23 dec: den lättare kärnan (lr38)
     n += kpImport(data.muskler);   // 29 dec: muskler och fett (lr40)
+    n += fmImport(data.egenmat);   // 29 dec: egna rätter och varor (lr41)
     n += egImport(data.egna);   // 21 nov: egna övningar (egna20.js)
     n += q19Import(data.ar);   // 21 nov: årets plan (sist19.js)
     n += q17Import(data.anteckningar);   // 21 nov: anteckningarna (mer17.js)
@@ -7492,7 +7575,7 @@ function initDb(){
 
 /* ---------- Backup ---------- */
 function backupBlob(){
-  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport(), muskler: kpExport()};
+  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport(), muskler: kpExport(), egenmat: fmExport()};
   return new Blob([JSON.stringify(data, null, 1)], {type: "application/json"});
 }
 async function exportBackup(){
@@ -11039,7 +11122,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "29 dec 13.08" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "29 dec 16.02" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -12347,6 +12430,10 @@ const GU = [
     ["➕", "Fler kalorier utan mer mat", "Tillägg och byten som ger mer energi i samma portion – olivolja på riset, smör i gröten, kvarg med 10 % fett. Ett tryck loggar tillägget.", "vikt/mat", "#d14Mer", "", "Raden finns under Mat i dag."],
     ["🥛", "Shaken i glas", "Bocka varje glas – kalorierna och proteinet räknas.", "vikt/mat", "#v-vikt .fd-shake"],
     ["▦", "Skanna streckkod", "Skanna förpackningen så hämtas kalorier och protein.", "vikt/mat", "#v-vikt .fd-add"],
+    ["✍️", "Skriv vad du åt", "Skriv eller prata in 200 g kyckling, 150 g ris och 2 ägg, så räknar appen kalorier, protein, kolhydrater och fett.", "vikt/mat", "#fmCard"],
+    ["🔎", "Slå upp mat", "244 vanliga livsmedel med kalorier, protein, kolhydrater och fett per 100 g.", "vikt/mat", "#fmCard"],
+    ["🥘", "Mina rätter", "Lagar du en stor gryta sparar du den en gång. Sedan räcker det att skriva 300 g och namnet.", "vikt/mat", "#fmCard"],
+    ["🥦", "Veckan i mat", "Snittet per dag, bra källor du ätit och hur mycket du gör av med på riktigt.", "vikt/mat", "#fmCard"],
     ["⚠", "Sockervakt i skannern", "När du skannar en vara varnar appen för socker och rapsolja i ingredienserna. Honung är okej och står av, men du väljer själv vad den ska leta efter.", "vikt/mat", "#m4Watch"],
     ["🧪", "Onyttigt i skannern", "Skannern visar hur processad varan är, från oprocessad till ultraprocessad (NOVA 1–4 i Open Food Facts), och vilka tillsatser den har med namn på svenska. En ultraprocessad vara får en varning i listan över det du ätit.", "vikt/mat", "#v-vikt .fd-add"],
     ["✋", "Handen som mått", "Äter du borta: räkna handflator, kupade händer, knytnävar och tummar i stället för gram.", "vikt/mat", '#v-vikt [data-m4="hand"]', "#v-vikt .fd-add"],
@@ -20615,6 +20702,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["29 dec", "Skriv vad du åt: 200 g kyckling, 150 g ris och 2 ägg räcker, så räknas kalorier, protein, kolhydrater, fett och fiber. Du kan prata in det också. Spara egna rätter, slå upp 244 livsmedel och se veckans snitt. Med AI-nyckeln räknar appen ut en tallrik från en bild.", ["Skriv vad du åt", "Slå upp mat", "Mina rätter", "Veckan i mat"]],
   ["29 dec", "Tre saker som folk önskar sig i en gymapp: Muskelkartan visar passet, veckan, månaden och året – musklerna lyser upp när passet är klart och i Historik. Muskler och fett: muskelmassa och fettprocent över tid från en InBody-våg eller smart våg, inte bara vikten. Och du väljer själv ljudet när vilan är slut – gong, klocka, trumma, siren eller ett eget ljud.", ["Muskelkartan", "Muskler och fett", "Ljudet när vilan är slut"]],
   ["26 dec", "Rörlighet i kärnan: på måndag och fredag, dina två vilodagar från gymmet, ligger Rörlighet (22 min) nu i kärnan. Gympassen och hoppen fanns redan där – rörligheten var det enda som saknades för att bli riktigt rörlig. Ca 45 minuter mer i veckan, ca 6 timmar i allt. Rörlighetstestet och splitmätaren visar hur det går.", ["Kärnan och nivåerna", "Tester: häng, rörlighet, split och balans"]],
   ["23 dec", "Lättare kärna: ca 5 timmar i veckan i stället för 12,5. Kärnan är de fyra gympassen med Snabbläge, hållningen på 10 minuter varje dag och en rolig grej i veckan. Allt annat är bonus och ligger hopfällt. Spara passet direkt efter övningarna. Tre gympass i veckan räcker också. Vill du ha tillbaka den stora kärnan byter du i rutan med nivåerna.", ["Kärnan och nivåerna", "Veckans roliga grej", "Hållningen varje dag"]],
@@ -29346,11 +29434,766 @@ document.addEventListener("change", e => { const i = e.target; if (i && i.classL
 try { Q17_OPEN["Ljudet när vilan är slut"] = raSheet; } catch(e){}
 if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {raSheet, raState: () => ({k: raS.k, n: raS.n, buf: !!raBuf, dur: raBuf ? raBuf.duration : 0}), raPlay, raLoad: () => raLoad().then(b => !!b), raFile, raTick: () => { startTimer(1, "test", ""); }});
 
+/* ---------- Skriv vad du åt: mattabellen, egna rätter, kolhydrater, fett och fiber (29 dec 2026, lr41) ---------- */
+// Ur kommentarerna på ett inlägg om vad folk vill ha i en gymapp: "Add text to log like I can just type 200 g of chicken breast and it
+// just adds it", "voice based adding, just dictate it", "how much calories every gram of the main foods contains", "anybody can create
+// their own recipes from ingredients", "I ate this amount from the whole meal", "hitting your protein and carbs also", "daily tips on
+// your current nutrition", "advice based on the meal you just scanned", "weekly macro and micronutrients", "take a picture of your
+// plate", "low cost meals" och "recipes in some calorie range".
+// Mattabellen: ungefärliga standardvärden per 100 g. id|namn|det du kan skriva|kcal|protein|kolhydrater|fett|fiber|sort|bra källa till|mått i gram
+const FM_RAW = `
+kyckling|Kyckling, tillagad|kyckling;kycklingfilé;kycklingbröst;kycklingbröstfilé;grillad kyckling;stekt kyckling;chicken;chicken breast;kycklingfileer|155|31|0|3.3|0|k||st=120 p=150
+kycklingra|Kycklingfilé, rå|rå kyckling;kyckling rå;kycklingfilé rå;okokt kyckling|106|23|0|1.4|0|k||st=140 p=150
+kycklinglar|Kycklinglår med skinn|kycklinglår;kycklingklubba;kycklingklubbor;kycklingben;helgrillad kyckling|215|25|0|13|0|k||st=100 p=200
+kycklinglarfile|Kycklinglårfilé, stekt|kycklinglårfilé|180|25|0|9|0|k||st=90 p=150
+kycklingfars|Kycklingfärs, stekt|kycklingfärs|170|24|0|8|0|k||p=125
+kalkon|Kalkon, tillagad|kalkon;kalkonfilé;kalkonbröst|135|29.5|0|1.8|0|k||skiva=15 p=150
+notfars|Nötfärs, stekt|nötfärs;köttfärs;färs;stekt nötfärs|225|26|0|13.5|0|k|zj|p=125
+notfarsra|Nötfärs 12 %, rå|nötfärs rå;rå nötfärs;köttfärs rå|190|20|0|12|0|k|zj|p=125
+blandfars|Blandfärs, stekt|blandfärs|255|24|0|17.5|0|k|zj|p=125
+flaskfars|Fläskfärs, stekt|fläskfärs|270|24|0|19|0|k|z|p=125
+biff|Biff, stekt|biff;ryggbiff;nötkött;stek;oxfilé;rostbiff;steak;bavette;flankstek;kött|175|29|0|6.5|0|k|zj|skiva=15 p=150
+entrecote|Entrecôte, stekt|entrecôte;entrecote;högrev|250|26|0|16.5|0|k|zj|p=180
+kottbullar|Köttbullar|köttbullar;köttbulle|225|14|9|15|0.8|k|zj|st=17 p=150
+hamburgare|Hamburgare utan bröd|hamburgare utan bröd;burgarpuck;hamburgerkött;burgerkött|240|25|0.5|15.5|0|k|zj|st=110 p=110
+flaskfile|Fläskfilé, stekt|fläskfilé|145|28|0|3.5|0|k|z|p=150
+kotlett|Fläskkotlett, stekt|kotlett;fläskkotlett;karré;fläskkarré;fläsk|210|28|0|11|0|k|z|st=130 p=150
+bacon|Bacon, stekt|bacon|440|32|0.5|35|0|k||skiva=8 st=8 p=30
+skinka|Kokt skinka|skinka;kokt skinka;pålägg;skinkpålägg|108|19|1|3|0|k||skiva=15 p=30
+lufttorkad|Lufttorkad skinka|lufttorkad skinka;parmaskinka;prosciutto;serrano;salami|225|28|0.5|12.5|0|k||skiva=12 p=25
+falukorv|Falukorv|falukorv|250|10|5.5|21|0|k||skiva=20 p=150
+korv|Korv|korv;grillkorv;wienerkorv;varmkorv;chorizo;bratwurst|270|11|4|23.5|0|k||st=60 p=120
+lamm|Lamm, stekt|lamm;lammstek;lammkotlett;lammfärs|230|26|0|14|0|k|zj|p=150
+vilt|Älg och vilt, stekt|älg;ren;renskav;vilt;hjort;viltfärs;älgfärs;älgstek|150|32|0|2.5|0|k|zj|p=150
+lax|Lax, tillagad|lax;laxfilé;ugnslax;stekt lax;salmon|215|23|0|13.5|0|k|dos|st=125 p=125
+laxra|Lax, rå|rå lax;lax rå|205|20|0|14|0|k|dos|st=125 p=125
+roktlax|Rökt eller gravad lax|rökt lax;gravad lax;gravlax;kallrökt lax;varmrökt lax|185|22|1|10.5|0|k|dos|skiva=20 p=80
+torsk|Torsk, tillagad|torsk;vit fisk;fisk;kolja;torskrygg|100|23|0|0.9|0|k|s|st=125 p=150
+torskra|Torsk, rå|rå torsk;torsk rå|78|18|0|0.6|0|k|s|st=125 p=150
+sej|Sej, tillagad|sej;alaska pollock|105|24|0|1|0|k|s|st=125 p=150
+fiskpinnar|Fiskpinnar|fiskpinnar;fiskpinne|215|12|18|10.5|1|k||st=28 p=140
+tonfisk|Tonfisk i vatten|tonfisk;tonfisk i vatten;tuna|108|25|0|0.8|0|k|sd|burk=120 p=120
+tonfiskolja|Tonfisk i olja|tonfisk i olja|190|25|0|10|0|k|sd|burk=120 p=120
+makrill|Makrill i tomatsås|makrill;makrill i tomatsås;makrill i tomat|190|13|5|13|0|k|dos|burk=125 p=60
+sill|Inlagd sill|sill;inlagd sill;strömming|200|10|14|11|0|k|dos|p=60 bit=15
+sardiner|Sardiner|sardiner;sardin|205|24|0|12|0|k|dosk|burk=90 p=90
+rakor|Räkor, skalade|räkor;räka;handskalade räkor|75|17|0|0.8|0|k|s|p=100
+agg|Ägg|ägg;kokt ägg;stekt ägg;äggröra;egg;eggs;hönsägg|143|12.5|0.5|10|0|k|ds|st=55 p=110
+aggvita|Äggvita|äggvita;äggvitor|47|11|0.5|0|0|k||st=35 dl=100 p=70
+aggula|Äggula|äggula;äggulor|330|16|0.5|29|0|k|ds|st=18 p=18
+tofu|Tofu|tofu|125|13|1.5|7.5|1|k|kj|p=150
+quorn|Quorn|quorn;sojafärs;vegofärs|105|14|4.5|2.5|6|k||p=125
+halloumi|Halloumi|halloumi;grillost|325|22|2|25.5|0|k|k|skiva=25 p=100
+julskinka|Julskinka|julskinka|125|20|0.5|5|0|k||skiva=30 p=60
+prinskorv|Prinskorv|prinskorv;prinskorvar|290|12|3|25.5|0|k||st=12 p=60
+ris|Ris, kokt|ris;kokt ris;jasminris;basmatiris;vitt ris;rice|130|2.7|28|0.3|0.4|s||dl=75 p=180
+risra|Ris, okokt|okokt ris;ris okokt;torrt ris;ris torrt|355|7.5|78|0.9|1.3|s||dl=85 p=70
+fullkornsris|Fullkornsris, kokt|fullkornsris;råris;brunt ris|125|2.8|25|1|1.8|s|m|dl=75 p=180
+pasta|Pasta, kokt|pasta;kokt pasta;spaghetti;spagetti;makaroner;penne;fusilli;tagliatelle;pappardelle;gnocchi|150|5.5|29|0.9|1.8|s||dl=55 p=220
+pastara|Pasta, okokt|okokt pasta;pasta okokt;torr pasta;pasta torr|357|12.5|71|1.7|3|s||dl=40 p=90
+fullkornspasta|Fullkornspasta, kokt|fullkornspasta|140|6|25|1|4|s|m|dl=55 p=220
+nudlar|Nudlar, kokta|nudlar;äggnudlar;risnudlar;ramen|135|4.5|26|1.2|1.2|s||p=200
+potatis|Potatis, kokt|potatis;kokt potatis;potatisar;färskpotatis;pärer|80|1.9|17|0.1|1.6|s|c|st=75 p=225
+potatismos|Potatismos|potatismos;mos|95|2|14|3.3|1.2|s||dl=100 p=250
+klyftpotatis|Klyftpotatis i ugn|klyftpotatis;ugnspotatis;rostad potatis;ugnsrostad potatis;stekt potatis;råstekt potatis|140|2.5|22|4.5|2.2|s||st=75 p=225
+pommes|Pommes frites|pommes;pommes frites;strips;fries|280|3.5|36|13|3.3|s||p=150
+sotpotatis|Sötpotatis|sötpotatis;sötpotatispommes|90|1.8|18|0.2|3.2|s||st=200 p=200
+havregryn|Havregryn|havregryn;havre;oats|370|13|58|7|10.5|s|mzj|dl=35 p=50
+havremjol|Havremjöl|havremjöl;malda havregryn|375|13|60|7|9|s|mzj|dl=45 p=45
+grot|Havregrynsgröt|havregrynsgröt;gröt;havregröt;porridge|65|2.3|10.3|1.2|1.9|s|m|dl=100 p=300
+musli|Müsli utan socker|müsli;musli|365|10.5|58|8.5|9|s|m|dl=45 p=45
+granola|Granola|granola|450|10|55|19.5|8|s|m|dl=45 p=45
+flingor|Cornflakes|flingor;cornflakes;frukostflingor|375|7.5|83|0.9|3|s||dl=15 p=40
+fullkornsbrod|Fullkornsbröd|fullkornsbröd;rågbröd;mörkt bröd;grovt bröd;danskt rågbröd;bröd;macka;brödskiva;brödskivor;smörgås;smörgåsar;mackor|240|9|40|3.5|7|s|m|skiva=40 st=40 p=80
+vittbrod|Surdegsbröd eller ljust bröd|vitt bröd;ljust bröd;surdegsbröd;rostat bröd;rostbröd;baguette;fralla;frallor;toast;levain|255|8.5|48|2.5|3|s||skiva=45 st=60 p=90
+knackebrod|Knäckebröd|knäckebröd;knäcke;hårt bröd;wasa|345|10|64|1.7|15|s|m|skiva=12 st=12 p=24
+hamburgerbrod|Hamburgerbröd|hamburgerbröd;korvbröd;briochebröd|280|9|48|5|3|s||st=60 p=60
+tortilla|Tortillabröd|tortilla;tortillabröd;tortillas;wrapbröd|310|8.5|50|7.5|3|s||st=40 p=80
+pitabrod|Pitabröd|pitabröd;pita;libabröd;naanbröd;naan|270|9|54|1.4|2.5|s||st=70 p=70
+couscous|Couscous, kokt|couscous|140|4.5|27|0.8|1.8|s||dl=65 p=180
+bulgur|Bulgur, kokt|bulgur;matvete|100|3.5|18|0.4|4|s|m|dl=70 p=180
+quinoa|Quinoa, kokt|quinoa|120|4.4|19|1.9|2.8|s|m|dl=75 p=180
+majs|Majs|majs;majskorn;majskolv|85|3|14|1.5|2.5|s||burk=140 dl=65 p=75
+riskakor|Riskakor|riskakor;riskaka;majskakor;majskaka|385|8|82|2.5|3|s||st=8 p=24
+risgrynsgrot|Risgrynsgröt|risgrynsgröt;tomtegröt|110|3.5|18|2.5|0.3|s|k|dl=100 p=300
+mjolk|Mjölk 3 %|mjölk;standardmjölk;röd mjölk;helmjölk;3% mjölk;laktosfri mjölk;milk;gammaldags mjölk|60|3.4|4.8|3|0|m|k|glas=200 dl=100 p=200
+mellanmjolk|Mellanmjölk|mellanmjölk;grön mjölk|47|3.5|4.9|1.5|0|m|k|glas=200 dl=100 p=200
+lattmjolk|Lättmjölk|lättmjölk;minimjölk;blå mjölk|37|3.5|4.9|0.5|0|m|k|glas=200 dl=100 p=200
+havremjolk|Havredryck|havremjölk;havredryck;oatly;mandelmjölk;sojamjölk;växtdryck|48|1|6.7|1.5|0.8|m|k|glas=200 dl=100 p=200
+fil|Filmjölk|filmjölk;fil;a-fil;kefir|58|3.4|4.3|3|0|m|k|dl=100 p=200
+yoghurt|Yoghurt naturell 3 %|yoghurt;yogurt;naturell yoghurt;naturell yogurt;joghurt|60|3.6|4.5|3|0|m|k|dl=100 p=200
+grekisk|Grekisk yoghurt 10 %|grekisk yoghurt;grekisk yogurt;turkisk yoghurt;turkisk yogurt;greek yogurt|122|4.5|4|10|0|m|k|dl=100 p=200
+kvarg|Kvarg naturell|kvarg;naturell kvarg;mager kvarg;proteinkvarg;quark|60|11|3.5|0.2|0|m|k|dl=100 burk=500 p=250
+kvarg10|Kvarg 10 %|kvarg 10%;fet kvarg;kvarg 10 procent|144|9|3.5|10.5|0|m|k|dl=100 burk=500 p=200
+keso|Keso|keso;cottage cheese;cottagecheese|96|12.5|2.3|4|0|m|k|dl=100 burk=250 p=125
+skyr|Skyr|skyr|62|11|4|0.2|0|m|k|dl=100 burk=170 p=170
+ost|Ost, hushållsost|ost;hushållsost;prästost;herrgårdsost;gouda;cheddar;riven ost;edamer;västerbottensost|340|26|1|26|0|m|kz|skiva=10 dl=40 p=20
+fetaost|Fetaost|fetaost;feta;salladsost|265|15|1.5|22|0|m|k|p=50 dl=60
+mozzarella|Mozzarella|mozzarella;burrata|250|18|1.5|19|0|m|k|st=125 p=60
+parmesan|Parmesan|parmesan;parmesanost;grana padano|402|35|1|29|0|m|kz|msk=5 dl=40 p=15
+farskost|Färskost|färskost;philadelphia;cream cheese;mjukost|230|5.5|4|21.5|0|m||msk=15 p=30
+cremefraiche|Crème fraiche|crème fraiche;creme fraiche;cremefraiche;fraiche|325|2.2|2.5|34|0|m||msk=15 dl=100 p=30
+gradde|Vispgrädde|grädde;vispgrädde;vispad grädde|378|2|3|40|0|m||msk=15 dl=100 p=50
+matgradde|Matlagningsgrädde|matlagningsgrädde;matgrädde|165|3|4.5|15|0|m||msk=15 dl=100 p=50
+graddfil|Gräddfil|gräddfil;dippsås|135|2.8|4|12|0|m||msk=15 dl=100 p=45
+glass|Glass|glass;gräddglass|200|3.5|23|10.5|0.5|x||dl=50 kula=50 p=100
+vassle|Proteinpulver|proteinpulver;vassle;vassleprotein;whey;protein;proteinshake|390|78|7|6|0|m|k|skopa=30 dl=40 msk=8 p=30
+oboy|Chokladmjölk|chokladmjölk;o'boy;oboy;varm choklad|75|3.3|10|2.3|0.3|x|k|glas=200 kopp=200 dl=100 p=200
+smor|Smör|smör;bregott;butter|733|0.5|0.5|81|0|o||msk=14 tsk=5 klick=10 p=10
+olivolja|Olivolja|olivolja;olja;olive oil|884|0|0|100|0|o||msk=14 tsk=4.5 dl=91 p=14
+rapsolja|Rapsolja|rapsolja;matolja|884|0|0|100|0|o||msk=14 tsk=4.5 dl=91 p=14
+kokosolja|Kokosolja|kokosolja;kokosfett|892|0|0|99|0|o||msk=14 tsk=4.5 p=14
+majonnas|Majonnäs|majonnäs;majo;aioli;bearnaise;bearnaisesås|721|1|1.5|79|0|o||msk=14 p=20
+pesto|Pesto|pesto|450|5|6|45|1|o||msk=15 p=30
+cashew|Cashewnötter|cashew;cashewnötter|590|18|27|46|4|o|mz|näve=30 dl=60 p=30
+valnotter|Valnötter|valnöt;valnötter|693|15|7|66|6.5|o|mo|näve=30 dl=45 p=30
+mandel|Mandel|mandel;mandlar|613|21|7|53|12|o|mk|näve=30 dl=65 st=1.2 p=30
+hasselnot|Hasselnötter|hasselnöt;hasselnötter|662|15|7|62|10|o|m|näve=30 p=30
+paranot|Paranötter|paranöt;paranötter|690|14|4|67|7.5|o|sm|st=4 p=12
+notter|Blandade nötter|nötter;nötblandning;blandade nötter;nuts|623|18|15|53|7|o|mz|näve=30 dl=60 p=30
+chiafron|Chiafrön|chiafrön;chia|442|19|5|31|34|o|mok|msk=10 dl=70 p=15
+linfron|Linfrön|linfrön|507|20|3|40|28|o|om|msk=9 dl=65 p=15
+solrosfron|Solrosfrön|solrosfrön;frön|602|22|12|50|9|o|m|msk=9 dl=60 p=20
+hampafron|Hampafrön|hampafrön;skalade hampafrön|575|31|5|47|5|o|mzj|msk=10 p=20
+avokado|Avokado|avokado;avocado;guacamole|167|1.9|1.5|15.5|6.5|o||st=150 p=75
+hummus|Hummus|hummus|244|7|11|18|5|o||msk=15 p=40
+kokosmjolk|Kokosmjölk|kokosmjölk;kokosgrädde|183|1.8|3|18|0|o||dl=100 burk=400 p=100
+tahini|Tahini|tahini;sesampasta|632|20|10|55|9|o|mk|msk=15 p=15
+broccoli|Broccoli|broccoli;brokoli|35|3|3|0.5|3.3|g|c|p=125 bukett=20
+spenat|Spenat|spenat;babyspenat;bladspenat|24|2.8|0.8|0.5|2.2|g|m|näve=25 p=75
+morot|Morötter|morot;morötter;morotsstavar|40|0.7|7.5|0.2|2.6|g||st=75 p=100
+tomat|Tomat|tomat;tomater;körsbärstomater;cocktailtomater|21|0.9|3.2|0.2|1.3|g||st=80 p=100
+gurka|Gurka|gurka;slanggurka|13|0.7|1.8|0.1|0.8|g||skiva=8 p=75
+paprika|Paprika|paprika;röd paprika|31|1|5.3|0.3|1.8|g|c|st=150 p=75
+lok|Lök|lök;gul lök;rödlök;schalottenlök;purjolök|38|1.2|7|0.1|1.8|g||st=100 p=50
+sallad|Sallad|sallad;grönsallad;isbergssallad;ruccola;salladsblad;romansallad;grönt|15|1|1.7|0.2|1.3|g||näve=25 p=75
+blomkal|Blomkål|blomkål|27|2|3|0.3|2.2|g|c|p=125
+vitkal|Kål|vitkål;kål;spetskål;rödkål;kålsallad;grönkål;brysselkål|28|1.3|4.5|0.1|2.2|g|c|p=100
+artor|Gröna ärtor|ärtor;gröna ärtor;ärter|77|5.5|10|0.5|5|g||dl=60 p=75
+haricots|Gröna bönor|haricots verts;gröna bönor;brytbönor;sparris|32|2|4|0.2|3|g||p=100
+wok|Wokgrönsaker|wokgrönsaker;grönsaker;frysta grönsaker;blandade grönsaker;wok|36|2|5|0.3|2.5|g|c|dl=60 p=150
+svamp|Champinjoner|champinjoner;svamp;champinjon;kantareller|22|2.5|1.5|0.3|1.5|g||st=15 p=75
+zucchini|Zucchini|zucchini;squash;aubergine|17|1.2|2.2|0.2|1|g||st=250 p=100
+rodbeta|Rödbetor|rödbeta;rödbetor;rödbetssallad|43|1.5|8|0.1|2|g||st=80 p=75
+bonor|Bönor, burk|bönor;svarta bönor;kidneybönor;vita bönor;stora vita bönor;borlottibönor|110|7.5|15|0.7|7|g|mj|burk=240 dl=65 p=120
+kikartor|Kikärter, burk|kikärter;kikärtor;falafel|129|7|17|2.3|6|g|mj|burk=240 dl=65 p=120
+linser|Linser, kokta|linser;röda linser;gröna linser;belugalinser|110|8.5|15|0.5|5.5|g|jm|dl=75 p=150
+linserra|Linser, torra|torra linser;linser torra;okokta linser|329|24|48|1.5|14|g|jm|dl=85 p=60
+krossadetomater|Krossade tomater|krossade tomater;passerade tomater;tomatsås|25|1.2|4|0.2|1.3|g||burk=400 dl=100 p=150
+surkal|Surkål|surkål;kimchi|18|1.2|2|0.1|2.5|g|c|dl=60 p=60
+banan|Banan|banan;bananer|91|1.1|20|0.3|1.9|f||st=110 p=110
+apple|Äpple|äpple;äpplen|51|0.2|11|0.2|2|f||st=140 p=140
+paron|Päron|päron|54|0.4|11|0.2|3|f||st=150 p=150
+apelsin|Apelsin|apelsin;apelsiner;grapefrukt|47|0.9|9.5|0.1|2|f|c|st=150 p=150
+clementin|Clementin|clementin;clementiner;mandarin;satsuma|44|0.8|9.3|0.1|1.7|f|c|st=60 p=120
+kiwi|Kiwi|kiwi|58|1|11|0.6|2.7|f|c|st=75 p=75
+blabar|Blåbär|blåbär;bär;frysta bär;björnbär|51|0.6|9.5|0.6|3|f||dl=55 näve=50 p=75
+jordgubbar|Jordgubbar|jordgubbar;jordgubbe|35|0.7|6.3|0.3|1.8|f|c|dl=55 st=15 p=100
+hallon|Hallon|hallon|42|1.2|5|0.6|5.5|f|c|dl=50 näve=50 p=75
+lingon|Lingon|lingon;tranbär;svarta vinbär|50|0.6|9.5|0.6|3|f||dl=55 p=30
+vindruvor|Vindruvor|vindruvor;druvor|72|0.6|16.5|0.2|0.9|f||näve=80 p=100
+mango|Mango|mango|63|0.7|13.5|0.3|1.7|f|c|st=200 dl=65 p=100
+ananas|Ananas|ananas|52|0.5|11.5|0.1|1.2|f|c|skiva=80 dl=65 p=100
+melon|Vattenmelon|melon;vattenmelon;honungsmelon|32|0.6|7|0.1|0.4|f||skiva=250 p=250
+dadlar|Dadlar|dadel;dadlar|292|2.3|66|0.4|7.5|f||st=10 p=30
+russin|Russin|russin;torkad frukt;aprikoser|305|3|70|0.5|4.5|f||dl=60 näve=30 p=30
+apelsinjuice|Apelsinjuice|apelsinjuice;juice;äppeljuice;smoothie|45|0.7|10|0.1|0.2|d|c|glas=200 dl=100 p=200
+lask|Läsk|läsk;cola;coca cola;fanta;saft;energidryck;red bull;monster;julmust;must|42|0|10.5|0|0|x||burk=330 glas=200 dl=100 p=330
+lightlask|Läsk utan socker|cola zero;zero;light;pepsi max;läsk light;cola light;nocco;celsius;bcaa|1|0|0|0|0|d||burk=330 glas=200 dl=100 p=330
+kaffe|Kaffe eller te|kaffe;svart kaffe;espresso;te;kaffe eller te|1|0.1|0|0|0|d||kopp=150 dl=100 p=150
+latte|Kaffe med mycket mjölk|latte;caffe latte;cappuccino;kaffe latte|45|2.8|4|2|0|d|k|kopp=250 glas=300 dl=100 p=250
+vatten|Vatten|vatten;mineralvatten;bubbelvatten|0|0|0|0|0|d||glas=200 dl=100 p=200
+honung|Honung|honung|325|0.3|81|0|0|x||msk=21 tsk=7 klick=10 p=21
+socker|Socker|socker;sirap;strösocker|400|0|100|0|0|x||msk=13 tsk=4.5 dl=85 p=5
+sylt|Sylt|sylt;marmelad;lingonsylt;jordgubbssylt|188|0.4|46|0.2|1|x||msk=18 dl=125 p=30
+choklad|Mjölkchoklad|choklad;mjölkchoklad;chokladkaka;chokladbit;marabou;aladdin;pralin;praliner|538|7|57|31|2|x||rad=20 bit=10 st=10 p=30
+morkchoklad|Mörk choklad|mörk choklad;70% choklad;85% choklad|595|9|34|45|11|x|mj|rad=20 bit=10 p=20
+godis|Godis|godis;lösgodis;smågodis;kolor;skumtomtar;knäck|358|3|85|0.5|0|x||st=7 näve=50 p=100
+chips|Chips|chips;ostbågar;nachochips;tortillachips|532|6|51|33|4.5|x||näve=15 skål=50 påse=175 p=40
+popcorn|Popcorn|popcorn|470|9|52|23|10|x||dl=8 skål=30 p=30
+bulle|Kanelbulle|bulle;kanelbulle;kardemummabulle;wienerbröd;kaka;kakor;kladdkaka;muffin|350|7|50|13|2|x||st=70 bit=80 p=70
+lussebulle|Lussebulle|lussebulle;lussekatt;lussebullar;lussekatter|330|8|52|9.5|2|x||st=80 p=80
+pepparkaka|Pepparkakor|pepparkaka;pepparkakor|457|6|70|16.5|2.5|x||st=7 p=21
+tarta|Tårta|tårta;prinsesstårta;gräddtårta;semla|270|4|30|15|0.8|x||bit=120 st=120 p=120
+proteinbar|Proteinbar|proteinbar;proteinbars;proteinkaka|372|35|32|12|4|x||st=55 p=55
+ketchup|Ketchup|ketchup;bbq-sås;sweet chili|100|1.2|23|0.2|0.8|x||msk=17 p=17
+pizza|Pizza|pizza;pizzaslice|247|10.5|28|10|2|r||st=450 bit=100 slice=100 p=450
+lasagne|Lasagne|lasagne;lasagna|145|8|12|7|1|r||bit=350 p=400
+kottfarssas|Köttfärssås|köttfärssås;bolognese;ragu;färssås|120|9.5|4.5|7|1|r|zj|dl=100 p=200
+spagettikottfars|Spagetti och köttfärssås|spagetti och köttfärssås;spaghetti och köttfärssås;pasta och köttfärssås;pasta bolognese;spaghetti bolognese|140|7.5|18|4|1.7|r|zj|p=450
+pannkaka|Pannkakor|pannkaka;pannkakor;plättar|195|7|22|8.5|1|r||st=60 p=180
+vaffla|Våfflor|våffla;våfflor|289|7|30|15.5|1|r||st=75 p=150
+omelett|Omelett|omelett;omelette|156|11|1|12|0|r|ds|st=170 p=170
+sushi|Sushi|sushi;maki;sushibitar;pokebowl;poké bowl|150|5.5|26|2.3|0.8|r||bit=30 st=30 p=300
+kebabtallrik|Kebabtallrik|kebabtallrik;kebab;gyros|171|8.5|14|9|1.3|r|zj|p=600
+kebabrulle|Kebabrulle|kebabrulle;rulle;wrap;burrito;dürüm|199|9|19|9.5|1.5|r|zj|st=450 p=450
+burgare|Hamburgare med bröd|hamburgare;burgare;cheeseburgare;big mac;burger;cheeseburger|250|13|22|12|1.5|r|zj|st=220 p=220
+tacos|Tacos|taco;tacos|170|9|13|9|2|r|zj|st=130 p=400
+soppa|Grönsakssoppa|soppa;grönsakssoppa;tomatsoppa;potatissoppa|45|1.3|6|1.7|1|r||dl=100 p=350
+artsoppa|Ärtsoppa|ärtsoppa;linssoppa|77|5.5|8|2|2.5|r|mj|dl=100 p=400
+gratang|Potatisgratäng|potatisgratäng;gratäng;janssons frestelse;janssons|150|3.5|13|9|1.2|r||p=250
+gryta|Köttgryta|gryta;köttgryta;kalops;stroganoff;korvstroganoff;högrevsgryta|110|11|4|5.5|0.8|r|zj|dl=100 p=350
+kycklinggryta|Kycklinggryta|kycklinggryta;kyckling curry;currygryta;butter chicken;tikka masala|120|11|4|6.5|0.8|r||dl=100 p=350
+chili|Chili con carne|chili con carne;chili;chili sin carne|117|8.5|8|5|3|r|zjm|dl=100 p=400
+risotto|Risotto|risotto|141|4|20|5|0.7|r||p=350
+ostmacka|Ostmacka|ostmacka;smörgås med ost;macka med ost;ostsmörgås;ostfralla|305|13|33|14|2.5|r|k|st=65 p=130
+leverpastej|Leverpastej|leverpastej;paté|290|10|6|25|0|k|j|msk=15 p=20
+kaviar|Kaviar på tub|kaviar;kalles kaviar|435|10|20|35|0|k||msk=15 tsk=5 p=10
+tonfiskrora|Tonfisk- eller skagenröra|tonfiskröra;skagenröra;skagen;räkröra;räksallad|223|11|3|18.5|0.2|k||msk=20 p=60
+revben|Revbensspjäll|revbensspjäll;revben;ribs|290|22|2|21.5|0|k|z|p=200
+pulledpork|Pulled pork|pulled pork;pulled beef;pulled chicken|202|20|8|10|0|k|z|p=150
+nuggets|Kycklingnuggets|nuggets;kycklingnuggets;chicken nuggets;schnitzel|270|15|16|16|1|k||st=17 p=100
+limpa|Köttfärslimpa eller biffar|köttfärslimpa;wallenbergare;pannbiff;biffar;järpar;färsbiffar|210|16|6|13.5|0.3|r|z|st=85 skiva=50 p=170
+jordnotssmor|Jordnötssmör|jordnötssmör;peanut butter|617|25|13|50|7|o||msk=16 tsk=6 klick=15 p=16
+jordnotter|Jordnötter|jordnöt;jordnötter|599|25.5|10|49|8|o|m|näve=30 dl=60 p=30
+brunsas|Gräddsås eller brunsås|sås;gräddsås;brunsås;skysås;pepparsås|154|2|5|14|0.1|o||msk=15 dl=100 p=70
+vetemjol|Mjöl|vetemjöl;mjöl;dinkelmjöl;ströbröd;maizena;majsstärkelse;potatismjöl|345|10|71|1.5|3.5|s||msk=9 dl=60 p=30
+tomatpure|Tomatpuré|tomatpuré|91|4.5|15|0.5|4|g||msk=18 burk=200 p=18
+vitlok|Vitlök|vitlök;vitlöksklyfta;vitlöksklyftor|142|6|27|0.5|2.5|g||st=4 p=4
+rotfrukter|Rotfrukter|rotfrukter;palsternacka;rotselleri;selleri;kålrot;rädisor|46|1|8.5|0.2|2.8|g|c|st=100 dl=60 p=100
+persika|Persika och plommon|persika;nektarin;plommon;persikor;nektariner|46|0.8|9.5|0.2|1.5|f||st=100 p=100
+citron|Citron och vinäger|citron;citronsaft;lime;limejuice;vinäger;balsamvinäger|30|0.4|6.5|0.2|0.3|f||msk=15 tsk=5 st=50 dl=100 p=15
+soja|Sojasås|soja;sojasås;tamari;fisksås|57|8|6|0.1|0|o||msk=17 tsk=6 p=10
+buljong|Buljong|buljong;buljongtärning;buljongtärningar;fond|208|10|15|12|0|o||st=10 msk=15 tsk=5 p=10
+krydda|Kryddor|krydda;kryddor;salt;peppar;svartpeppar;salt och peppar;kanel;oregano;spiskummin;paprikapulver;gurkmeja;chilipulver;chiliflakes;basilika;persilja;koriander;timjan;rosmarin;vitlökspulver;ingefära;dill;gräslök;curry;currypulver;tacokrydda|250|10|33|6|12|o||msk=6 tsk=2 näve=5 st=5 p=2
+risifrutti|Risifrutti|risifrutti;mannafrutti|123|3.3|19|3.7|0.3|m||st=175 burk=175 p=175
+proteinpudding|Proteinpudding eller proteindryck|proteinpudding;propud;proteindryck;proteinmilkshake|79|10|6|1.6|0.3|m|k|st=200 burk=200 dl=100 glas=200 p=200
+carbonara|Pasta carbonara|carbonara;pasta carbonara|201|8.5|21|9|1|r||p=400
+korvbrod|Korv med bröd|korv med bröd;varmkorv med bröd;korv i bröd;hot dog;hotdog|266|9|23|15|1.3|r||st=125 p=125
+pytt|Pytt i panna|pytt i panna;pytt;pyttipanna|154|6|16|7|1.5|r||dl=70 p=350
+palt|Palt|palt;pitepalt;kroppkaka;kroppkakor|165|5|24|5|1.8|r||st=150 p=450
+paj|Paj med fyllning|paj;ostpaj;köttfärspaj;tacopaj;västerbottenpaj;västerbottensostpaj;quiche|255|10|15|17|1|r||bit=150 st=150 p=250
+raggmunk|Raggmunk|raggmunk;raggmunkar;rårakor;rårakor med bacon|192|3.5|20|10.5|1.5|r||st=80 p=240
+fiskgratang|Fiskgratäng|fiskgratäng|111|9|5|6|0.5|r|d|p=350
+caesar|Sallad med kyckling, fisk eller ost|caesarsallad;kycklingsallad;caesar;tonfisksallad;laxsallad;matsallad;grekisk sallad|132|9|5|8.2|1|r||p=350
+nudelwok|Nudelwok|nudelwok;pad thai;thaimat;wokade nudlar|152|7|19|5|1.3|r||p=400
+risalamalta|Ris à la Malta|ris à la malta;ris ala malta|175|2.3|22|8.6|0.3|x||dl=80 p=150
+chokladboll|Chokladboll|chokladboll;chokladbollar;delicatoboll|434|5|50|23|3.5|x||st=50 p=50
+kex|Kex|kex;digestive;mariekex;ritz|474|7|65|20|3|x||st=10 p=30
+blodpudding|Blodpudding|blodpudding;blodpalt;paltbröd|210|7|32|5.5|1.5|r|j|skiva=40 p=160
+lever|Lever, stekt|lever;kalvlever;leverbiff;kycklinglever|175|25|5|6|0|k|jz|p=125
+kaldolmar|Kåldolmar|kåldolmar;kåldolme;kålpudding|130|7|11|6.3|1|r||st=100 p=300
+isterband|Isterband och fläskkorv|isterband;fläskkorv;salsiccia|300|12|8|24.5|0.5|k||st=80 p=120
+potatisbullar|Potatisbullar|potatisbullar;potatisbulle;kroketter|165|3.5|20|7.5|1.7|s||st=50 p=200
+tunnbrod|Tunnbröd|tunnbröd;mjukt tunnbröd;polarbröd;hönökaka;tekaka;rågkaka|272|8.5|52|2.5|4|s||st=60 p=60
+hjortron|Hjortron|hjortron;nypon|57|2|8.5|0.5|6|f|c|dl=55 p=50
+ostkaka|Ostkaka eller cheesecake|ostkaka;cheesecake|282|7|25|17|0.5|x||bit=120 st=120 p=120
+vaniljsas|Vaniljsås|vaniljsås|140|2.5|15|7.8|0|x||dl=100 msk=15 p=50
+skaldjur|Skaldjur|krabba;hummer;kräftor;kräfta;musslor;skaldjur;bläckfisk;crabsticks|90|17|2.5|1.5|0|k|sz|p=100
+fisksoppa|Fisksoppa|fisksoppa;laxsoppa;fiskgryta|95|7|5|5.2|0.5|r|o|dl=100 p=400
+kycklingsoppa|Kött- eller kycklingsoppa|kycklingsoppa;köttsoppa;gulaschsoppa|65|5.5|5|2.5|0.8|r||dl=100 p=400
+rakmacka|Räk-, lax- eller äggmacka|räkmacka;räksmörgås;laxmacka;äggmacka;toast skagen|190|9.5|16|9.5|1.5|r||st=200 p=200
+appelpaj|Äppel- eller bärpaj|äppelpaj;smulpaj;bärpaj;blåbärspaj;rabarberpaj|241|2.5|35|9.7|2|x||bit=120 st=120 p=120
+tunnbrodsrulle|Tunnbrödsrulle|tunnbrödsrulle;tunnbrödrulle|190|6|20|9.3|1.5|r||st=350 p=350
+potatissallad|Potatissallad|potatissallad|173|1.5|12|13|1|r||dl=100 p=150
+`;
+const FM_KEY = "gymschema.egenmat.v1";
+const FM_CAT = [["k", "Kött, fisk och ägg"], ["s", "Ris, pasta och bröd"], ["m", "Mejeri"], ["g", "Grönt och bönor"], ["f", "Frukt och bär"], ["o", "Fett och nötter"], ["r", "Färdiga rätter"], ["d", "Dryck"], ["x", "Sött och snacks"]];
+const FM_FL = {m: "Magnesium", z: "Zink", j: "Järn", k: "Kalcium", s: "Selen", d: "D-vitamin", c: "C-vitamin", o: "Omega-3"};
+const FM_PAIR = {kyckling: ["kycklingra", "Tillagad", "Rå"], notfars: ["notfarsra", "Stekt", "Rå"], lax: ["laxra", "Tillagad", "Rå"], torsk: ["torskra", "Tillagad", "Rå"], ris: ["risra", "Kokt", "Okokt"], pasta: ["pastara", "Kokt", "Okokt"], linser: ["linserra", "Kokta", "Torra"]};
+const fmNorm = t => rxNorm(t).replace(/[^a-z0-9%' ]+/g, " ").replace(/\s+/g, " ").trim();
+let FM_L = null, FM_M = {};
+function fmTab(){
+  if (FM_L) return FM_L;
+  FM_L = FM_RAW.trim().split("\n").map(l => {
+    const f = l.split("|"), u = {}; f[10].split(" ").forEach(x => { const y = x.split("="); u[y[0]] = +y[1]; });
+    return {id: f[0], n: f[1], a: f[2].split(";").map(fmNorm), kcal: +f[3], p: +f[4], kh: +f[5], f: +f[6], fib: +f[7], c: f[8], fl: f[9], u};
+  });
+  FM_L.forEach(x => { FM_M[x.id] = x; });
+  return FM_L;
+}
+let fmOwn = (() => { const v = store(FM_KEY); return Array.isArray(v) ? v.filter(fmOwnOk) : []; })();
+function fmOwnOk(x){ return !!(x && typeof x === "object" && typeof x.n === "string" && x.n && typeof x.id === "string" && isFinite(x.kcal) && x.kcal >= 0 && x.kcal <= 950 && isFinite(x.p) && x.p >= 0 && x.p <= 100); }
+const fmSaveOwn = () => store(FM_KEY, fmOwn.slice(-300));
+// en egen rätt eller vara i samma form som tabellen
+const fmOwnF = x => ({id: x.id, n: x.n, a: [fmNorm(x.n)].concat((x.a || []).map(fmNorm)), kcal: +x.kcal, p: +x.p, kh: x.kh == null ? null : +x.kh, f: x.f == null ? null : +x.f, fib: x.fib == null ? null : +x.fib, c: x.t === "ratt" ? "r" : "", fl: "", u: {p: +x.port || 100}, own: x.t || "vara"});
+const fmById = id => { fmTab(); if (FM_M[id]) return FM_M[id]; const o = fmOwn.find(x => x.id === id); return o ? fmOwnF(o) : null; };
+
+/* ----- hitta rätt mat: stavfel, böjningar och sammansatta ord går bra ----- */
+const fmStem = w => w.length > 4 ? w.replace(/(erna|arna|orna|na|en|et|er|ar|or|n|t|s)$/, "") : w;
+function fmLev(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let p = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++){
+    const c = [i]; let lo = i;
+    for (let j = 1; j <= b.length; j++){ c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < lo) lo = c[j]; }
+    if (lo > max) return max + 1; p = c;
+  }
+  return p[b.length];
+}
+function fmScore(q, a){
+  if (a === q) return 100;
+  if (q.split(" ").map(fmStem).join(" ") === a.split(" ").map(fmStem).join(" ")) return 94;
+  const qt = q.split(" "), at = a.split(" "), same = (x, y) => fmStem(x) === fmStem(y);
+  if (at.length > 1 && at.every(t => qt.some(z => same(z, t)))) return 82 + at.length;
+  if (at.length === 1 && qt.length > 1 && qt.some(z => same(z, a))) return (same(qt[qt.length - 1], a) ? 66 : 58) + Math.min(12, a.length);
+  if (qt.length > 1 && at.length > 1 && qt.every(z => at.some(t => same(z, t)))) return 80;
+  if (at.length > 1 && qt.length === 1 && at.some(t => same(q, t))) return 60 - at.length;
+  const L = Math.max(q.length, a.length);
+  if (q.length >= 4){ const m = L >= 8 && q.slice(0, 2) === a.slice(0, 2) ? 2 : 1, d = fmLev(q, a, m); if (d <= m) return d === 2 ? 58 : 78 - d * 6; }
+  if (q.length >= 4 && a.length >= 4){
+    if (a.indexOf(q) === 0) return 62 - Math.min(14, a.length - q.length);
+    if (q.length > a.length && q.slice(-a.length) === a) return 52 + Math.min(6, a.length - 4);   // sista ledet bestämmer: vaniljkvarg är kvarg
+    if (q.indexOf(a) === 0) return 41 + Math.min(3, (a.length - 4) / 2);   // första ledet är bara ett förslag: hjortron är inte hjort
+  }
+  if (a === "sas" && q.length > 5 && q.slice(-3) === a) return 52;
+  if (qt.length > 1){ let b = 0; qt.forEach(z => { if (z.length >= 5 && fmLev(z, a, 1) <= 1) b = 56; }); if (b) return b; }
+  return 0;
+}
+function fmRx(q){
+  const w = q.split(" ").filter(x => x.length > 2);
+  return RX.filter(r => { const n = fmNorm(r.n); return n === q || (w.length > 1 && w.every(z => n.indexOf(z) >= 0)); }).slice(0, 3)
+    .map(r => ({s: fmNorm(r.n) === q ? 99 : 81, x: fmRxF(r)}));
+}
+// ett recept räknas i portioner: 1 portion = 100 enheter
+const fmRxF = r => ({id: "rx:" + r.id, n: r.n, a: [], kcal: r.nu.kcal, p: r.nu.p, kh: r.nu.kh, f: r.nu.f, fib: r.nu.fib, c: "r", fl: "", u: {p: 100}, pp: 1});
+function fmFind(name, n){
+  const q = fmNorm(name); if (!q) return [];
+  const out = [];
+  fmOwn.map(fmOwnF).concat(fmTab()).forEach(x => { let b = 0; x.a.forEach(a => { const s = fmScore(q, a); if (s > b) b = s; }); if (b >= 40) out.push({x, s: b + (x.own && b >= 78 ? 4 : 0)}); });
+  return out.concat(fmRx(q)).sort((a, b) => b.s - a.s).slice(0, n || 6);
+}
+
+/* ----- tolka texten: "200 g kyckling, 150 g ris och två ägg" ----- */
+const FM_NUM = {en: 1, ett: 1, ena: 1, tva: 2, tre: 3, fyra: 4, fem: 5, sex: 6, sju: 7, atta: 8, nio: 9, tio: 10, elva: 11, tolv: 12, femton: 15, tjugo: 20, trettio: 30, fyrtio: 40, femtio: 50, sextio: 60, sjuttio: 70, attio: 80, nittio: 90, hundra: 100, tvahundra: 200, trehundra: 300, fyrahundra: 400, femhundra: 500, halv: .5, halvt: .5, halva: .5};
+function fmNumW(w){
+  if (FM_NUM[w] != null) return FM_NUM[w];
+  let m = w.match(/^(en|ett|tva|tre|fyra|fem|sex|sju|atta|nio)?hundra(?:och)?(.+)$/);
+  if (m){ const b = fmNumW(m[2]); return b != null && b < 100 && b >= 1 ? (m[1] ? FM_NUM[m[1]] : 1) * 100 + b : null; }
+  m = w.match(/^(tjugo|trettio|fyrtio|femtio|sextio|sjuttio|attio|nittio)(en|ett|tva|tre|fyra|fem|sex|sju|atta|nio)$/);
+  if (m) return FM_NUM[m[1]] + FM_NUM[m[2]];
+  m = w.match(/^(en|ett|tva|tre|fyra|fem|sex|sju|atta|nio)hundra$/); return m ? FM_NUM[m[1]] * 100 : null;
+}
+const FM_UNIT = {g: "g", gr: "g", gram: "g", kg: "kg", kilo: "kg", hg: "hg", hekto: "hg", ml: "ml", cl: "cl", dl: "dl", deciliter: "dl", l: "l", liter: "l", msk: "msk", matsked: "msk", matskedar: "msk", tsk: "tsk", tesked: "tsk", teskedar: "tsk", krm: "krm",
+  st: "st", stycken: "st", styck: "st", stycke: "st", skiva: "skiva", skivor: "skiva", glas: "glas", kopp: "kopp", koppar: "kopp", mugg: "kopp", burk: "burk", burkar: "burk", paket: "burk", nave: "näve", navar: "näve", portion: "portion", portioner: "portion", tallrik: "portion", tallrikar: "portion", bit: "bit", bitar: "bit", skopa: "skopa", skopor: "skopa", klick: "klick", rad: "rad", rader: "rad", pase: "påse", pasar: "påse", skal: "skål", skalar: "skål", kula: "kula", kulor: "kula", bukett: "bukett", buketter: "bukett"};
+const FM_ADJ = {stor: 1.35, stora: 1.35, stort: 1.35, rejal: 1.35, liten: .7, litet: .7, sma: .7, lilla: .7, lite: .5, mycket: 1.5, hel: 1, hela: 1, helt: 1, normal: 1, vanlig: 1, vanligt: 1, kokta: 1, nagra: 1, extra: 1};
+const FM_SKIP = new Set("jag har at atit ater drack druckit tog idag igar nyss ca cirka ungefar typ kanske till frukost lunch middag mellanmal kvallsmal kvallsmat efter passet traningen sen sedan av ocksa bara x".split(" "));
+function fmParse(txt){
+  let t = " " + String(txt || "").toLowerCase().replace(/½/g, " 1/2").replace(/¼/g, " 1/4").replace(/¾/g, " 3/4").replace(/(\d)[.,](\d)/g, "$1·$2").replace(/(\d)\s*(%|procent)/g, "$1%") + " ";
+  t = t.replace(/\b(en|ett|två|tre|fyra|fem|\d+)\s+och\s+(?:en|ett)\s+halv[ta]?\b/g, (m, a) => { const n = /^\d/.test(a) ? +a : FM_NUM[rxNorm(a)]; return String(n + .5).replace(".", "·"); });
+  t = t.replace(/(\d+)\s+(\d)\/(\d)/g, (m, a, b, c) => String(+a + b / c).replace(".", "·")).replace(/(\d)\/(\d)/g, (m, b, c) => String(Math.round(b / c * 100) / 100).replace(".", "·"));
+  t = t.replace(/(\d+)\s*-\s*(\d+)/g, (m, a, b) => String((+a + +b) / 2).replace(".", "·"));
+  // hela rätter med "och" i namnet delas inte
+  const keep = [];
+  fmTab().concat(fmOwn.map(fmOwnF)).forEach(x => { const l = [x.n.toLowerCase()].concat(FM_AND[x.id] || []); l.forEach(a => { if (/ och | med /.test(a) && t.indexOf(a) >= 0){ keep.push(a); t = t.split(a).join(" §" + (keep.length - 1) + "§ "); } }); });
+  const segs = t.split(/[,;\n•&+]|\soch\s|\ssamt\s|\splus\s|\spå\s|\smed\s(?!skinn)/).map(x => x.trim()).filter(Boolean), out = [];
+  segs.forEach(sg => {
+    const s = sg.replace(/§(\d+)§/g, (m, i) => keep[+i]).replace(/\bi (dag|går)\b|\b(med|utan) skinn\b/g, " ").replace(/·/g, "@").replace(/[^a-z0-9åäöéèüàâêæø%@' ]+/g, " ").replace(/(\d)([a-zåäö])/g, "$1 $2");
+    // W är orden som de skrevs (till namnet), w samma ord utan prickar och ringar (till sökningen)
+    const W = s.split(" ").filter(x => x && !FM_SKIP.has(rxNorm(x))), w = W.map(rxNorm);
+    if (!w.length) return;
+    const isN = x => /^\d+(@\d+)?$/.test(x) || fmNumW(x) != null, val = x => /^\d/.test(x) ? +x.replace("@", ".") : fmNumW(x);
+    let i = 0, name = [], qty = null, unit = null, fac = 1;
+    const flush = () => { if (name.length) fmSplit(name).forEach((q, j) => out.push(j ? fmItem(q, null, null, 1) : fmItem(q, qty, unit, fac))); else if (qty != null && out.length && out[out.length - 1].bare){ const o = out[out.length - 1]; out[out.length - 1] = fmItem(o.q, qty, unit, fac); } name = []; qty = null; unit = null; fac = 1; };
+    const first = isN(w[0]) || FM_UNIT[w[0]] || FM_ADJ[w[0]] != null;   // mängden först ("200 g ris") eller maten först ("ris 200 g")
+    while (i < w.length){
+      const x = w[i];
+      if (isN(x)){
+        if (first && name.length) flush();
+        if (qty != null && !name.length && val(x) === .5) qty = qty === 1 ? .5 : qty + .5; else if (qty != null && !name.length && qty >= 1 && qty < 10 && val(x) === 100) qty = qty * 100; else if (qty != null && !name.length && qty >= 100 && qty % 100 === 0 && val(x) >= 1 && val(x) < 100) qty += val(x); else qty = val(x);
+        const u = FM_UNIT[w[i + 1]]; if (u){ unit = u; i++; }
+        if (!first && name.length){ i++; flush(); continue; }
+      }
+      else if (FM_UNIT[x] && !name.length && qty == null){ qty = 1; unit = FM_UNIT[x]; }
+      else if (FM_UNIT[x] && !name.length && unit == null){ unit = FM_UNIT[x]; }
+      else if (FM_ADJ[x] != null && !name.length) fac *= FM_ADJ[x];
+      else name.push(W[i]);
+      i++;
+    }
+    flush();
+  });
+  out.forEach((it, i) => { const p = out[i - 1]; if (p && it.x && p.x && it.qty == null && it.fac === 1 && p.x.id === "kaffe" && /mjolk|gradde|havremjolk/.test(it.x.id)) it.g = 30; });
+  return out;
+}
+// "kyckling ris broccoli" utan komma: tre saker, om varje del är ett eget livsmedel och helheten inte är det
+function fmSplit(w){
+  if (w.length < 2 || w.length > 8) return [w.join(" ")];
+  const hit = q => { const l = fmFind(q, 1); return l.length ? l[0].s : 0; };
+  if (hit(w.join(" ")) >= 78) return [w.join(" ")];
+  const out = []; let i = 0;
+  while (i < w.length){
+    let n = 0; for (let k = Math.min(3, w.length - i); k >= 1; k--) if (hit(w.slice(i, i + k).join(" ")) >= 94){ n = k; break; }
+    if (!n) return [w.join(" ")];
+    out.push(w.slice(i, i + n).join(" ")); i += n;
+  }
+  return out;
+}
+const FM_AND = {korvbrod: ["varmkorv med bröd", "korv med bröd"], spagettikottfars: ["spagetti och köttfärssås", "spaghetti och köttfärssås", "pasta och köttfärssås"], makrill: ["makrill i tomatsås"]};
+function fmGrams(x, qty, unit, fac){
+  const u = x.u || {}, d = u.dl || 0, q = qty == null ? 1 : qty; let g;
+  if (qty != null && !unit && q >= 15 && !x.pp) return Math.round(q);
+  if (unit === "g") g = x.pp ? q / (x.u.g || 400) * 100 : q;
+  else if (unit === "kg") g = q * 1000; else if (unit === "hg") g = q * 100;
+  else if (unit === "ml") g = q * (d || 100) / 100; else if (unit === "cl") g = q * (d || 100) / 10; else if (unit === "dl") g = q * (d || 80); else if (unit === "l") g = q * 10 * (d || 100);
+  else if (unit === "msk") g = q * (u.msk || (d ? d * .15 : 12)); else if (unit === "tsk") g = q * (u.tsk || (u.msk ? u.msk / 3 : d ? d * .05 : 4)); else if (unit === "krm") g = q;
+  else if (unit === "portion") g = q * u.p;
+  else if (unit && u[unit] != null) g = q * u[unit];
+  else if (unit === "glas") g = q * (d || 100) * 2; else if (unit === "kopp") g = q * (d || 100) * 2.4; else if (unit === "näve") g = q * 30;
+  else if (unit === "st" || unit === "bit" || unit === "skiva") g = q * (u.st || u.bit || u.skiva || u.p);
+  else if (unit) g = q * u.p;
+  else g = qty != null && u.st ? q * u.st : q * u.p;
+  return Math.max(1, Math.round(g * (fac || 1)));
+}
+function fmItem(q, qty, unit, fac){
+  if (/^(shake|shaken|shakeglas)$/.test(fmNorm(q))) return {q, shake: Math.max(1, Math.round(qty || 1))};
+  const raw = /\b(ra|okokt|okokta|torr|torrt|torra|otillagad)\b/.test(fmNorm(q)), c = fmFind(q, 6), top = c[0];
+  let x = top && top.s >= 45 ? top.x : null;
+  if (x && raw && FM_PAIR[x.id]) x = FM_M[FM_PAIR[x.id][0]];
+  const it = {q, x, s: top ? top.s : 0, alts: c.map(o => o.x), qty, unit, fac, bare: qty == null};
+  it.g = x ? fmGrams(x, qty, unit, fac) : unit === "g" ? qty : null;
+  return it;
+}
+const fmMul = (x, g) => { const k = g / 100, m = v => v == null ? null : v * k; return {kcal: x.kcal * k, p: x.p * k, kh: m(x.kh), f: m(x.f), fib: m(x.fib)}; };
+function fmSum(items){ const s = {kcal: 0, p: 0, kh: 0, f: 0, fib: 0, g: 0, gr: 0}; items.forEach(i => { if (i.shake){ const sp = shakePer(), m = fmShake(sp.kcal * i.shake); s.kcal += sp.kcal * i.shake; s.p += sp.p * i.shake; s.kh += m.kh; s.f += m.f; s.fib += m.fib; return; } if (!i.x || !i.g) return; const m = fmMul(i.x, i.g); ["kcal", "p", "kh", "f", "fib"].forEach(k => { s[k] += m[k] || 0; }); if (!i.x.pp) s.g += i.g; if (i.x.c === "g" || i.x.c === "f") s.gr += i.g; }); return s; }
+// shaken: ungefär 45 % av energin från fett och 31 % från kolhydrater (yoghurt, mjölk, olivolja, havremjöl, juice och honung)
+const fmShake = kcal => ({kh: kcal * .31 / 4, f: kcal * .45 / 9, fib: kcal * .004});
+
+/* ----- det som läggs in får kolhydrater, fett och fiber ----- */
+let fmX = null;
+const fmR1 = v => v == null || !isFinite(v) ? null : Math.max(0, Math.round(v * 10) / 10);
+function fmInfer(it){
+  const base = String(it.n).replace(/ \(matlåda\)$/, ""), r = RX.find(x => x.n === base);
+  if (r){ const k = it.kcal / (r.nu.kcal || 1); return {kh: r.nu.kh * k, f: r.nu.f * k, fib: r.nu.fib * k}; }
+  const ds = Object.keys(foodLog).sort().reverse();
+  for (const d of ds) for (const y of foodLog[d] || []) if (y !== it && y.n === it.n && y.kh != null && y.kcal > 0){ const k = it.kcal / y.kcal; return {kh: y.kh * k, f: y.f == null ? null : y.f * k, fib: y.fib == null ? null : y.fib * k, mid: y.mid}; }
+  return null;
+}
+foodAdd = (f => function(x){
+  const r = f.apply(this, arguments);
+  try {
+    const l = foodLog[foodDate], it = l && l[l.length - 1]; if (!it) return r;
+    const m = x && x.kh != null ? x : fmX || fmInfer(it);
+    if (m){ ["kh", "f", "fib"].forEach(k => { const v = fmR1(m[k]); if (v != null) it[k] = v; }); }
+    const id = (x && x.mid) || (m && m.mid); if (id) it.mid = id;
+    foodSave();
+  } catch(e){}
+  return r;
+})(foodAdd);
+// streckkoden: näringen per 100 g följer med, och varan kan sedan skrivas med namnet
+m4Scan = (f => function(pr, nu){
+  const r = f.apply(this, arguments);
+  try { const v = k => nu && nu[k] != null && isFinite(+nu[k]) ? +nu[k] : null; scanProduct.kh = v("carbohydrates_100g"); scanProduct.f = v("fat_100g"); scanProduct.fib = v("fiber_100g"); } catch(e){}
+  return r;
+})(m4Scan);
+scanAdd = (f => function(){
+  const p = scanProduct, a = scanAmt;
+  if (p && a) fmX = {kh: p.kh == null ? null : p.kh * a / 100, f: p.f == null ? null : p.f * a / 100, fib: p.fib == null ? null : p.fib * a / 100};
+  try { return f.apply(this, arguments); }
+  finally { fmX = null; if (p && a && p.name) try { fmLearn({n: p.name, kcal: p.kcal, p: p.p, kh: p.kh, f: p.f, fib: p.fib, port: p.sq || a, code: p.code, t: "vara"}); } catch(e){} }
+})(scanAdd);
+function fmLearn(o){
+  const nm = fmNorm(o.n), i = fmOwn.findIndex(x => (o.code && x.code === o.code) || fmNorm(x.n) === nm);
+  const x = {id: i >= 0 ? fmOwn[i].id : "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n: String(o.n).slice(0, 60), t: o.t || "vara", kcal: fmR1(o.kcal) || 0, p: fmR1(o.p) || 0, kh: fmR1(o.kh), f: fmR1(o.f), fib: fmR1(o.fib), port: Math.max(1, Math.round(o.port || 100))};
+  if (o.code) x.code = o.code; if (o.ing) x.ing = String(o.ing).slice(0, 400); if (o.tot) x.tot = Math.round(o.tot); if (o.a && o.a.length) x.a = o.a.slice(0, 5);
+  if (!fmOwnOk(x)) return null;
+  if (i >= 0) fmOwn[i] = Object.assign({}, fmOwn[i], x); else fmOwn.push(x);
+  fmSaveOwn(); return x;
+}
+
+/* ----- dagens summa ----- */
+function fmTotals(date){
+  const l = foodLog[date] || [], s = {kh: 0, f: 0, fib: 0, gr: 0, miss: 0, n: l.length};
+  l.forEach(x => { if (x.kh == null && x.f == null){ if (x.kcal > 20) s.miss++; return; } s.kh += x.kh || 0; s.f += x.f || 0; s.fib += x.fib || 0; });
+  l.forEach(x => { const m = x.mid && fmById(x.mid); if (m && x.g && (m.c === "g" || m.c === "f")) s.gr += x.g; if (m && m.id === "apelsinjuice") s.gr += Math.min(100, x.g || 0); });
+  const t = foodTotals(date), sh = fmShake(t.sk); s.kh += sh.kh; s.f += sh.f; s.fib += sh.fib; s.shake = t.sk > 0;
+  return s;
+}
+function fmGoals(date){ const g = kcalGoal(date).goal, f = Math.round(g * .3 / 9 / 5) * 5; return {f, kh: Math.round((g - PROT_GOAL * 4 - f * 9) / 4 / 5) * 5, fib: 35}; }
+function fmMacroHTML(){
+  const s = fmTotals(foodDate), g = fmGoals(foodDate), t = foodTotals(foodDate); if (!t.kcal) return "";
+  const c = (n, v, m) => '<div><span>' + n + '</span><b class="num">' + Math.round(v) + '<small> av ' + m + ' g</small></b><div class="fd-bar"><i style="width:' + Math.min(100, Math.round(v / m * 100)) + '%"></i></div></div>';
+  return '<div class="fm-mac">' + c("Kolhydrater", s.kh, g.kh) + c("Fett", s.f, g.f) + c("Fiber", s.fib, g.fib) + '</div>' +
+    (s.miss ? '<div class="small fm-miss">' + (s.miss === 1 ? "En sak" : s.miss + " saker") + ' i listan har bara kalorier och protein.</div>' : '');
+}
+kcalCardHTML = (f => function(){
+  const h = f.apply(this, arguments);
+  try { const i = h.indexOf('<div class="kc-eq">'); return i < 0 ? h : h.slice(0, i) + fmMacroHTML() + h.slice(i); } catch(e){ return h; }
+})(kcalCardHTML);
+
+/* ----- dagens tips, och råd om det du nyss lade in ----- */
+const FM_FACT = ["Ett ägg har ca 7 g protein. Ungefär 40 procent av det sitter i gulan.", "Fett ger 9 kcal per gram. Protein och kolhydrater ger 4.", "Kokt ris väger nästan tre gånger så mycket som torrt.", "Kött tappar ungefär en fjärdedel av vikten när du steker det. 200 g rå kyckling blir ca 150 g.",
+  "Kroppen lagrar ca 400–500 g kolhydrater i musklerna och levern.", "Varje gram lagrade kolhydrater binder ca 3 g vatten. Därför kan vågen hoppa ett kilo på en dag.", "Musklerna byggs upp i ett till två dygn efter passet. Maten dagen efter räknas också.", "C-vitamin hjälper kroppen att ta upp järnet i bönor och spenat.",
+  "Proteinet i kvarg och keso tas upp långsamt. Därför passar det bra på kvällen.", "Ungefär tre fjärdedelar av en muskel är vatten.", "1 msk olivolja ger ca 120 kcal, lite mer än en banan.", "Fet fisk är en av få matvaror med mycket D-vitamin.", "Frysta grönsaker har ungefär lika mycket vitaminer som färska.",
+  "Havregryn har nästan dubbelt så mycket protein som ris: 13 g mot 7 g per 100 g torrt.", "Hjärnan gör av med ungefär en femtedel av kroppens energi i vila.", "Protein kostar mest att smälta: 20–30 procent av energin går åt.", "Kokt potatis är den mat som mättar mest per kalori i en känd studie. Ris och pasta är lättare att äta mycket av.", "Kaffe räknas också till vätskan du dricker."];
+const fmDayNo = () => Math.floor(parseIso(foodDate).getTime() / 864e5);
+function fmTip(){
+  const isT = foodDate === iso(today()), h = new Date().getHours(), t = foodTotals(foodDate), s = fmTotals(foodDate), g = kcalGoal(foodDate).goal, pr = Math.round(PROT_GOAL - t.p), rem = Math.round(g - t.kcal);
+  if (isT && t.kcal){
+    if (h >= 15 && pr >= 25) return pr + " g protein kvar i dag. 250 g kvarg ger 28 g och 150 g kyckling 46 g.";
+    if (h >= 17 && rem >= 600) return gmSteps(rem) + " kcal kvar i dag. Lättast är ett glas shake till, eller 2 msk olivolja på maten (250 kcal).";
+    if (h >= 12 && s.n && s.gr < 150) return "Frukt och grönt: " + Math.round(s.gr) + " av 500 g. 150 g broccoli till middagen eller en banan fyller på.";
+    if (h >= 17 && s.n && s.fib < 18) return "Fiber: " + Math.round(s.fib) + " av 35 g. Havregryn, bönor och linser ger mest.";
+  }
+  return FM_FACT[((fmDayNo() % FM_FACT.length) + FM_FACT.length) % FM_FACT.length];
+}
+let fmLast = null;
+function fmAdvice(items){
+  const m = fmSum(items), out = [], food = items.some(i => i.x), sh = items.some(i => i.shake);
+  if (!food) return sh ? "Shaken är bockad." : "";
+  if (m.p >= 25) out.push("Bra med protein."); else if (m.kcal >= 250 && m.p < 18) out.push("Lite protein. 200 g kvarg till ger 22 g.");
+  if (m.kcal >= 350 && m.gr < 50) out.push("Inget grönt med. 100 g broccoli eller en näve spenat gör måltiden bättre.");
+  else if (m.gr >= 125) out.push("Bra med grönt.");
+  if (m.kcal >= 250 && m.kcal < 500 && m.f < 15) out.push("Vill du ha mer energi: 1 msk olivolja ger 120 kcal.");
+  return out.slice(0, 2).join(" ");
+}
+
+/* ----- kortet i Mat ----- */
+let fmTxt = "";
+function fmCardHTML(){
+  const ow = fmOwn.filter(x => x.t === "ratt").slice(-6).reverse(), l = fmLast && fmLast.date === foodDate && Date.now() - fmLast.ts < 2 * 36e5 ? fmLast : null;
+  return '<div class="card fm-card" id="fmCard"><b class="fm-t">Skriv vad du åt' + (foodDate === iso(today()) ? '' : ' ' + dLabel(foodDate)) + '</b><form id="fmForm" autocomplete="off"><textarea id="fmIn" rows="2" enterkeyhint="done" placeholder="200 g kyckling, 150 g ris och 2 ägg" aria-label="Skriv vad du åt">' + esc(fmTxt) + '</textarea><button type="submit" class="btn">Räkna</button><span class="small">Eller prata in det med mikrofonen på tangentbordet.</span></form>' +
+    (l ? '<div class="fm-adv"><b>Nyss: ' + gmSteps(Math.round(l.kcal)) + ' kcal och ' + Math.round(l.p) + ' g protein.</b> ' + esc(l.txt) + '</div>' : '') +
+    (ow.length ? '<div class="fd-chips fm-own">' + ow.map(x => '<button type="button" class="mchip" data-fm="eat" data-id="' + esc(x.id) + '">' + esc(x.n) + '<b>' + Math.round(x.kcal * x.port / 100) + '</b></button>').join("") + '</div>' : '') +
+    '<div class="fm-lnk"><button type="button" class="btn sm ghost" data-fm="sla">Slå upp mat</button><button type="button" class="btn sm ghost" data-fm="ratter">Mina rätter</button><button type="button" class="btn sm ghost" data-fm="vecka">Veckan</button></div>' +
+    '<div class="fm-tip"><b>Dagens mattips</b><span>' + esc(fmTip()) + '</span></div></div>';
+}
+// Högst upp på sidan, direkt under kalorierna
+renderVikt = rgAfter(renderVikt, () => {
+  if (kroppSeg !== "mat" || $("fmCard")) return;
+  const at = $("r25Shake") || document.querySelector("#v-vikt .hhead") || $("kcCard"); if (at) at.insertAdjacentHTML("beforebegin", fmCardHTML());
+});
+
+/* ----- bladet: kolla och lägg till ----- */
+let fmR = null;   // {items, mode: "add" | "ratt", name, tot, por, alt, src}
+const fmNr = v => String(Math.round(v * 10) / 10).replace(".", ",");
+function fmRowHTML(it, i){
+  if (it.shake) return '<li class="fm-i"><div class="fm-h"><b>Shake, ' + it.shake + ' glas</b><button type="button" class="x" data-fm="rm" data-i="' + i + '" aria-label="Ta bort shaken">×</button></div><div class="fm-v"><b class="num">' + it.shake * shakePer().kcal + ' kcal</b> · ' + it.shake * shakePer().p + ' g protein</div></li>';
+  if (!it.x) return '<li class="fm-i fm-no"><div class="fm-h"><b>Hittar inte ”' + esc(it.q) + '”</b><button type="button" class="x" data-fm="rm" data-i="' + i + '" aria-label="Ta bort ' + esc(it.q) + '">×</button></div>' +
+    (it.own ? '<form class="fm-self" data-i="' + i + '"><p class="small">Står på förpackningen, per 100 g:</p><div class="fm-four"><label>kcal<input name="k" inputmode="decimal"></label><label>Protein<input name="p" inputmode="decimal"></label><label>Kolh.<input name="kh" inputmode="decimal"></label><label>Fett<input name="f" inputmode="decimal"></label></div><button type="submit" class="btn sm">Spara maten</button></form>'
+      : it.net === 1 ? '<p class="small">Söker …</p>' : Array.isArray(it.net) ? (it.net.length ? '<div class="fm-net">' + it.net.map((o, j) => '<button type="button" data-fm="net" data-i="' + i + '" data-j="' + j + '"><b>' + esc(o.n) + '</b><small>' + Math.round(o.kcal) + ' kcal och ' + fmNr(o.p) + ' g protein per 100 g</small></button>').join("") + '</div>' : '<p class="small">Inget där heller.</p>') : '') +
+    (!it.own && (it.alts || []).length ? '<div class="fd-chips fm-alts"><span class="small">Menar du:</span>' + it.alts.slice(0, 4).map(a => '<button type="button" class="mchip" data-fm="alt" data-i="' + i + '" data-id="' + esc(a.id) + '">' + esc(a.n) + '</button>').join("") + '</div>' : '') +
+    '<div class="fm-acts">' + (Array.isArray(it.net) ? '' : '<button type="button" class="btn sm ghost" data-fm="sok" data-i="' + i + '">Sök på nätet</button>') + (aiKey() ? '<button type="button" class="btn sm ghost" data-fm="ai" data-i="' + i + '">Fråga AI</button>' : '') + '' + (it.own ? '' : '<button type="button" class="btn sm ghost" data-fm="sjalv" data-i="' + i + '">Skriv själv</button>') + '</div></li>';
+  const x = it.x, m = fmMul(x, it.g || 0), pr = Object.keys(FM_PAIR).find(k => k === x.id || FM_PAIR[k][0] === x.id);
+  const alts = (it.alts || []).filter(a => a && a.id !== x.id && !(pr && (a.id === pr || a.id === FM_PAIR[pr][0]))).slice(0, 5), show = it.alt || (it.s && it.s < 60);
+  return '<li class="fm-i"><div class="fm-h"><b>' + esc(x.n) + '</b>' + (alts.length && !show ? '<button type="button" class="exlink fm-byt" data-fm="byt" data-i="' + i + '" aria-label="Byt ' + esc(x.n) + ' mot något annat">Byt</button>' : '') + '<button type="button" class="x" data-fm="rm" data-i="' + i + '" aria-label="Ta bort ' + esc(x.n) + '">×</button></div>' +
+    '<div class="fm-r"><label class="fm-g"><input inputmode="decimal" data-fmg="' + i + '" value="' + (x.pp ? fmNr((it.g || 100) / 100) : Math.round(it.g || 0)) + '" aria-label="' + (x.pp ? "Portioner " : "Gram ") + esc(x.n) + '"><span>' + (x.pp ? "port." : "g") + '</span></label><span class="fm-v" id="fmV' + i + '">' + fmValHTML(m) + '</span></div>' +
+    (pr ? '<div class="fd-chips"><button type="button" class="mchip' + (x.id === pr ? " on" : "") + '" data-fm="alt" data-i="' + i + '" data-id="' + pr + '" aria-pressed="' + (x.id === pr) + '">' + FM_PAIR[pr][1] + '</button><button type="button" class="mchip' + (x.id !== pr ? " on" : "") + '" data-fm="alt" data-i="' + i + '" data-id="' + FM_PAIR[pr][0] + '" aria-pressed="' + (x.id !== pr) + '">' + FM_PAIR[pr][2] + '</button></div>' : '') +
+    (alts.length && show ? '<div class="fd-chips fm-alts"><span class="small">Eller:</span>' + alts.map(a => '<button type="button" class="mchip" data-fm="alt" data-i="' + i + '" data-id="' + esc(a.id) + '">' + esc(a.n) + '</button>').join("") + '</div>' : '') + '</li>';
+}
+const fmValHTML = m => '<b class="num">' + gmSteps(Math.round(m.kcal)) + ' kcal</b> · ' + fmNr(m.p) + ' g protein<small>' + (m.kh == null ? '' : fmNr(m.kh) + ' g kolhydrater') + (m.f == null ? '' : ' · ' + fmNr(m.f) + ' g fett') + '</small>';
+function fmTotHTML(){ const s = fmSum(fmR.items); return '<b class="num">' + gmSteps(Math.round(s.kcal)) + ' kcal</b><span>' + Math.round(s.p) + ' g protein · ' + Math.round(s.kh) + ' g kolhydrater · ' + Math.round(s.f) + ' g fett</span>'; }
+function fmReviewHTML(){
+  const R = fmR, dish = R.mode === "ratt", ok = R.items.some(i => i.shake || i.x), miss = R.items.some(i => !i.shake && !i.x);
+  const s = fmSum(R.items);
+  return q17Top(dish ? esc(R.name || "Ny rätt") : "Kolla och lägg till") +
+    (R.src ? '<p class="small fm-src">' + R.src + '</p>' : '') +
+    (R.items.length ? '<ul class="card fm-list">' + R.items.map(fmRowHTML).join("") + '</ul>' : '<div class="card empty"><b>Inget kvar</b><span>Skriv något nytt nedan.</span></div>') +
+    '<form id="fmMore" class="fm-more" autocomplete="off"><input id="fmMoreIn" enterkeyhint="done" placeholder="' + (dish ? "En ingrediens till" : "En sak till") + '" aria-label="Lägg till mer"><button type="submit" class="btn sm ghost">Lägg till</button></form>' +
+    (dish ? '<div class="card fm-dish"><label>Hela rätten väger<span><input id="fmTot" inputmode="numeric" value="' + Math.round(R.tot || s.g) + '"> g</span></label><label>Portioner<span><input id="fmPor" inputmode="decimal" value="' + fmNr(R.por || 4) + '"></span></label><p class="small">Väg grytan när den är klar, så stämmer grammen när du äter en del av den.</p></div>' : '') +
+    '<div class="fm-foot"><div class="fm-sum" id="fmSum">' + fmTotHTML() + '</div>' +
+      (dish ? '<button type="button" class="btn" data-fm="spararatt"' + (ok ? '' : ' disabled') + '>Spara rätten</button>' : '<button type="button" class="btn" data-fm="add"' + (ok ? '' : ' disabled') + '>' + (miss && ok ? "Lägg till det som hittades" : R.items.length > 1 ? "Lägg till allt" : "Lägg till") + '</button>') +
+      (!dish && R.items.filter(i => i.x).length > 1 ? '<button type="button" class="exlink fm-asdish" data-fm="somratt">Spara som egen rätt</button>' : '') + '</div>';
+}
+function fmShow(){ const o = q17Sheet("mat", fmR.mode === "ratt" ? "Egen rätt" : "Kolla och lägg till", fmReviewHTML()); return o; }
+function fmPaint(){ const o = $("q17Ov"); if (!o || o.hidden || o.dataset.kind !== "mat" || !fmR) return; const y = o.scrollTop; o.querySelector(".sh-in").innerHTML = fmReviewHTML(); o.scrollTop = y; }
+function fmOpen(items, opt){ fmR = Object.assign({items, mode: "add"}, opt || {}); fmShow(); }
+function fmAddAll(){
+  const its = fmR.items.filter(i => i.shake || (i.x && i.g)); if (!its.length) return;
+  const s = fmSum(its);
+  its.forEach(i => {
+    if (i.shake){ shakeGl[foodDate] = Math.min(8, (shakeGl[foodDate] || 0) + i.shake); if (typeof mrMark === "function") mrMark(foodDate); foodSave(); return; }
+    const m = fmMul(i.x, i.g); foodAdd({n: i.x.n, g: i.x.pp ? null : i.g, kcal: m.kcal, p: m.p, kh: m.kh, f: m.f, fib: m.fib, mid: i.x.id});
+  });
+  fmLast = {date: foodDate, ts: Date.now(), kcal: s.kcal, p: s.p, txt: fmAdvice(its)}; fmTxt = ""; fmR = null;
+  q17Close(); foodRender(); toast("+" + gmSteps(Math.round(s.kcal)) + " kcal och " + Math.round(s.p) + " g protein"); if (typeof ntSoon === "function") ntSoon();
+}
+function fmSaveDish(){
+  const R = fmR, s = fmSum(R.items), tot = num(($("fmTot") || {}).value) || s.g, por = num(($("fmPor") || {}).value) || 1; if (!(tot > 0) || !(s.kcal > 0)) return;
+  const k = 100 / tot, x = fmLearn({n: R.name, t: "ratt", kcal: s.kcal * k, p: s.p * k, kh: s.kh * k, f: s.f * k, fib: s.fib * k, port: tot / Math.max(.25, por), tot, ing: R.items.filter(i => i.x).map(i => (i.x.pp ? fmNr(i.g / 100) + " portion " : i.g + " g ") + i.x.n).join(", ")});
+  if (!x){ toast("Kolla vikten – det blev orimligt mycket per 100 g"); return; }
+  fmR = null; toast(x.n + " är sparad"); foodRender(); fmRatter();
+}
+
+// 500 g nötfärs och 3 dl ris i ett recept är vikten före tillagningen
+function fmRaw(it){ const p = it.x && FM_PAIR[it.x.id]; if (p && !/\b(stekt|kokt|kokta|tillagad|grillad)\b/.test(fmNorm(it.q))){ it.x = FM_M[p[0]]; it.g = fmGrams(it.x, it.qty, it.unit, it.fac); } return it; }
+
+/* ----- mina rätter, slå upp mat och veckan ----- */
+function fmRatter(){
+  const l = fmOwn.slice().reverse(), r = l.filter(x => x.t === "ratt"), v = l.filter(x => x.t !== "ratt");
+  const row = x => '<li><button type="button" class="fm-o" data-fm="eat" data-id="' + esc(x.id) + '"><b>' + esc(x.n) + '</b><small>' + (x.t === "ratt" ? "1 portion är " + x.port + " g: " + Math.round(x.kcal * x.port / 100) + " kcal och " + Math.round(x.p * x.port / 100) + " g protein" : Math.round(x.kcal) + " kcal och " + fmNr(x.p) + " g protein per 100 g") + '</small></button><button type="button" class="x" data-fm="delown" data-id="' + esc(x.id) + '" aria-label="Ta bort ' + esc(x.n) + '">×</button></li>';
+  q17Sheet("matratter", "Mina rätter", q17Top("Mina rätter") + '<form class="card fm-new" id="fmNew" autocomplete="off"><b>Ny rätt</b><input name="n" placeholder="Vad heter den?" maxlength="60" aria-label="Rättens namn"><textarea name="i" rows="3" placeholder="500 g nötfärs, 1 burk kidneybönor, 1 burk krossade tomater och 1 lök" aria-label="Vad är det i?"></textarea><button type="submit" class="btn">Räkna rätten</button></form>' +
+    (r.length ? '<ul class="card fm-ol">' + r.map(row).join("") + '</ul>' : '<p class="small fm-src">Lagar du en stor gryta sparar du den här en gång. Sedan skriver du bara 300 g och namnet.</p>') +
+    (v.length ? '<div class="fm-h2">Varor du skannat eller skrivit in</div><ul class="card fm-ol">' + v.slice(0, 60).map(row).join("") + '</ul>' : ''));
+}
+let fmSq = "", fmSc = "";
+function fmSlaList(){
+  const q = fmNorm(fmSq); let l;
+  if (q) l = fmFind(fmSq, 20).filter(o => o.s >= 45).map(o => o.x).filter(x => !x.pp); else l = fmTab().filter(x => fmSc ? x.c === fmSc : "k" === x.c);
+  return l.length ? '<ul class="card fm-ol">' + l.map(x => '<li><button type="button" class="fm-o" data-fm="ta" data-id="' + esc(x.id) + '"><b>' + esc(x.n) + '</b><small>' + Math.round(x.kcal) + ' kcal · ' + fmNr(x.p) + ' protein · ' + fmNr(x.kh || 0) + ' kolhydrater · ' + fmNr(x.f || 0) + ' fett</small></button></li>').join("") + '</ul>' : '<div class="card empty"><b>Hittar inte ”' + esc(fmSq) + '”</b><span>Skriv det i rutan Skriv vad du åt, så kan du söka på nätet därifrån.</span></div>';
+}
+function fmSla(){
+  fmSq = ""; fmSc = "";
+  q17Sheet("matsla", "Slå upp mat", q17Top("Slå upp mat") + '<input class="fm-sq" id="fmSq" type="search" placeholder="Sök, till exempel kyckling" aria-label="Sök mat" autocomplete="off"><div class="fd-chips fm-cats" id="fmCats">' + fmCatHTML() + '</div><p class="small fm-src">Per 100 g. Ungefärliga värden – står det annat på förpackningen gäller den.</p><div id="fmSl">' + fmSlaList() + '</div>');
+}
+const fmCatHTML = () => FM_CAT.map(c => '<button type="button" class="mchip' + ((fmSc || "k") === c[0] && !fmSq ? " on" : "") + '" data-fm="cat" data-c="' + c[0] + '" aria-pressed="' + ((fmSc || "k") === c[0] && !fmSq) + '">' + c[1] + '</button>').join("");
+// Det du gör av med på riktigt: det du ätit minus det vågen säger att du lagt på dig (7 700 kcal per kilo)
+function fmBurn(){
+  const t = today(), days = []; for (let i = 1; i <= 28; i++){ const d = iso(addDays(t, -i)), k = foodTotals(d).kcal; if (k >= 1300) days.push(k); }
+  const from = iso(addDays(t, -28)), w = weights.filter(x => x.date >= from).map(x => ({t: parseIso(x.date).getTime(), y: x.kg}));
+  if (days.length < 10 || w.length < 4 || (w[w.length - 1].t - w[0].t) / 864e5 < 14) return {n: days.length, w: w.length};
+  const f = trendFit(w); if (!f) return {n: days.length, w: w.length};
+  const eat = days.reduce((a, b) => a + b, 0) / days.length, b = eat - f.k * 7700;
+  return {n: days.length, w: w.length, eat: Math.round(eat), kg: f.k * 30.44, burn: b > 1200 && b < 6000 ? Math.round(b / 50) * 50 : null};
+}
+function fmWeek(){
+  const t = today(), D = []; for (let i = 6; i >= 0; i--){ const d = iso(addDays(t, -i)), a = foodTotals(d), s = fmTotals(d); if (a.kcal) D.push({d, a, s}); }
+  const av = f => D.length ? D.reduce((x, y) => x + f(y), 0) / D.length : 0, g = fmGoals(iso(t)), kc = kcalGoal(iso(t)).goal, src = {};
+  D.forEach(o => { const f = {}; (foodLog[o.d] || []).forEach(x => { const m = x.mid && fmById(x.mid); if (m && m.fl) m.fl.split("").forEach(c => { f[c] = f[c] || m.n; }); }); if (o.a.glasses) f.k = f.k || "Shaken";
+    try { supp.items.forEach(x => { if (!suppDone(o.d, x.id)) return; const n = fmNorm(x.n); [["m", /magnes/], ["o", /omega|fiskolj/], ["d", /d vit|vitamin d|d3/], ["s", /selen/], ["z", /zink/], ["c", /c vit|vitamin c/], ["j", /jarn/], ["k", /kalcium/]].forEach(y => { if (y[1].test(n)) f[y[0]] = f[y[0]] || "Tillskottet"; }); }); } catch(e){}
+    Object.keys(f).forEach(c => { (src[c] = src[c] || []).push(f[c]); }); });
+  const row = (n, v, m, u) => '<li><span>' + n + '</span><i class="km-b" style="--w:' + Math.min(100, Math.round(v / m * 100)) + '%"></i><b class="num">' + gmSteps(Math.round(v)) + '<small> av ' + gmSteps(m) + (u || "") + '</small></b></li>';
+  const b = fmBurn(), uniq = a => a.filter((x, i) => a.indexOf(x) === i).slice(0, 3);
+  q17Sheet("matvecka", "Veckan i mat", q17Top("Veckan i mat") + (D.length ? '<div class="card"><b>Snitt per dag</b><p class="small">Räknat på ' + (D.length === 1 ? "en dag" : D.length + " dagar") + ' du loggat den senaste veckan.</p><ul class="km-l fm-wk">' +
+      row("Kalorier", av(o => o.a.kcal), kc) + row("Protein", av(o => o.a.p), PROT_GOAL, " g") + row("Kolhydrater", av(o => o.s.kh), g.kh, " g") + row("Fett", av(o => o.s.f), g.f, " g") + row("Fiber", av(o => o.s.fib), 35, " g") + row("Frukt och grönt", av(o => o.s.gr), 500, " g") + '</ul></div>' +
+      '<div class="card"><b>Bra källor du ätit</b><p class="small">Så många dagar har du ätit något som ger mycket av varje.</p><ul class="fm-src2">' + Object.keys(FM_FL).filter(c => src[c]).sort((x, y) => src[y].length - src[x].length).map(c => '<li><b>' + FM_FL[c] + '</b><span>' + src[c].length + (src[c].length === 1 ? " dag" : " dagar") + '</span><small>' + esc(uniq(src[c]).join(", ")) + '</small></li>').join("") + '</ul>' + (Object.keys(src).length ? '' : '<p class="small">Skriv in maten med namn, så fylls listan på.</p>') + '</div>'
+      : '<div class="card empty"><b>Inget loggat den senaste veckan</b><span>Skriv in vad du ätit, så visas snittet här.</span></div>') +
+    '<div class="card fm-burn"><b>Det du gör av med på riktigt</b>' + (b.burn ? '<div class="fm-bn num">' + gmSteps(b.burn) + ' <small>kcal om dagen</small></div><p class="small">Du har ätit ' + gmSteps(b.eat) + ' kcal i snitt och gått ' + (b.kg >= 0 ? "upp " : "ner ") + fmt(Math.abs(b.kg), 1) + ' kg i månaden. Ät ca ' + gmSteps(Math.round((b.burn + kcSurplus()) / 50) * 50) + ' kcal om dagen för att gå upp i lagom takt.</p>'
+      : '<p class="small">Appen räknar ut det av maten och vågen när du loggat maten 10 dagar och vägt dig 4 gånger på två veckor. Nu: ' + b.n + ' av 10 dagar och ' + b.w + ' av 4 vägningar.</p>') + '</div>');
+}
+
+/* ----- hittar inte: Open Food Facts och AI ----- */
+// Två sökvägar in i samma databas: svarar inte den ena provas den andra
+async function fmOff(q){
+  const F = "product_name,product_name_sv,brands,nutriments,serving_quantity,code", e = encodeURIComponent(q);
+  const U = ["https://world.openfoodfacts.org/cgi/search.pl?search_terms=" + e + "&search_simple=1&action=process&json=1&page_size=14&lc=sv&cc=se&fields=" + F, "https://search.openfoodfacts.org/search?q=" + e + "&langs=sv&page_size=14&fields=" + F];
+  let err = null;
+  for (const u of U){
+    try {
+      const c = typeof AbortController === "function" ? new AbortController() : null, tm = c && setTimeout(() => c.abort(), 9000), r = await fetch(u, c ? {signal: c.signal} : undefined); if (tm) clearTimeout(tm);
+      if (!r.ok) throw new Error(String(r.status));
+      const j = await r.json(), l = (j.products || j.hits || []).map(fmOffRow).filter(Boolean); if (l.length || u === U[1]) return l.slice(0, 5);
+    } catch(x){ err = x; }
+  }
+  if (err) throw err; return [];
+}
+function fmOffRow(p){
+  const nu = p.nutriments || {}, v = x => nu[x] != null && isFinite(+nu[x]) ? +nu[x] : null, st = x => typeof x === "string" ? x : x && typeof x === "object" ? x.sv || x.main || x.en || Object.values(x)[0] || "" : "";
+  let k = v("energy-kcal_100g"); if (k == null && v("energy_100g") != null) k = v("energy_100g") / 4.184;
+  const n = String(st(p.product_name_sv) || st(p.product_name)).trim(), b = String(Array.isArray(p.brands) ? p.brands[0] || "" : p.brands || "").split(",")[0].trim();
+  if (!n || k == null || k < 0 || k > 950) return null;
+  return {n: (n + (b && n.toLowerCase().indexOf(b.toLowerCase()) < 0 ? " · " + b : "")).slice(0, 60), kcal: k, p: Math.min(100, Math.max(0, v("proteins_100g") || 0)), kh: v("carbohydrates_100g"), f: v("fat_100g"), fib: v("fiber_100g"), port: +p.serving_quantity || 100, code: p.code ? String(p.code) : null};
+}
+async function fmNet(i){
+  const it = fmR && fmR.items[i]; if (!it) return; it.net = 1; fmPaint();
+  try { it.net = await fmOff(it.q); } catch(e){ it.net = null; toast(navigator.onLine === false ? "Ingen uppkoppling" : "Kom inte åt Open Food Facts just nu"); }
+  fmPaint();
+}
+const FM_SYS = "Du uppskattar näring i mat åt en träningsapp. Svara bara med en JSON-lista, inget annat. Varje matvara är ett objekt: {\"n\": namn på svenska, \"g\": uppskattad vikt i gram på tallriken, \"kcal\": kcal per 100 g, \"p\": protein per 100 g, \"kh\": kolhydrater per 100 g, \"f\": fett per 100 g, \"fib\": fiber per 100 g}. Dela upp tallriken i sina delar, högst 8. Är det ingen mat, svara [].";
+async function fmAi(content, model){
+  const key = aiKey(); if (!key) throw new Error("key");
+  const r = await fetch(AI_URL, {method: "POST", headers: {"content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"}, body: JSON.stringify({model, max_tokens: 1500, system: FM_SYS, messages: [{role: "user", content}]})});
+  if (!r.ok) throw new Error(aiHttpErr(r.status, await r.text().catch(() => "")));
+  const j = await r.json(), u = j.usage || {}, p = (AI_MODELS[model] || {p: [2, 10]}).p, c = ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e6; aiS.usd += c; aiSave();
+  const t = (j.content || []).filter(b => b.type === "text").map(b => b.text).join(""), a = t.indexOf("["), z = t.lastIndexOf("]");
+  const l = a >= 0 && z > a ? JSON.parse(t.slice(a, z + 1)) : [];
+  return (Array.isArray(l) ? l : []).filter(o => o && o.n && isFinite(o.kcal) && o.kcal >= 0 && o.kcal <= 950).slice(0, 8).map((o, i) => ({q: String(o.n), x: {id: "ai" + i, n: String(o.n).slice(0, 60), a: [], kcal: +o.kcal, p: Math.max(0, Math.min(100, +o.p || 0)), kh: o.kh == null ? null : +o.kh, f: o.f == null ? null : +o.f, fib: o.fib == null ? null : +o.fib, c: "", fl: "", u: {p: 100}}, g: Math.max(1, Math.min(3000, Math.round(+o.g || 100)))}));
+}
+async function fmAiRow(i, b){
+  const it = fmR && fmR.items[i]; if (!it) return; if (b){ b.disabled = true; b.textContent = "Frågar …"; }
+  try { const l = await fmAi([{type: "text", text: "Maten: " + it.q + (it.g ? ", " + it.g + " g" : it.qty ? ", " + it.qty + " " + (it.unit || "st") : ", en normal portion")}], "claude-haiku-5-5"); if (!fmR) return; if (l.length){ if (it.g && l.length === 1) l[0].g = it.g; fmR.items.splice(i, 1, ...l); } else toast("AI:n kände inte igen det"); }
+  catch(e){ toast(String(e.message || "Det gick inte just nu").slice(0, 120)); }
+  fmPaint();
+}
+const fmB64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1]); f.onerror = () => rej(f.error); f.readAsDataURL(blob); });
+async function fmFoto(b){
+  const o = $("m4pOv"), p = o && (m4Ph || []).find(x => x.id === o.dataset.id); if (!p) return;
+  b.disabled = true; b.textContent = "Räknar ut …";
+  try {
+    const l = await fmAi([{type: "image", source: {type: "base64", media_type: p.blob.type || "image/jpeg", data: await fmB64(p.blob)}}, {type: "text", text: "Vad är det på bilden, och ungefär hur mycket av varje?"}], aiS.model);
+    if (!l.length){ toast("Hittade ingen mat på bilden"); b.disabled = false; b.textContent = "Räkna ut kalorierna"; return; }
+    foodDate = p.date; m4PhClose(); fmOpen(l, {src: "Uppskattat från bilden. Ändra grammen om något ser fel ut – sås, olja och smör syns dåligt på bild."});
+  } catch(e){ toast(String(e.message || "Det gick inte just nu").slice(0, 140)); b.disabled = false; b.textContent = "Räkna ut kalorierna"; }
+}
+m4PhOpen = (f => function(){
+  const r = f.apply(this, arguments);
+  try { const w = document.querySelector("#m4pOv .scan-btns"); if (w && !w.querySelector("[data-fm]")) { w.insertAdjacentHTML("afterbegin", aiKey() ? '<button type="button" class="btn" data-fm="foto">Räkna ut kalorierna</button>' : '<button type="button" class="btn ghost" data-fm="fotokey">Räkna ut kalorierna med AI</button>'); if (aiKey()) w.insertAdjacentHTML("beforebegin", '<div class="ph-hint">Bilden skickas då till Claude med din nyckel.</div>'); } } catch(e){}
+  return r;
+})(m4PhOpen);
+
+// AI-coachen: kolhydrater och fett följer med när den loggar mat
+try {
+  const D = AI_TOOLS.log_food.def, P = D.input_schema.properties; P.carbs_g = {type: "number"}; P.fat_g = {type: "number"}; D.description += " Also give carbs_g and fat_g (estimate them if he did not say).";
+  AI_TOOLS.log_food.run = (f => function(a){
+    const r = f.apply(this, arguments), c = AI_TOOLS.log_food.check(a);
+    if (c && !c.err){ const l = foodLog[c.ds] || [], it = l[l.length - 1], kh = aiNum(a.carbs_g, 0, 800), fa = aiNum(a.fat_g, 0, 400); if (it && it.n === c.n && (kh != null || fa != null)){ if (kh != null) it.kh = fmR1(kh); if (fa != null) it.f = fmR1(fa); foodSave(); } }
+    return r;
+  })(AI_TOOLS.log_food.run);
+} catch(e){}
+
+/* ----- recepten: billigt och kalorier ----- */
+const FM_DYR = /lax|rakor|rak\b|lamm|oxfil|entrec|ryggbiff|flank|bavette|torsk|roding|mussl|burrata|pinje|flaskfil|kalv|algfil|hjort|tonfiskbiff|halleflundra|krabb|hummer|kraft|halloumi|parmask|prosciutto|saffran|hogrev|marulk|sej|gos|pilgrim|anka|rostbiff|cashew|manchego|pappardelle|tryffel/;
+const fmBillig = r => r._b == null ? (r._b = !FM_DYR.test(rxNorm(r.ing.map(i => String(i[2]).split("|")[0]).join(" ")))) : r._b;
+try { RX_QK.push(["billig", "Billigt"], ["lagom", "500–700 kcal"], ["stor", "Över 700 kcal"]); } catch(e){}
+rxFiltered = (f => function(){
+  const l = f.apply(this, arguments);
+  return l.filter(r => (!rxQk.billig || fmBillig(r)) && (!(rxQk.lagom || rxQk.stor) || (rxQk.lagom && r.nu.kcal >= 500 && r.nu.kcal <= 700) || (rxQk.stor && r.nu.kcal > 700)));
+})(rxFiltered);
+
+/* ----- klick och formulär ----- */
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-fm]"); if (!b) return;
+  const a = b.dataset.fm, i = +b.dataset.i, it = fmR && fmR.items[i];
+  if (a === "foto"){ fmFoto(b); return; }
+  if (a === "fotokey"){ m4PhClose(); toast("Lägg in nyckeln till AI-coachen först"); aiOpen(null); return; }
+  if (a === "sla"){ fmSla(); return; }
+  if (a === "ratter"){ fmRatter(); return; }
+  if (a === "vecka"){ fmWeek(); return; }
+  if (a === "eat" || a === "ta"){ const x = fmById(b.dataset.id); if (x) fmOpen([{q: x.n, x, s: 100, alts: [], g: Math.round(x.u.p)}]); return; }
+  if (a === "cat"){ fmSc = b.dataset.c; fmSq = ""; const q = $("fmSq"); if (q) q.value = ""; $("fmCats").innerHTML = fmCatHTML(); $("fmSl").innerHTML = fmSlaList(); return; }
+  if (a === "delown"){
+    if (b.dataset.arm !== "1"){ b.dataset.arm = "1"; b.classList.add("fm-arm"); b.textContent = "Ta bort?"; setTimeout(() => { if (b.isConnected && b.dataset.arm === "1"){ b.dataset.arm = ""; b.classList.remove("fm-arm"); b.textContent = "×"; } }, 3500); return; }
+    fmOwn = fmOwn.filter(x => x.id !== b.dataset.id); fmSaveOwn(); fmRatter(); foodRender(); toast("Borttagen"); return;
+  }
+  if (!fmR) return;
+  if (a === "rm"){ fmR.items.splice(i, 1); fmPaint(); return; }
+  if (a === "alt" && it){ const x = fmById(b.dataset.id) || (it.alts || []).find(y => y.id === b.dataset.id); if (x){ const same = !!it.x && Object.keys(FM_PAIR).some(k => (k === x.id && FM_PAIR[k][0] === it.x.id) || (k === it.x.id && FM_PAIR[k][0] === x.id)); it.x = x; if (!same || /^(dl|l|ml|cl|msk|tsk|kopp|glas|portion)$/.test(it.unit || "")) it.g = fmGrams(x, it.qty, it.unit, it.fac); it.s = 100; it.alt = false; fmPaint(); } return; }
+  if (a === "byt" && it){ it.alt = true; fmPaint(); return; }
+  if (a === "sok"){ fmNet(i); return; }
+  if (a === "ai"){ fmAiRow(i, b); return; }
+  if (a === "sjalv" && it){ it.own = true; it.net = null; fmPaint(); const f = document.querySelector('.fm-self[data-i="' + i + '"] input'); if (f) f.focus(); return; }
+  if (a === "net" && it){ const o = it.net[+b.dataset.j]; if (!o) return; const s = fmLearn(Object.assign({t: "vara", a: [it.q]}, o)); if (s){ it.x = fmOwnF(s); it.s = 100; it.net = null; it.g = it.unit === "g" ? it.qty : fmGrams(it.x, it.qty, it.unit, it.fac); fmPaint(); } return; }
+  if (a === "add"){ fmAddAll(); return; }
+  if (a === "spararatt"){ fmSaveDish(); return; }
+  if (a === "somratt"){ fmNameAsk(); return; }
+});
+function fmNameAsk(){
+  const d = document.querySelector("#q17Ov .fm-foot"); if (!d) return;
+  d.innerHTML = '<form id="fmNm" class="fm-more" autocomplete="off"><input name="n" maxlength="60" placeholder="Vad heter rätten?" aria-label="Rättens namn"><button type="submit" class="btn sm">Vidare</button></form>'; const f = d.querySelector("input"); if (f) f.focus();
+}
+document.addEventListener("input", e => {
+  const t = e.target; if (!t) return;
+  if (t.id === "fmIn"){ fmTxt = t.value; return; }
+  if (t.id === "fmSq"){ fmSq = t.value; $("fmCats").innerHTML = fmCatHTML(); $("fmSl").innerHTML = fmSlaList(); return; }
+  if (t.dataset && t.dataset.fmg != null && fmR){ const it = fmR.items[+t.dataset.fmg], v = num(t.value); if (!it || !it.x) return; it.g = v && v > 0 ? (it.x.pp ? v * 100 : v) : 0; const c = $("fmV" + t.dataset.fmg); if (c) c.innerHTML = fmValHTML(fmMul(it.x, it.g)); const s = $("fmSum"); if (s) s.innerHTML = fmTotHTML(); const T = $("fmTot"); if (T && !fmR.totSet) T.value = Math.round(fmSum(fmR.items).g); }
+  if (t.id === "fmTot" && fmR){ fmR.tot = num(t.value) || 0; fmR.totSet = true; }
+  if (t.id === "fmPor" && fmR) fmR.por = num(t.value) || 0;
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && e.target && e.target.id === "fmIn"){ e.preventDefault(); const f = $("fmForm"); if (f) f.requestSubmit ? f.requestSubmit() : fmGo(); } });
+function fmGo(){ const v = ($("fmIn") || {}).value || ""; fmTxt = v; if (!v.trim()){ toast("Skriv vad du åt först"); return; } const l = fmParse(v); if (!l.length){ toast("Skriv till exempel 200 g kyckling"); return; } const i = $("fmIn"); if (i) i.blur(); fmOpen(l); }
+document.addEventListener("submit", e => {
+  const f = e.target; if (!f) return;
+  if (f.id === "fmForm"){ e.preventDefault(); fmGo(); return; }
+  if (f.id === "fmMore" && fmR){ e.preventDefault(); const l = fmParse(f.querySelector("input").value); if (l.length){ fmR.items.push(...l); fmPaint(); } return; }
+  if (f.id === "fmNew"){ e.preventDefault(); const n = f.n.value.trim(), l = fmParse(f.i.value); if (!n){ toast("Skriv vad rätten heter"); return; } if (!l.length){ toast("Skriv vad det är i"); return; } fmOpen(l.filter(x => !x.shake).map(fmRaw), {mode: "ratt", name: gmCap(n), por: 4}); return; }
+  if (f.id === "fmNm" && fmR){ e.preventDefault(); const n = f.n.value.trim(); if (!n){ toast("Skriv vad rätten heter"); return; } fmR.mode = "ratt"; fmR.name = gmCap(n); fmR.por = 1; fmR.items = fmR.items.filter(x => !x.shake); fmPaint(); return; }
+  if (f.classList && f.classList.contains("fm-self") && fmR){
+    e.preventDefault(); const it = fmR.items[+f.dataset.i], k = num(f.k.value), p = num(f.p.value); if (!it) return;
+    if (k == null || k < 0 || k > 950){ toast("Skriv kcal per 100 g"); return; }
+    const s = fmLearn({n: gmCap(it.q), t: "vara", kcal: k, p: p || 0, kh: num(f.kh.value), f: num(f.f.value), port: it.g || 100}); if (s){ it.x = fmOwnF(s); it.s = 100; it.own = false; it.g = it.g || 100; fmPaint(); toast("Sparad – nästa gång räcker det att skriva namnet"); }
+  }
+});
+function fmExport(){ return fmOwn.length ? {v: 1, l: fmOwn} : null; }
+function fmImport(y){
+  try { if (!y || y.v !== 1 || !Array.isArray(y.l)) return 0; let n = 0; y.l.filter(fmOwnOk).forEach(x => { if (!fmOwn.some(z => z.id === x.id || fmNorm(z.n) === fmNorm(x.n))){ fmOwn.push(x); n++; } }); if (!n) return 0; fmSaveOwn(); return 1; } catch(e){ return 0; }
+}
+try { Object.assign(Q17_OPEN, {"Slå upp mat": fmSla, "Mina rätter": fmRatter, "Veckan i mat": fmWeek}); } catch(e){}
+if (/[?&]selftest\b/.test(location.search)) window.__gs = Object.assign(window.__gs || {}, {fmParse: t => fmParse(t).map(i => i.shake ? {shake: i.shake} : {q: i.q, id: i.x && i.x.id, g: i.g, s: i.s}), fmFind: q => fmFind(q).map(o => [o.x.id, o.s]), fmSumOf: t => fmSum(fmParse(t)), fmTotals, fmGoals, fmTip, fmBurn, fmOwnList: () => fmOwn, fmSetOwn: l => { fmOwn = l; fmSaveOwn(); }, fmWeek, fmRatter, fmSla, fmExport, fmImport, fmBilliga: () => RX.filter(fmBillig).map(r => r.n), foodOf: d => foodLog[d] || [], fmLearn, fmScanTest: () => { scanProduct = {code: "123", name: "Testkvarg · Märket", kcal: 60, p: 10, sq: 200}; m4Scan({}, {carbohydrates_100g: 4, fat_100g: 0.2, fiber_100g: 0}); scanAmt = 200; const f = scanClose; try { scanClose = () => {}; scanAdd(); } finally { scanClose = f; } const l = foodLog[foodDate]; return {it: l[l.length - 1], own: fmOwn.filter(x => x.code === "123").length}; }, fmFoodSet: (d, l, g) => { foodLog[d] = l; if (g != null) shakeGl[d] = g; foodSave(); }});
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612291308, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612291602, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -29382,7 +30225,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "29 dec 13.08", BUILD_NOTE = "Muskelkartan, Muskler och fett, och eget ljud när vilan är slut";
+const BUILD = "29 dec 16.02", BUILD_NOTE = "Skriv vad du åt så räknas allt, egna rätter, kolhydrater, fett och fiber, och veckan i mat";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
