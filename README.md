@@ -1153,6 +1153,7 @@ Så läggs en ny lista in: `LISTAN_K=… python3 listan/tools/las.py oppna inneh
 - `bok` – orden för sorteringen: `k`, `x`, `p` (det man kan skriva; `*` betyder att början räcker och `!` att ordet måste stämma helt), `t` (vanlig tid) och `a` (ord som får följa med utan att räknas som något eget).
 
 - `tid` – orden som avgör hur lång tid en sak brukar ta (`tar`), vad som kan vänta till imorgon (`vanta`), vad som aldrig föreslås (`kvar`) och vilka promenader som är med hunden (`hund`). De är reguljära uttryck.
+- `rec` – recept som öppnas med *Visa receptet* på raden och i *En i taget*: `n` (namn), `p` (raden under), `s` (delarna, var och en som `[rubrik, [rader]]`), `f` (sista raden) och vilka rader det hör till med `rut` och `id`.
 - `ratt` – rättelser av rader som redan ligger i telefonen: `id`, `f` (fältet), `fran` och `till`. De görs en gång, och bara om raden är orörd. Med `rut` i stället för `id` rättas en daglig rad, både i mallen och i kommande dagar. Med `x` gäller rättelsen bara rader som har den texten.
 - `byt` – en dag som läggs om fast den redan är igång: `id` och `dag`. Dagen läggs in på nytt från `dagar`, men det som är avbockat och det man själv har lagt till följer med.
 - `bort` – rader som har ersatts av en annan, som par av `id`: den gamla och den nya. Den gamla tas bort en gång. Är den redan avbockad får den vara kvar, och då läggs den nya inte in.
