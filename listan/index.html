@@ -420,7 +420,7 @@ const Ordnare = (function () {
   const karna = s => [...new Set(ord(s).filter(w => !STOPP.has(w)))].sort().join(' '), exakt = (a, b) => rena(a) === rena(b) || (!!karna(a) && karna(a) === karna(b));
   return {ladda, dela, nycklar, plats, lika, exakt, rena};
 })();
-const FIL = 'data.enc?v=67ba8ada87';
+const FIL = 'data.enc?v=8db1e2d833';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
@@ -844,7 +844,7 @@ function nyttInnehall() {                                               // det s
     for (const s of alla(G)) { const har = alla(DD), ks = [...Ordnare.nycklar(s.x)]; let lik = har.filter(q => q.id === s.id || (s.rut && (q.rut === s.rut || (q.av || []).includes(s.rut)))); if (!lik.length && !s.rut) lik = har.filter(q => !q.k && (Ordnare.lika(q.x, s.x) || (ks.length && ks.every(k => Ordnare.nycklar(q.x).has(k))))).slice(0, 1);
       if (lik.length) { if (s.k) lik.forEach(q => { if (!q.k) q.k = s.k; }); } else if (!s.rut || S.rut.some(r => r.id === s.rut)) { const f = G.b.find(b => b.s.includes(s)), p = plats({dg, kl: s.kl, t: (Ordnare.plats(ks[0]) || [])[0] || (f && f.t) || '14:00'}, DD); p.b.s.splice(p.i, 0, s); } } }
   for (const [dag, X] of Object.entries(P.extra || {})) { const D = S.dagar[dag]; if (!D) continue; if (X.namn) D.n = X.namn; for (const e of X.s) if (!S.sett[e.id]) { S.sett[e.id] = 1; if (!alla(D).some(q => !q.rut && !S.sett[q.id] && Ordnare.lika(q.x, e.x))) { for (const b of e.av ? D.b : []) b.s = b.s.filter(s => !(s.rut && !s.k && e.av.includes(s.rut))); infoga(D, e); } } }
-  for (const r of P.ratt || []) { const nk = 'ratt:' + (r.rut || r.id) + r.till; if (S.sett[nk]) continue; S.sett[nk] = 1; if (r.rut) for (const q of S.rut) if (q.id === r.rut && (q[r.f] || '') === r.fran && (!r.x || q.x === r.x)) q[r.f] = r.till; for (const [dg, DD] of Object.entries(S.dagar)) for (const s of alla(DD)) if ((r.rut ? s.rut === r.rut && dg >= nu0 && !s.k : s.id === r.id) && (s[r.f] == null ? '' : s[r.f]) === r.fran && (!r.x || s.x === r.x)) s[r.f] = r.till; }
+  for (const r of P.ratt || []) { const nk = 'ratt:' + (r.rut || r.id) + r.till; if (S.sett[nk]) continue; S.sett[nk] = 1; if (r.rut) for (const q of S.rut) if (q.id === r.rut && (q[r.f] || '') === r.fran && (!r.x || q.x === r.x)) q[r.f] = r.till; for (const [dg, DD] of Object.entries(S.dagar)) for (const s of alla(DD)) if ((r.rut ? s.rut === r.rut && dg >= nu0 && !s.k : s.id === r.id && !(r.ej && s.k)) && (s[r.f] == null ? '' : s[r.f]) === r.fran && (!r.x || s.x === r.x)) s[r.f] = r.till; }
   const kl = Object.keys(S.dagar).sort(); while (kl.length > 60) delete S.dagar[kl.shift()];
   spara();
 }
