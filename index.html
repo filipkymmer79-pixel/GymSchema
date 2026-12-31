@@ -6637,6 +6637,166 @@ a.btn,a.btn:hover{text-decoration:none}
 .an-hr .badge{--c:var(--surface2);--onc:var(--ink)}
 @media (max-width:350px){.eb-x .eb-s{min-width:38px}.eb-x li .num{min-width:36px}.eb-x select{margin-left:0;padding:0 2px 0 6px}.ka-n,.ol-l .card{grid-template-columns:96px minmax(0,1fr)}.ka-l button{grid-template-columns:84px minmax(0,1fr)}.eb-h .ka-f,.eb-g{width:84px}.eb-dt{grid-template-columns:1fr}.an-km{font-size:60px}}
 @media (prefers-reduced-motion:reduce){.eb-bar i{transition:none}}
+/* ---------- Köket: kameravågen, mät i bilden och kocken (31 dec 2026, lr44) ---------- */
+.vg{position:fixed;inset:0;z-index:97;background:#0B0C0F;color:#fff;display:flex;flex-direction:column}
+.vg[hidden]{display:none}
+.vg-top{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px}
+.vg-x{width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:24px;font-weight:600;line-height:1;display:grid;place-items:center;cursor:pointer;grid-column:1}
+#vgLj{grid-column:3}
+#vgLj[aria-pressed="true"]{background:#FFD23F;color:#0B0C0F}
+#vgLj[hidden]{display:none}
+.vg-seg{grid-column:2;justify-self:center;display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.vg-seg:has(b){background:none;font-size:17px}
+.vg-seg button{border:0;border-radius:999px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:700;min-height:40px;padding:0 22px;cursor:pointer}
+.vg-seg button[aria-pressed="true"]{background:#fff;color:#0B0C0F}
+.vg-view{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#000}
+.vg-view video,.vg-view img,.vg-view canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vg-view img{object-fit:contain}
+.vg-view canvas{touch-action:none;object-fit:fill}
+.vg-view [hidden]{display:none}
+.vg-g{position:absolute;inset:0;pointer-events:none}
+.vg-kort{position:absolute;left:16px;bottom:16px;width:31%;aspect-ratio:85.6/54;border:2.5px dashed rgba(255,255,255,.85);border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:700;text-shadow:0 1px 4px #000}
+.vg-scan{position:absolute;left:0;right:0;height:3px;background:#5EA5FF;box-shadow:0 0 18px 5px rgba(94,165,255,.55);animation:vgscan 2.2s ease-in-out infinite alternate}
+@keyframes vgscan{from{top:6%}to{top:94%}}
+.vg-bot{display:grid;gap:12px;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.vg-h{margin:0;font-size:17px;font-weight:700;line-height:1.3;text-align:center;text-wrap:balance}
+.vg-s{margin:-4px 0 0;font-size:14px;line-height:1.35;text-align:center;color:rgba(255,255,255,.72);text-wrap:balance}
+.vg-ch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.vg-ch::-webkit-scrollbar{display:none}
+.vg-ch button{flex:0 0 auto;border:0;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;cursor:pointer}
+.vg-ch button[aria-pressed="true"]{background:#fff;color:#0B0C0F}
+.vg-mid{justify-content:center}
+.vg-cm{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:700}
+.vg-cm input{width:78px;min-height:44px;box-sizing:border-box;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:18px;font-weight:800;text-align:center}
+.vg-sh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.vg-sh>.vg-b:first-child{justify-self:start}
+.vg-sh>.vg-b:last-child{justify-self:end}
+.vg-sh>.vg-b:only-child{grid-column:1 / -1;justify-self:center}
+.vg-shot{width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:#fff;background-clip:content-box;padding:5px;cursor:pointer}
+.vg-shot:active{padding:9px}
+.vg-shot:disabled{opacity:.3}
+.vg-b,.vg-go{border:0;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:15.5px;font-weight:700;min-height:48px;padding:0 20px;cursor:pointer}
+.vg-go{background:#fff;color:#0B0C0F;font-size:17px}
+.vg-two{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.vg-two>*{min-height:54px;padding:0 10px}
+.vg-th{display:flex;gap:8px;align-items:center}
+.vg-th button{width:56px;height:56px;border:2.5px solid transparent;border-radius:13px;overflow:hidden;padding:0;background:#222;cursor:pointer}
+.vg-th button[aria-pressed="true"]{border-color:#fff}
+.vg-th img{width:100%;height:100%;object-fit:cover;display:block}
+.vg-th .vg-mer{width:auto;height:48px;border:0;border-radius:999px;padding:0 18px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:15px;font-weight:700}
+.vg-in{width:100%;box-sizing:border-box;min-height:50px;border:0;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:16.5px;font-weight:600;padding:0 14px}
+.vg-in::placeholder{color:rgba(255,255,255,.6)}
+.vg-ln{border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
+.vg-ln[hidden]{display:none}
+.vg button:focus-visible,.vg input:focus-visible{outline:3px solid #5EA5FF;outline-offset:2px}
+.kk-r{display:flex;align-items:baseline;justify-content:center;gap:7px;min-height:52px}
+.kk-r b{font-size:50px;line-height:1;font-weight:900;letter-spacing:-.04em}
+.kk-r span{font-size:20px;font-weight:700}
+.kk-r small{font-size:15px;font-weight:600;color:rgba(255,255,255,.7);margin-left:6px}
+#q17Ov[data-kind="vgres"]{z-index:99}
+.vg-pic{position:relative;border-radius:20px;overflow:hidden;background:#000;line-height:0}
+.vg-pic img{width:100%;height:auto;display:block}
+.vg-pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#fff;color:#0E0F12;font-size:15px;font-weight:800;line-height:30px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.vg-osk{display:grid;gap:4px;background:var(--warn-bg,var(--surface))}
+.vg-osk p,.vg-list p{margin:0}
+.vg-list{list-style:none;margin:0;padding:4px 16px}
+.vg-list li{display:grid;gap:9px;padding:15px 0;border-top:1px solid var(--line)}
+.vg-list li:first-child{border-top:0}
+.vg-l1{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:11px;align-items:center}
+.vg-n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:14px;font-weight:800;line-height:28px;text-align:center}
+.vg-l1 b{display:block;font-size:16.5px;line-height:1.2;overflow-wrap:anywhere}
+.vg-l1 small{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.vg-gr{display:flex;align-items:baseline;gap:4px}
+.vg-gr input{width:86px;min-height:50px;box-sizing:border-box;border:1px solid var(--line);border-radius:13px;background:var(--surface2);color:var(--ink);font:inherit;font-size:27px;font-weight:900;letter-spacing:-.03em;text-align:right;padding:0 9px;font-variant-numeric:tabular-nums}
+.vg-gr span{font-size:16px;font-weight:700}
+.vg-sp{position:relative;height:8px;border-radius:9px;background:var(--surface2)}
+.vg-sp i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--blue);opacity:.38}
+.vg-sp em{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:3px;background:var(--ink)}
+.vg-l3{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:14px;font-weight:700}
+.vg-l3 span{flex:1 1 150px}
+.vg-l3 .exlink,.vg-bast{min-height:40px;display:inline-flex;align-items:center;padding:0;margin:0}
+.vg-bast{justify-self:center}
+.vg-w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface2);border-radius:14px;padding:9px 12px}
+.vg-w label{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700}
+.vg-w input{flex:1;min-width:0;width:60px;min-height:46px;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px;font-weight:800;text-align:center}
+.vg-w .btn{margin:0}
+.vg-sum{display:grid;gap:3px}
+.vg-sum b{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.vg-sum span{font-size:14.5px;font-weight:600;color:var(--muted)}
+.ko-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.ko-two .bt-t{border:0;font:inherit;text-align:left;cursor:pointer;min-height:128px}
+.ko-two svg{width:26px;height:26px}
+.ko-two b{display:block;font-size:17px;line-height:1.15;letter-spacing:-.01em}
+.ko-two small{display:block;font-size:13.5px;font-weight:600;opacity:.72;margin-top:4px;line-height:1.3}
+.ko-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.ko-row .btn{margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.ko-row .btn.ghost{background:var(--surface)}
+.ko-row svg{width:20px;height:20px}
+.sheet.ko{z-index:93;padding-bottom:0}
+.ko-in{max-width:560px;margin:0 auto;display:grid;gap:12px;align-content:start;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 316px)}
+.ko-in>*,#koBody{min-width:0}
+#koBody{display:grid;gap:12px}
+.ko-top{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:10px;align-items:center}
+.ko-top .sh-x{margin:0}
+.ko-cb{width:48px;height:48px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ko-cb[aria-pressed="true"]{background:var(--blue);color:#fff}
+.ko-cam{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:34vh;width:100%}
+.ko-cam[hidden]{display:none}
+.ko-cam video{width:100%;height:100%;object-fit:cover;display:block}
+.ko-step{display:grid;gap:10px}
+.ko-step>b{font-size:16px}
+.ko-step p{margin:0;font-size:20px;line-height:1.42;font-weight:600;text-wrap:pretty}
+.ko-step .btn{margin:0;justify-self:start}
+.ko-sh{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
+.ko-sh b{text-align:center;font-size:15px}
+.ko-log{display:grid;gap:8px}
+.ko-log p{margin:0;font-size:16.5px;line-height:1.42;overflow-wrap:anywhere}
+.ko-log .du{justify-self:end;max-width:84%;background:var(--ink);color:var(--surface);border-radius:18px 18px 5px 18px;padding:9px 14px;font-weight:600}
+.ko-log .ko{max-width:94%;font-weight:600}
+.ko-hint{margin:0;text-align:center;text-wrap:balance}
+.ko-ch{display:flex;flex-wrap:wrap;gap:8px}
+.ko-ch span{flex:1 0 100%}
+.ko-ch .mchip{border:0;padding:0 16px;min-height:44px;background:var(--surface);font-size:15px}
+.ko-hint{color:var(--ink);font-weight:600}
+.ko-key{display:grid;gap:7px}
+.ko-key p{margin:0}
+.ko-key .btn{margin:0;justify-self:start}
+.ko-vag{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;align-items:center}
+.ko-vag img{width:84px;height:84px;object-fit:cover;border-radius:14px;grid-row:1 / 3}
+.ko-vag ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ko-vag li{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.ko-vag li b{white-space:nowrap}
+.ko-vag .exlink{justify-self:start;min-height:36px}
+.ko-bot{position:fixed;left:0;right:0;bottom:0;z-index:94;display:grid;justify-items:center;gap:4px;padding:34px 16px calc(env(safe-area-inset-bottom,0px) + 10px);background:linear-gradient(to bottom,transparent,var(--bg) 34px)}
+.ko-live{max-width:520px;font-size:16.5px;font-weight:700;line-height:1.35;text-align:center;max-height:2.8em;overflow:hidden;display:flex;align-items:flex-end;margin-bottom:6px}
+.ko-live[hidden]{display:none}
+.ko-orb{position:relative;width:112px;height:112px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:background .25s}
+.ko-orb[hidden]{display:none}
+.ko-orb i{display:none;width:9px;height:26px;border-radius:9px;background:#fff}
+.ko-m svg{width:42px;height:42px;display:block}
+.ko-orb[data-st="lyss"]{background:var(--blue);color:#fff}
+.ko-orb[data-st="prat"]{background:#12934E;color:#fff}
+.ko-orb[data-st="lyss"] i,.ko-orb[data-st="prat"] i{display:block;animation:kobar .9s ease-in-out infinite alternate}
+.ko-orb[data-st="lyss"] .ko-m,.ko-orb[data-st="prat"] .ko-m,.ko-orb[data-st="tank"] .ko-m{display:none}
+.ko-orb i:nth-child(2){animation-delay:-.45s!important;height:44px}
+.ko-orb i:nth-child(3){animation-delay:-.2s!important;height:36px}
+.ko-orb i:nth-child(4){animation-delay:-.7s!important}
+.ko-orb[data-st="lyss"] i{animation-duration:1.5s}
+.ko-orb[data-st="tank"]::after{content:"";width:44px;height:44px;border-radius:50%;border:6px solid rgba(127,127,127,.4);border-top-color:currentColor;animation:kospin .9s linear infinite}
+@keyframes kobar{from{transform:scaleY(.38)}to{transform:scaleY(1)}}
+@keyframes kospin{to{transform:rotate(360deg)}}
+.ko-bot>b{font-size:17px;margin-top:4px;min-height:1.2em}
+.ko-bot>small{font-size:13.5px;font-weight:600;color:var(--muted);min-height:1.2em}
+#koF{width:100%;max-width:520px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:4px 0 0}
+#koF[hidden]{display:none}
+#koF input{min-height:50px;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;font-size:16.5px;font-weight:600;padding:0 14px;min-width:0}
+#koF .btn{margin:0;min-height:50px}
+.ko-lk{display:flex;gap:24px;justify-content:center}
+.ko-lk .exlink{min-height:44px;display:inline-flex;align-items:center;padding:0;margin:0}
+.ko-lk .exlink[hidden]{display:none}
+@media (max-height:700px){.ko-orb{width:88px;height:88px}.ko-in{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 280px)}}
+@media (max-width:350px){.vg-gr input{width:72px;font-size:23px}.ko-row{grid-template-columns:1fr}.ko-lk{gap:16px}}
+@media (prefers-reduced-motion:reduce){.vg-scan{animation:none;top:50%}.ko-orb i{animation:none!important}.ko-orb[data-st="tank"]::after{animation-duration:3s}}
 </style>
 
 <div class="app">
@@ -7886,6 +8046,7 @@ class LocalDB {
     n += fmImport(data.egenmat);   // 29 dec: egna rätter och varor (lr41)
     n += gyImport(data.tvagym);   // 31 dec: två gym och Löftet (lr43)
     n += ebImport(data.egnapass);   // 31 dec: egna pass, kalistenik och annan träning (lr43)
+    n += vgImport(data.kok);   // 31 dec: köksvågens rättningar (lr44)
     n += egImport(data.egna);   // 21 nov: egna övningar (egna20.js)
     n += q19Import(data.ar);   // 21 nov: årets plan (sist19.js)
     n += q17Import(data.anteckningar);   // 21 nov: anteckningarna (mer17.js)
@@ -7929,7 +8090,7 @@ function initDb(){
 
 /* ---------- Backup ---------- */
 function backupBlob(){
-  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport(), muskler: kpExport(), egenmat: fmExport(), tvagym: gyExport(), egnapass: ebExport()};
+  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport(), muskler: kpExport(), egenmat: fmExport(), tvagym: gyExport(), egnapass: ebExport(), kok: vgExport()};
   return new Blob([JSON.stringify(data, null, 1)], {type: "application/json"});
 }
 async function exportBackup(){
@@ -10506,7 +10667,7 @@ function ckTimersHTML(){
   if (!ck || !ck.t.length) return "";
   const now = Date.now();
   return '<div class="ck-tm" id="ckTm">' + ck.t.map(t => { const left = t.end - now, done = left <= 0;
-    return '<span class="ck-chip' + (done ? " done" : "") + '"><button type="button" class="ck-cl" data-ck="go" data-s="' + t.s + '">' + (done ? (t.hi && !t.ext ? "Kolla steg " + t.s : "Klart · steg " + t.s) : "Steg " + t.s + " · " + ckClock(left)) + '</button><button type="button" class="ck-cx" data-ck="tx" data-id="' + t.id + '" aria-label="' + (done ? "Ta bort timern" : "Stoppa timern") + '">×</button></span>'; }).join("") + '</div>';
+    return '<span class="ck-chip' + (done ? " done" : "") + '"><button type="button" class="ck-cl" data-ck="go" data-s="' + t.s + '">' + (done ? (t.nm ? "Klart · " + esc(t.nm) : t.hi && !t.ext ? "Kolla steg " + t.s : "Klart · steg " + t.s) : (t.nm ? esc(t.nm.charAt(0).toUpperCase() + t.nm.slice(1)) : "Steg " + t.s) + " · " + ckClock(left)) + '</button><button type="button" class="ck-cx" data-ck="tx" data-id="' + t.id + '" aria-label="' + (done ? "Ta bort timern" : "Stoppa timern") + '">×</button></span>'; }).join("") + '</div>';
 }
 function ckStepHTML(r){
   const s = ck.step, last = r.st.length + 1, f = ck.n / r.p;
@@ -10553,7 +10714,7 @@ function ckTick(){
   ck.t.forEach(t => { if (!t.fired && t.end <= now){ t.fired = 1; fired = t; } });
   if (fired){
     ckSave(); beep(); setTimeout(beep, 700); try { navigator.vibrate && navigator.vibrate([250, 120, 250, 120, 250]); } catch(e){}
-    const r = RXM[ck.id], txt = fired.hi && !fired.ext ? "Kolla steg " + fired.s + " nu. Upp till " + Math.round((fired.hi - fired.lo) / 60) + " minuter till." : "Timern för steg " + fired.s + " är klar.";
+    const r = RXM[ck.id], txt = fired.hi && !fired.ext ? "Kolla steg " + fired.s + " nu. Upp till " + Math.round((fired.hi - fired.lo) / 60) + " minuter till." : "Timern för " + (fired.nm || "steg " + fired.s) + " är klar.";
     say(txt); toast("⏱ " + txt);
     if (ckOpenNow()) ckRender(); else foodRender();
     ckLoop();
@@ -10568,7 +10729,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 function ckPushEvents(){
   if (!ck) return [];
   const r = RXM[ck.id];
-  return ck.t.filter(t => !t.fired && t.end - Date.now() > 100e3).map(t => ({id: "ck-" + t.id, at: t.end, title: "⏱ " + (t.hi && !t.ext ? "Kolla steg " + t.s : "Timern är klar") + " – " + r.n, body: r.st[t.s - 1].slice(0, 110), url: "./#vikt/mat/laga"}));
+  return ck.t.filter(t => !t.fired && t.end - Date.now() > 100e3).map(t => ({id: "ck-" + t.id, at: t.end, title: "⏱ " + (t.hi && !t.ext ? "Kolla steg " + t.s : t.nm ? "Timern för " + t.nm + " är klar" : "Timern är klar") + " – " + r.n, body: String(r.st[t.s - 1] || "").slice(0, 110), url: "./#vikt/mat/laga"}));
 }
 const ckPush = () => { if (typeof nt !== "undefined" && nt.on && typeof ntSync === "function") ntSync(false); };
 document.addEventListener("click", e => {
@@ -11476,7 +11637,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "31 dec 14.39" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "31 dec 15.17" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -12802,6 +12963,9 @@ const GU = [
     ["🥛", "Shaken i glas", "Bocka varje glas – kalorierna och proteinet räknas.", "vikt/mat", "#v-vikt .fd-shake"],
     ["▦", "Skanna streckkod", "Skanna förpackningen så hämtas kalorier och protein.", "vikt/mat", "#v-vikt .fd-add"],
     ["✍️", "Skriv vad du åt", "Skriv eller prata in 200 g kyckling, 150 g ris och 2 ägg, så räknar appen kalorier, protein, kolhydrater och fett.", "vikt/mat", "#fmCard"],
+    ["⚖️", "Väg med kameran", "Ta en bild på maten och få gram, deciliter och centimeter för varje sak, med kalorier och protein. Rättar sig efter det du vägt på riktigt.", "vikt/mat", "#koCard"],
+    ["📏", "Mät i bilden", "Mät centimeter ur ett foto med ett kort eller ett A4 som skala. Fungerar utan nät och utan AI.", "vikt/mat", "#koCard"],
+    ["🎙️", "Prata med kocken", "Prata medan du lagar mat: nästa steg, timers, mängder och frågor. Den ser det kameran ser när du slår på den.", "vikt/mat", "#koCard"],
     ["🔎", "Slå upp mat", "244 vanliga livsmedel med kalorier, protein, kolhydrater och fett per 100 g.", "vikt/mat", "#fmCard"],
     ["🥘", "Mina rätter", "Lagar du en stor gryta sparar du den en gång. Sedan räcker det att skriva 300 g och namnet.", "vikt/mat", "#fmCard"],
     ["🥦", "Veckan i mat", "Snittet per dag, bra källor du ätit och hur mycket du gör av med på riktigt.", "vikt/mat", "#fmCard"],
@@ -21077,6 +21241,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["31 dec", "Köket: väg maten med kameran och få gram, deciliter och centimeter. Mät saker i bilden med ett kort som skala. Prata med kocken medan du lagar, så byter den steg, sätter timers och svarar på frågor.", ["Väg med kameran", "Mät i bilden", "Prata med kocken"]],
   ["31 dec", "Egna pass: bygg själv, låt appen föreslå, kör ett gammalt pass igen eller skriv in hela passet på en gång. Pass från Arnold, Reg Park och Mike Mentzer. Kalistenik i 38 steg och de olympiska lyften med rörliga bilder. Annan träning, och kilometer med GPS.", ["Egna pass", "Pass från legender", "Skriv in ett pass", "Kalistenik", "Olympiska lyft", "Annan träning", "Mät sträckan med GPS"]],
   ["31 dec", "Två gym med egna vikter. Skriv en rad om setet, eller säg att det inte ska räknas. Appen frågar om du vill börja lättare efter ett uppehåll. Skivräknaren. Löftet: inga sociala medier om du inte tränat på några dagar. Siffran på ikonen, och en påminnelse som skriker om du inte öppnat appen.", ["Två gym", "Skriv om setet", "Skivräknaren", "Lättare efter ett uppehåll", "Löftet", "Siffran på ikonen"]],
   ["29 dec", "Ditt 2026: året som en berättelse, med en bild att dela. Muskelrang från F till S med vad som krävs för nästa. Muskelns alla delar visar vad du tränat den här veckan. När passet är sparat står det vad du ökade. Veckans utmaning, nördsiffror, skicka veckan till en kompis, och pass till och från Hevy, Strong och RepCount.", ["Ditt år", "Muskelrang", "Muskelns alla delar", "Veckans utmaning", "Nördsiffror", "Skicka veckan", "Hevy, Strong och RepCount"]],
@@ -31826,11 +31991,423 @@ renderHist = (f => function(){
 rgPass = (f => function(){ const h = f.apply(this, arguments); try { if (!anG) return h; const c = '<div class="card eb-nu"><div><b>' + anTy(anG.y)[1] + (anG.pa ? ' är pausad' : ' mäts') + '</b><small>' + anKm(anG.m / 1000) + '</small></div><button type="button" class="btn sm" data-an="gps">Öppna</button></div>', i = h.indexOf('<section class="bt-t wide dp-card"'); return i < 0 ? h + c : h.slice(0, i) + c + h.slice(i); } catch(e){ return h; } })(rgPass);
 try { Object.assign(Q17_OPEN, {"Annan träning": () => { anF = null; anSheet(); }, "Mät sträckan med GPS": anGShow}); } catch(e){}
 
+/* ---------- Kameravågen: gram, deciliter och centimeter ur en bild (31 dec 2026, lr44a) ---------- */
+// En bild är ingen våg. Därför: en sak med känd storlek i bilden, gärna en bild från sidan också, ett spann för varje sak
+// och en rättning som lär sig av riktiga vägningar. Bilderna går till Claude med din egen nyckel och sparas inte.
+const VG_KEY = "gymschema.kok.v1", VG_SMART = "claude-sonnet-5-6", VG_BAST = "claude-opus-5-6", VG_SNABB = "claude-haiku-5-5";
+const VG_PRIS = {"claude-sonnet-5-6": [2, 10], "claude-opus-5-6": [4, 20], "claude-haiku-5-5": [.1, .5]};
+let vgS = Object.assign({ref: "kort", tallrik: 27, hand: 19, cal: []}, (() => { const v = store(VG_KEY); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; })()); if (!Array.isArray(vgS.cal)) vgS.cal = [];
+const vgSave = () => store(VG_KEY, vgS);
+// [nyckel, namn, det AI:n får veta, det du ska göra]
+const VG_REF = [
+  ["kort", "Kort", () => "Ett kort i bankkortsstorlek, exakt 85,6 × 54 mm, ligger bredvid maten.", "Lägg ett gymkort eller busskort bredvid maten. Inte bankkortet, numret syns på bilden."],
+  ["tallrik", "Tallrik", () => "Tallriken är " + fmt(vgS.tallrik, 1) + " cm bred från kant till kant.", "Hela tallrikens kant ska synas."],
+  ["gaffel", "Gaffel", () => "En vanlig matgaffel, ungefär 20 cm lång, ligger bredvid maten.", "Lägg en vanlig matgaffel bredvid maten."],
+  ["hand", "Handen", () => "Handen bredvid maten är " + fmt(vgS.hand, 1) + " cm från handleden till långfingrets topp.", "Lägg handen platt bredvid maten."],
+  ["inget", "Inget", () => "Det finns ingen sak med känd storlek. Gissa skalan ur bestick, tallrik och själva maten.", "Då blir det en grövre gissning."]
+];
+const vgRefO = () => VG_REF.find(r => r[0] === vgS.ref) || VG_REF[0];
+const VG_CAT = {kott: "kött", fagel: "kyckling", fisk: "fisk", ris: "ris", pasta: "pasta", potatis: "potatis", gronsak: "grönsaker", frukt: "frukt", brod: "bröd", ost: "ost", agg: "ägg", sas: "sås", bonor: "bönor", notter: "nötter", flingor: "flingor", mjol: "mjöl", vatska: "vätska", annat: "annan mat"};
+// Rättningen: hur mycket AI:n brukar missa på just den sortens mat, och lite försiktigt på allt annat
+function vgFac(k){
+  const ok = vgS.cal.filter(c => c && c.e > 0 && c.r > 0), a = ok.filter(c => c.k === k), ln = l => l.reduce((s, c) => s + Math.log(c.r / c.e), 0); if (!ok.length) return {f: 1, n: 0};
+  const f = a.length ? Math.exp(ln(a) / (a.length + 1)) : ok.length >= 3 ? Math.exp(ln(ok) / (ok.length + 4)) : 1; return {f: Math.max(.6, Math.min(1.7, f)), n: a.length};
+}
+const vgR5 = g => g < 30 ? Math.max(1, Math.round(g)) : g < 300 ? Math.round(g / 5) * 5 : Math.round(g / 10) * 10;
+
+/* ----- samtalet med Claude, ett svar i taget ----- */
+async function vgStream(body, o){
+  const key = aiKey(); o = o || {}; if (!key) throw new Error("Lägg in AI-nyckeln först");
+  let r; try { r = await fetch(AI_URL, {method: "POST", signal: o.signal, headers: {"content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true"}, body: JSON.stringify(Object.assign({stream: true}, body))}); }
+  catch(e){ if (e && e.name === "AbortError") throw e; throw new Error(navigator.onLine === false ? "Du har ingen uppkoppling just nu" : "Kom inte fram till AI:n. Försök igen"); }
+  if (!r.ok) throw new Error(aiHttpErr(r.status, await r.text().catch(() => "")));
+  const C = [], P = {}, U = {}; let stop = "end_turn", err = "", buf = "";
+  const on = d => {
+    const i = d.index, b = C[i], x = d.delta || {};
+    if (d.type === "message_start") Object.assign(U, (d.message || {}).usage); else if (d.type === "content_block_start"){ const c = d.content_block || {}; C[i] = c.type === "tool_use" ? {type: c.type, id: c.id, name: c.name, input: {}} : c.type === "thinking" ? {type: c.type, thinking: c.thinking || "", signature: c.signature || ""} : c.type === "text" ? {type: c.type, text: c.text || ""} : Object.assign({}, c); P[i] = ""; }
+    else if (d.type === "content_block_delta" && b){ if (x.type === "text_delta"){ b.text += x.text; if (o.onT) o.onT(x.text); } else if (x.type === "input_json_delta") P[i] += x.partial_json || ""; else if (x.type === "thinking_delta") b.thinking += x.thinking || ""; else if (x.type === "signature_delta") b.signature += x.signature || ""; }
+    else if (d.type === "content_block_stop" && b && b.type === "tool_use"){ try { b.input = P[i] ? JSON.parse(P[i]) : {}; } catch(e){} } else if (d.type === "message_delta"){ if (x.stop_reason) stop = x.stop_reason; Object.assign(U, d.usage); } else if (d.type === "error") err = aiHttpErr(0, JSON.stringify(d));
+  };
+  const rd = r.body.getReader(), dc = new TextDecoder();
+  for (;;){ const {value, done} = await rd.read(); if (done) break; buf += dc.decode(value, {stream: true}).replace(/\r/g, ""); let i; while ((i = buf.indexOf("\n\n")) >= 0){ const t = buf.slice(0, i).split("\n").filter(l => l.indexOf("data:") === 0).map(l => l.slice(5).trim()).join(""); buf = buf.slice(i + 2); if (t){ let d = null; try { d = JSON.parse(t); } catch(e){} if (d) on(d); } } }
+  const p = VG_PRIS[body.model] || [2, 10], usd = ((U.input_tokens || 0) * p[0] + (U.output_tokens || 0) * p[1]) / 1e6; aiS.usd += usd; aiSave(); if (err) throw new Error(err);
+  return {C: C.filter(b => b && (b.type !== "text" || b.text.trim())), t: C.filter(b => b && b.type === "text").map(b => b.text).join(""), stop, usd};
+}
+const VG_SYS = "Du är en köksvåg som ser. Du får en eller flera bilder av samma mat och ska säga hur mycket det är av varje sak.\n\n" +
+  "Gör så här för varje sak: 1. Hitta skalan ur saken med känd storlek. 2. Mät längd, bredd och höjd i centimeter. 3. Räkna ut volymen i deciliter, och ta hänsyn till luft mellan bitarna, håligheter och att tallriken är skålad. 4. Räkna ut vikten med matens densitet. 5. Kontrollera mot vad en sådan bit eller en sådan hög brukar väga.\n\n" +
+  "Uppskattningar från bilder blir ofta för låga när det är mycket mat. Räkna med det som ligger under och bakom. Står vikten på en förpackning gäller den, minus det som är borta. Räkna bara det som går att äta, inte tallrik, skål, ben, skal eller förpackning.\n\n" +
+  "Svara bara med JSON, inget annat: {\"ref\": true om saken med känd storlek syns tydligt, \"mat\": [{\"n\": namn på svenska med rå eller kokt/stekt, \"k\": en av " + Object.keys(VG_CAT).join(", ") + ", \"l\": längd i cm, \"b\": bredd i cm, \"h\": höjd i cm, \"dl\": volym i dl, \"g\": vikt i gram, \"lo\" och \"hi\": spannet du är 80 % säker på, \"kcal\", \"p\", \"kh\", \"f\", \"fib\": per 100 g, \"hur\": högst 12 ord om hur du såg storleken, \"x\" och \"y\": var mitten av saken ligger på bild 1, i procent från vänster och uppifrån, \"rec\": numret på ingrediensen i receptet, eller null}], \"tips\": en kort mening om vad som skulle göra det säkrare, eller tom}. Högst 8 saker. Är det ingen mat på bilden: {\"ref\": false, \"mat\": [], \"tips\": \"\"}.";
+function vgParse(t){
+  const a = t.indexOf("{"), z = t.lastIndexOf("}"); if (a < 0 || z <= a) return null; let o; try { o = JSON.parse(t.slice(a, z + 1)); } catch(e){ return null; }
+  const N = (v, lo, hi) => v != null && v !== "" && isFinite(+v) && +v >= lo && +v <= hi ? +v : null, l = (Array.isArray(o.mat) ? o.mat : []).filter(x => x && x.n && N(x.g, .5, 20000) != null).slice(0, 8).map(x => {
+    const g = +x.g, k = VG_CAT[x.k] ? x.k : "annat", lo = N(x.lo, .1, g), hi = N(x.hi, g, 40000);
+    return {n: String(x.n).trim().slice(0, 60), k, g0: g, lo0: lo == null ? g * .7 : lo, hi0: hi == null ? g * 1.35 : hi, l: N(x.l, .2, 200), b: N(x.b, .2, 200), h: N(x.h, .05, 100), dl: N(x.dl, .01, 200), kcal: N(x.kcal, 0, 950), p: N(x.p, 0, 100) || 0, kh: N(x.kh, 0, 100), f: N(x.f, 0, 100), fib: N(x.fib, 0, 100), hur: String(x.hur || "").slice(0, 140), x: N(x.x, 0, 100), y: N(x.y, 0, 100), rec: N(x.rec, 1, 60)};
+  });
+  return {ref: o.ref === true, items: l.map(vgFix), tips: String(o.tips || "").slice(0, 200)};
+}
+function vgFix(i){ const c = vgFac(i.k); i.fac = c.f; i.nc = c.n; i.g = vgR5(i.g0 * c.f); i.lo = vgR5(i.lo0 * c.f); i.hi = vgR5(i.hi0 * c.f); return i; }
+// blobs: bilderna i ordning. what: det du skrivit. rec: ingredienserna när du lagar ett recept
+async function vgWeigh(blobs, o){
+  o = o || {}; const c = []; for (let i = 0; i < blobs.length; i++){ if (blobs.length > 1) c.push({type: "text", text: "Bild " + (i + 1) + (i ? ", från sidan:" : ", uppifrån:")}); c.push({type: "image", source: {type: "base64", media_type: blobs[i].type || "image/jpeg", data: await fmB64(blobs[i])}}); }
+  c.push({type: "text", text: vgRefO()[2]() + (o.what ? "\nDet här är: " + o.what : "") + (o.rec && o.rec.length ? "\nReceptets ingredienser:\n" + o.rec.map((t, i) => (i + 1) + ". " + t).join("\n") : "") + "\nHur mycket är det av varje sak?"});
+  const r = await vgStream({model: o.best ? VG_BAST : VG_SMART, max_tokens: o.best ? 14000 : 8000, output_config: {effort: o.best ? "high" : "medium"}, system: VG_SYS, messages: [{role: "user", content: c}]}, {signal: o.signal}), v = vgParse(r.t);
+  if (!v) throw new Error(r.stop === "refusal" ? "AI:n ville inte svara på den bilden" : r.stop === "max_tokens" ? "AI:n hann inte bli klar. Försök igen." : "Svaret gick inte att läsa. Försök igen."); v.usd = r.usd; return v;
+}
+
+/* ----- kameran ----- */
+let VG = null;   // {mode: "vag" | "matt", st: "live" | "kolla" | "jobb" | "matt", ph: [{blob, url}], what, src, rec, stream}
+const vgOpenNow = () => { const o = $("vgOv"); return !!(o && !o.hidden); };
+const vgRec = () => { const c = typeof ckActive === "function" ? ckActive() : null, r = c && RXM[c.id]; return r ? r.ing.map(i => rxText(i, c.n / r.p)) : []; };
+function vgOpen(o){
+  VG = Object.assign({mode: "vag", st: "live", ph: [], what: "", src: "mat", stream: null}, o || {}); let e = $("vgOv");
+  if (!e){ e = document.createElement("div"); e.id = "vgOv"; e.className = "vg"; e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.setAttribute("aria-label", "Kameravågen");
+    e.innerHTML = '<div class="vg-top"><button type="button" class="vg-x" data-vg="close" aria-label="Stäng kameran">×</button><div class="vg-seg" id="vgSeg" role="group" aria-label="Vad vill du göra"></div><button type="button" class="vg-x" id="vgLj" data-vg="ljus" aria-pressed="false" aria-label="Lampan" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l9-11h-6.5z"/></svg></button></div><div class="vg-view" id="vgView"><video id="vgVid" playsinline muted autoplay></video><img id="vgImg" alt="" hidden><canvas id="vgCv" hidden></canvas><div class="vg-g" id="vgG" aria-hidden="true"></div></div><div class="vg-bot" id="vgBot"></div><input type="file" id="vgFile" accept="image/*" hidden>'; document.body.appendChild(e);
+    e.querySelector("#vgFile").addEventListener("change", x => { const f = x.target.files && x.target.files[0]; x.target.value = ""; if (f) vgFile(f); }); }
+  e.hidden = false; document.documentElement.classList.add("noscroll"); ensureAudio(); keepAwake(); vgPaint(); if (VG.st === "live") vgStart();
+}
+async function vgStart(){
+  vgStop(); if (!VG) return; const v = $("vgVid"), me = VG; me.err = "";
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: "environment"}, width: {ideal: 1920}, height: {ideal: 1440}}, audio: false});
+    if (VG !== me || me.st !== "live"){ st.getTracks().forEach(t => t.stop()); return; } me.stream = st; v.srcObject = st; await v.play().catch(() => {});
+    try { const tr = st.getVideoTracks()[0], c = tr.getCapabilities ? tr.getCapabilities() : {}; $("vgLj").hidden = !c.torch; } catch(e){}
+  } catch(e){ if (VG === me){ me.err = e && e.name === "NotAllowedError" ? "Kameran är avstängd för appen. Tillåt den när telefonen frågar, eller välj en bild." : "Kameran gick inte att starta. Välj en bild i stället."; vgPaint(); } }
+}
+function vgStop(){ if (VG && VG.stream){ try { VG.stream.getTracks().forEach(t => t.stop()); } catch(e){} VG.stream = null; } const v = $("vgVid"); if (v) v.srcObject = null; const l = $("vgLj"); if (l){ l.hidden = true; l.setAttribute("aria-pressed", "false"); } }
+function vgClose(keep){ if (VG && VG.ctl) try { VG.ctl.abort(); } catch(e){} vgStop(); if (VG && !keep) VG.ph.forEach(p => URL.revokeObjectURL(p.url)); const o = $("vgOv"); if (o) o.hidden = true; const s = VG; VG = null; releaseAwake(); if (!vgUnder()) document.documentElement.classList.remove("noscroll"); return s; }
+// ligger laga-läget, kocken eller ett blad kvar under?
+const vgUnder = () => ["ckOv", "koOv", "q17Ov"].some(i => { const o = $(i); return !!(o && !o.hidden); });
+async function vgAdd(c){ const me = VG; if (!me) return; if (me.mode === "matt"){ vgStop(); me.st = "matt"; kkStart(c); return; } const blob = await canvasBlob(c, .88); if (VG !== me) return; if (me.ph.length >= 3){ URL.revokeObjectURL(me.ph[2].url); me.ph.length = 2; } me.ph.push({blob, url: URL.createObjectURL(blob)}); vgStop(); me.st = "kolla"; vgPaint(); }
+function vgShoot(){ const v = $("vgVid"); if (!VG || !VG.stream || !v.videoWidth){ toast("Kameran är inte igång än"); return; } beep1(); vgAdd(camCanvas(v, v.videoWidth, v.videoHeight, false)); }
+function vgFile(f){ const img = new Image(), url = URL.createObjectURL(f); img.onload = () => { const c = camCanvas(img, img.naturalWidth, img.naturalHeight, false); URL.revokeObjectURL(url); vgAdd(c); }; img.onerror = () => { URL.revokeObjectURL(url); toast("Kunde inte läsa bilden"); }; img.src = url; }
+function vgPaint(){
+  const s = VG; if (!s || !$("vgOv")) return; const live = s.st === "live", im = $("vgImg"), R = vgRefO(), matt = s.mode === "matt";
+  $("vgSeg").innerHTML = live ? [["vag", "Väg"], ["matt", "Mät"]].map(m => '<button type="button" data-vgm="' + m[0] + '" aria-pressed="' + (s.mode === m[0]) + '">' + m[1] + '</button>').join("") : '<b>' + (matt ? "Mät i bilden" : "Kameravågen") + '</b>';
+  $("vgVid").hidden = !live; $("vgCv").hidden = s.st !== "matt"; im.hidden = !(s.st === "kolla" || s.st === "jobb"); if (!im.hidden) im.src = s.ph[s.see || 0] ? s.ph[s.see || 0].url : s.ph[0].url;
+  $("vgG").innerHTML = live && !s.err && !s.ph.length && (matt || vgS.ref === "kort") ? '<span class="vg-kort">Kortet här</span>' : s.st === "jobb" ? '<span class="vg-scan"></span>' : ""; let h = "";
+  if (s.st === "matt") return kkBot();
+  if (live){
+    h = '<p class="vg-h" role="status">' + (s.err || (matt ? "Lägg ett kort eller ett A4 på samma yta som det du mäter, och håll mobilen rakt ovanför." : s.ph.length ? "Nu snett från sidan, så syns höjden." : "Håll mobilen rakt ovanför maten.")) + '</p>' +
+      (matt ? '' : '<div class="vg-ch" role="group" aria-label="Skalan i bilden">' + VG_REF.map(r => '<button type="button" data-vgr="' + r[0] + '" aria-pressed="' + (vgS.ref === r[0]) + '">' + r[1] + '</button>').join("") + '</div>' +
+        (vgS.ref === "tallrik" || vgS.ref === "hand" ? '<label class="vg-cm">' + (vgS.ref === "tallrik" ? "Tallrikens bredd" : "Handens längd") + '<input id="vgCm" inputmode="decimal" value="' + fmt(vgS[vgS.ref], 1) + '"><span>cm</span></label>' : '') + (s.ph.length ? '' : '<p class="vg-s">' + R[3] + '</p>')) +
+      '<div class="vg-sh"><button type="button" class="vg-b" data-vg="fil">Välj bild</button><button type="button" class="vg-shot" data-vg="ta" aria-label="Ta bilden"' + (s.err ? ' disabled' : '') + '></button>' + (s.ph.length ? '<button type="button" class="vg-b" data-vg="kolla">Hoppa över</button>' : '<span></span>') + '</div>';
+  } else if (s.st === "kolla"){
+    const rec = vgRec().slice(0, 14); h = '<div class="vg-th">' + s.ph.map((p, i) => '<button type="button" data-vg="se" data-i="' + i + '" aria-pressed="' + ((s.see || 0) === i) + '" aria-label="Bild ' + (i + 1) + '"><img src="' + p.url + '" alt=""></button>').join("") + (s.ph.length < 3 ? '<button type="button" class="vg-mer" data-vg="mer">' + (s.ph.length === 1 ? "+ Från sidan" : "+ En till") + '</button>' : '') + '</div>' +
+      (aiKey() ? '<input class="vg-in" id="vgWhat" maxlength="120" autocomplete="off" placeholder="Vad är det? (om du vill)" aria-label="Vad är det på bilden" value="' + esc(s.what) + '">' + (rec.length ? '<div class="vg-ch">' + rec.map(t => '<button type="button" data-vgt="' + esc(t.replace(/^[\d½,–. ]+(g|kg|dl|l|msk|tsk|krm|st|cm|klyft\w*|burk\w*|förp\w*)?\s*/i, "")) + '">' + esc(t) + '</button>').join("") + '</div>' : '') +
+        '<div class="vg-two"><button type="button" class="vg-b" data-vg="om">Ta om</button><button type="button" class="vg-go" data-vg="rakna">Räkna ut</button></div>'
+        : '<p class="vg-h">Vågen behöver AI-nyckeln. Den läggs in en gång och sparas bara i telefonen. En bild kostar ungefär tio öre.</p><div class="vg-two"><button type="button" class="vg-b" data-vg="om">Ta om</button><button type="button" class="vg-go" data-vg="nyckel">Lägg in nyckeln</button></div>');
+  } else h = '<p class="vg-h" role="status" id="vgJb">' + (s.best ? "Räknar en gång till, noggrannare …" : "Letar efter skalan …") + '</p><div class="vg-sh"><button type="button" class="vg-b" data-vg="avbryt">Avbryt</button></div>';
+  $("vgBot").innerHTML = h;
+}
+async function vgRun(best){
+  const s = VG; if (!s || !s.ph.length) return; s.st = "jobb"; s.best = !!best; s.see = 0; s.ctl = typeof AbortController === "function" ? new AbortController() : null; vgPaint();
+  const T = ["Letar efter skalan …", "Mäter längd, bredd och höjd …", "Räknar ut volymen …", "Räknar om till gram …", "Kontrollerar mot vad sådant brukar väga …"]; let n = 0; const iv = setInterval(() => { const e = $("vgJb"); if (e && ++n < T.length && !best) e.textContent = T[n]; }, 2600);
+  try { const v = await vgWeigh(s.ph.map(p => p.blob), {what: s.what, rec: vgRec(), best, signal: s.ctl && s.ctl.signal}); if (VG !== s) return; v.ph = s.ph; v.what = s.what; v.src = s.src; v.best = !!best; v.skala = vgS.ref; if (!v.items.length){ s.st = "kolla"; vgPaint(); toast("Hittar ingen mat på bilden. Ta om den lite närmare."); return; } vgClose(true); vgR = v; vgShow(); if (s.done) s.done(v); }
+  catch(e){ if (VG !== s) return; s.st = "kolla"; vgPaint(); if (!(e && e.name === "AbortError")) toast(String(e.message || "Det gick inte just nu").slice(0, 160)); }
+  finally { clearInterval(iv); }
+}
+
+/* ----- resultatet ----- */
+let vgR = null;
+const vgTot = () => vgR.items.reduce((a, i) => ({g: a.g + i.g, kcal: a.kcal + (i.kcal || 0) * i.g / 100, p: a.p + i.p * i.g / 100}), {g: 0, kcal: 0, p: 0});
+const vgCmT = i => [i.dl != null ? fmt(Math.round(i.dl * 10) / 10, 1) + " dl" : "", i.l && i.b ? [i.l, i.b, i.h].filter(v => v != null).map(v => fmt(Math.round(v * 2) / 2, 1)).join(" × ") + " cm" : ""].filter(Boolean).join(" · ");
+const vgKr = usd => { const o = usd * 1050; return o < 1 ? "under ett öre" : "ungefär " + Math.round(o) + " öre"; };
+function vgRowHTML(i, j){
+  const lo = Math.min(i.lo, i.g), hi = Math.max(i.hi, i.g, lo + 1), W = hi * 1.12, rec = i.rec && vgRec()[i.rec - 1]; return '<li><div class="vg-l1"><span class="vg-n" aria-hidden="true">' + (j + 1) + '</span><div><b>' + esc(i.n) + '</b><small>' + vgCmT(i) + '</small></div><label class="vg-gr"><input inputmode="decimal" data-vgg="' + j + '" value="' + i.g + '" aria-label="Gram ' + esc(i.n) + '"><span>g</span></label></div>' +
+    '<div class="vg-sp" aria-hidden="true"><i style="left:' + (lo / W * 100).toFixed(1) + '%;width:' + ((hi - lo) / W * 100).toFixed(1) + '%"></i><em style="left:' + (i.g / W * 100).toFixed(1) + '%"></em></div><p class="small">' + (i.vagd ? "Vägd på riktig våg." : "Troligen mellan " + i.lo + " och " + i.hi + " g.") + (rec ? " Receptet säger " + esc(rec) + "." : "") + (i.hur && !i.vagd ? " " + esc(i.hur.replace(/\.?$/, ".")) : "") + (!i.vagd && i.nc ? " Rättad efter " + (i.nc === 1 ? "din vägning." : "dina " + i.nc + " vägningar.") : "") + '</p>' +
+    '<div class="vg-l3"><span id="vgV' + j + '">' + vgValT(i) + '</span>' + (i.vagd ? '' : '<button type="button" class="exlink" data-vg="vagt" data-i="' + j + '">Jag har vägt den</button>') + '<button type="button" class="exlink" data-vg="rm" data-i="' + j + '" aria-label="Ta bort ' + esc(i.n) + '">Ta bort</button></div>' +
+    (i.ask ? '<form class="vg-w" data-vgw="' + j + '"><label>Vågen visade<input name="g" inputmode="decimal" placeholder="' + i.g + '"><span>g</span></label><button type="submit" class="btn sm">Spara</button></form>' : '') + '</li>';
+}
+const vgValT = i => i.kcal == null ? "" : Math.round(i.kcal * i.g / 100) + " kcal · " + Math.round(i.p * i.g / 100) + " g protein";
+const vgSumT = () => { const t = vgTot(); return '<b class="num">' + gmSteps(Math.round(t.g)) + ' g</b><span>' + gmSteps(Math.round(t.kcal)) + ' kcal och ' + Math.round(t.p) + ' g protein tillsammans</span>'; };
+function vgHTML(){
+  const v = vgR, laga = typeof ckActive === "function" && ckActive() && v.src === "laga"; return q17Top("Kameravågen") + '<div class="vg-pic"><img src="' + v.ph[0].url + '" alt="Bilden du tog">' + v.items.map((i, j) => i.x == null || i.y == null ? '' : '<span class="vg-pin" style="left:' + i.x + '%;top:' + i.y + '%">' + (j + 1) + '</span>').join("") + '</div>' +
+    (v.ref ? '' : '<div class="card vg-osk"><b>Grov gissning</b><p class="small">' + (v.skala === "inget" ? "Det fanns inget med känd storlek i bilden." : "Saken med känd storlek syntes inte tydligt.") + ' Lägg ett kort bredvid nästa gång, så blir det säkrare.</p></div>') +
+    '<ul class="card vg-list">' + v.items.map(vgRowHTML).join("") + '</ul><div class="card vg-sum" id="vgSum">' + vgSumT() + '</div>' +
+    '<div class="eb-a">' + (laga ? '<button type="button" class="btn" data-q17="x">Klar</button>' : '<button type="button" class="btn" data-vg="logga">Lägg in ' + (foodDate === iso(today()) ? "i dag" : dLabel(foodDate)) + '</button>') + '<button type="button" class="btn ghost" data-vg="igen">Väg igen</button></div>' +
+    (v.best ? '' : '<button type="button" class="exlink vg-bast" data-vg="bast">Räkna om noggrannare</button>') + '<p class="small fm-src">' + (v.tips && !v.best ? esc(v.tips) + ' ' : '') + 'En bild missar lätt med en tredjedel. Ändra grammen om du vet bättre. Har du vägt på riktigt, tryck Jag har vägt den, så rättar appen sig till nästa gång. Bilden kostade ' + vgKr(v.usd) + '.</p>';
+}
+function vgShow(){ q17Sheet("vgres", "Kameravågen", vgHTML()); }
+function vgRePaint(){ const o = $("q17Ov"); if (!o || o.hidden || o.dataset.kind !== "vgres" || !vgR) return; const y = o.scrollTop; o.querySelector(".sh-in").innerHTML = vgHTML(); o.scrollTop = y; }
+function vgLog(){
+  const its = vgR.items.filter(i => i.g > 0 && i.kcal != null); if (!its.length) return;
+  fmR = {items: its.map((i, j) => ({q: i.n, g: i.g, x: {id: "vg" + j, n: i.n, a: [], kcal: i.kcal, p: i.p, kh: i.kh, f: i.f, fib: i.fib, c: "", fl: "", u: {p: 100}}})), mode: "add"}; fmAddAll(); vgFree(); vgR = null;
+}
+const vgFree = () => { if (vgR && vgR.ph) vgR.ph.forEach(p => { try { URL.revokeObjectURL(p.url); } catch(e){} }); };
+document.addEventListener("click", e => {
+  const t = e.target; if (!t.closest) return; let b;
+  if ((b = t.closest("[data-vgm]")) && VG){ VG.mode = b.dataset.vgm; VG.ph = []; vgPaint(); return; }
+  if ((b = t.closest("[data-vgr]"))){ vgS.ref = b.dataset.vgr; vgSave(); const y = b.parentNode.scrollLeft; vgPaint(); const c = document.querySelector("#vgBot .vg-ch"); if (c) c.scrollLeft = y; return; }
+  if ((b = t.closest("[data-vgt]")) && VG){ const w = b.dataset.vgt, i = $("vgWhat"); VG.what = (i ? i.value : VG.what).split(",").map(x => x.trim()).filter(x => x && x !== w).concat(w).join(", ").slice(0, 120); if (i) i.value = VG.what; return; }
+  b = t.closest("[data-vg]"); if (!b) return; const a = b.dataset.vg, i = +b.dataset.i, s = VG;
+  if (a === "open"){ vgOpen({src: b.dataset.src || "mat", mode: b.dataset.m || "vag"}); return; }
+  if (a === "igen"){ const v = vgR; vgFree(); vgR = null; q17Close(); vgOpen({src: v ? v.src : "mat"}); return; }
+  if (a === "bast" && vgR){ const v = vgR; vgR = null; q17Close(); vgOpen({st: "kolla", ph: v.ph, what: v.what || "", src: v.src}); vgRun(true); return; }
+  if (a === "logga"){ vgLog(); return; }
+  if (a === "vagt" && vgR){ vgR.items[i].ask = !vgR.items[i].ask; vgRePaint(); const f = document.querySelector('.vg-w[data-vgw="' + i + '"] input'); if (f) f.focus(); return; }
+  if (a === "rm" && vgR){ vgR.items.splice(i, 1); if (vgR.items.length) vgRePaint(); else { vgFree(); vgR = null; q17Close(); } return; }
+  if (!s) return;
+  if (a === "close"){ const d = s.stang; vgClose(); if (d) d(); } else if (a === "ta") vgShoot(); else if (a === "fil") $("vgFile").click(); else if (a === "mer"){ s.what = ($("vgWhat") || {}).value || s.what; s.st = "live"; vgPaint(); vgStart(); } else if (a === "kolla"){ vgStop(); s.st = "kolla"; vgPaint(); }
+  else if (a === "se"){ s.what = ($("vgWhat") || {}).value || s.what; s.see = i; vgPaint(); } else if (a === "om"){ s.ph.forEach(p => URL.revokeObjectURL(p.url)); s.ph = []; s.see = 0; s.st = "live"; vgPaint(); vgStart(); } else if (a === "rakna"){ s.what = ($("vgWhat") || {}).value || ""; const f = document.activeElement; if (f && f.blur) f.blur(); vgRun(false); }
+  else if (a === "avbryt"){ if (s.ctl) s.ctl.abort(); } else if (a === "nyckel"){ vgClose(); aiOpen(null); }
+  else if (a === "ljus"){ const on = b.getAttribute("aria-pressed") !== "true"; try { s.stream.getVideoTracks()[0].applyConstraints({advanced: [{torch: on}]}); b.setAttribute("aria-pressed", String(on)); } catch(x){} }
+});
+document.addEventListener("input", e => { const t = e.target; if (!t) return; if (t.id === "vgCm"){ const v = num(t.value); if (v >= 5 && v <= 60){ vgS[vgS.ref] = v; vgSave(); } } else if (t.id === "vgWhat" && VG) VG.what = t.value; else if (t.dataset && t.dataset.vgg != null && vgR){ const i = vgR.items[+t.dataset.vgg], v = num(t.value); if (!i) return; i.g = v > 0 && v < 20000 ? Math.round(v) : 0; const o = $("vgV" + t.dataset.vgg), s = $("vgSum"); if (o) o.textContent = vgValT(i); if (s) s.innerHTML = vgSumT(); } });
+document.addEventListener("submit", e => { const f = e.target; if (!f || !f.dataset || f.dataset.vgw == null || !vgR) return; e.preventDefault(); const i = vgR.items[+f.dataset.vgw], v = num(f.g.value); if (!i) return; if (!(v > 0 && v < 20000)){ toast("Skriv vad vågen visade i gram"); return; } vgS.cal.push({k: i.k, e: Math.round(i.g0), r: Math.round(v), d: iso(today())}); vgS.cal = vgS.cal.slice(-200); vgSave(); i.g = Math.round(v); i.vagd = 1; i.ask = 0; const c = vgFac(i.k), pr = Math.round((c.f - 1) * 100); vgRePaint(); toast(pr ? "Sparat. Nästa gång rättas " + VG_CAT[i.k] + " med " + (pr > 0 ? "+" : "−") + Math.abs(pr) + " %" : "Sparat. AI:n låg rätt"); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && VG && VG.st === "live") vgStart(); });
+q17Close = (f => function(){ const k = q17Open, r = f.apply(this, arguments); if (vgUnder() || vgOpenNow()) document.documentElement.classList.add("noscroll"); if (k === "vgres" && vgR){ if (!(KO && KO.vag === vgR)) vgFree(); vgR = null; } if (k === "vgres") koBack(); return r; })(q17Close);
+try { Object.assign(Q17_OPEN, {"Väg med kameran": () => vgOpen(), "Mät i bilden": () => vgOpen({mode: "matt"})}); } catch(e){}
+
+/* ---------- Mät i bilden: centimeter ur ett foto, med ett kort eller ett A4 som skala (31 dec 2026, lr44b) ---------- */
+// Ingen AI. Du lägger fyra hörn på kortet, och då vet appen hur ytan ligger i bilden (en homografi). Sedan mäter den rakt på ytan,
+// även när mobilen lutade. Gäller det som ligger platt på samma yta som kortet.
+const KK_REF = {kort: ["Kort", 85.6, 53.98], a4: ["A4", 297, 210]}, KK_RAD = 46;
+let KK = null;   // {cv: bilden, ref, c: fyra hörn, L: linjer [[p, q]], at: vad som dras, st: "horn" | "linje"}
+// 3 × 3-matrisen som tar fyra punkter i bilden till fyra punkter på ytan
+function kkHom(s, d){
+  const A = []; for (let i = 0; i < 4; i++){ const [x, y] = s[i], [u, v] = d[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]); }
+  for (let c = 0; c < 8; c++){ let p = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; if (Math.abs(A[p][c]) < 1e-12) return null; const t = A[c]; A[c] = A[p]; A[p] = t; for (let r = 0; r < 8; r++) if (r !== c){ const f = A[r][c] / A[c][c]; for (let k = c; k < 9; k++) A[r][k] -= f * A[c][k]; } }
+  return A.map((r, i) => r[8] / r[i]).concat(1);
+}
+const kkMap = (H, p) => { const w = H[6] * p[0] + H[7] * p[1] + H[8]; return [(H[0] * p[0] + H[1] * p[1] + H[2]) / w, (H[3] * p[0] + H[4] * p[1] + H[5]) / w]; };
+const kkD = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+// Kortet kan ligga på höjden eller bredden: den längre sidan i bilden är den långa sidan på kortet
+function kkH(k){ const [n, l, s] = KK_REF[k.ref], c = k.c, a = kkD(c[0], c[1]) + kkD(c[3], c[2]), b = kkD(c[1], c[2]) + kkD(c[0], c[3]), W = a >= b ? l : s, h = a >= b ? s : l; return kkHom(c, [[0, 0], [W, 0], [W, h], [0, h]]); }
+function kkLen(k, L){ const H = kkH(k); if (!H) return null; const a = kkMap(H, L[0]), b = kkMap(H, L[1]), mm = kkD(a, b), side = Math.min(kkD(k.c[0], k.c[1]), kkD(k.c[1], k.c[2]), kkD(k.c[2], k.c[3]), kkD(k.c[3], k.c[0])), px = kkD(L[0], L[1]) || 1, u = k.cv.width / 700; return {mm, pm: mm * u * 1.6 / Math.max(1, side) + mm / px * u * 1.6}; }
+// korsar sidorna varandra, eller ligger hörnen på varandra, är det ingen skala
+function kkOk(k){ const c = k.c, z = (a, b, p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]), s = [0, 1, 2, 3].map(i => z(c[i], c[(i + 1) % 4], c[(i + 2) % 4])); return (s.every(v => v > 0) || s.every(v => v < 0)) && Math.min.apply(null, [0, 1, 2, 3].map(i => kkD(c[i], c[(i + 1) % 4]))) > k.cv.width * .02; }
+function kkStart(cv){ const w = cv.width, h = cv.height, u = w * .13; KK = {cv, ref: (KK && KK.ref) || "kort", c: [[w * .5 - u, h * .5 - u * .63], [w * .5 + u, h * .5 - u * .63], [w * .5 + u, h * .5 + u * .63], [w * .5 - u, h * .5 + u * .63]], L: [], at: null, st: "horn"}; vgPaint(); }
+function kkBot(){
+  const k = KK; if (!k) return; const h = k.st === "horn"; $("vgBot").innerHTML = '<p class="vg-h" role="status">' + (h ? "Dra de fyra punkterna till hörnen på " + (k.ref === "a4" ? "pappret." : "kortet.") : k.L.length ? "Dra i ändarna så att de ligger på det du mäter." : "") + '</p>' +
+    (h ? '<div class="vg-ch vg-mid" role="group" aria-label="Skalan">' + Object.keys(KK_REF).map(r => '<button type="button" data-kkr="' + r + '" aria-pressed="' + (k.ref === r) + '">' + KK_REF[r][0] + '</button>').join("") + '</div><div class="vg-two"><button type="button" class="vg-b" data-kk="om">Ta om</button><button type="button" class="vg-go" data-kk="klar">Mät</button></div>'
+      : '<div class="kk-r" id="kkR" aria-live="polite">' + kkRes() + '</div><div class="vg-two"><button type="button" class="vg-b" data-kk="horn">Flytta hörnen</button><button type="button" class="vg-go" data-kk="linje">En linje till</button></div><button type="button" class="vg-ln" data-kk="tallrik"' + (kkPlate() ? '' : ' hidden') + '>Spara som min tallrik</button>'); kkFit();   // raden under kan ha blivit högre eller lägre
+}
+const kkAct = () => KK && KK.L[KK.sel == null ? KK.L.length - 1 : KK.sel], kkCm = mm => fmt(Math.round(mm) / 10, 1), kkPlate = () => { const L = kkAct(), r = L && kkLen(KK, L); return !!(r && r.mm >= 150 && r.mm <= 400); };
+function kkRes(){ const L = kkAct(), r = L && kkLen(KK, L); if (!r) return ""; const pm = Math.max(1, Math.ceil(r.pm)); return '<b class="num">' + kkCm(r.mm) + '</b><span>cm</span><small>± ' + (pm < 10 ? pm + " mm" : kkCm(pm) + " cm") + '</small>'; }
+let kkV = null;   // hur bilden ligger på duken: {s, ox, oy, dpr}
+function kkFit(){ const k = KK, cv = $("vgCv"), box = $("vgView"); if (!k || !cv || cv.hidden) return; const r = box.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); const s = Math.min(r.width / k.cv.width, r.height / k.cv.height); kkV = {s, ox: (r.width - k.cv.width * s) / 2, oy: (r.height - k.cv.height * s) / 2, dpr}; kkDraw(); }
+function kkDraw(){
+  const k = KK, cv = $("vgCv"), V = kkV; if (!k || !cv || !V) return; const x = cv.getContext("2d"), P = p => [V.ox + p[0] * V.s, V.oy + p[1] * V.s]; x.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.drawImage(k.cv, V.ox, V.oy, k.cv.width * V.s, k.cv.height * V.s);
+  const c = k.c.map(P), horn = k.st === "horn"; x.lineJoin = "round"; x.beginPath(); c.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fillStyle = "rgba(94,165,255," + (horn ? .24 : .1) + ")"; x.fill(); x.lineWidth = horn ? 2.5 : 1.5; x.strokeStyle = "#5EA5FF"; x.stroke();
+  const dot = (p, f) => { x.beginPath(); x.arc(p[0], p[1], 13, 0, 7); x.fillStyle = "rgba(255,255,255,.28)"; x.fill(); x.lineWidth = 3; x.strokeStyle = f; x.stroke(); x.beginPath(); x.arc(p[0], p[1], 2.4, 0, 7); x.fillStyle = f; x.fill(); }; if (horn) c.forEach(p => dot(p, "#5EA5FF"));
+  else k.L.forEach((L, i) => { const a = P(L[0]), b = P(L[1]), on = L === kkAct(), r = kkLen(k, L); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineWidth = 7; x.strokeStyle = "rgba(0,0,0,.45)"; x.stroke(); x.lineWidth = 3.5; x.strokeStyle = on ? "#FFD23F" : "#fff"; x.stroke(); if (on){ dot(a, "#FFD23F"); dot(b, "#FFD23F"); }
+    if (r){ const t = kkCm(r.mm) + " cm", m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 20]; x.font = "700 15px -apple-system,system-ui,sans-serif"; const w = x.measureText(t).width + 16; x.fillStyle = on ? "#FFD23F" : "#fff"; x.beginPath(); if (x.roundRect) x.roundRect(m[0] - w / 2, m[1] - 13, w, 26, 13); else x.rect(m[0] - w / 2, m[1] - 13, w, 26); x.fill(); x.fillStyle = "#0E0F12"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, m[0], m[1] + 1); } });
+  if (k.at){ const q = k.at.p, s = P(q), R = 58, L = s[0] > cv.width / V.dpr / 2, cx = L ? R + 12 : cv.width / V.dpr - R - 12, cy = R + 12, z = Math.max(2.4, 3 * V.s); x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fillStyle = "#000"; x.fill(); x.clip(); x.drawImage(k.cv, cx - q[0] * z, cy - q[1] * z, k.cv.width * z, k.cv.height * z); x.restore(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.lineWidth = 3; x.strokeStyle = "#fff"; x.stroke(); x.beginPath(); x.moveTo(cx - 14, cy); x.lineTo(cx + 14, cy); x.moveTo(cx, cy - 14); x.lineTo(cx, cy + 14); x.lineWidth = 1.6; x.strokeStyle = "#FF4B3E"; x.stroke(); }
+}
+const kkIn = e => { const r = $("vgCv").getBoundingClientRect(), V = kkV; return [(e.clientX - r.left - V.ox) / V.s, (e.clientY - r.top - V.oy) / V.s]; };
+document.addEventListener("pointerdown", e => {
+  if (!KK || !e.target || e.target.id !== "vgCv" || !kkV) return; e.preventDefault(); const p = kkIn(e), k = KK, cand = []; if (k.st === "horn") k.c.forEach(q => cand.push([q, null])); else k.L.forEach((L, i) => { cand.push([L[0], i]); cand.push([L[1], i]); });
+  let b = null, bd = KK_RAD / kkV.s; cand.forEach(c => { const d = kkD(c[0], p) - (c[1] != null && c[1] === k.sel ? 4 / kkV.s : 0); if (d < bd){ bd = d; b = c; } }); if (!b) return; if (b[1] != null) k.sel = b[1];
+  k.at = {p: b[0], dx: b[0][0] - p[0], dy: b[0][1] - p[1]}; try { e.target.setPointerCapture(e.pointerId); } catch(x){} kkDraw(); const r = $("kkR"); if (r) r.innerHTML = kkRes();
+});
+document.addEventListener("pointermove", e => { if (!KK || !KK.at || !kkV) return; const p = kkIn(e), k = KK, q = k.at.p; q[0] = Math.max(0, Math.min(k.cv.width, p[0] + k.at.dx)); q[1] = Math.max(0, Math.min(k.cv.height, p[1] + k.at.dy)); kkDraw(); const r = $("kkR"); if (r) r.innerHTML = kkRes(); });
+["pointerup", "pointercancel"].forEach(n => document.addEventListener(n, () => { if (!KK || !KK.at) return; KK.at = null; kkDraw(); const b = document.querySelector('[data-kk="tallrik"]'); if (b) b.hidden = !kkPlate(); }));
+function kkLine(){ const k = KK, w = k.cv.width, h = k.cv.height, n = k.L.length; k.L.push([[w * .25, h * (.62 + n % 3 * .1)], [w * .75, h * (.62 + n % 3 * .1)]]); if (k.L.length > 6) k.L.shift(); k.sel = k.L.length - 1; }
+document.addEventListener("click", e => {
+  const t = e.target; if (!t.closest || !KK) return; let b; if ((b = t.closest("[data-kkr]"))){ KK.ref = b.dataset.kkr; kkBot(); return; } b = t.closest("[data-kk]"); if (!b) return; const a = b.dataset.kk;
+  if (a === "om"){ KK = Object.assign({}, KK, {L: []}); VG.st = "live"; vgPaint(); vgStart(); } else if (a === "klar"){ if (!kkOk(KK)){ toast("Hörnen ska ligga i ordning runt kortet"); return; } KK.st = "linje"; if (!KK.L.length) kkLine(); kkBot(); } else if (a === "horn"){ KK.st = "horn"; kkBot(); } else if (a === "linje"){ kkLine(); kkBot(); }
+  else if (a === "tallrik"){ const r = kkLen(KK, kkAct()); vgS.tallrik = Math.round(r.mm) / 10; vgS.ref = "tallrik"; vgSave(); toast("Tallriken är " + kkCm(r.mm) + " cm. Kameravågen använder den från och med nu"); }
+});
+window.addEventListener("resize", () => { if (KK && VG && VG.st === "matt") kkFit(); });
+
+/* ---------- Kocken: prata med AI:n medan du lagar mat (31 dec 2026, lr44c) ---------- */
+// Du pratar, telefonen lyssnar (taligenkänningen i Safari), Claude svarar och telefonens svenska röst läser upp svaret.
+// Nästa steg, timers och mängder sköts i telefonen utan AI, så de går direkt och kräver ingen nyckel.
+// iOS 27 har ett fel där lyssningen blir döv om den startas två gånger i rad (bugs.webkit.org 321436). Det går runt felet: säg något
+// högt, börja lyssna direkt när rösten tystnat och avbryt aldrig lyssningen själv. Därför KO_GATE.
+const KO_GATE = (() => { const u = navigator.userAgent || "", m = /Version\/(\d+)/.exec(u); return /iPhone|iPad|iPod/.test(u) && !!m && +m[1] >= 27; })();
+const KO_SYS = "Du är kocken i appen GymSchema och pratar med den som står och lagar mat. Allt du skriver läses upp högt av telefonen. Skriv därför som man pratar: en till tre korta meningar, inga listor, inga rubriker, inga symboler eller emojis, och enheter som ord (gram, deciliter, grader, minuter). Svara på svenska, varmt och rakt, utan utfyllnad.\n\n" +
+  "Du ser receptet, steget, timers och dagens mat under LÄGET. Gör saker med verktygen när det behövs: byt steg, sätt timers, väg med kameran, lägg in mat. Verktygen gäller direkt, så säg kort vad du gjort. Lägg bara in mat i dagboken när den som lagar har sagt ja. Frågar någon hur mycket något väger eller vad som ligger på skärbrädan, använd väg.\n\n" +
+  "Får du en bild är det en bild ur kameran just nu. Säg vad du ser och vad det betyder för maten. Är du osäker, säg det och säg hur man kollar. Kyckling och färs ska vara genomstekta, 72 grader inuti; säg aldrig att kött är klart bara utifrån en bild.\n\n" +
+  "Föreslå aldrig socker (honung går bra), rapsolja, avokado, jordnötter, pumpafrön eller alkohol. Behöver något bytas ut, föreslå det som ligger närmast i smak.";
+const KO_TOOLS = [
+  {name: "steg", description: "Byt steg i receptet.", input_schema: {type: "object", properties: {till: {type: "string", description: "nasta, forra eller stegets nummer"}}, required: ["till"]}},
+  {name: "timer", description: "Starta en timer.", input_schema: {type: "object", properties: {minuter: {type: "number"}, namn: {type: "string", description: "vad som ska vara klart, till exempel riset"}}, required: ["minuter"]}},
+  {name: "stoppa_timer", description: "Ta bort en timer. Utan namn: den senaste.", input_schema: {type: "object", properties: {namn: {type: "string"}}}},
+  {name: "portioner", description: "Ändra antal portioner i receptet, så räknas mängderna om.", input_schema: {type: "object", properties: {antal: {type: "integer"}}, required: ["antal"]}},
+  {name: "vag", description: "Ta en bild med kameran och uppskatta gram, deciliter och centimeter för det som syns.", input_schema: {type: "object", properties: {vad: {type: "string", description: "vad som ska vägas, om det är känt"}}}},
+  {name: "hitta_recept", description: "Sök bland appens recept på namn, råvara eller typ av mat.", input_schema: {type: "object", properties: {sok: {type: "string"}, max_minuter: {type: "integer"}}, required: ["sok"]}},
+  {name: "laga", description: "Öppna ett av appens recept i laga-läget. Använd id från hitta_recept eller LÄGET.", input_schema: {type: "object", properties: {id: {type: "string"}, portioner: {type: "integer"}}, required: ["id"]}},
+  {name: "logga_mat", description: "Lägg in mat i dagens dagbok. Bara när personen har sagt ja till just det.", input_schema: {type: "object", properties: {namn: {type: "string"}, gram: {type: "number"}, kcal: {type: "number", description: "kcal totalt"}, protein: {type: "number", description: "gram totalt"}, kolhydrater: {type: "number"}, fett: {type: "number"}}, required: ["namn", "kcal", "protein"]}}
+];
+let KO = null, koT = [], koIv = 0;
+const koOpenNow = () => { const o = $("koOv"); return !!(o && !o.hidden); }, koCk = () => (typeof ckActive === "function" && ckActive()) || null, koRx = () => { const c = koCk(); return c ? RXM[c.id] : null; };
+const koClick = d => { const b = document.createElement("button"); Object.assign(b.dataset, d); b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); };   // samma väg som laga-lägets egna knappar
+
+/* ----- rösten ----- */
+const koClean = t => String(t || "").replace(/\*\*|__|`|#+ /g, "").replace(/^\s*[-•]\s+/gm, "").replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/(\d)\s*°\s*C?/g, "$1 grader").replace(/(\d)\s*–\s*(\d)/g, "$1 till $2").replace(/(\d)\s*g\b/g, "$1 gram").replace(/(\d)\s*dl\b/g, "$1 deciliter").replace(/(\d)\s*msk\b/g, "$1 matskedar").replace(/(\d)\s*tsk\b/g, "$1 teskedar").replace(/(\d)\s*min\b/g, "$1 minuter").replace(/\s+/g, " ").trim();
+const koCut = t => (koClean(t).match(/[^.!?…]+(?:[.!?…]+(?=\s|$)|$)/g) || []).map(x => x.trim()).filter(x => /[a-zåäö0-9]/i.test(x)).reduce((a, x) => { const l = a[a.length - 1]; if (l && (l + " " + x).length < 90) a[a.length - 1] = l + " " + x; else a.push(x); return a; }, []);
+function koPush(t){ if (!KO) return; koCut(t).forEach(x => KO.q.push(x)); koNext(); }
+function koNext(){
+  const K = KO; if (!K || K.talk) return; const t = K.q.shift(); if (!t){ if (K.more){ K.st = "tank"; koLive(); return; } const f = K.then; K.then = null; if (f) f(); return; }
+  if (!("speechSynthesis" in window) || K.mute){ koNext(); return; } const u = new SpeechSynthesisUtterance(t); u.lang = "sv-SE"; if (svVoice) u.voice = svVoice; u.rate = 1.05; K.talk = u; K.st = "prat"; let d = 0; const end = () => { if (d) return; d = 1; clearTimeout(w); if (KO !== K || K.talk !== u) return; K.talk = null; koNext(); }; u.onend = end; u.onerror = end;
+  const w = setTimeout(() => { try { speechSynthesis.cancel(); } catch(e){} end(); }, 4000 + t.length * 120); try { speechSynthesis.speak(u); } catch(e){ end(); } koLive();
+}
+function koHush(){ const K = KO; if (!K) return; K.q = []; K.then = null; K.more = false; K.talk = null; try { speechSynthesis.cancel(); } catch(e){} }
+// säg något och börja lyssna när rösten tystnat
+function koSayListen(t){ if (!KO) return; KO.then = koListen; koPush(t); }
+function koSayEnd(t){ if (!KO) return; KO.then = koRest; koPush(t); }
+
+/* ----- öronen ----- */
+function koCutRec(){ const K = KO, r = K && K.rec; if (!K) return; K.rec = null; K.old = null; K.vant = 0; if (r){ r.onend = null; try { r.abort(); } catch(e){} } }
+function koDrop(){ const K = KO, r = K && K.rec; if (!r) return; if (!KO_GATE){ koCutRec(); return; } K.rec = null; K.old = r; r.onresult = null; r.onerror = null; r.onend = () => { if (K.old === r) K.old = null; if (KO === K && K.vant){ K.vant = 0; koListen(); } }; }
+function koListen(){
+  const K = KO; if (!K) return; if (K.wait){ const w = K.wait; K.wait = ""; koSayListen(w); return; } if (K.typ) return koRest(); const SR = k7SR(); if (!SR){ K.typ = 1; koPaint(); return; } if (K.rec) return; if (K.old){ K.vant = 1; K.st = "lyss"; K.heard = ""; koLive(); return; } let r; try { r = new SR(); } catch(e){ K.typ = 1; koPaint(); return; }
+  K.rec = r; K.st = "lyss"; K.heard = ""; K.err = ""; r.lang = "sv-SE"; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1; let tm = 0;
+  r.onresult = e => { if (KO !== K || K.rec !== r) return; let f = "", g = ""; for (let i = 0; i < e.results.length; i++){ const x = e.results[i], t = (x[0] || {}).transcript || ""; if (x.isFinal) f += t; else g += t; } K.heard = (f + " " + g).replace(/\s+/g, " ").trim(); K.act = Date.now(); koLive(); clearTimeout(tm); if (!KO_GATE && K.heard) tm = setTimeout(() => { try { r.stop(); } catch(x){} }, f && !g ? 500 : 1500); };
+  r.onerror = e => { K.err = (e && e.error) || "fel"; }; r.onend = () => { clearTimeout(tm); if (KO !== K || K.rec !== r) return; K.rec = null; if (K.heard){ K.tyst = 0; koHeard(K.heard); } else koSilent(); };
+  try { r.start(); } catch(e){ K.rec = null; K.err = "start"; koSilent(); return; } koLive();
+}
+function koSilent(){
+  const K = KO; if (!K) return; if (/not-allowed|service|audio-capture|language/.test(K.err)){ K.typ = 1; K.st = "vila"; K.hint = K.err === "not-allowed" ? "Mikrofonen är avstängd för appen. Skriv i stället, eller prata med mikrofonen på tangentbordet." : "Telefonen kan inte lyssna här. Kolla att Aktivera diktering är på under Inställningar, Allmänt, Tangentbord. Skriv så länge, eller prata med mikrofonen på tangentbordet."; koPaint(); return; }
+  K.tyst = (K.tyst || 0) + 1; if (K.wait){ koListen(); return; } if (!KO_GATE && Date.now() - K.act < 4 * 60e3){ setTimeout(() => { if (KO === K && !K.rec && K.st === "lyss") koListen(); }, 250); return; }
+  if (KO_GATE && K.tyst >= 2) K.hint = "Hör jag dig inte? Stäng appen helt och öppna den igen, eller prata i Claude-appen. Det är ett fel i iOS 27."; koRest();
+}
+function koRest(){ const K = KO; if (!K) return; K.st = "vila"; koPaint(); }
+function koHeard(t){ const K = KO; if (!K) return; K.log.push(["du", t]); K.hint = ""; koPaint(); const l = koLocal(t); if (l === "…") return; if (l){ K.log.push(["ko", l]); koPaint(); koSayListen(l); return; } koAsk(t); }
+function koTap(){
+  const K = KO; if (!K) return; ensureAudio(); K.act = Date.now(); K.hint = "";
+  if (K.st === "prat"){ koAbort(); K.st = "vila"; koListen(); koPaint(); } else if (K.st === "tank"){ koAbort(); koRest(); } else if (K.st === "lyss"){ const r = K.rec, h = K.heard; if (h){ if (KO_GATE || !r){ koDrop(); koHeard(h); } else try { r.stop(); } catch(e){} } else { K.vant = 0; koDrop(); koRest(); } }
+  else { K.typ = 0; koSayListen(K.hej ? "Ja?" : koHello()); K.hej = 1; koPaint(); }
+}
+const koHello = () => { const r = koRx(), c = koCk(); return r ? "Hej! Vi lagar " + r.n.toLowerCase() + ". " + (c.step === 0 ? "Säg nästa när du har plockat fram allt." : "Vi är på steg " + c.step + ".") : "Hej! Vad ska vi laga?"; };
+
+/* ----- det som går utan AI ----- */
+const koStepT = () => { const r = koRx(), c = koCk(); if (!r) return ""; if (c.step === 0) return "Först plockar vi fram allt. " + r.ing.map(i => rxText(i, c.n / r.p)).join(", ") + "."; if (c.step > r.st.length) return "Klart! Smaklig måltid."; const t = ckTimes(r.st[c.step - 1]); return "Steg " + c.step + ". " + r.st[c.step - 1] + (t.length ? " Säg starta timern när det är dags." : ""); };
+const koAllT = () => (koCk() ? koCk().t : []).map(t => ({t, nm: t.nm || "steg " + t.s, left: t.end - Date.now()})).concat(koT.map(t => ({t, nm: t.nm || "timern", left: t.end - Date.now()})));
+const koLeft = ms => { const s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60); return m >= 1 ? m + (m === 1 ? " minut" : " minuter") + (m < 5 && s % 60 >= 10 ? " och " + Math.round(s % 60 / 10) * 10 + " sekunder" : "") : s + " sekunder"; };
+function koTimer(min, nm){
+  const lo = Math.round(min * 60); if (!(lo >= 5 && lo <= 6 * 3600)) return null; const c = koCk(), id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); nm = nm ? String(nm).trim().slice(0, 24) : ""; ensureAudio();
+  if (c){ c.t.push({id, s: c.step, lo, hi: 0, end: Date.now() + lo * 1000, ...(nm ? {nm} : {})}); ckSave(); if (ckOpenNow()) ckRender(); else ckLoop(); ckPush(); } else { koT.push({id, nm, end: Date.now() + lo * 1000}); koTick(); } koPaint(); return id;
+}
+function koTick(){ clearInterval(koIv); koIv = 0; if (!koT.some(t => !t.fired)) return; koIv = setInterval(() => { const f = koT.find(t => !t.fired && t.end <= Date.now()); if (f){ f.fired = 1; beep(); setTimeout(beep, 700); say("Timern" + (f.nm ? " för " + f.nm : "") + " är klar."); toast("Timern" + (f.nm ? " för " + f.nm : "") + " är klar"); koT = koT.filter(t => !t.fired || t.end > Date.now() - 6e4); koPaint(); koTick(); } else koTm(); }, 500); }
+function koGo(to){ const c = koCk(), r = koRx(); if (!c) return false; const last = r.st.length + 1, n = to === "nasta" ? c.step + 1 : to === "forra" ? c.step - 1 : Math.round(+to); if (!(n >= 0 && n <= last)) return false; if (n === c.step + 1) koClick({ck: "next"}); else if (n === c.step - 1) koClick({ck: "prev"}); else koClick({ck: "go", s: String(n)}); if (!KO.under && $("ckOv")) $("ckOv").hidden = true; koPaint(); return true; }
+function koLocal(x){
+  const t = " " + rxNorm(k7Words(x)).replace(/[^a-z0-9. ]+/g, " ").replace(/\s+/g, " ").trim() + " ", r = koRx(), c = koCk(), kort = t.trim().split(" ").length <= 6; let m;
+  if (/^ (stopp?|sluta|tyst|paus|pausa|hejda|hej da|avsluta|tack det var allt|det var allt)( tack| kocken)? $/.test(t)){ setTimeout(() => { if (KO){ koAbort(); koRest(); } }, 0); return "…"; }
+  if (/ (timer|timern|klockan|larm|sag till|paminn|stall|satt) /.test(t) || /^ \d+ (minuter|min) $/.test(t)){
+    if (/ hur /.test(t) && / kvar /.test(t)) m = 0; else { const T = ckTimes(k7Words(x).replace(/(\d+) min\b/g, "$1 minuter")), st = r && c.step > 0 && c.step <= r.st.length ? ckTimes(r.st[c.step - 1]) : [], v = T[0] || (/ (starta|satt|borja|kor) .*(timern|klockan|den) /.test(t) ? st[0] : null); if (/ (stoppa|stang|ta bort) /.test(t)){ const a = koAllT(); if (!a.length) return "Det går ingen timer just nu."; koStop(a[a.length - 1].t.id); return "Timern är borttagen."; } if (v){ m = /(?:for|till) ([a-z ]{2,24}?) (?:pa|i) \d/.exec(t) || /\d (?:minuter|sekunder|timmar?|timme) (?:for|till) ([a-z]{2,20})/.exec(t); koTimer(v.lo / 60, m ? m[1] : ""); return ckDur(v.lo).replace(" min", " minuter").replace(" h", " timmar").replace(/ s$/, " sekunder") + ". Jag säger till."; } }
+  }
+  if (/ hur (lang tid|lange|mycket tid) .*kvar /.test(t) || (/ kvar /.test(t) && / (timern|klockan|timer) /.test(t))){ const a = koAllT().filter(q => q.left > 0); return a.length ? a.map(q => koLeft(q.left) + " kvar" + (a.length > 1 || !/^steg|^timern/.test(q.nm) ? " på " + q.nm : "")).join(", ") + "." : "Det går ingen timer just nu."; }
+  if ((m = koMatt(k7Words(x)))) return m;
+  if (!r) return null;
+  if (kort && /^ (okej |ok |ja |da |nu |och |sa |bra |jaha |det ar )*(nasta|vidare|klar|klart|fardig|fortsatt|ga vidare|nasta steg|jag ar klar|vi ar klara|det ar klart)( steget| steg| nu| tack| da)* $/.test(t)) return koGo("nasta") ? koStepT() : "Vi är redan klara.";
+  if (kort && /^ (ga |hoppa )?(tillbaka|bakat|backa|forra|forra steget|foregaende|foregaende steg)( 1 steg| ett steg| tack)* $/.test(t)) return koGo("forra") ? koStepT() : "Vi är på det första steget.";
+  if ((m = /^ (?:ga till |hoppa till |las |ta )?steg (\d+)(?: tack)? $/.exec(t))) return koGo(m[1]) ? koStepT() : "Det finns " + r.st.length + " steg.";
+  if (kort && (/^ (las|sag|upprepa|repetera|ta) (det |steget |om |upp )*(igen|steget|om det|det)?( (1|en) gang till| igen)? $/.test(t) || /^ (va|vad sa du|(1|en) gang till|igen|repetera) $/.test(t))) return koStepT();
+  if (/^ (vilket steg|var ar vi|hur manga steg)/.test(t)) return c.step === 0 ? "Vi plockar fram allt. Sedan är det " + r.st.length + " steg." : "Steg " + c.step + " av " + r.st.length + ".";
+  if (/^ (och |men )?hur (mycket|manga) /.test(t) && !/ (vager|kcal|kalorier|protein|kvar|har) /.test(t)){ const w = t.trim().split(" ").filter(q => q.length > 2 && !/^(hur|mycket|manga|ska|jag|det|den|var|behovs|behover|dar|deciliter|gram|matskedar|teskedar|skulle|vara|man|och|men|till|ihop|dags|receptet|enligt|nu|anvanda|haller|sla|slar|blir)$/.test(q)), g = w.length && r.ing.find(i => i[0] != null && rxNorm(String(i[2])).split(/[^a-z0-9]+/).some(p => p.length > 2 && w.some(q => p === q || p.indexOf(q) === 0 || p.slice(-q.length) === q || (q.length > 4 && p.length > 3 && q.indexOf(p) === 0)))); if (g) return koClean(rxText(g, c.n / r.p)) + "."; }
+  return null;
+}
+// "hur många gram är 2 dl havregryn" och tvärtom, ur appens mattabell
+function koMatt(t){
+  let m = /hur (?:många|mycket) (?:gram|väger|är) ?(?:är|väger|blir|det i)? ?(\d.*(?:dl|deciliter|msk|matsked\w*|tsk|tesked\w*|liter|cl|ml|st)\b.*)$/.exec(t); const nm = v => v.replace(/^(det|en|ett) /, "");
+  if (m){ const i = fmParse(m[1].replace(/deciliter/, "dl").replace(/matsked\w*/, "msk").replace(/tesked\w*/, "tsk"))[0]; return i && i.x && i.g && i.unit ? koClean(m[1].replace(/ (?:kokt|rå)$/, "")) + " är ungefär " + i.g + " gram." : null; }
+  m = /hur många (?:dl|deciliter) (?:är|blir) (\d+(?:\.\d+)?) (?:g|gram) (.+)$/.exec(t); if (m){ const i = fmParse(m[1] + " g " + nm(m[2]))[0], d = i && i.x && i.x.u && i.x.u.dl; return d ? m[1] + " gram " + nm(m[2]) + " är ungefär " + fmt(Math.round(+m[1] / d * 10) / 10, 1) + " deciliter." : null; }
+  return null;
+}
+function koStop(id){ const c = koCk(); if (c && c.t.some(t => t.id === id)){ c.t = c.t.filter(t => t.id !== id); ckSave(); ckPush(); } koT = koT.filter(t => t.id !== id); koPaint(); }
+
+/* ----- det som behöver AI ----- */
+function koCtx(){
+  const r = koRx(), c = koCk(), t = new Date(), ti = iso(today()), L = ["LÄGET, klockan " + aiHM(t)]; if (r){ const f = c.n / r.p; L.push("Recept: " + r.n + ", " + c.n + " portioner, " + r.m + " minuter. En portion är " + r.nu.kcal + " kcal och " + r.nu.p + " g protein.", "Ingredienser för " + c.n + " portioner: " + r.ing.map(i => rxText(i, f)).join("; ") + ".", "Steg" + (c.n !== r.p ? " (mängderna i stegen är för " + r.p + " portioner)" : "") + ": " + r.st.map((s, i) => (i + 1) + ". " + s).join(" "), "Vi är på: " + (c.step === 0 ? "plocka fram allt" : c.step > r.st.length ? "klart" : "steg " + c.step) + "."); if (r.tip) L.push("Tips i receptet: " + r.tip); } else { L.push("Inget recept är öppet."); try { const m = menyFor(ti); if (m) L.push("Dagens middag enligt menyn: " + m.r.n + " (id " + m.r.id + ", " + m.n + " portioner)."); } catch(e){} }
+  const a = koAllT(); L.push(a.length ? "Timers: " + a.map(q => q.nm + " " + (q.left > 0 ? koLeft(q.left) + " kvar" : "klar")).join(", ") + "." : "Inga timers."); try { const T = foodTotals(ti), g = kcalGoal(ti).goal; L.push("Mat i dag: " + T.kcal + " av " + g + " kcal och " + T.p + " av " + PROT_GOAL + " g protein."); } catch(e){} return L.join("\n");
+}
+const koFrame = async () => { const v = $("koVid"); if (!KO || !KO.cam || !v || !v.videoWidth) return null; const s = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas"); c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s); c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); return canvasBlob(c, .82); };
+// Svaret läses upp mening för mening medan det skrivs. K.run räknar frågorna: en avbruten fråga får aldrig svara i efterhand
+async function koAsk(t){
+  const K = KO; if (!K) return;
+  if (!aiKey()){ K.key = 1; const l = "Det kan jag bara svara på med AI-nyckeln. Steg, timers och mängder klarar jag utan."; K.log.push(["ko", l]); koPaint(); koSayEnd(l); return; }
+  const id = K.run = (K.run || 0) + 1, dead = () => KO !== K || K.run !== id, cur = K.cur = {q: t, all: "", n: -1}; K.st = "tank"; K.live = ""; koPaint(); let buf = "";
+  try {
+    const img = await koFrame(), b64 = img ? await fmB64(img) : ""; if (dead()) return;
+    K.ms.push({role: "user", content: (img ? [{type: "image", source: {type: "base64", media_type: "image/jpeg", data: b64}}] : []).concat({type: "text", text: t})}); K.ms = koTrim(K.ms); cur.n = K.ms.length - 1;
+    const ctl = K.ctl = typeof AbortController === "function" ? new AbortController() : null, model = img ? VG_SMART : VG_SNABB, sys = [{type: "text", text: KO_SYS}, {type: "text", text: koCtx()}]; K.more = true; K.then = koListen;
+    const onT = d => { if (dead()) return; cur.all += d; buf += d; K.live = cur.all; const m = /^([\s\S]*[.!?…])\s+(?=\S)/.exec(buf); if (m){ buf = buf.slice(m[0].length); koPush(m[1]); } koLive(); };
+    for (let n = 0; n < 5; n++){
+      const r = await vgStream({model, max_tokens: img ? 4000 : 2000, output_config: {effort: "low"}, system: sys, tools: KO_TOOLS, messages: K.ms}, {onT, signal: ctl && ctl.signal}); if (dead()) return;
+      K.ms.push({role: "assistant", content: r.C.length ? r.C : [{type: "text", text: "…"}]}); const T = r.C.filter(b => b.type === "tool_use"); if (!T.length || r.stop !== "tool_use") break;
+      if (buf.trim()){ koPush(buf); buf = ""; } if (cur.all && !/\s$/.test(cur.all)) cur.all += " ";
+      const res = []; for (const b of T){ let o; try { o = await koRun(b.name, b.input || {}); } catch(e){ o = "Det gick inte: " + (e.message || "okänt fel"); } res.push({type: "tool_result", tool_use_id: b.id, content: String(o)}); } if (dead()) return; K.ms.push({role: "user", content: res});
+    }
+    K.cur = null; K.ctl = null; K.live = ""; K.log.push(["ko", koTidy(cur.all) || "Okej."]); K.st = "prat"; koPaint(); K.more = false; if (buf.trim() || !cur.all.trim()) koPush(buf.trim() || "Okej."); else koNext();
+  } catch(e){ if (dead()) return; koUndo(); koHush(); const m = String(e.message || "Det gick inte just nu").replace(/[.!]?$/, "."); K.log.push(["ko", m]); koPaint(); koSayEnd(m.length < 90 ? m : "Det gick inte just nu."); }
+}
+// frågan som pågick tas bort ur samtalet, men det som hann sägas ligger kvar
+function koUndo(){ const K = KO, c = K && K.cur; if (!c) return; K.cur = null; K.ctl = null; K.live = ""; if (c.n >= 0) K.ms.length = Math.min(K.ms.length, c.n); if (c.all.trim()){ K.ms.push({role: "user", content: [{type: "text", text: c.q}]}, {role: "assistant", content: [{type: "text", text: c.all.trim()}]}); K.log.push(["ko", koTidy(c.all) + " …"]); } }
+function koAbort(){ const K = KO; if (!K) return; K.run = (K.run || 0) + 1; if (K.ctl) try { K.ctl.abort(); } catch(e){} koUndo(); koHush(); }
+const koTidy = t => String(t || "").replace(/\*\*|__|`/g, "").replace(/\s+/g, " ").trim();
+// de äldsta frågorna släpps, och bara den senaste bilden skickas med
+function koTrim(m){ let l = m.slice(-24); while (l.length && !(l[0].role === "user" && l[0].content.some(b => b.type === "text"))) l = l.slice(1); const last = l.length - 1; return l.map((x, i) => ({role: x.role, content: x.content.filter(b => b.type !== "thinking" && b.type !== "redacted_thinking").map(b => b.type === "image" && i !== last ? {type: "text", text: "(en bild ur kameran)"} : b)})).filter(x => x.content.length); }
+async function koRun(n, a){
+  const c = koCk(), r = koRx();
+  if (n === "steg") return koGo(String(a.till)) ? "Klart. Nu: " + koStepT() : r ? "Det steget finns inte." : "Inget recept är öppet.";
+  if (n === "timer") return koTimer(+a.minuter, a.namn) ? "Timern går, " + a.minuter + " minuter" + (a.namn ? " för " + a.namn : "") + "." : "Tiden gick inte att använda.";
+  if (n === "stoppa_timer"){ const l = koAllT(), q = a.namn ? l.find(x => rxNorm(x.nm).indexOf(rxNorm(a.namn)) >= 0) : l[l.length - 1]; if (!q) return "Hittar ingen sådan timer."; koStop(q.t.id); return "Timern är borttagen."; }
+  if (n === "portioner"){ const p = Math.round(+a.antal); if (!c || !(p >= 1 && p <= 20)) return "Det gick inte."; c.n = p; ckSave(); if (ckOpenNow()) ckRender(); koPaint(); return "Nu gäller " + p + " portioner: " + r.ing.map(i => rxText(i, p / r.p)).join("; ") + "."; }
+  if (n === "hitta_recept"){ const w = rxNorm(a.sok || "").split(/[^a-z0-9]+/).filter(x => x.length > 2), l = RX.map(x => { const h = rxNorm(x.n + " " + x.tags.join(" ") + " " + x.c), g = rxNorm(x.ing.map(i => i[2]).join(" ")); return [x, w.reduce((s, q) => s + (h.indexOf(q) >= 0 ? 3 : g.indexOf(q) >= 0 ? 1 : 0), 0)]; }).filter(x => x[1] > 0 && (!a.max_minuter || x[0].m <= a.max_minuter)).sort((p, q) => q[1] - p[1]).slice(0, 6); return l.length ? l.map(x => x[0].n + " (id " + x[0].id + ", " + x[0].m + " min, " + x[0].nu.kcal + " kcal, " + x[0].nu.p + " g protein)").join("; ") : "Inget recept i appen matchar."; }
+  if (n === "laga"){ if (!RXM[a.id]) return "Det receptet finns inte."; ckStart(a.id, a.portioner || null); $("ckOv").hidden = true; KO.under = 0; koPaint(); return "Öppnat: " + RXM[a.id].n + ". Ingredienser: " + RXM[a.id].ing.map(i => rxText(i, ck.n / RXM[a.id].p)).join("; ") + "."; }
+  if (n === "logga_mat"){ const k = +a.kcal, p = +a.protein; if (!(k >= 0 && k <= 5000 && p >= 0 && p <= 400)) return "Siffrorna ser fel ut."; foodDate = iso(today()); foodAdd({n: String(a.namn || "Mat"), g: a.gram > 0 ? a.gram : null, kcal: k, p}); const l = foodLog[foodDate], it = l[l.length - 1]; if (it){ if (a.kolhydrater >= 0) it.kh = Math.round(a.kolhydrater); if (a.fett >= 0) it.f = Math.round(a.fett); foodSave(); } return "Inlagt i dag."; }
+  if (n === "vag"){ if (!KO.cam) await koCam(true); for (let i = 0; i < 12 && KO && KO.cam && !($("koVid") || {}).videoWidth; i++) await new Promise(z => setTimeout(z, 250)); const b = await koFrame(); if (!KO) return ""; if (!b) return "Kameran är inte igång. Be personen slå på kameran med knappen uppe till höger."; const v = await vgWeigh([b], {what: a.vad || "", rec: vgRec()}); if (!v.items.length) return "Hittar ingen mat på bilden. Be om en bild rakt ovanifrån, närmare."; v.ph = [{blob: b, url: URL.createObjectURL(b)}]; v.src = "laga"; v.skala = vgS.ref; if (KO.vag) KO.vag.ph.forEach(p => URL.revokeObjectURL(p.url)); KO.vag = v; koPaint(); return v.items.map(i => i.n + ": ungefär " + i.g + " g (mellan " + i.lo + " och " + i.hi + ")" + (i.dl != null ? ", " + fmt(i.dl, 1) + " dl" : "") + (i.rec && vgRec()[i.rec - 1] ? ", receptet säger " + vgRec()[i.rec - 1] : "")).join("; ") + "." + (v.ref ? "" : " Ingen säker skala i bilden, så det är en grov gissning."); }
+  return "Okänt verktyg.";
+}
+
+/* ----- sidan ----- */
+const KO_MIC = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+// Samma samtal i Claude-appen: receptet följer med i texten
+function koLink(){ const r = koRx(), c = koCk(), L = ["Jag står och lagar mat och vill prata med dig med rösten. Svara kort på svenska, ett steg i taget, och vänta tills jag säger nästa."]; if (r) L.push("Rätten: " + r.n + ", " + c.n + " portioner.", "Ingredienser: " + r.ing.map(i => rxText(i, c.n / r.p)).join(", ") + ".", "Steg: " + r.st.map((s, i) => (i + 1) + ". " + s).join(" "), c.step ? "Jag är på steg " + c.step + "." : "Jag har inte börjat."); else L.push("Fråga mig först vad jag ska laga."); L.push("Föreslå inte socker (honung går bra), rapsolja, avokado, jordnötter, pumpafrön eller alkohol."); return L.join("\n"); }
+function koOpen(o){
+  o = o || {}; koHush(); if (KO) koClose(true); KO = {st: "vila", q: [], ms: [], log: [], act: Date.now(), under: ckOpenNow() ? 1 : 0, cam: false, typ: k7SR() ? 0 : 1}; let e = $("koOv"); if (!e){ e = document.createElement("div"); e.id = "koOv"; e.className = "sheet ko"; e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.setAttribute("aria-label", "Kocken"); document.body.appendChild(e); }
+  e.innerHTML = ""; e.hidden = false; document.documentElement.classList.add("noscroll"); keepAwake(); koPaint(true); if (o.nu !== false && !KO.typ) koTap();
+}
+function koClose(tyst){ const K = KO; if (!K) return; koAbort(); koCutRec(); koCamStop(); if (K.vag) K.vag.ph.forEach(p => URL.revokeObjectURL(p.url)); KO = null; if (tyst) return; const o = $("koOv"); if (o){ o.hidden = true; o.innerHTML = ""; } releaseAwake(); if (koCk() && K.under){ ckRender(); ckAwake(); } else { if ($("ckOv")) $("ckOv").hidden = true; if (!vgUnder()) document.documentElement.classList.remove("noscroll"); foodRender(); } }
+function koCamStop(){ if (KO && KO.stream){ KO.stream.getTracks().forEach(t => t.stop()); KO.stream = null; } }
+async function koCam(on){ const K = KO; if (!K) return; if (!on){ koCamStop(); K.cam = false; koPaint(); return; } koCamStop(); try { const s = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: "environment"}, width: {ideal: 1280}, height: {ideal: 960}}, audio: false}); if (KO !== K){ s.getTracks().forEach(t => t.stop()); return; } K.stream = s; K.cam = true; koPaint(); } catch(e){ K.cam = false; toast("Kameran gick inte att starta"); koPaint(); } }
+const KO_ST = {vila: ["Tryck och prata", ""], lyss: ["Lyssnar", "Prata när du vill"], tank: ["Tänker", "Tryck för att avbryta"], prat: ["Pratar", "Tryck för att svara direkt"]};
+function koTmHTML(){ const a = koAllT(); return a.map(q => '<span class="ck-chip' + (q.left <= 0 ? " done" : "") + '"><span class="ck-cl">' + esc(q.nm.charAt(0).toUpperCase() + q.nm.slice(1)) + ' · ' + (q.left <= 0 ? "klar" : ckClock(q.left)) + '</span><button type="button" class="ck-cx" data-ko="tx" data-id="' + q.t.id + '" aria-label="Ta bort timern">×</button></span>').join(""); }
+function koTm(){ const e = $("koTm"); if (e){ e.innerHTML = koTmHTML(); e.hidden = !e.innerHTML; } }
+function koPaint(first){
+  const K = KO, o = $("koOv"); if (!K || !o || o.hidden) return; const r = koRx(), c = koCk();
+  if (first || !$("koBody")) o.innerHTML = '<div class="ko-in"><div class="ko-top"><button type="button" class="sh-x" data-ko="close" aria-label="Stäng kocken">×</button><div class="ck-t"><b id="koN"></b><small id="koP"></small></div><button type="button" class="ko-cb" id="koCb" data-ko="cam" aria-label="Kameran">' + AI_CAM + '</button></div><div class="ck-tm" id="koTm" hidden></div><div class="ko-cam" id="koCamB" hidden><video id="koVid" playsinline muted autoplay></video></div><div id="koBody"></div></div><div class="ko-bot"><div id="koLiveB" class="ko-live" aria-live="polite"></div><button type="button" class="ko-orb" id="koOrb" data-ko="orb"><i></i><i></i><i></i><i></i><span class="ko-m">' + KO_MIC + '</span></button><b id="koSt"></b><small id="koSs"></small><form id="koF" autocomplete="off"><input id="koI" enterkeyhint="send" maxlength="300" placeholder="Skriv till kocken" aria-label="Skriv till kocken"><button type="submit" class="btn sm">Skicka</button></form><div class="ko-lk"><button type="button" class="exlink" data-ko="skriv" id="koSk">Skriv i stället</button><a class="exlink" id="koCl" data-ko="claude" href="#">Prata i Claude-appen</a></div></div>';
+  $("koN").textContent = r ? r.n : "Kocken"; $("koP").textContent = r ? (c.n === 1 ? "1 portion" : c.n + " portioner") : "Vad ska vi laga?"; $("koCl").href = "claude://claude.ai/new?q=" + encodeURIComponent(koLink()); koTm();
+  const cb = $("koCb"), cm = $("koCamB"), v = $("koVid"); cb.setAttribute("aria-pressed", String(!!K.cam)); cm.hidden = !K.cam; if (K.cam && v.srcObject !== K.stream){ v.srcObject = K.stream; v.play().catch(() => {}); } if (!K.cam) v.srcObject = null;
+  let h = ""; if (r){ const last = r.st.length + 1, s = c.step; h += '<section class="card ko-step"><div class="ko-sh"><button type="button" class="eb-s" data-ko="prev" aria-label="Förra steget"' + (s === 0 ? ' disabled' : '') + '>‹</button><b>' + (s === 0 ? "Plocka fram" : s >= last ? "Klart" : "Steg " + s + " av " + r.st.length) + '</b><button type="button" class="eb-s" data-ko="next" aria-label="Nästa steg"' + (s >= last ? ' disabled' : '') + '>›</button></div>' + (s === 0 ? '<ul class="rx-ing">' + r.ing.map(g => '<li>' + rxIng(g, c.n / r.p) + '</li>').join("") + '</ul>' : '<p>' + (s >= last ? "Smaklig måltid! En portion är " + r.nu.kcal + " kcal och " + r.nu.p + " g protein." : esc(r.st[s - 1])) + '</p>') + (s >= last ? '<button type="button" class="btn sm" data-ko="ata">Lägg in en portion i dag</button>' : '') + '</section>'; }
+  else { let m = null; try { m = menyFor(iso(today())); } catch(e){} h += '<section class="card ko-step">' + (m ? '<b>I kväll enligt menyn</b><p>' + esc(m.r.n) + '</p><button type="button" class="btn sm" data-ko="laga" data-id="' + m.r.id + '" data-n="' + m.n + '">Laga den</button>' : '<b>Vad ska vi laga?</b><p>Säg en rätt eller vad du har hemma.</p>') + '</section>'; }
+  if (K.vag) h += '<section class="card ko-vag"><img src="' + K.vag.ph[0].url + '" alt="Bilden som vägdes"><ul>' + K.vag.items.map(i => '<li><span>' + esc(i.n) + '</span><b class="num">' + i.g + ' g</b></li>').join("") + '</ul><button type="button" class="exlink" data-ko="vagres">Visa allt</button></section>';
+  const L = K.log.slice(-6); h += L.length ? '<div class="ko-log">' + L.map(x => '<p class="' + (x[0] === "du" ? "du" : "ko") + '">' + esc(x[1]) + '</p>').join("") + '</div>' : '<div class="ko-ch"><span class="small">Säg till exempel</span>' + (r ? c.step > 0 && c.step <= r.st.length && ckTimes(r.st[c.step - 1]).length ? ["Nästa steg", "Starta timern", "Läs steget igen"] : ["Nästa steg", "Sätt en timer på tio minuter", "Vad kan jag göra klart först?"] : ["Föreslå något med kyckling", "Något på tjugo minuter", "Hur många gram är 2 dl havregryn?"]).map(x => '<button type="button" class="mchip" data-kos="' + x + '">' + x + '</button>').join("") + '</div>';
+  if (!aiKey() || K.key) h += '<div class="card ko-key"><b>Vill du fråga om vad som helst?</b><p class="small">Då behövs AI-nyckeln. Utan den klarar kocken steg, timers och mängder.</p><button type="button" class="btn sm ghost" data-ko="nyckel">Lägg in nyckeln</button></div>'; if (K.hint) h += '<p class="small ko-hint" role="status">' + esc(K.hint) + '</p>';
+  const b = $("koBody"); b.innerHTML = h; $("koF").hidden = !K.typ; $("koOrb").hidden = !!K.typ; $("koSk").textContent = K.typ ? "Prata i stället" : "Skriv i stället"; $("koSk").hidden = !k7SR(); koLive(); const lg = b.querySelector(".ko-log"); if (lg && K.log.length && K.nl !== K.log.length){ K.nl = K.log.length; lg.lastElementChild.scrollIntoView({block: "nearest"}); }
+}
+function koLive(){ const K = KO, o = $("koOrb"); if (!K || !o) return; const s = KO_ST[K.st] || KO_ST.vila; o.dataset.st = K.st; o.setAttribute("aria-label", s[0]); $("koSt").textContent = K.typ && K.st === "vila" ? "" : s[0]; $("koSs").textContent = K.typ && K.st === "vila" ? "" : s[1]; const l = $("koLiveB"), t = K.st === "lyss" ? K.heard : K.st === "tank" || K.st === "prat" ? koTidy(K.live).slice(-160) : ""; l.textContent = t; l.hidden = !t; }
+function koBack(){ if (KO) koPaint(); }
+// timerns röst går genom kocken när samtalet är igång, annars avbryter de varandra
+say = (f => function(t){ const K = KO; if (!K || !koOpenNow() || !t) return f.apply(this, arguments); if (K.st === "lyss" && K.rec){ K.wait = t; if (!KO_GATE && !K.heard) try { K.rec.abort(); } catch(e){} } else if (K.st === "vila"){ K.then = K.then || koRest; koPush(t); } else K.q.push(t); })(say);
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-ko]"); if (!b) return; const a = b.dataset.ko;
+  if (a === "open"){ koOpen(); return; } const K = KO; if (!K) return;
+  if (a === "close") koClose(); else if (a === "orb") koTap(); else if (a === "cam") koCam(!K.cam); else if (a === "next") koGo("nasta"); else if (a === "prev") koGo("forra"); else if (a === "tx") koStop(b.dataset.id); else if (a === "laga"){ ckStart(b.dataset.id, +b.dataset.n || null); $("ckOv").hidden = true; K.under = 0; koPaint(); koHush(); if (!K.typ) koSayListen(koHello()); }
+  else if (a === "skriv"){ K.typ = K.typ ? 0 : 1; if (K.typ){ koAbort(); koCutRec(); K.st = "vila"; koPaint(); $("koI").focus(); } else { koPaint(); koTap(); } } else if (a === "nyckel"){ koClose(); aiOpen(null); } else if (a === "ata"){ koClick({ck: "eat"}); koClose(); }
+  else if (a === "vagres"){ vgR = K.vag; vgShow(); } else if (a === "claude"){ try { navigator.clipboard.writeText(koLink()).catch(() => {}); } catch(x){} koAbort(); koCutRec(); K.st = "vila"; koPaint(); toast("Receptet är kopierat också, om rutan är tom"); }
+});
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-kos]"); if (!b || !KO || KO.st === "tank") return; ensureAudio(); koAbort(); koDrop(); koHeard(b.dataset.kos); });
+document.addEventListener("submit", e => { if (!e.target || e.target.id !== "koF") return; e.preventDefault(); const i = $("koI"), t = i.value.trim(); if (!t || !KO || KO.st === "tank") return; i.value = ""; ensureAudio(); koAbort(); koDrop(); koHeard(t); });
+document.addEventListener("visibilitychange", () => { const K = KO; if (!K) return; if (document.visibilityState === "hidden"){ if (K.st !== "tank") koAbort(); koCutRec(); if (K.st !== "tank") K.st = "vila"; } else { keepAwake(); if (K.cam) koCam(true); koPaint(); } });
+
+/* ----- knapparna: i laga-läget och på Mat ----- */
+ckHTML = (f => function(){ const h = f.apply(this, arguments), i = h.indexOf('<div class="ck-dots"'); return i < 0 ? h : h.slice(0, i) + '<div class="ko-row"><button type="button" class="btn sm" data-ko="open">' + KO_MIC + 'Prata med kocken</button><button type="button" class="btn sm ghost" data-vg="open" data-src="laga">' + AI_CAM + 'Väg</button></div>' + h.slice(i); })(ckHTML);
+renderVikt = rgAfter(renderVikt, () => {
+  if (kroppSeg !== "mat" || $("koCard")) return; const at = $("fmCard"); if (at) at.insertAdjacentHTML("afterend", '<div class="ko-two" id="koCard"><button type="button" class="bt-t" data-vg="open">' + AI_CAM + '<span><b>Väg med kameran</b><small>Gram, dl och cm ur en bild</small></span></button><button type="button" class="bt-t dark" data-ko="open">' + KO_MIC + '<span><b>Prata med kocken</b><small>Medan du lagar mat</small></span></button></div>');
+});
+try { Object.assign(Q17_OPEN, {"Prata med kocken": () => koOpen()}); } catch(e){}
+// Inställningarna och rättningarna följer med i backupen
+const vgExport = () => (vgS.cal.length || vgS.tallrik !== 27 || vgS.hand !== 19) ? {v: 1, s: vgS} : null;
+function vgImport(y){ try { if (!y || y.v !== 1 || !y.s) return 0; const s = y.s; let n = 0; if (s.tallrik >= 5 && s.tallrik <= 60 && vgS.tallrik === 27 && s.tallrik !== 27){ vgS.tallrik = s.tallrik; n = 1; } if (s.hand >= 5 && s.hand <= 60 && vgS.hand === 19 && s.hand !== 19){ vgS.hand = s.hand; n = 1; } (Array.isArray(s.cal) ? s.cal : []).forEach(c => { if (c && c.e > 0 && c.r > 0 && VG_CAT[c.k] && !vgS.cal.some(x => x.d === c.d && x.e === c.e && x.r === c.r)){ vgS.cal.push({k: c.k, e: +c.e, r: +c.r, d: String(c.d || "").slice(0, 10)}); n = 1; } }); vgS.cal = vgS.cal.slice(-200); if (n) vgSave(); return n; } catch(e){ return 0; } }
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612311439, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612311517, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -31862,7 +32439,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "31 dec 14.39", BUILD_NOTE = "Två gym, egna pass, pass från legender, kalistenik, olympiska lyft, annan träning med GPS och Löftet";
+const BUILD = "31 dec 15.17", BUILD_NOTE = "Väg maten med kameran, mät i bilden och prata med kocken medan du lagar mat";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
