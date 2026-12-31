@@ -11637,7 +11637,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "31 dec 15.17" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "31 dec 19.22" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -32095,7 +32095,7 @@ function vgPaint(){
     const rec = vgRec().slice(0, 14); h = '<div class="vg-th">' + s.ph.map((p, i) => '<button type="button" data-vg="se" data-i="' + i + '" aria-pressed="' + ((s.see || 0) === i) + '" aria-label="Bild ' + (i + 1) + '"><img src="' + p.url + '" alt=""></button>').join("") + (s.ph.length < 3 ? '<button type="button" class="vg-mer" data-vg="mer">' + (s.ph.length === 1 ? "+ Från sidan" : "+ En till") + '</button>' : '') + '</div>' +
       (aiKey() ? '<input class="vg-in" id="vgWhat" maxlength="120" autocomplete="off" placeholder="Vad är det? (om du vill)" aria-label="Vad är det på bilden" value="' + esc(s.what) + '">' + (rec.length ? '<div class="vg-ch">' + rec.map(t => '<button type="button" data-vgt="' + esc(t.replace(/^[\d½,–. ]+(g|kg|dl|l|msk|tsk|krm|st|cm|klyft\w*|burk\w*|förp\w*)?\s*/i, "")) + '">' + esc(t) + '</button>').join("") + '</div>' : '') +
         '<div class="vg-two"><button type="button" class="vg-b" data-vg="om">Ta om</button><button type="button" class="vg-go" data-vg="rakna">Räkna ut</button></div>'
-        : '<p class="vg-h">Vågen behöver AI-nyckeln. Den läggs in en gång och sparas bara i telefonen. En bild kostar ungefär tio öre.</p><div class="vg-two"><button type="button" class="vg-b" data-vg="om">Ta om</button><button type="button" class="vg-go" data-vg="nyckel">Lägg in nyckeln</button></div>');
+        : '<p class="vg-h">Vågen behöver AI-nyckeln. Den läggs in en gång och sparas bara i telefonen. En bild kostar oftast under en halv krona.</p><div class="vg-two"><button type="button" class="vg-b" data-vg="om">Ta om</button><button type="button" class="vg-go" data-vg="nyckel">Lägg in nyckeln</button></div>');
   } else h = '<p class="vg-h" role="status" id="vgJb">' + (s.best ? "Räknar en gång till, noggrannare …" : "Letar efter skalan …") + '</p><div class="vg-sh"><button type="button" class="vg-b" data-vg="avbryt">Avbryt</button></div>';
   $("vgBot").innerHTML = h;
 }
@@ -32125,7 +32125,7 @@ function vgHTML(){
     (v.ref ? '' : '<div class="card vg-osk"><b>Grov gissning</b><p class="small">' + (v.skala === "inget" ? "Det fanns inget med känd storlek i bilden." : "Saken med känd storlek syntes inte tydligt.") + ' Lägg ett kort bredvid nästa gång, så blir det säkrare.</p></div>') +
     '<ul class="card vg-list">' + v.items.map(vgRowHTML).join("") + '</ul><div class="card vg-sum" id="vgSum">' + vgSumT() + '</div>' +
     '<div class="eb-a">' + (laga ? '<button type="button" class="btn" data-q17="x">Klar</button>' : '<button type="button" class="btn" data-vg="logga">Lägg in ' + (foodDate === iso(today()) ? "i dag" : dLabel(foodDate)) + '</button>') + '<button type="button" class="btn ghost" data-vg="igen">Väg igen</button></div>' +
-    (v.best ? '' : '<button type="button" class="exlink vg-bast" data-vg="bast">Räkna om noggrannare</button>') + '<p class="small fm-src">' + (v.tips && !v.best ? esc(v.tips) + ' ' : '') + 'En bild missar lätt med en tredjedel. Ändra grammen om du vet bättre. Har du vägt på riktigt, tryck Jag har vägt den, så rättar appen sig till nästa gång. Bilden kostade ' + vgKr(v.usd) + '.</p>';
+    (v.best ? '' : '<button type="button" class="exlink vg-bast" data-vg="bast">Räkna om noggrannare, kostar runt en krona</button>') + '<p class="small fm-src">' + (v.tips && !v.best ? esc(v.tips) + ' ' : '') + 'En bild missar lätt med en tredjedel. Ändra grammen om du vet bättre. Har du vägt på riktigt, tryck Jag har vägt den, så rättar appen sig till nästa gång. Bilden kostade ' + vgKr(v.usd) + '.</p>';
 }
 function vgShow(){ q17Sheet("vgres", "Kameravågen", vgHTML()); }
 function vgRePaint(){ const o = $("q17Ov"); if (!o || o.hidden || o.dataset.kind !== "vgres" || !vgR) return; const y = o.scrollTop; o.querySelector(".sh-in").innerHTML = vgHTML(); o.scrollTop = y; }
@@ -32407,7 +32407,7 @@ function vgImport(y){ try { if (!y || y.v !== 1 || !y.s) return 0; const s = y.s
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612311517, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612311922, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -32439,7 +32439,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "31 dec 15.17", BUILD_NOTE = "Väg maten med kameran, mät i bilden och prata med kocken medan du lagar mat";
+const BUILD = "31 dec 19.22", BUILD_NOTE = "Väg maten med kameran, mät i bilden och prata med kocken medan du lagar mat";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
