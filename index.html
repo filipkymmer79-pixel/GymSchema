@@ -6830,6 +6830,33 @@ a.btn,a.btn:hover{text-decoration:none}
 .ro-tv{display:flex;align-items:center;gap:16px;margin-top:10px}
 .ro-sg{display:grid;grid-template-columns:1fr 1fr}
 .ro-tv .exlink{margin:0;min-height:44px;display:inline-flex;align-items:center}
+/* ---------- Prata med tränaren (31 dec 2026, lr46) ---------- */
+#q17Ov[data-kind="tr"]{z-index:99}
+.tr-on,.tr-bar{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;box-sizing:border-box;border-radius:20px;padding:9px 12px 9px 9px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-align:left}
+.tr-on{grid-template-columns:46px minmax(0,1fr);border:0;font:inherit;cursor:pointer}
+.tr-on svg{box-sizing:content-box;padding:12px;border-radius:50%;background:var(--ink);color:var(--bg)}
+.tr-on b,.tr-t b{display:block;font-size:16px;line-height:1.2}
+.tr-on small,.tr-t p{display:block;margin:2px 0 0;font-size:14px;line-height:1.3;font-weight:600;color:var(--muted)}
+.tr-t p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tr-bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:6}
+.tr-orb{width:46px;height:46px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.tr-orb i{display:none;width:4px;height:12px;border-radius:4px;background:#fff}
+.tr-orb i:nth-child(2){height:20px;animation-delay:-.45s!important}
+.tr-orb i:nth-child(3){height:16px;animation-delay:-.2s!important}
+.tr-bar[data-st="lyss"] .tr-orb{background:var(--blue);color:#fff}
+.tr-bar[data-st="prat"] .tr-orb{background:#12934E;color:#fff}
+.tr-bar[data-st="lyss"] i,.tr-bar[data-st="prat"] i{display:block;animation:kobar .9s ease-in-out infinite alternate}
+.tr-bar[data-st="lyss"] i{animation-duration:1.5s}
+.tr-bar[data-st="lyss"] svg,.tr-bar[data-st="prat"] svg,.tr-bar[data-st="tank"] svg{display:none}
+.tr-bar[data-st="tank"] .tr-orb::after{content:"";width:18px;height:18px;border-radius:50%;border:3px solid rgba(127,127,127,.4);border-top-color:currentColor;animation:kospin .9s linear infinite}
+.tr-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--surface2);color:var(--ink);font:inherit;font-size:21px;font-weight:600;line-height:1;cursor:pointer}
+.tr-v{display:block;width:100%;border:2.5px solid transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.tr-v[aria-pressed="true"]{border-color:var(--ink)}
+.tr-v b{display:block;font-size:19px;line-height:1.2}
+.tr-v small{display:block;margin-top:5px;font-size:15px;font-weight:600;line-height:1.35;color:var(--muted)}
+.tr-go{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:center;gap:9px}
+.tr-on:focus-visible,.tr-orb:focus-visible,.tr-x:focus-visible,.tr-v:focus-visible{outline:3px solid #5EA5FF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tr-orb i{animation:none!important}.tr-bar[data-st="tank"] .tr-orb::after{animation-duration:3s}}
 </style>
 
 <div class="app">
@@ -11670,7 +11697,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "31 dec 20.21" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "31 dec 20.47" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -12859,7 +12886,7 @@ const GU = [
     ["🏋️", "Dagens pass", "Övningarna med set, vikt och reps. Appen föreslår vikten från förra gången och säger när det är dags att öka.", "pass", "#v-pass .sess-head"],
     ["▶", "Kör passet – ett set i taget", "Ett set åt gången med bild, vikt, reps och vila på en skärm. Uppvärmningsseten räknas ut åt dig.", "pass", '#v-pass [data-fk="open"]'],
     ["◷", "Kör setet i tempo", "I Kör passet: en stor figur som rör sig i övningens tempo – till exempel dra på 1,5 sekunder, tillbaka på 2,5 – med ordet för varje del och repsen som räknas högt. Klart lägger in repsen och bockar setet. Höger och vänster sida var för sig där det behövs.", "pass", '#v-pass [data-fk="open"]', "", "Öppna Kör passet – knappen Kör setet i tempo sitter under bilden."],
-    ["🎤", "Röstlogg", "Ett experiment: tryck Säg setet i Kör passet och säg till exempel \"tio kilo åtta\", så fylls vikt och reps i. Kolla siffrorna och tryck Klart set. Röst fungerar inte på alla telefoner.", "pass", '#v-pass [data-fk="open"]'],
+    ["🎙️", "Prata med tränaren", "I Kör passet: säg ”tio på sextio”, så loggas setet och vilan startar. Fråga om vikt och teknik, byt övning, vila längre eller ångra. Utan att röra telefonen.", "pass", '#v-pass [data-tr="start"]'],
     ["⚙", "Maskinens inställning", "Skriv sätets höjd och annat på maskinen en gång – tryck ⚙ Inställning under övningen i Kör passet. Sedan står det vid övningen varje gång, också i passet.", "pass", "#v-pass .p11-mt", '#v-pass [data-fk="open"]', "Finns i Kör passet på en gymdag: ⚙ Inställning under övningen."],
     ["✎", "Lapp till nästa gång", "Tryck ✎ Till nästa gång i Kör passet och skriv till exempel höj sätet eller testa 50 kg. Lappen står överst vid övningen nästa gång, tills du trycker Fixat.", "pass", "#v-pass .p11-note", '#v-pass [data-fk="open"]', "Finns i Kör passet på en gymdag: ✎ Till nästa gång under övningen."],
     ["🔋", "Kvar i tanken", "Under vilan i Kör passet: tryck 0, 1, 2 eller 3+ – hur många reps till du hade klarat. Det står vid setet nästa gång och i Historik.", "pass", '#v-pass [data-fk="open"]', "", "Finns i Kör passet under vilan, på en gymdag."],
@@ -18532,7 +18559,7 @@ let k7Rec = null, k7Msg = "", k7For = "", k7Tm = 0;
 const k7Eg = ex => ex.unit === "reps" ? "åtta" : ex.unit === "hjalp" ? "trettio kilo sex" : "tio kilo åtta";
 function k7Stop(){ clearTimeout(k7Tm); const r = k7Rec; k7Rec = null; if (r){ try { r.stop(); } catch(e){} } }
 function k7VoiceHTML(ex, key){
-  if (!k7SR() || ex.lr || ex.m || ex.unit === "sek") return "";
+  if (trKan() || !k7SR() || ex.lr || ex.m || ex.unit === "sek") return "";   // 31 dec: Prata med tränaren gör samma sak och mer
   if (k7For !== key){ k7Msg = ""; k7For = key; if (k7Rec) k7Stop(); }
   return '<div class="k7-voice" id="k7Voice"><button type="button" class="k7-mic' + (k7Rec ? " on" : "") + '" data-k7="mic" aria-pressed="' + !!k7Rec + '">🎤 ' + (k7Rec ? "Lyssnar …" : "Säg setet") + '</button>' +
     '<small aria-live="polite">' + esc(k7Rec ? 'Säg till exempel "' + k7Eg(ex) + '".' : k7Msg || "Experiment – fungerar inte på alla telefoner.") + '</small></div>';
@@ -21275,6 +21302,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["31 dec", "Prata med tränaren i Kör passet: säg ”tio på sextio”, så loggas setet och vilan startar. Säg ångra, byt övning, vila två minuter eller fråga vad du vill.", ["Prata med tränaren", "Rösten"]],
   ["31 dec", "Rösten: byt telefonens röst mot en som låter som en människa. Den används av kocken, i passet och när stegen läses upp. Den hör dig bättre också.", ["Rösten", "Prata med kocken"]],
   ["31 dec", "Köket: väg maten med kameran och få gram, deciliter och centimeter. Mät saker i bilden med ett kort som skala. Prata med kocken medan du lagar, så byter den steg, sätter timers och svarar på frågor.", ["Väg med kameran", "Mät i bilden", "Prata med kocken"]],
   ["31 dec", "Egna pass: bygg själv, låt appen föreslå, kör ett gammalt pass igen eller skriv in hela passet på en gång. Pass från Arnold, Reg Park och Mike Mentzer. Kalistenik i 38 steg och de olympiska lyften med rörliga bilder. Annan träning, och kilometer med GPS.", ["Egna pass", "Pass från legender", "Skriv in ett pass", "Kalistenik", "Olympiska lyft", "Annan träning", "Mät sträckan med GPS"]],
@@ -32280,7 +32308,8 @@ function koNext(){
 }
 function koHush(){ const K = KO; if (!K) return; if (K.talk && K.talk.stopp) K.talk.stopp(); K.q = []; K.then = null; K.more = false; K.talk = null; K.rl = null; K.ai = 0; try { speechSynthesis.cancel(); } catch(e){} }
 // säg något och börja lyssna när rösten tystnat
-function koSayListen(t){ if (!KO) return; KO.ai = 0; KO.then = koListen; koPush(t); }
+const koEfter = () => (KO && KO.m && !KO.hela ? koRest : koListen);
+function koSayListen(t){ if (!KO) return; KO.ai = 0; KO.then = koEfter(); koPush(t); }
 function koSayEnd(t){ if (!KO) return; KO.ai = 0; KO.then = koRest; koPush(t); }
 
 /* ----- öronen ----- */
@@ -32288,22 +32317,24 @@ function koCutRec(){ const K = KO, r = K && K.rec; if (!K) return; K.rec = null;
 function koDrop(){ const K = KO, r = K && K.rec; if (!r) return; if (!KO_GATE || r.ro){ koCutRec(); return; } K.rec = null; K.old = r; r.onresult = null; r.onerror = null; r.onend = () => { if (K.old === r) K.old = null; if (KO === K && K.vant){ K.vant = 0; koListen(); } }; }
 function koListen(){
   const K = KO; if (!K) return; if (K.wait){ const w = K.wait; K.wait = ""; koSayListen(w); return; } if (K.typ) return koRest(); roSes("auto"); if (K.ro && KO_GATE && !roOra() && !K.rec && !K.old && "speechSynthesis" in window){ K.ro = 0; K.st = "lyss"; K.heard = ""; koLive(); koPrim(() => { if (KO === K && K.st === "lyss" && !K.rec) koListen(); }); return; } K.ro = 0; const SR = k7SR(); if (!SR){ K.typ = 1; koPaint(); return; } if (K.rec) return; if (K.old){ K.vant = 1; K.st = "lyss"; K.heard = ""; koLive(); return; } let r; try { r = new SR(); } catch(e){ K.typ = 1; koPaint(); return; }
-  K.rec = r; K.st = "lyss"; K.heard = ""; K.err = ""; r.lang = "sv-SE"; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1; let tm = 0;
+  K.rec = r; K.st = "lyss"; K.heard = ""; K.err = ""; if (r.ro && K.m){ if (K.hela) r.sil = K.m.sil; else r.max = 10e3; } r.lang = "sv-SE"; r.continuous = false; r.interimResults = true; r.maxAlternatives = 1; let tm = 0;
   r.onresult = e => { if (KO !== K || K.rec !== r) return; let f = "", g = ""; for (let i = 0; i < e.results.length; i++){ const x = e.results[i], t = (x[0] || {}).transcript || ""; if (x.isFinal) f += t; else g += t; } K.heard = (f + " " + g).replace(/\s+/g, " ").trim(); K.act = Date.now(); koLive(); clearTimeout(tm); if ((!KO_GATE || r.ro) && K.heard) tm = setTimeout(() => { try { r.stop(); } catch(x){} }, f && !g ? 500 : 1500); };
   r.onerror = e => { K.err = (e && e.error) || "fel"; }; r.onend = () => { clearTimeout(tm); if (KO !== K || K.rec !== r) return; K.rec = null; if (K.heard){ K.tyst = 0; koHeard(K.heard); } else koSilent(); };
   try { r.start(); } catch(e){ K.rec = null; K.err = "start"; koSilent(); return; } koLive();
 }
 function koSilent(){
   const K = KO; if (!K) return; if (K.err === "ro"){ K.err = ""; koListen(); return; } if (/not-allowed|service|audio-capture|language/.test(K.err)){ K.typ = 1; K.st = "vila"; K.hint = K.err === "not-allowed" ? "Mikrofonen är avstängd för appen. Skriv i stället, eller prata med mikrofonen på tangentbordet." : "Telefonen kan inte lyssna här. Kolla att Aktivera diktering är på under Inställningar, Allmänt, Tangentbord. Skriv så länge, eller prata med mikrofonen på tangentbordet."; koPaint(); return; }
-  K.tyst = (K.tyst || 0) + 1; if (K.wait){ koListen(); return; } if ((!KO_GATE || roOra()) && Date.now() - K.act < 4 * 60e3){ setTimeout(() => { if (KO === K && !K.rec && K.st === "lyss") koListen(); }, 250); return; }
+  K.tyst = (K.tyst || 0) + 1; if (K.wait){ koListen(); return; } if ((!KO_GATE || roOra()) && (!K.m || K.hela) && Date.now() - K.act < (K.m ? 30 : 4) * 60e3){ setTimeout(() => { if (KO === K && !K.rec && K.st === "lyss") koListen(); }, 250); return; }
   if (KO_GATE && K.tyst >= 2 && !roOra()) K.hint = "Hör jag dig inte? Stäng appen helt och öppna den igen, eller tryck Byt röst, så får du öron som fungerar. Det är ett fel i iOS 27."; koRest();
 }
 function koRest(){ const K = KO; if (!K) return; K.st = "vila"; roMicAv(1500); roSes("auto"); koPaint(); }
-function koHeard(t){ const K = KO; if (!K) return; K.log.push(["du", t]); K.hint = ""; koPaint(); const l = koLocal(t); if (l === "…") return; if (l){ K.log.push(["ko", l]); koPaint(); koSayListen(l); return; } koAsk(t); }
+function koHeard(t){ const K = KO; if (!K) return; if (K.m){ const l = K.m.local(t); if (KO !== K) return; if (l === ""){ K.heard = ""; koEfter()(); return; } K.log.push(["du", t]); K.hint = ""; koPaint(); if (l === "…") return; if (l){ if (l.trim()) K.log.push(["ko", l]); koPaint(); koSayListen(l); return; } koAsk(t); return; } K.log.push(["du", t]); K.hint = ""; koPaint(); const l = koLocal(t); if (l === "…") return; if (l){ K.log.push(["ko", l]); koPaint(); koSayListen(l); return; } koAsk(t); }
 function koTap(){
   const K = KO; if (!K) return; ensureAudio(); K.act = Date.now(); K.hint = "";
-  if (K.st === "prat"){ koAbort(); K.st = "vila"; koListen(); koPaint(); } else if (K.st === "tank"){ koAbort(); koRest(); } else if (K.st === "lyss"){ const r = K.rec, h = K.heard; if (h){ if (!r || (KO_GATE && !r.ro)){ koDrop(); koHeard(h); } else try { r.stop(); } catch(e){} } else { K.vant = 0; koDrop(); koRest(); } }
-  else { K.typ = 0; const h = K.hej ? "Ja?" : koHello(); K.hej = 1; if (roOra()) roMicPa().catch(() => {}).then(() => { if (KO === K && K.st === "vila" && !K.typ && !K.talk) koSayListen(h); }); else koSayListen(h); koPaint(); }
+  if (K.st === "prat"){ koAbort(); K.st = "vila"; koListen(); koPaint(); } else if (K.st === "tank"){ koAbort(); koRest(); } else if (K.st === "lyss"){ const r = K.rec, h = K.heard; if (h){ if (!r || (KO_GATE && !r.ro)){ koDrop(); koHeard(h); } else try { r.sil = null; r.stop(); } catch(e){} } else { K.vant = 0; koDrop(); koRest(); } }
+  else if (K.m && K.hej && (!KO_GATE || roOra())){ K.typ = 0; koListen(); koPaint(); }
+  else if (K.m && K.hej){ K.typ = 0; KO.ai = 0; KO.then = koListen; koPush("Ja?"); koPaint(); }
+  else { K.typ = 0; const h = K.hej ? "Ja?" : K.m ? K.m.hello() : koHello(); K.hej = 1; if (roOra()) roMicPa().catch(() => {}).then(() => { if (KO === K && K.st === "vila" && !K.typ && !K.talk) koSayListen(h); }); else koSayListen(h); koPaint(); }
 }
 const koHello = () => { const r = koRx(), c = koCk(); return r ? "Hej! Vi lagar " + r.n.toLowerCase() + ". " + (c.step === 0 ? "Säg nästa när du har plockat fram allt." : "Vi är på steg " + c.step + ".") : "Hej! Vad ska vi laga?"; };
 
@@ -32352,21 +32383,21 @@ const koFrame = async () => { const v = $("koVid"); if (!KO || !KO.cam || !v || 
 // Svaret läses upp mening för mening medan det skrivs. K.run räknar frågorna: en avbruten fråga får aldrig svara i efterhand
 async function koAsk(t){
   const K = KO; if (!K) return;
-  if (!aiKey()){ K.key = 1; const l = "Det kan jag bara svara på med AI-nyckeln. Steg, timers och mängder klarar jag utan."; K.log.push(["ko", l]); koPaint(); koSayEnd(l); return; }
+  if (!aiKey()){ K.key = 1; const l = K.m ? K.m.nyckel : "Det kan jag bara svara på med AI-nyckeln. Steg, timers och mängder klarar jag utan."; K.log.push(["ko", l]); koPaint(); (K.m ? koSayListen : koSayEnd)(l); return; }
   const id = K.run = (K.run || 0) + 1, dead = () => KO !== K || K.run !== id, cur = K.cur = {q: t, all: "", n: -1}; K.st = "tank"; K.live = ""; K.ai = 1; koPaint(); let buf = "";
   try {
     const img = await koFrame(), b64 = img ? await fmB64(img) : ""; if (dead()) return;
     K.ms.push({role: "user", content: (img ? [{type: "image", source: {type: "base64", media_type: "image/jpeg", data: b64}}] : []).concat({type: "text", text: t})}); K.ms = koTrim(K.ms); cur.n = K.ms.length - 1;
-    const ctl = K.ctl = typeof AbortController === "function" ? new AbortController() : null, model = img ? VG_SMART : VG_SNABB, sys = [{type: "text", text: KO_SYS}, {type: "text", text: koCtx()}]; K.more = true; K.then = koListen;
+    const ctl = K.ctl = typeof AbortController === "function" ? new AbortController() : null, model = img || K.m ? VG_SMART : VG_SNABB, sys = [{type: "text", text: K.m ? K.m.sys : KO_SYS}, {type: "text", text: K.m ? K.m.ctx() : koCtx()}]; K.more = true; K.then = koEfter();
     const onT = d => { if (dead()) return; cur.all += d; buf += d; K.live = cur.all; const m = /^([\s\S]*[.!?…])\s+(?=\S)/.exec(buf); if (m){ buf = buf.slice(m[0].length); koPush(m[1]); } koLive(); };
     for (let n = 0; n < 5; n++){
-      const r = await vgStream({model, max_tokens: img ? 4000 : 2000, output_config: {effort: "low"}, system: sys, tools: KO_TOOLS, messages: K.ms}, {onT, signal: ctl && ctl.signal}); if (dead()) return;
+      const r = await vgStream({model, max_tokens: img || K.m ? 4000 : 2000, output_config: {effort: "low"}, system: sys, tools: K.m ? K.m.tools : KO_TOOLS, messages: K.ms}, {onT, signal: ctl && ctl.signal}); if (dead()) return;
       K.ms.push({role: "assistant", content: r.C.length ? r.C : [{type: "text", text: "…"}]}); const T = r.C.filter(b => b.type === "tool_use"); if (!T.length || r.stop !== "tool_use") break;
       if (buf.trim()){ koPush(buf); buf = ""; } if (cur.all && !/\s$/.test(cur.all)) cur.all += " ";
-      const res = []; for (const b of T){ let o; try { o = await koRun(b.name, b.input || {}); } catch(e){ o = "Det gick inte: " + (e.message || "okänt fel"); } res.push({type: "tool_result", tool_use_id: b.id, content: String(o)}); } if (dead()) return; K.ms.push({role: "user", content: res});
+      const res = []; for (const b of T){ let o; try { o = await (K.m ? K.m.run : koRun)(b.name, b.input || {}); } catch(e){ o = "Det gick inte: " + (e.message || "okänt fel"); } res.push({type: "tool_result", tool_use_id: b.id, content: String(o)}); } if (dead()) return; K.ms.push({role: "user", content: res});
     }
     K.cur = null; K.ctl = null; K.live = ""; K.log.push(["ko", koTidy(cur.all) || "Okej."]); K.st = "prat"; koPaint(); K.more = false; if (buf.trim() || !cur.all.trim()) koPush(buf.trim() || "Okej."); else koNext();
-  } catch(e){ if (dead()) return; koUndo(); koHush(); const m = String(e.message || "Det gick inte just nu").replace(/[.!]?$/, "."); K.log.push(["ko", m]); koPaint(); koSayEnd(m.length < 90 ? m : "Det gick inte just nu."); }
+  } catch(e){ if (dead()) return; koUndo(); koHush(); const m = String(e.message || "Det gick inte just nu").replace(/[.!]?$/, "."); K.log.push(["ko", m]); koPaint(); (K.m ? koSayListen : koSayEnd)(m.length < 90 ? m : "Det gick inte just nu."); }
 }
 // frågan som pågick tas bort ur samtalet, men det som hann sägas ligger kvar
 function koUndo(){ const K = KO, c = K && K.cur; if (!c) return; K.cur = null; K.ctl = null; K.live = ""; if (c.n >= 0) K.ms.length = Math.min(K.ms.length, c.n); if (c.all.trim()){ K.ms.push({role: "user", content: [{type: "text", text: c.q}]}, {role: "assistant", content: [{type: "text", text: c.all.trim()}]}); K.log.push(["ko", koTidy(c.all) + " …"]); } }
@@ -32402,6 +32433,7 @@ const KO_ST = {vila: ["Tryck och prata", ""], lyss: ["Lyssnar", "Prata när du v
 function koTmHTML(){ const a = koAllT(); return a.map(q => '<span class="ck-chip' + (q.left <= 0 ? " done" : "") + '"><span class="ck-cl">' + esc(q.nm.charAt(0).toUpperCase() + q.nm.slice(1)) + ' · ' + (q.left <= 0 ? "klar" : ckClock(q.left)) + '</span><button type="button" class="ck-cx" data-ko="tx" data-id="' + q.t.id + '" aria-label="Ta bort timern">×</button></span>').join(""); }
 function koTm(){ const e = $("koTm"); if (e){ e.innerHTML = koTmHTML(); e.hidden = !e.innerHTML; } }
 function koPaint(first){
+  if (KO && KO.m){ KO.m.paint(); return; }
   const K = KO, o = $("koOv"); if (!K || !o || o.hidden) return; const r = koRx(), c = koCk();
   if (first || !$("koBody")) o.innerHTML = '<div class="ko-in"><div class="ko-top"><button type="button" class="sh-x" data-ko="close" aria-label="Stäng kocken">×</button><div class="ck-t"><b id="koN"></b><small id="koP"></small></div><button type="button" class="ko-cb" id="koCb" data-ko="cam" aria-label="Kameran">' + AI_CAM + '</button></div><div class="ck-tm" id="koTm" hidden></div><div class="ko-cam" id="koCamB" hidden><video id="koVid" playsinline muted autoplay></video></div><div id="koBody"></div></div><div class="ko-bot"><div id="koLiveB" class="ko-live" aria-live="polite"></div><button type="button" class="ko-orb" id="koOrb" data-ko="orb"><i></i><i></i><i></i><i></i><span class="ko-m">' + KO_MIC + '</span></button><b id="koSt"></b><small id="koSs"></small><form id="koF" autocomplete="off"><input id="koI" enterkeyhint="send" maxlength="300" placeholder="Skriv till kocken" aria-label="Skriv till kocken"><button type="submit" class="btn sm">Skicka</button></form><div class="ko-lk"><button type="button" class="exlink" data-ko="skriv" id="koSk">Skriv i stället</button><button type="button" class="exlink" data-ro="open">Byt röst</button><a class="exlink" id="koCl" data-ko="claude" href="#">Claude-appen</a></div></div>';
   $("koN").textContent = r ? r.n : "Kocken"; $("koP").textContent = r ? (c.n === 1 ? "1 portion" : c.n + " portioner") : "Vad ska vi laga?"; $("koCl").href = "claude://claude.ai/new?q=" + encodeURIComponent(koLink()); koTm();
@@ -32413,10 +32445,10 @@ function koPaint(first){
   if (!aiKey() || K.key) h += '<div class="card ko-key"><b>Vill du fråga om vad som helst?</b><p class="small">Då behövs AI-nyckeln. Utan den klarar kocken steg, timers och mängder.</p><button type="button" class="btn sm ghost" data-ko="nyckel">Lägg in nyckeln</button></div>'; if (K.hint) h += '<p class="small ko-hint" role="status">' + esc(K.hint) + '</p>';
   const b = $("koBody"); b.innerHTML = h; $("koF").hidden = !K.typ; $("koOrb").hidden = !!K.typ; $("koSk").textContent = K.typ ? "Prata i stället" : "Skriv i stället"; $("koSk").hidden = !k7SR(); koLive(); const lg = b.querySelector(".ko-log"); if (lg && K.log.length && K.nl !== K.log.length){ K.nl = K.log.length; lg.lastElementChild.scrollIntoView({block: "nearest"}); }
 }
-function koLive(){ const K = KO, o = $("koOrb"); if (!K || !o) return; const s = KO_ST[K.st] || KO_ST.vila; o.dataset.st = K.st; o.setAttribute("aria-label", s[0]); $("koSt").textContent = K.typ && K.st === "vila" ? "" : s[0]; $("koSs").textContent = K.typ && K.st === "vila" ? "" : s[1]; const l = $("koLiveB"), t = K.st === "lyss" ? K.heard : K.st === "tank" || K.st === "prat" ? koTidy(K.live).slice(-160) : ""; l.textContent = t; l.hidden = !t; }
+function koLive(){ if (KO && KO.m){ KO.m.live(); return; } const K = KO, o = $("koOrb"); if (!K || !o) return; const s = KO_ST[K.st] || KO_ST.vila; o.dataset.st = K.st; o.setAttribute("aria-label", s[0]); $("koSt").textContent = K.typ && K.st === "vila" ? "" : s[0]; $("koSs").textContent = K.typ && K.st === "vila" ? "" : s[1]; const l = $("koLiveB"), t = K.st === "lyss" ? K.heard : K.st === "tank" || K.st === "prat" ? koTidy(K.live).slice(-160) : ""; l.textContent = t; l.hidden = !t; }
 function koBack(){ if (KO) koPaint(); }
 // timerns röst går genom kocken när samtalet är igång, annars avbryter de varandra
-say = (f => function(t){ const K = KO; if (!K || !koOpenNow() || !t) return f.apply(this, arguments); if (K.st === "lyss" && K.rec){ K.wait = t; if ((!KO_GATE || K.rec.ro) && !K.heard) try { K.rec.abort(); } catch(e){} } else if (K.st === "vila"){ K.then = K.then || koRest; koPush(t); } else K.q.push(t); })(say);
+say = (f => function(t){ const K = KO; if (!K || !(K.m || koOpenNow()) || !t) return f.apply(this, arguments); if (K.st === "lyss" && K.rec){ K.wait = t; if ((!KO_GATE || K.rec.ro) && !K.heard) try { K.rec.abort(); } catch(e){} } else if (K.st === "vila"){ K.then = K.then || koRest; koPush(t); } else K.q.push(t); })(say);
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("[data-ko]"); if (!b) return; const a = b.dataset.ko;
   if (a === "open"){ koOpen(); return; } const K = KO; if (!K) return;
@@ -32590,6 +32622,7 @@ class RoRec {
     ws.onopen = () => { if (dod()) return; const k = this.ko; this.ko = []; k.forEach(b => this.skicka(b)); };
     ws.onmessage = e => {
       if (dod()) return; let m; try { m = JSON.parse(e.data); } catch(x){ return; } const ty = String(m.message_type || ""), t = String(m.text || "").trim(); if (ty === "session_started") this.uppe = 1; else if (ty === "partial_transcript"){ this.uppe = 1; if (t && t !== this.nu){ this.nu = t; this.hord = Date.now(); this.ge(false); } } else if (ty === "committed_transcript"){ if (t) this.nu = t; if (this.nu) this.klar(); }
+      else if (/session_time_limit/.test(ty)){ this.bryt(); if (this.nu) this.klar(); if (this.liv && !this.ws) this.koppla(); }
       else if (m.error != null && !/throttled|insufficient/.test(ty)){ if (/invalid|input/.test(ty) && !roS.enkel){ roS.enkel = 1; roSave(); this.bryt(); this.koppla(); } else this.miss("ro", ty + " " + m.error); }
     };
     ws.onclose = () => { if (dod()) return; this.ws = null; if (this.nu) this.klar(); else if (this.uppe && Date.now() - this.ct > 8000) this.sov(); else this.miss("ro", "stängd"); };
@@ -32597,20 +32630,20 @@ class RoRec {
   // tyst länge: ledningen stängs och öppnas igen när det hörs något, så att tystnad inte kostar
   sov(){ this.nr++; this.bryt(); this.ko = []; this.sover = true; }
   bryt(){ const w = this.ws; this.ws = null; this.uppe = 0; if (w){ w.onopen = w.onmessage = w.onclose = null; try { w.close(); } catch(e){} } }
-  kolla(){ if (!this.liv) return; const n = Date.now(); if (!this.nagot && n - this.t0 > 5000){ this.miss("ro", "tyst mikrofon"); return; } if (this.sover){ if (n - this.t0 > 6 * 60e3) this.slut(); return; } if (!this.uppe && n - this.ct > 7000){ this.miss("ro", "tid"); return; } if (this.nu){ if (n - this.hord > 2600) this.klar(); } else if (n - this.ct > 15e3 && !this.hogt) this.sov(); }
+  kolla(){ if (!this.liv) return; const n = Date.now(); if (!this.nagot && n - this.t0 > 5000){ this.miss("ro", "tyst mikrofon"); return; } if (this.max && !this.nu && n - this.t0 > this.max){ this.slut(); return; } if (this.sover){ if (n - this.t0 > 6 * 60e3) this.slut(); return; } if (!this.uppe && n - this.ct > 7000){ this.miss("ro", "tid"); return; } if (this.nu){ if (n - this.hord > 2600) this.klar(); } else if (n - this.ct > 15e3 && !this.hogt) this.sov(); }
   ge(fin){ if (!fin && !this.interimResults) return; const r = [{transcript: this.nu.replace(/[.!?…]+$/, ""), confidence: .95}]; r.isFinal = fin; if (this.onresult) this.onresult({results: [r], resultIndex: 0}); }
   stang(){ this.liv = false; this.nr++; clearInterval(this.vakt); this.bryt(); this.ko = []; if (this.M) this.M.ut = null; roMicAv(KO ? 45e3 : 4000); }
-  klar(){ if (!this.liv) return; this.stang(); this.ge(true); if (this.onend) this.onend({}); }
+  klar(){ if (!this.liv) return; if (this.sil && !this.sil(this.nu)){ this.nu = ""; this.hord = 0; this.ct = Date.now(); this.ge(false); if (!this.ws) this.sov(); return; } this.stang(); this.ge(true); if (this.onend) this.onend({}); }
   slut(){ if (!this.liv) return; this.stang(); if (this.onend) this.onend({}); }
   miss(kod, varfor){ if (!this.liv) return; this.stang(); roOrsak = String(varfor || kod); roFail(/slut|quota|exceeded/.test(roOrsak) ? "slut" : "fel", "stt"); if (this.onerror) this.onerror({error: kod}); if (this.onend) this.onend({}); }
-  stop(){ if (!this.liv) return; if (!this.nu) this.slut(); else if (this.ws && this.ws.readyState === 1){ this.skicka(null, true); setTimeout(() => this.klar(), 700); } else this.klar(); }
+  stop(){ if (!this.liv) return; if (!this.nu) this.slut(); else if (this.ws && this.ws.readyState === 1){ this.skicka(null, true); setTimeout(() => { if (this.nu) this.klar(); }, 700); } else this.klar(); }
   abort(){ if (!this.liv) return; this.stang(); setTimeout(() => { if (this.onerror) this.onerror({error: "aborted"}); if (this.onend) this.onend({}); }, 0); }
 }
 let roOrsak = "";
 
 /* ----- kocken med den nya rösten ----- */
 function koRo(t){
-  const K = KO, h = {}; K.talk = h; K.st = "prat"; K.ro = 1; roSes("playback"); const slut = () => { if (KO !== K || K.talk !== h) return; K.talk = null; K.rl = null; koNext(); }, fel = (kod, kvar, live) => { if (KO !== K || K.talk !== h) return; K.talk = null; K.rl = null; roFail(kod, live ? "live" : "tts"); K.q = kvar.concat(K.q); koNext(); }, lage = s => () => { if (KO === K && K.talk === h && K.st !== s){ K.st = s; koLive(); } };
+  const K = KO, h = {}; K.talk = h; K.st = "prat"; K.ro = 1; roSes(K.m ? "auto" : "playback"); const slut = () => { if (KO !== K || K.talk !== h) return; K.talk = null; K.rl = null; koNext(); }, fel = (kod, kvar, live) => { if (KO !== K || K.talk !== h) return; K.talk = null; K.rl = null; roFail(kod, live ? "live" : "tts"); K.q = kvar.concat(K.q); koNext(); }, lage = s => () => { if (KO === K && K.talk === h && K.st !== s){ K.st = s; koLive(); } };
   if (K.ai && roNet() && Date.now() > roNed.live){ const l = K.rl = roLedning({end: slut, fel: (kod, kvar) => fel(kod, kvar, 1), tom: lage("tank"), ljud: lage("prat")}); h.stopp = l.stopp; l.sag(t); koLive(); koNext(); return; }
   h.stopp = roTala(t, {end: slut, fel: kod => fel(kod, [t])}).stopp; K.q.slice(0, 2).forEach(x => roFor(x)); koLive();
 }
@@ -32680,11 +32713,199 @@ document.addEventListener("submit", e => { if (!e.target || e.target.id !== "roF
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden"){ roTyst(); roMicAv(0); if (RP) RP.spel = ""; } });
 try { Object.assign(Q17_OPEN, {"Rösten": () => roOpen()}); } catch(e){}
 
+/* ---------- Prata med tränaren: logga set, vila och fråga med rösten (31 dec 2026, lr46) ---------- */
+// Filip 31 dec: "snacka live med AI" och "fortsätt med mer funktioner". Samma samtalsmotor som kocken (KO), men i Kör passet:
+// säg "tio på sextio" så loggas setet och vilan startar. Set, vila, vikter och byten sköts i telefonen utan AI. Frågor går till Claude med passet som underlag.
+// Lyssna hela tiden: händerna fria, men telefonen pausar musiken medan mikrofonen är på. Bara när jag trycker: musiken spelar emellan.
+// I "hela tiden" går bara det vidare som låter som ett set, ett kommando eller en fråga. Annat prat i gymmet släpps förbi.
+const TR_ST = "gymschema.tranare.v1";
+let trS = (() => { const v = store(TR_ST); return {lage: v && (v.lage === "hela" || v.lage === "tryck") ? v.lage : ""}; })();
+const TR_SYS = "Du är tränaren i appen GymSchema och pratar med den som står i gymmet och tränar just nu. Allt du skriver läses upp högt mellan seten. Skriv därför som man pratar: en till tre korta meningar, inga listor, inga rubriker, inga symboler eller emojis, och enheter som ord (kilo, sekunder, reps). Svara på svenska, varmt och rakt, utan utfyllnad.\n\n" +
+  "Du ser passet, vikterna, appens förslag och vad som är klart under LÄGET. Gör saker med verktygen: logga set, rätta, vila, hoppa över, byta övning för i dag, anteckna. Verktygen gäller direkt, så säg kort vad du gjort. Hitta aldrig på vikter eller reps: logga bara siffror som personen har sagt, och fråga om något är oklart. Byt övning bara när personen har sagt ja till just den. Resten av programmet ändrar du inte.\n\n" +
+  "Om vikter: utgå från appens förslag. Först fler reps, sedan mer vikt. Säg ärligt när något är för tungt för bra teknik. Gör något ont: sluta med övningen eller byt till en som inte gör ont, och ta det med sjukgymnasten. Ställ inga diagnoser. Ge inga råd om att dra in hakan. Föreslå inga tricepsövningar över huvudet. Axelpress görs i maskin.\n\n" +
+  "Mikrofonen hör ibland fel eller fångar upp andra i gymmet. Verkar det inte vara riktat till dig, svara bara: Säg till när du behöver något.";
+const TR_TOOLS = [
+  {name: "logga_set", description: "Logga setet som står på tur, med siffror som personen har sagt. Startar vilan.", input_schema: {type: "object", properties: {reps: {type: "integer"}, vikt: {type: "number", description: "kilo, eller kilo hjälp i en assisterad maskin"}, sekunder: {type: "integer"}, reps_hoger: {type: "integer"}, vikt_hoger: {type: "number"}}}},
+  {name: "ratta_senaste", description: "Ändra siffrorna i det set som loggades senast.", input_schema: {type: "object", properties: {reps: {type: "integer"}, vikt: {type: "number"}, sekunder: {type: "integer"}}}},
+  {name: "vila", description: "Starta om vilan med ett antal sekunder.", input_schema: {type: "object", properties: {sekunder: {type: "integer"}}, required: ["sekunder"]}},
+  {name: "hoppa_over", description: "Hoppa över ett set eller resten av övningen.", input_schema: {type: "object", properties: {vad: {type: "string", enum: ["set", "ovning"]}}, required: ["vad"]}},
+  {name: "byt_ovning", description: "Byt övningen som står på tur mot ett av bytena under LÄGET, bara i dag.", input_schema: {type: "object", properties: {namn: {type: "string"}}, required: ["namn"]}},
+  {name: "anteckna", description: "Skriv en kort rad om det senaste setet. Den visas vid samma set nästa gång.", input_schema: {type: "object", properties: {text: {type: "string"}}, required: ["text"]}},
+  {name: "las_mer", description: "Hela programmet, veckan och de senaste fyra veckornas pass.", input_schema: {type: "object", properties: {}}}
+];
+
+/* ----- var i passet vi är ----- */
+const trPa = () => !!(KO && KO.m === TR), trKan = () => !!k7SR();
+const trNu = () => { if (!draft) return {mode: "", steps: [], at: 0, s: null, ex: null}; const steps = fkSteps(), at = fkCur(steps), s = steps[at] || null, vilar = !$("timer").hidden && tEnd > Date.now(); return {steps, at, s, vilar, ex: s ? exByK(s.k) : null, mode: at >= steps.length ? "fin" : vilar ? "rest" : fkMode === "warm" ? "warm" : "set"}; };
+const trKg = v => String(v).replace(".", ","), trVikt = (ex, v) => trKg(v) + " kilo" + (ex.unit === "hjalp" ? " hjälp" : "");
+function trSet(N){
+  N = N || trNu(); const s = N.s, ex = N.ex; if (!s) return "Alla set är klara. Ska jag spara passet?"; if (s.w) return "Uppvärmning, " + spokenName(ex).toLowerCase() + ". " + s.w.reps + " stycken" + (s.w.v != null ? " på " + trVikt(ex, s.w.v) : " lätta") + ".";
+  const L = draft.sets[ex.k], st = L[s.i], l = loadSay(ex, st), r = repsSay(ex); return spokenName(ex) + ", set " + (s.i + 1) + " av " + L.length + ". " + (l ? l.charAt(0).toUpperCase() + l.slice(1) + (r ? ", " : "") : "") + (r || "") + ".";
+}
+function trVila(N){ N = N || trNu(); if (!N.vilar) return ""; const left = koLeft(tEnd - Date.now()), L = KO && KO.sist, byt = N.s && L && N.s.k !== L.k; return "Vila " + left + (byt ? ", sedan " + spokenName(N.ex).toLowerCase() : "") + "."; }
+const trSiffror = (ex, st) => ex.lr ? "Höger " + st.rR + " på " + trKg(st.wR) + ", vänster " + st.r + " på " + trKg(st.w) + "." : ex.unit === "sek" ? st.s + " sekunder." : ex.unit === "reps" || st.w == null ? st.r + " reps." : ex.m ? st.r + " meter med " + trVikt(ex, st.w) + "." : ex.unit === "hjalp" ? st.r + " reps med " + trVikt(ex, st.w) + "." : st.r + " på " + trVikt(ex, st.w) + ".";
+function trForra(ex){
+  const l = lastFor(ex.k, 0, ex.alt); if (!l) return "Du har inte kört " + spokenName(ex).toLowerCase() + " förut."; const d = new Date(l.s.date + "T12:00:00"), n = Math.round((new Date(iso(today()) + "T12:00:00") - d) / 864e5), nar = n <= 0 ? "Tidigare i dag" : n === 1 ? "I går" : n < 7 ? "I " + DAYL[d.getDay()] + "s" : "Den " + d.getDate() + " " + MON[d.getMonth()], S = l.sets, og = a => a.length > 1 ? a.slice(0, -1).join(", ") + " och " + a[a.length - 1] : String(a[0]);
+  if (!ex.lr && ex.unit !== "sek" && ex.unit !== "reps" && S.every(x => x.w === S[0].w)) return nar + ": " + og(S.map(x => x.r)) + " på " + trVikt(ex, S[0].w) + "."; return nar + ": " + S.map(x => trSiffror(ex, x).replace(/\.$/, "")).join(". ") + ".";
+}
+const trRad = ex => String(suggestion(ex).text || "").replace(/^[^a-zåäö0-9]+/i, "").replace(/\s+–\s+/g, ", ").replace(/ = /g, " är ") + ".";
+const trTeknik = ex => { const g = ex.alt ? null : fkGuide(ex.k); return g ? g.cue : (altDef(ex.k, ex.alt) || {}).how || ""; };
+const trBar = k => (BUSY[k] || []).map(d => d.n);
+
+/* ----- tolka det som sägs ----- */
+const TR_ORD = new Set("klar klart klara set setet sett fardig fardigt jag tog tagit korde gjorde gjort fick blev det var den har dar gangen reps rep repetitioner repetition st stycken kg kilo pa med och okej ok ja japp jo nu sa ungefar typ bara hela logga loggat in samma vikt vikten igen som sist nej andra till ska vara inte menade hoger vanster hjalp bra yes sekunder sekund holl i ca cirka arm armen sidan sida varje per vardera stycken forra forsta tredje av minut minuter orkade klarade lyfte ratt fel utan".split(" "));
+const trRen = x => " " + rxNorm(k7Words(x)).replace(/[^a-z0-9. ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+function trPar(t){   // "10 på 60", "60 kg 10", "60 10" eller "10"
+  let m = /(\d+)(?: (?:reps?|st|stycken|repetitioner))? (?:pa|med) (\d+(?:\.\d+)?)( kg)?/.exec(t); if (m){ let r = +m[1], w = +m[2]; if (!m[3] && r > 30 && w <= 30 && Math.round(w) === w) [r, w] = [w, r]; return {r, w}; }
+  const o = k7Parse(t, {unit: "kg"}); return o ? {w: o.w, r: o.r} : null;
+}
+function trTal(t, ex){
+  const ord = t.trim().split(" "); if (!ex || ord.some(w => !/^\d/.test(w) && !TR_ORD.has(w))) return null; const ratta = / (nej|andra|inte|menade|fel) /.test(t), tomt = !/\d/.test(t); if (tomt) return !ratta && / (klar|klart|fardig|samma|gjort) /.test(t) ? {} : null;
+  const u = t.replace(/ inte \d+(?:\.\d+)?/g, " ").replace(/ (?:set|sett) \d+(?: av \d+)?/g, " ").replace(/ \d+ av \d+ /g, " "), o = {ratta}, ok = (v, a, b, h) => v == null || (v >= a && v <= b && (!h || Math.round(v) === v));
+  if (ex.unit === "sek"){ const m = /(\d+(?:\.\d+)?) (minut|sek)?/.exec(u); if (!m) return null; o.s = Math.round(+m[1] * (m[2] === "minut" ? 60 : 1)); return o.s >= 3 && o.s <= 900 ? o : null; }
+  if (ex.unit === "reps"){ const m = /(\d+)(?!\.\d)/.exec(u); if (!m || (u.match(/\d+(?:\.\d+)?/g) || []).length !== 1) return null; o.r = +m[1]; return ok(o.r, 1, 100) ? o : null; }
+  if (ex.lr && / hoger /.test(u) && / vanster /.test(u)){ const h = u.indexOf(" hoger "), v = u.indexOf(" vanster "), H = trPar(" " + (h < v ? u.slice(h + 7, v) : u.slice(h + 7)).trim() + " "), V = trPar(" " + (v < h ? u.slice(v + 9, h) : u.slice(v + 9)).trim() + " "); if (!H || !V) return null; o.rR = H.r; o.wR = H.w; o.r = V.r; o.w = V.w; o.sida = 1; }
+  else { const p = trPar(u); if (!p) return null; o.w = p.w; o.r = p.r; } return ok(o.w, 0, 500) && ok(o.wR, 0, 500) && ok(o.r, 1, 100, 1) && ok(o.rR, 1, 100, 1) ? o : null;
+}
+const trFraga = x => /^ (?:(?:okej|ok|men|och|du|hej|coach|coachen|tranaren|ja|nej|jo|sa) )*(hur|vad|varfor|vilken|vilket|vilka|nar|vart|vem|ska|kan|far|borde|bor|ar det|ar jag|ar den|har jag|maste|hjalp|beratta|forklara|visa|byt|vill|skulle|rakna|finns|gor det|det gor ont|jag har ont|jag kanner|det kanns|jag orkar|jag vill|jag behover|jag har) /.test(trRen(x)) || / (tranaren|coachen) /.test(trRen(x));
+function trTolka(x){
+  const N = trNu(), ex = N.ex, hel = trRen(x), t = hel.replace(/^(?: (?:okej|ok|hej|du|coach|coachen|tranaren|eh|och|men|sa))+ (?=\S)/, " "), ar = re => re.test(t), V = KO && KO.val; let m;
+  if (V){
+    if (ar(/^ (nej|nej tack|avbryt|strunta i det|glom det|inget) $/)) return {k: "nej"};
+    if (V.typ === "byt"){ const i = ar(/ (forsta|1) /) ? 0 : ar(/ (andra|2) /) ? 1 : ar(/ (tredje|3) /) ? 2 : -1, w = t.trim().split(" ").filter(q => q.length > 2), p = V.A.map(n => rxNorm(n).split(/[^a-z0-9]+/).filter(q => q.length > 2 && w.some(z => z === q || (z.length > 4 && (q.indexOf(z) === 0 || z.indexOf(q) === 0)))).length), b = p.indexOf(Math.max(...p)); if (i >= 0 && V.A[i]) return {k: "bytt", n: V.A[i]}; if (p[b] > 0 && p.filter(q => q === p[b]).length === 1) return {k: "bytt", n: V.A[b]}; }
+    if (V.typ === "vikt" && ar(/^ (ja|japp|jo|ja tack|stammer|det stammer|ratt|precis|korrekt|exakt)( det)?( stammer| ratt)? $/)) return {k: "logga", v: V.v, saker: 1};
+  }
+  if (ar(/^ (stopp?|sluta|sluta lyssna|tyst|var tyst|hejda|hej da|det var allt|tack det var allt|stang av)( nu| tack)* $/)) return {k: "stopp"};
+  if (ar(/^ lyssna hela tiden $/)) return {k: "lage", v: "hela"}; if (ar(/^ (lyssna )?bara nar jag trycker $/)) return {k: "lage", v: "tryck"};
+  if (ar(/^ (angra|angra det|angra setet|angra sista setet|ta bort det|ta bort setet|ta bort sista setet|det blev fel|det var fel)( tack)* $/)) return {k: "angra"};
+  if ((m = /^\s*(?:anteckna|notera|skriv (?:ner|upp|att))[\s,:]+(?:att\s+)?(.{3,})$/i.exec(String(x)))) return {k: "not", v: m[1].trim()};
+  if (N.mode === "fin"){ if (ar(/^ (ja|japp|jo|ja tack|gor det|klar|klart|spara|spara passet|ja spara|ja spara passet|jag ar klar|passet ar klart) $/)) return {k: "spara"}; }
+  else if (ar(/^ (spara passet|avsluta passet|jag ar klar med passet) $/)) return {k: "spara"};
+  if (N.mode === "warm"){ if (ar(/( redan varm| ar varm|hoppa over|till seten|skippa)/)) return {k: "varm"}; if (ar(/^ (ja|japp|kor|starta|vi kor|starta uppvarmningen|kor uppvarmningen|uppvarmning|uppvarmningen) $/)) return {k: "uppv"}; }
+  if (N.vilar && ar(/^ (mer vila|vila mer|vila lite mer|lite mer vila|lite till|30 sekunder till|inte redo|jag ar inte redo|vanta|vanta lite|langre vila) $/)) return {k: "mer"};
+  if ((m = /^ (?:(?:satt|starta|ta|vila|jag|vill|behover|timer|timern|vilan|en|ett|pa|i) )*(\d+(?:\.\d+)?) (minut\w*|sek\w*)(?: och (\d+) sek\w*)?(?: vila| paus| timer)* $/.exec(t)) && (/ (vila|paus|timern?|vilan) /.test(t) || !ex || ex.unit !== "sek" || N.vilar)) return {k: "vila", v: Math.round(+m[1] * (/^m/.test(m[2]) ? 60 : 1) + (+m[3] || 0))};
+  if (N.vilar && ar(/^ (kor|vi kor|nu kor vi|kor nu|nu kor jag|jag kor|jag kor nu|hoppa over vilan|skippa vilan|redo|jag ar redo|start|starta|nasta set|klar med vilan|vilan klar) $/)) return {k: "kor"};
+  if (N.mode === "set" && ex && ex.unit === "sek" && N.s && !N.s.w && ar(/^ (kor|vi kor|start|starta|starta tiden|starta klockan|starta timern|borja|hall|nu kor jag|jag kor|jag haller) $/)) return {k: "hall"};
+  if (ar(/ hur (lange|lang|mycket|manga sekunder|manga minuter) .*(kvar|vila) /) && !ar(/ (set|ovning\w*|passet) /)) return {k: "tid"};
+  if (ar(/ hur lange har jag (kort|tranat|hallit pa|varit har) /)) return {k: "langd"};
+  if (ar(/ (hur manga|hur mycket|hur langt) .*(set|ovningar|passet|kvar) /) && !ar(/ (reps|kilo|kg|vikt|ska jag ta) /)) return {k: "kvar"};
+  if (ar(/ (tog|korde|gjorde|lyfte|fick|hade) jag .*(sist|forra|senast) /) || ar(/^ (forra gangen|vad tog jag|vad gjorde jag forra gangen) $/)) return {k: "sist"};
+  if (ar(/^ (?:men )?(vad|vilken vikt|hur (tungt|mycket|manga kilo)) (ska|bor|borde) jag (ta|ha|kora|lyfta|lagga pa|satta pa)( pa| nu| har| den| i dag| idag| upp)* $/) || ar(/^ (vilken vikt|ska jag (hoja|oka)( vikten| nu)*) $/)) return {k: "vikt"};
+  if (ar(/^ (vad ar nasta|vad ar nasta ovning|nasta ovning|vad kommer sen|vad ar det (som )?kommer sen|vad ska jag gora( nu| harnast| sen)?|vad gor jag( nu)?|vad kor (jag|vi)( nu)?|var ar (vi|jag)|vilket set( ar det| ar jag pa)?|vad ar det nu|vilken ovning( ar det)?) $/)) return {k: "nu"};
+  if (ar(/^ (hur gor (man|jag)|hur ska jag gora|hur ska man gora|hur gor man (den|det) har|hur gor jag (den|det) har|visa tekniken|tekniken|teknik|hur ska den goras|vad ska jag tanka pa)( den| det| har| ovningen| nu)* $/)) return {k: "teknik"};
+  if (ar(/^ (hoppa over|skippa|strunta i)( den| det| ovningen| resten)( har| ovningen)* $/)) return {k: "hoppa", v: "ovning"}; if (ar(/^ (hoppa over|skippa|strunta i)( setet| det setet| det har setet)* $/)) return {k: "hoppa", v: "set"};
+  if (ar(/^ (tillbaka|ga tillbaka|forra setet|backa) $/)) return {k: "bak"}; if (ar(/^ (nasta|nasta steg|vidare|ga vidare|fortsatt) $/)) return {k: "nasta"};
+  if (ar(/^ (byt ovning|byt|byt maskin|byt den|byt den har|byt ovningen|(maskinen|den) ar upptagen|det ar upptaget|upptaget|upptagen|den ar upptagen|nagon (sitter|kor|star) dar|vad kan jag gora i stallet|vad kan jag ta i stallet) $/)) return {k: "byt"}; if (ar(/^ (flytta sist|flytta den sist|ta den sist|ta den sen|ta den senare|jag tar den sen|jag tar den senare|den tar jag sen) $/)) return {k: "sen"};
+  if (ar(/^ (ta |lite |gor det |det ska vara )*(tyngre|mer vikt|oka vikten|oka|hogre vikt|hoj vikten|hoj)( tack| lite)* $/)) return {k: "steg", v: 1}; if (ar(/^ (ta |lite |gor det |det ska vara )*(lattare|mindre vikt|sank vikten|sank|lagre vikt|minska vikten)( tack| lite)* $/)) return {k: "steg", v: -1};
+  if (ar(/^ (va|vad sa du|sag igen|sag det igen|igen|1 gang till|upprepa) $/)) return {k: "igen"};
+  if (N.s && N.s.w && ar(/^ (klar|klart|fardig|den ar klar|jag ar klar|uppvarmningen klar|uppvarmning klar|gjort|okej|ok|\d+( reps| st)?) $/)) return {k: "uppklar"};
+  // kvar i tanken: "två kvar", "helt slut", eller direkt efter siffrorna: "tio på sextio, två kvar"
+  if ((m = /^ (?:(?:jag|hade|kunde|orkade|orkat|tagit|klarat|det|var|fanns|ungefar|kanske|typ|ta) )*(\d+|inga|inget) (?:reps? )?(?:kvar|till)(?: i tanken| till| hade jag (?:klarat|orkat))* $/.exec(t)) && / (hade|kunde|orkat|klarat|tanken|kvar) /.test(t)) return {k: "tank", v: Math.min(3, +m[1] || 0)}; if (ar(/^ (?:det var |jag var |jag ar )?(helt slut|max|maxat|till failure|failure|slut i musklerna) $/)) return {k: "tank", v: 0};
+  const T = N.mode === "fin" ? null : ex, mq = / (\d+) (?:reps? )?kvar(?: i tanken)? $/.exec(hel); if (mq){ const v = trTal(hel.slice(0, mq.index) + " ", T); if (v && (v.r != null || v.s != null)) return {k: "logga", v: Object.assign(v, {q: Math.min(3, +mq[1])})}; }
+  const v = trTal(hel, T); return v ? {k: "logga", v} : null;
+}
+
+/* ----- göra det ----- */
+function trRita(){ fkValsFor = ""; fkRender(); const o = $("fkOv"); if (o) o.scrollTop = 0; }
+function trLogga(v, saker){
+  const K = KO, N = trNu(), ex = N.ex, s = N.s; if (!s || !ex) return "Alla set är klara."; const L = K.sist || p11Last, senast = L && draft.sets[L.k] && draft.sets[L.k][L.i] && draft.sets[L.k][L.i].done ? L : null, tal = v.r != null || v.w != null || v.s != null;
+  if (tal && senast && (v.ratta || (N.vilar && Date.now() - (K.sistT || 0) < 20e3))) return trRatta(v, senast); if (s.w) return trWu();
+  if (N.vilar){ stopTimer(); fkRender(); } fkInit(ex, s); const f = fkVals, forr = f.w;
+  if (!saker && v.w != null && !v.sida && forr > 0 && (v.w > forr * 1.7 + 5 || v.w < forr * .5 - 2)){ K.val = {typ: "vikt", v}; return "Hörde jag rätt, " + trVikt(ex, v.w) + "? Säg ja, eller säg setet igen."; }
+  if (v.w != null){ f.w = v.w; if (ex.lr) f.wR = v.wR != null ? v.wR : v.sida ? f.wR : v.w; } if (v.r != null){ f.r = v.r; if (ex.lr) f.rR = v.rR != null ? v.rR : v.r; } if (v.s != null) f.s = v.s;
+  if ((ex.unit === "kg" || ex.unit === "hjalp") && (f.w == null || (ex.lr && f.wR == null))) return "Vilken vikt? Säg till exempel " + (v.r || 10) + " på 20."; fkRender();
+  const q = K.q.length; koClick({fk: "ok"}); const mer = K.q.splice(q).join(" "), st = draft.sets[ex.k][s.i]; if (!st.done) return "Det gick inte att logga. Tryck på Klart set."; K.sist = {k: ex.k, i: s.i}; K.sistT = Date.now(); if (v.q != null){ st.q = v.q; persistDraft(); fkRender(); } const M = trNu();
+  return trSiffror(ex, st) + (mer ? " " + mer : "") + " " + (M.mode === "fin" ? "Alla set är klara, starkt jobbat! Ska jag spara passet?" : trVila(M) || trSet(M));
+}
+function trRatta(v, L){ const ex = exByK(L.k), st = draft.sets[L.k][L.i]; if (v.w != null){ st.w = v.w; if (ex.lr) st.wR = v.wR != null ? v.wR : v.w; } if (v.r != null){ st.r = v.r; if (ex.lr) st.rR = v.rR != null ? v.rR : v.r; } if (v.s != null) st.s = v.s; st.edited = true; persistDraft(); renderPass(); trRita(); return "Ändrat. " + trSiffror(ex, st); }
+function trWu(){ const K = KO, q = K.q.length; koClick({fk: "wu"}); K.q.splice(q); K.sistT = 0; return "Bra. " + trVila(); }
+function trSkippa(vad){ const N = trNu(), k = N.s && N.s.k; if (!k) return "Alla set är klara."; if (vad === "ovning"){ const i = N.steps.findIndex((s, j) => j > N.at && s.k !== k && !fkDone(s)); if (i < 0) return "Det är den sista övningen. Säg spara när du är klar."; stopTimer(); fkPos = i; } else { stopTimer(); fkPos = Math.min(N.steps.length - 1, N.at + 1); } fkHold = null; trRita(); return "Okej. " + trSet(); }
+function trByt(n){
+  const N = trNu(), k = N.ex && N.ex.k; if (!k) return ""; const q = rxNorm(n), h = trBar(k).find(x => rxNorm(x) === q) || trBar(k).find(x => rxNorm(x).indexOf(q) >= 0 || q.indexOf(rxNorm(x)) >= 0); if (!h) return ""; bzSheet(k); const b = Array.from(document.querySelectorAll('#bzOv [data-bz="alt"]')).find(x => x.dataset.n === h); if (b) b.click(); bzClose(); fkPos = null; trRita(); return exByK(k).alt === h ? h : "";
+}
+function trNot(t){ const L = (KO && KO.sist) || p11Last, st = L && draft.sets[L.k] && draft.sets[L.k][L.i]; if (st && st.done){ st.nt = String(t).trim().slice(0, 80); persistDraft(); fkRender(); return "Antecknat på setet."; } draft.note = ((draft.note ? draft.note + "\n" : "") + String(t).trim()).slice(0, 1000); persistDraft(); return "Antecknat i passet."; }
+function trLocal(x){
+  const K = KO, c = trTolka(x), V = K.val; K.val = null; if (!c) return K.hela && !trFraga(x) ? "" : null; const N = trNu(), ex = N.ex;
+  switch (c.k){
+    case "stopp": setTimeout(() => { if (trPa()){ koAbort(); koRest(); } }, 0); return "…";
+    case "nej": return V.typ === "vikt" ? "Okej. Säg setet igen." : "Okej, vi kör på.";
+    case "lage": trS.lage = c.v; store(TR_ST, trS); K.hela = c.v === "hela"; return K.hela ? "Jag lyssnar hela tiden." : "Tryck när du vill prata.";
+    case "angra": { const L = K.sist || p11Last; if (!L || !(draft.sets[L.k][L.i] || {}).done) return "Det finns inget att ångra."; p11UndoSet(L.k, L.i); K.sist = null; return "Ångrat. " + trSet(); }
+    case "not": return trNot(c.v);
+    case "tank": { const L = K.sist || p11Last, z = L && draft.sets[L.k] && draft.sets[L.k][L.i]; if (!z || !z.done) return "Logga setet först, så skriver jag upp det."; z.q = c.v; persistDraft(); fkRender(); return c.v === 0 ? "Inget kvar i tanken. Uppskrivet." : c.v === 3 ? "Tre eller fler kvar. Uppskrivet." : c.v + " kvar i tanken. Uppskrivet."; }
+    case "spara": if (N.mode !== "fin" && !Object.values(draft.sets).some(l => l.some(s => s.done))) return "Inget set är loggat än."; trSlut(); koClick({fk: "save"}); say("Passet är sparat. Bra jobbat."); return "…";
+    case "varm": koClick({fk: "nowarm"}); return "Bra. " + trSet();
+    case "uppv": trSlut(); koClick({fk: "warm"}); return "…";
+    case "mer": koClick({fk: "plus"}); return "30 sekunder till.";
+    case "vila": if (!(c.v >= 5 && c.v <= 900)) return "Den tiden går inte."; startTimer(c.v, "extra vila", N.s && !N.s.w ? setPhrase(ex, N.s.i) : ""); fkRender(); return "Vila " + koLeft(c.v * 1000) + ".";
+    case "kor": stopTimer(); fkRender(); return trSet();
+    case "hall": koClick({fk: "hold"}); return " ";
+    case "tid": return N.vilar ? koLeft(tEnd - Date.now()) + " kvar." : "Vilan är slut. " + trSet(N);
+    case "langd": { const m = draft.t0 ? Math.max(1, Math.round((Date.now() - draft.t0) / 60000)) : 0; return m ? "Du har kört i " + m + (m === 1 ? " minut." : " minuter.") : "Du har inte börjat än."; }
+    case "kvar": { const S = N.steps.filter(s => !s.w), d = S.filter(s => !fkDone(s)), o = new Set(d.map(s => s.k)).size; return d.length ? d.length + " set kvar, i " + o + (o === 1 ? " övning." : " övningar.") : "Inga set kvar. Ska jag spara passet?"; }
+    case "sist": return ex ? trForra(ex) : "Alla set är klara.";
+    case "vikt": return ex ? (N.s.w ? trSet(N) : trRad(ex)) : "Alla set är klara.";
+    case "nu": return (N.vilar ? "Vila " + koLeft(tEnd - Date.now()) + ". Sedan " + trSet(N).charAt(0).toLowerCase() + trSet(N).slice(1) : trSet(N));
+    case "teknik": { const t = ex && trTeknik(ex); return t || null; }
+    case "hoppa": return trSkippa(c.v);
+    case "bak": stopTimer(); koClick({fk: "prev"}); return trSet();
+    case "nasta": return N.vilar ? (stopTimer(), fkRender(), trSet()) : N.s && !N.s.w ? "Säg hur många du tog, så loggar jag. Eller säg hoppa över." : N.s ? trWu() : trSet(N);
+    case "byt": { const A = ex ? trBar(ex.k).filter(n => n !== ex.alt).slice(0, 3) : []; if (!A.length) return "Jag har inget byte till den. Säg ta den sen, så flyttar jag den sist."; K.val = {typ: "byt", A}; return "Du kan ta " + (A.length > 1 ? A.slice(0, -1).join(", ") + " eller " + A[A.length - 1] : A[0]) + ". Vilken vill du ha?"; }
+    case "bytt": { const h = trByt(c.n); return h ? h + " i dag. " + trSet() : "Det gick inte att byta. Tryck på Upptagen."; }
+    case "sen": { const k = ex && ex.k; if (!k) return "Alla set är klara."; bzSheet(k); koClick({bz: "later"}); bzClose(); stopTimer(); fkPos = null; trRita(); return "Den ligger sist nu. " + trSet(); }
+    case "steg": { if (!ex || N.s.w || !(ex.unit === "kg" || ex.unit === "hjalp")) return "Den övningen har ingen vikt att ändra."; fkInit(ex, N.s); const st = (ex.step || 2.5) * (ex.unit === "hjalp" ? -c.v : c.v), S = draft.sets[ex.k]; ["w", "wR"].forEach(f => { if (fkVals[f] == null) return; const n = Math.max(0, +(fkVals[f] + st).toFixed(2)); fkVals[f] = n; S.forEach(z => { if (!z.done && z[f] != null){ z[f] = n; z.edited = true; } }); }); persistDraft(); fkRender(); return fkVals.w == null ? "Vilken vikt vill du ha?" : "Okej, " + trVikt(ex, fkVals.w) + "."; }
+    case "igen": return (K.log.filter(l => l[0] === "ko").pop() || ["", trSet(N)])[1];
+    case "uppklar": return trWu();
+    case "logga": return trLogga(c.v, c.saker);
+  } return null;
+}
+function trHello(){ const N = trNu(), h = new Date().getHours(), hej = h < 10 ? "God morgon! " : "Hej! "; return N.mode === "warm" ? hej + "Vill du köra uppvärmningen, eller är du redan varm?" : N.mode === "fin" ? "Alla set är klara. Ska jag spara passet?" : N.mode === "rest" ? hej + trVila(N) + " Säg till om du vill något." : hej + trSet(N) + (N.s.w ? " Säg klar när du är klar." : " Säg hur många du tog när du är klar."); }
+function trCtx(){
+  const N = trNu(), ex = N.ex, L = ["LÄGET"]; try { L.push(aiContext().split("\n\nPROGRAMMET (")[0]); } catch(e){} L.push("", "Nu: " + trSet(N) + (N.vilar ? " Vilar, " + koLeft(tEnd - Date.now()) + " kvar." : "")); if (ex){ L.push(trForra(ex), "Appens förslag: " + trRad(ex)); const t = trTeknik(ex); if (t) L.push("Teknik: " + t); const b = trBar(ex.k); if (b.length) L.push("Byten för i dag: " + b.join("; ") + "."); }
+  const s = KO && KO.sist; if (s && draft.sets[s.k]) L.push("Senast loggat: " + spokenName(exByK(s.k)) + ", set " + (s.i + 1) + ": " + trSiffror(exByK(s.k), draft.sets[s.k][s.i])); return L.join("\n");
+}
+async function trRun(n, a){
+  if (!draft) return "Inget pass är igång."; const L = (KO && KO.sist) || p11Last;
+  if (n === "logga_set"){ const N = trNu(), v = {r: a.reps, w: a.vikt, s: a.sekunder, rR: a.reps_hoger, wR: a.vikt_hoger}; if (v.rR != null || v.wR != null) v.sida = 1; if (N.s && N.s.w) stopTimer(); if (KO) KO.sistT = 0; return trLogga(v, 1); }
+  if (n === "ratta_senaste") return L && (draft.sets[L.k][L.i] || {}).done ? trRatta({r: a.reps, w: a.vikt, s: a.sekunder}, L) : "Inget set är loggat än.";
+  if (n === "vila"){ const s = Math.round(+a.sekunder), N = trNu(); if (!(s >= 5 && s <= 900)) return "Tiden gick inte att använda."; startTimer(s, "extra vila", N.s && !N.s.w ? setPhrase(N.ex, N.s.i) : ""); fkRender(); return "Vilan går, " + s + " sekunder."; }
+  if (n === "hoppa_over") return trSkippa(a.vad); if (n === "byt_ovning"){ const h = trByt(a.namn || ""); return h ? "Bytt till " + h + " i dag. " + trSet() : "Det bytet finns inte. Byten: " + (trBar((trNu().ex || {}).k).join("; ") || "inga") + "."; }
+  if (n === "anteckna") return trNot(a.text || ""); if (n === "las_mer"){ try { return aiContext().slice(0, 14000); } catch(e){ return "Det gick inte att läsa."; } } return "Okänt verktyg.";
+}
+
+/* ----- rutan i Kör passet ----- */
+const TR = {sys: TR_SYS, tools: TR_TOOLS, ctx: trCtx, run: trRun, hello: trHello, local: trLocal, sil: t => !!trTolka(t) || trFraga(t), paint: () => trPaint(), live: () => trLive(), nyckel: "Det kan jag bara svara på med AI-nyckeln. Set, vila och vikter klarar jag utan."};
+const TR_STAT = {vila: "Tryck och prata", lyss: "Lyssnar", tank: "Tänker", prat: "Pratar"};
+function trText(){ const K = KO, N = trNu(), sist = K.log.length ? K.log[K.log.length - 1] : null; if (K.typ) return K.hint || "Telefonen kan inte lyssna här."; if (K.st === "lyss" && K.heard) return K.heard; if (K.st === "vila" && K.hint) return K.hint; if ((K.st === "tank" || K.st === "prat") && K.live) return koTidy(K.live).slice(-180); if (sist && sist[0] === "ko") return sist[1].slice(0, 220); return N.s && !N.s.w && N.ex.unit !== "sek" && N.ex.unit !== "reps" ? "Säg till exempel ”10 på " + trKg((draft.sets[N.s.k][N.s.i] || {}).w || 40) + "”" : "Säg klar, fråga eller säg stopp"; }
+function trRowHTML(){
+  if (!draft || readOnly) return ""; if (!trPa()) return trKan() ? '<button type="button" class="tr-on" data-tr="start">' + KO_MIC + '<span><b>Prata med tränaren</b><small>Säg ”10 på 60”, så loggas setet</small></span></button>' : "";
+  return '<div class="tr-bar" id="trBar" data-st="' + KO.st + '"><button type="button" class="tr-orb" data-tr="orb" aria-label="' + TR_STAT[KO.st] + '"><i></i><i></i><i></i><i></i>' + KO_MIC + '</button><div class="tr-t"><b id="trS1">' + TR_STAT[KO.st] + '</b><p id="trS2" aria-live="polite">' + esc(trText()) + '</p></div><button type="button" class="tr-x" data-tr="slut" aria-label="Sluta prata med tränaren">×</button></div>';
+}
+function trPaint(){ const e = $("trBar"); if (!e || !trPa()) return; const d = document.createElement("div"); d.innerHTML = trRowHTML(); if (d.firstChild) e.replaceWith(d.firstChild); }
+function trLive(){ const e = $("trBar"); if (!e || !trPa()) return; e.dataset.st = KO.st; $("trS1").textContent = TR_STAT[KO.st]; $("trS2").textContent = trText(); e.querySelector(".tr-orb").setAttribute("aria-label", TR_STAT[KO.st]); }
+function trStart(){
+  if (!draft) return; if (!trS.lage){ trVal(); return; } if (KO) koClose(true); if (!fkOpenNow()) fkOpen(); ensureAudio(); KO = {m: TR, hela: trS.lage === "hela", st: "vila", q: [], ms: [], log: [], act: Date.now(), cam: false, typ: 0}; if (trKan() && k7Rec) k7Stop(); keepAwake(); fkRender(); koTap();
+}
+function trSlut(){ if (!trPa()) return; koAbort(); koCutRec(); KO = null; roMicAv(0); roSes("auto"); roTokP = null; if (fkOpenNow()) fkRender(); }
+function trVal(){ q17Sheet("tr", "Prata med tränaren", q17Top("Prata med tränaren") + '<p class="lead">Säg hur många du tog, så loggas setet och vilan startar. Fråga om vikten, tekniken eller vad som är nästa.</p>' + [["hela", "Lyssna hela tiden", "Du behöver aldrig röra telefonen. Musik från telefonen pausas."], ["tryck", "Bara när jag trycker", "Musiken spelar mellan gångerna."]].map(x => '<button type="button" class="card tr-v" data-tr="lage" data-v="' + x[0] + '" aria-pressed="' + (trS.lage === x[0]) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join("") + '<p class="small">Byt när du vill genom att säga ”lyssna hela tiden” eller ”bara när jag trycker”.</p>' + (roKey() ? "" : '<div class="card ko-key"><b>Hör bäst med den nya rösten</b><p class="small">Safaris eget lyssnande krånglar på nya iPhones. Med en nyckel från ElevenLabs hör tränaren dig bättre och låter som en människa.</p><button type="button" class="btn sm" data-ro="open">Byt röst</button></div>')); }
+fkHTML = (f => function(){ const h = f.apply(this, arguments); try { const r = trRowHTML(); if (!r) return h; const i = h.indexOf('<div class="fk-prog"'), j = i < 0 ? -1 : h.indexOf('</div>', i); return j < 0 ? h : h.slice(0, j + 6) + r + h.slice(j + 6); } catch(e){ return h; } })(fkHTML);
+fkClose = (f => function(){ trSlut(); return f.apply(this, arguments); })(fkClose);
+// Räknas reps högt (tempot eller kameran) är tränaren tyst så länge, annars hör den sig själv räkna
+fkTick = (f => function(){ const r = f.apply(this, arguments), K = KO; if (trPa() && K.paus && K.st === "vila" && Date.now() - K.paus > 4000){ K.paus = 0; if (K.hela) koListen(); } return r; })(fkTick);
+say = (f => function(t){ if (trPa() && /^\d+$/.test(String(t))){ const K = KO; if (K.st !== "vila" || K.rec){ koAbort(); koCutRec(); K.st = "vila"; koPaint(); } K.paus = Date.now(); KO = null; try { return f.apply(this, arguments); } finally { KO = K; } } return f.apply(this, arguments); })(say);
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-tr]"); if (!b) return; const a = b.dataset.tr;
+  if (a === "start") trStart(); else if (a === "orb"){ if (trPa()) koTap(); } else if (a === "slut") trSlut(); else if (a === "lage"){ trS.lage = b.dataset.v; store(TR_ST, trS); q17Close(); if (trPa()) KO.hela = trS.lage === "hela"; else if (draft) trStart(); }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && trPa() && KO.hela && KO.st === "vila" && !KO.stopp) setTimeout(() => { if (trPa() && KO.st === "vila" && !KO.rec) koListen(); }, 400); });
+ssCardHTML = (f => function(){ const h = f.apply(this, arguments); try { if (readOnly || !trKan()) return h; const i = h.indexOf('<small class="fk-hint">'); return i < 0 ? h : h.slice(0, i) + '<button type="button" class="btn ghost tr-go" data-tr="start">' + KO_MIC + 'Kör och prata med tränaren</button>' + h.slice(i); } catch(e){ return h; } })(ssCardHTML);
+try { Object.assign(Q17_OPEN, {"Prata med tränaren": () => trVal()}); } catch(e){}
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612312021, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612312047, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -32716,7 +32937,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "31 dec 20.21", BUILD_NOTE = "Byt telefonens röst mot en som låter som en människa: Prata med kocken → Byt röst";
+const BUILD = "31 dec 20.47", BUILD_NOTE = "Prata med tränaren i Kör passet: säg 10 på 60, så loggas setet";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
