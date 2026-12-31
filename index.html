@@ -6857,6 +6857,39 @@ a.btn,a.btn:hover{text-decoration:none}
 .tr-go{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:center;gap:9px}
 .tr-on:focus-visible,.tr-orb:focus-visible,.tr-x:focus-visible,.tr-v:focus-visible{outline:3px solid #5EA5FF;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.tr-orb i{animation:none!important}.tr-bar[data-st="tank"] .tr-orb::after{animation-duration:3s}}
+/* ---------- Egna recept och Fota kylen (31 dec 2026, lr47) ---------- */
+#q17Ov[data-kind="nyrx"],#q17Ov[data-kind="kyl"]{z-index:99}
+.er-b{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box}
+.er-th{display:flex;gap:10px;flex-wrap:wrap}
+.er-th span{position:relative;width:84px;height:84px}
+.er-th img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+.er-th button{position:absolute;right:-7px;top:-7px;width:32px;height:32px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);font:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer}
+.er-th button::after{content:"";position:absolute;inset:-8px}
+.er-l{display:block;font-size:15px;font-weight:700}
+.er-l textarea,.er-f textarea,.er-f select{display:block;width:100%;box-sizing:border-box;margin-top:7px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:500;line-height:1.45;padding:12px 13px;resize:vertical}
+.er-f textarea,.er-f select{background:var(--surface2)}
+.er-f select{min-height:46px;padding:0 10px;appearance:none;-webkit-appearance:none}
+.er-f label{display:block;font-size:14px;font-weight:700;min-width:0}
+.er-f label input{margin-top:7px;font-size:16px}
+.er-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.er-byt b{font-size:16px}
+.er-byt ul{margin:6px 0 0;padding-left:19px;font-size:15px;line-height:1.45}
+.er-j{display:grid;justify-items:center;gap:7px;text-align:center;padding:26px 18px}
+.er-j b{font-size:19px}
+.er-j small{font-size:14.5px;font-weight:600;color:var(--muted)}
+.er-j .btn{margin:8px 0 0}
+.er-sn{width:44px;height:44px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--ink);animation:kospin .9s linear infinite}
+.er-stor{position:relative;border-radius:20px;overflow:hidden;background:#000;line-height:0}
+.er-stor img{width:100%;max-height:52vh;object-fit:cover;display:block}
+.kf-r p{margin:0;font-size:15px;line-height:1.45}
+.kf-r{display:grid;gap:9px}
+.er-ln{display:flex;justify-content:center;gap:26px}
+.er-m{margin:0;text-align:center}
+.ko-two .bt-t.er-lag{min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:14px}
+.ko-two .er-lag b{font-size:15.5px}
+@media (max-width:350px){.er-3{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.er-sn{animation-duration:3s}}
+.er-h{margin-bottom:-6px}
 </style>
 
 <div class="app">
@@ -8107,6 +8140,7 @@ class LocalDB {
     n += gyImport(data.tvagym);   // 31 dec: två gym och Löftet (lr43)
     n += ebImport(data.egnapass);   // 31 dec: egna pass, kalistenik och annan träning (lr43)
     n += vgImport(data.kok);   // 31 dec: köksvågens rättningar (lr44)
+    n += erImport(data.egnarecept);   // 31 dec: egna recept (lr47)
     n += egImport(data.egna);   // 21 nov: egna övningar (egna20.js)
     n += q19Import(data.ar);   // 21 nov: årets plan (sist19.js)
     n += q17Import(data.anteckningar);   // 21 nov: anteckningarna (mer17.js)
@@ -8150,7 +8184,7 @@ function initDb(){
 
 /* ---------- Backup ---------- */
 function backupBlob(){
-  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport(), muskler: kpExport(), egenmat: fmExport(), tvagym: gyExport(), egnapass: ebExport(), kok: vgExport()};
+  const data = {app: "GymSchema", version: 6, exported: new Date().toISOString(), sessions, weights, habits, boxing: boxLog, food: foodLog, shakeGlasses: shakeGl, foodSettings: foodSet, posture, home: homeLog, prime: prime.days, programMig: PR_MIG, meals: {menus: meny, fav: rxFav, cooked: rxLog, boxes: lador}, program: prog, goals: mal, bodyMeasures: matt, supplements: supp, water: vat, atlet: {done: atl.done, tests: atl.tests, start: atl.start || null, tips: atl.tips || {}, hang: atl.hang || [], mobt: atl.mobt || [], split: atl.split || [], bal: atl.bal || [], vo2: atl.vo2 || [], stel: atl.stel || {}, moved: atl.moved || {}, hand: atl.hand || [], hoppk: atl.hoppk || [], sprint: atl.sprint || []}, mat: m4Export(), kropp: k5Export(), sista: s7Export(), pass: p11Export(), framemot: m12Export(), data14: d14Export(), anteckningar: q17Export(), ar: q19Export(), egna: egExport(), skjut: sjExport(), sjuk: skExport(), fem: f24Export(), regler: r25Export(), niva: kbExport(), latt: lkExport(), muskler: kpExport(), egenmat: fmExport(), tvagym: gyExport(), egnapass: ebExport(), kok: vgExport(), egnarecept: erExport()};
   return new Blob([JSON.stringify(data, null, 1)], {type: "application/json"});
 }
 async function exportBackup(){
@@ -10342,6 +10376,7 @@ document.addEventListener("click", e => {
 // Varje vecka: 2 kyckling, 2 nöt, 2 fisk och 1 fläsk (ibland vego i stället för kyckling eller nöt), aldrig samma två dagar i rad.
 const SHOP_T = [["havregryn", 4, "dl"], ["mjölk", 3, "dl"], ["kvarg", 3, "g"], ["chiafrön", 4, ""], ["banan|bananer", 0, "st"], ["kanel", 6, ""], ["salt", 6, ""], ["blåbär", 5, "dl"], ["ägg|ägg", 3, "st"], ["smör", 6, "g"], ["surdegsbröd", 1, "skiva"], ["hushållsost", 3, ""], ["gräslök", 0, ""], ["svartpeppar", 6, ""], ["keso", 3, ""], ["bakpulver", 6, ""], ["smör", 6, ""], ["turkisk yoghurt", 3, "dl"], ["skinka", 2, "g"], ["riven ost", 3, "g"], ["färsk spenat", 0, ""], ["riven kokos", 6, ""], ["kycklinglårfilé", 2, "g"], ["gul lök|gula lökar", 0, "st"], ["vitlök", 0, "klyfta"], ["färsk ingefära", 0, ""], ["röd currypasta", 4, ""], ["kokosmjölk", 4, "burk"], ["paprika|paprikor", 0, "st"], ["färsk spenat", 0, "g"], ["olivolja", 6, ""], ["jasminris", 4, "dl"], ["lime|lime", 0, "st"], ["färsk koriander", 0, ""], ["nötfärs", 2, "g"], ["tomatpuré", 6, ""], ["krossade tomater", 4, "burk"], ["kidneybönor", 4, "burk"], ["svarta bönor", 4, "burk"], ["spiskummin", 6, ""], ["rökt paprikapulver", 6, ""], ["chiliflakes", 6, ""], ["oregano", 6, ""], ["kakao, osötad", 6, ""], ["ris", 4, "dl"], ["crème fraiche", 3, "dl"], ["kycklingfilé", 2, "g"], ["penne", 4, "g"], ["soltorkade tomater (torkade, inte i olja)", 4, "g"], ["vispgrädde", 3, "dl"], ["parmesan", 3, "g"], ["morot|morötter", 0, "st"], ["lagerblad", 6, ""], ["spaghetti", 4, "g"], ["laxfilé", 2, "g"], ["potatis", 0, "g"], ["citron|citroner", 0, "st"], ["dill", 0, "knippe"], ["dijonsenap", 6, ""], ["broccoli", 0, "g"], ["malen kryddpeppar", 6, ""], ["japansk soja", 6, ""], ["vitpeppar", 6, ""], ["muskot", 6, ""], ["paprikapulver", 6, ""], ["vitlökspulver", 6, ""], ["chilipulver", 6, ""], ["majs", 5, "g"], ["tomat|tomater", 0, "st"], ["rödlök|rödlökar", 0, "st"], ["garam masala", 6, ""], ["gurkmeja", 6, ""], ["basmatiris", 4, "dl"], ["gurka|gurkor", 0, "st"], ["pitabröd|pitabröd", 1, "st"], ["vetemjöl", 6, "dl"], ["lasagneplattor", 4, "g"], ["högrev", 2, "g"], ["champinjoner", 0, "g"], ["köttbuljong", 6, ""], ["timjan", 6, ""], ["fläskytterfilé", 2, "g"], ["tagliatelle", 4, "g"], ["röda linser", 4, "dl"], ["fetaost", 3, "g"], ["persilja", 0, ""], ["sesamolja", 6, ""], ["vinäger", 6, ""], ["sesamfrön", 6, ""], ["salladslök", 0, ""], ["malen koriander", 6, ""], ["tortilla|tortillas", 1, "st"], ["senap", 6, ""], ["kycklingbuljong", 6, ""], ["haricots verts", 0, "g"], ["kapris", 6, ""], ["kycklingfärs", 2, "g"], ["röd chili|röda chili", 0, "st"], ["schalottenlök|schalottenlökar", 0, "st"], ["basilika", 0, "knippe"], ["gräddfil", 3, "dl"], ["ströbröd eller panko", 6, ""], ["passerade tomater", 4, "g"], ["mozzarella|mozzarella", 3, "st"], ["pasta", 4, "g"], ["basilika", 0, ""], ["kalamataoliver", 4, "g"], ["romansallad|romansallader", 0, "st"], ["salladslök", 0, "knippe"], ["malen kardemumma", 6, ""], ["mynta", 0, ""], ["lime|lime", 0, ""], ["dill", 0, ""], ["körsbärstomater", 0, "g"], ["zucchini|zucchini", 0, "st"], ["citrongräs", 0, ""], ["kaffirlimeblad (eller en lime till)", 0, ""], ["risnudlar", 4, "g"], ["sötpotatis|sötpotatisar", 0, "st"], ["curry", 6, ""], ["svarta oliver", 4, "g"], ["färsk rosmarin", 0, ""], ["polenta", 4, "dl"], ["sidfläsk", 2, "g"], ["isbergssallad|isbergssallader", 0, "st"], ["cheddar eller hushållsost", 3, "skiva"], ["surdegsfralla|surdegsfrallor", 1, "st"], ["saltgurka", 4, ""], ["sallad", 0, ""], ["ryggbiff eller nötstrimlor", 2, "g"], ["gröna ärter", 5, "g"], ["entrecôte", 2, "g"], ["torkad dragon", 6, ""], ["persilja", 0, "knippe"], ["lammfärs (eller nötfärs)", 2, "g"], ["aubergine|auberginer", 0, "st"], ["majsstärkelse (Maizena)", 6, ""], ["bulgur", 4, "dl"], ["grönsaksbuljong", 6, ""], ["gröna pepparkorn i lag", 4, ""], ["pappardelle", 4, "g"], ["kokta rödbetor", 0, "g"], ["makaroner", 4, "g"], ["torkad basilika", 6, ""], ["ricotta", 3, "g"], ["fläskkarré", 2, "g"], ["vitkål", 0, "g"], ["fläskfärs", 2, "g"], ["mynta", 0, "knippe"], ["färsk koriander", 0, "knippe"], ["fänkålsfrön", 6, ""], ["äggnudlar", 4, "g"], ["tahini", 4, ""], ["malen sichuanpeppar (om du vill)", 6, ""], ["pak choi", 0, "g"], ["torkade gula ärtor", 4, "g"], ["mejram", 6, ""], ["lingon utan socker", 5, "dl"], ["fläskkotlett|fläskkotletter", 2, "st"], ["torskfilé", 2, "g"], ["skalade räkor", 5, "g"], ["linguine", 4, "g"], ["edamamebönor", 5, "g"], ["matlagningsgrädde", 3, "dl"], ["fiskbuljong", 6, ""], ["sugarsnaps", 0, "g"], ["saffran (0,5 g påse)", 6, ""], ["arborioris", 4, "dl"], ["tonfisk i vatten", 4, "burk"], ["purjolök|purjolökar", 0, "st"], ["couscous", 4, "dl"], ["halloumi", 3, "paket"], ["kikärtor", 4, "burk"], ["fryst spenat", 5, "g"], ["rigatoni", 4, "g"], ["paneer", 3, "g"], ["färsk gnocchi", 3, "g"], ["lagrad ost", 3, "g"], ["torrjäst", 6, ""], ["grön chili|gröna chili", 0, "st"], ["fast tofu", 3, "g"], ["vita bönor", 4, "burk"], ["gurka|gurkor", 0, ""], ["kallrökt lax", 2, "g"], ["citron|citroner", 0, ""], ["keso", 3, "g"], ["hallon", 5, "dl"], ["rödlök|rödlökar", 0, ""], ["halloumi", 3, ""]];   // [vara "singular|plural", avdelning, enhet]
 const SHOP_SECS = ["Frukt och grönt", "Bröd", "Kött och fisk", "Mejeri", "Skafferi", "Frys", "Kolla hemma"], SHOP_HEMMA = 6;
+RX.push(...erSparade());   // 31 dec: egna recept (lr47)
 const RXM = Object.fromEntries(RX.map(r => [r.id, r]));
 const MENY_KEY = "gymschema.meny.v1", RXFAV_KEY = "gymschema.rxfav.v1", RXLOG_KEY = "gymschema.rxlog.v1", COOK_KEY = "gymschema.cook.v1", KYL_KEY = "gymschema.kyl.v1";
 const objOr = (v, d) => v && typeof v === "object" && !Array.isArray(v) ? v : d;
@@ -10362,7 +10397,7 @@ const MENY_KIND = {gym: "⚡ Gymdag – snabb", fre: "🎉 Fredag", helg: "☀�
 function menyKind(i){ return i === 4 ? "fre" : i === 6 ? "lada" : i === 5 ? "helg" : BY_DOW[(i + 1) % 7] ? "gym" : "vardag"; }
 function menyPort(i){ const s = menySet(); return Math.max(1, Math.min(12, s.pp + s.bx + (i === 6 ? s.sx : 0))); }
 function mulberry(a){ return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const DINNERS = RX.filter(r => r.c === "middag");
+const DINNERS = RX.filter(r => r.c === "middag" && !r.egen);
 function menyRecent(wk){
   const from = iso(addDays(parseIso(wk), -21)), out = {};
   rxLog.forEach(x => { if (x.d >= from && x.d < wk) out[x.id] = 1; });
@@ -10476,6 +10511,7 @@ function shopCollect(wk){
       if (it.days.indexOf(i) < 0) it.days.push(i);
       if (it.rx.indexOf(r.n) < 0) it.rx.push(r.n);
     });
+    (r.shx || []).forEach(x => { const key = x[0] + "|" + x[2]; let it = map[key]; if (!it){ it = map[key] = {key, nm: x[0], sec: x[1], u: x[2], a: 0, q: false, days: [], rx: []}; out.push(it); } if (x[3] == null) it.q = true; else it.a += x[3] * f; if (it.days.indexOf(i) < 0) it.days.push(i); if (it.rx.indexOf(r.n) < 0) it.rx.push(r.n); });   // egna recept: varor som inte finns i listan
   });
   // samma vara med och utan mängd (t.ex. persilja): slå ihop till den med mängd
   const res = [];
@@ -10576,8 +10612,8 @@ const KYL_ITEMS = (() => {
 })();
 function kylRank(){
   const have = kyl;
-  return DINNERS.map(r => {
-    const need = [], got = [];
+  return DINNERS.concat(RX.filter(r => r.egen && r.c === "middag")).map(r => {
+    const need = (r.shx || []).filter(x => x[1] !== SHOP_HEMMA).map(x => x[0]), got = [];
     r.sh.forEach(x => { const t = SHOP_T[x[0]]; if (t[1] === SHOP_HEMMA) return; const n = t[0]; if (have[n]){ if (got.indexOf(n) < 0) got.push(n); } else if (need.indexOf(n) < 0) need.push(n); });
     return {r, need, got};
   }).filter(x => x.got.length).sort((a, b) => a.need.length - b.need.length || b.got.length - a.got.length || a.r.m - b.r.m);
@@ -11697,7 +11733,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "31 dec 20.47" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "31 dec 21.06" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -13026,6 +13062,8 @@ const GU = [
     ["⚖️", "Väg med kameran", "Ta en bild på maten och få gram, deciliter och centimeter för varje sak, med kalorier och protein. Rättar sig efter det du vägt på riktigt.", "vikt/mat", "#koCard"],
     ["📏", "Mät i bilden", "Mät centimeter ur ett foto med ett kort eller ett A4 som skala. Fungerar utan nät och utan AI.", "vikt/mat", "#koCard"],
     ["🎙️", "Prata med kocken", "Prata medan du lagar mat: nästa steg, timers, mängder och frågor. Den ser det kameran ser när du slår på den.", "vikt/mat", "#koCard"],
+    ["🧊", "Fota kylen", "Ta en bild på kylen, frysen och skafferiet. Appen bockar i det den ser och visar middagarna du kan laga, med det som behöver ätas snart först.", "vikt/mat", "#koCard"],
+    ["📖", "Nytt recept", "Fota en kokbok eller en skärmdump, eller klistra in text. Det blir ett recept i appen med steg, timers, inköpslista och näring. Socker och annat du inte äter byts ut.", "vikt/mat", "#koCard"],
     ["🔊", "Rösten", "Byt telefonens röst mot en som låter som en människa. Den läser upp stegen, svarar i köket och säger till i passet.", "vikt/mat", "#koCard"],
     ["🔎", "Slå upp mat", "244 vanliga livsmedel med kalorier, protein, kolhydrater och fett per 100 g.", "vikt/mat", "#fmCard"],
     ["🥘", "Mina rätter", "Lagar du en stor gryta sparar du den en gång. Sedan räcker det att skriva 300 g och namnet.", "vikt/mat", "#fmCard"],
@@ -21302,6 +21340,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["31 dec", "Fota kylen, så visar appen vad du kan laga av det du har. Fota ett recept i en kokbok eller en skärmdump, så blir det steg i laga-läget och socker och annat byts ut.", ["Fota kylen", "Nytt recept"]],
   ["31 dec", "Prata med tränaren i Kör passet: säg ”tio på sextio”, så loggas setet och vilan startar. Säg ångra, byt övning, vila två minuter eller fråga vad du vill.", ["Prata med tränaren", "Rösten"]],
   ["31 dec", "Rösten: byt telefonens röst mot en som låter som en människa. Den används av kocken, i passet och när stegen läses upp. Den hör dig bättre också.", ["Rösten", "Prata med kocken"]],
   ["31 dec", "Köket: väg maten med kameran och få gram, deciliter och centimeter. Mät saker i bilden med ett kort som skala. Prata med kocken medan du lagar, så byter den steg, sätter timers och svarar på frågor.", ["Väg med kameran", "Mät i bilden", "Prata med kocken"]],
@@ -32291,6 +32330,7 @@ const KO_TOOLS = [
   {name: "vag", description: "Ta en bild med kameran och uppskatta gram, deciliter och centimeter för det som syns.", input_schema: {type: "object", properties: {vad: {type: "string", description: "vad som ska vägas, om det är känt"}}}},
   {name: "hitta_recept", description: "Sök bland appens recept på namn, råvara eller typ av mat.", input_schema: {type: "object", properties: {sok: {type: "string"}, max_minuter: {type: "integer"}}, required: ["sok"]}},
   {name: "laga", description: "Öppna ett av appens recept i laga-läget. Använd id från hitta_recept eller LÄGET.", input_schema: {type: "object", properties: {id: {type: "string"}, portioner: {type: "integer"}}, required: ["id"]}},
+  {name: "skapa_recept", description: "Skapa ett nytt recept när inget i appen passar och personen har sagt ja till idén. Det sparas bland Mina recept och öppnas i laga-läget.", input_schema: {type: "object", properties: {namn: {type: "string"}, emoji: {type: "string"}, portioner: {type: "integer"}, minuter: {type: "integer"}, ingredienser: {type: "array", items: {type: "string"}, description: "en per rad, till exempel 600 g kycklingfilé"}, steg: {type: "array", items: {type: "string"}}, kcal: {type: "number", description: "per portion"}, protein: {type: "number", description: "gram per portion"}}, required: ["namn", "portioner", "minuter", "ingredienser", "steg", "kcal", "protein"]}},
   {name: "logga_mat", description: "Lägg in mat i dagens dagbok. Bara när personen har sagt ja till just det.", input_schema: {type: "object", properties: {namn: {type: "string"}, gram: {type: "number"}, kcal: {type: "number", description: "kcal totalt"}, protein: {type: "number", description: "gram totalt"}, kolhydrater: {type: "number"}, fett: {type: "number"}}, required: ["namn", "kcal", "protein"]}}
 ];
 let KO = null, koT = [], koIv = 0;
@@ -32376,7 +32416,7 @@ function koStop(id){ const c = koCk(); if (c && c.t.some(t => t.id === id)){ c.t
 
 /* ----- det som behöver AI ----- */
 function koCtx(){
-  const r = koRx(), c = koCk(), t = new Date(), ti = iso(today()), L = ["LÄGET, klockan " + aiHM(t)]; if (r){ const f = c.n / r.p; L.push("Recept: " + r.n + ", " + c.n + " portioner, " + r.m + " minuter. En portion är " + r.nu.kcal + " kcal och " + r.nu.p + " g protein.", "Ingredienser för " + c.n + " portioner: " + r.ing.map(i => rxText(i, f)).join("; ") + ".", "Steg" + (c.n !== r.p ? " (mängderna i stegen är för " + r.p + " portioner)" : "") + ": " + r.st.map((s, i) => (i + 1) + ". " + s).join(" "), "Vi är på: " + (c.step === 0 ? "plocka fram allt" : c.step > r.st.length ? "klart" : "steg " + c.step) + "."); if (r.tip) L.push("Tips i receptet: " + r.tip); } else { L.push("Inget recept är öppet."); try { const m = menyFor(ti); if (m) L.push("Dagens middag enligt menyn: " + m.r.n + " (id " + m.r.id + ", " + m.n + " portioner)."); } catch(e){} }
+  const r = koRx(), c = koCk(), t = new Date(), ti = iso(today()), L = ["LÄGET, klockan " + aiHM(t)]; if (r){ const f = c.n / r.p; L.push("Recept: " + r.n + ", " + c.n + " portioner, " + r.m + " minuter. En portion är " + r.nu.kcal + " kcal och " + r.nu.p + " g protein.", "Ingredienser för " + c.n + " portioner: " + r.ing.map(i => rxText(i, f)).join("; ") + ".", "Steg" + (c.n !== r.p ? " (mängderna i stegen är för " + r.p + " portioner)" : "") + ": " + r.st.map((s, i) => (i + 1) + ". " + s).join(" "), "Vi är på: " + (c.step === 0 ? "plocka fram allt" : c.step > r.st.length ? "klart" : "steg " + c.step) + "."); if (r.tip) L.push("Tips i receptet: " + r.tip); } else { L.push("Inget recept är öppet."); const hm = erHemma(); if (hm) L.push(hm); try { const m = menyFor(ti); if (m) L.push("Dagens middag enligt menyn: " + m.r.n + " (id " + m.r.id + ", " + m.n + " portioner)."); } catch(e){} }
   const a = koAllT(); L.push(a.length ? "Timers: " + a.map(q => q.nm + " " + (q.left > 0 ? koLeft(q.left) + " kvar" : "klar")).join(", ") + "." : "Inga timers."); try { const T = foodTotals(ti), g = kcalGoal(ti).goal; L.push("Mat i dag: " + T.kcal + " av " + g + " kcal och " + T.p + " av " + PROT_GOAL + " g protein."); } catch(e){} return L.join("\n");
 }
 const koFrame = async () => { const v = $("koVid"); if (!KO || !KO.cam || !v || !v.videoWidth) return null; const s = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas"); c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s); c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); return canvasBlob(c, .82); };
@@ -32413,6 +32453,7 @@ async function koRun(n, a){
   if (n === "portioner"){ const p = Math.round(+a.antal); if (!c || !(p >= 1 && p <= 20)) return "Det gick inte."; c.n = p; ckSave(); if (ckOpenNow()) ckRender(); koPaint(); return "Nu gäller " + p + " portioner: " + r.ing.map(i => rxText(i, p / r.p)).join("; ") + "."; }
   if (n === "hitta_recept"){ const w = rxNorm(a.sok || "").split(/[^a-z0-9]+/).filter(x => x.length > 2), l = RX.map(x => { const h = rxNorm(x.n + " " + x.tags.join(" ") + " " + x.c), g = rxNorm(x.ing.map(i => i[2]).join(" ")); return [x, w.reduce((s, q) => s + (h.indexOf(q) >= 0 ? 3 : g.indexOf(q) >= 0 ? 1 : 0), 0)]; }).filter(x => x[1] > 0 && (!a.max_minuter || x[0].m <= a.max_minuter)).sort((p, q) => q[1] - p[1]).slice(0, 6); return l.length ? l.map(x => x[0].n + " (id " + x[0].id + ", " + x[0].m + " min, " + x[0].nu.kcal + " kcal, " + x[0].nu.p + " g protein)").join("; ") : "Inget recept i appen matchar."; }
   if (n === "laga"){ if (!RXM[a.id]) return "Det receptet finns inte."; ckStart(a.id, a.portioner || null); $("ckOv").hidden = true; KO.under = 0; koPaint(); return "Öppnat: " + RXM[a.id].n + ". Ingredienser: " + RXM[a.id].ing.map(i => rxText(i, ck.n / RXM[a.id].p)).join("; ") + "."; }
+  if (n === "skapa_recept") return erKock(a);
   if (n === "logga_mat"){ const k = +a.kcal, p = +a.protein; if (!(k >= 0 && k <= 5000 && p >= 0 && p <= 400)) return "Siffrorna ser fel ut."; foodDate = iso(today()); foodAdd({n: String(a.namn || "Mat"), g: a.gram > 0 ? a.gram : null, kcal: k, p}); const l = foodLog[foodDate], it = l[l.length - 1]; if (it){ if (a.kolhydrater >= 0) it.kh = Math.round(a.kolhydrater); if (a.fett >= 0) it.f = Math.round(a.fett); foodSave(); } return "Inlagt i dag."; }
   if (n === "vag"){ if (!KO.cam) await koCam(true); for (let i = 0; i < 12 && KO && KO.cam && !($("koVid") || {}).videoWidth; i++) await new Promise(z => setTimeout(z, 250)); const b = await koFrame(); if (!KO) return ""; if (!b) return "Kameran är inte igång. Be personen slå på kameran med knappen uppe till höger."; const v = await vgWeigh([b], {what: a.vad || "", rec: vgRec()}); if (!v.items.length) return "Hittar ingen mat på bilden. Be om en bild rakt ovanifrån, närmare."; v.ph = [{blob: b, url: URL.createObjectURL(b)}]; v.src = "laga"; v.skala = vgS.ref; if (KO.vag) KO.vag.ph.forEach(p => URL.revokeObjectURL(p.url)); KO.vag = v; koPaint(); return v.items.map(i => i.n + ": ungefär " + i.g + " g (mellan " + i.lo + " och " + i.hi + ")" + (i.dl != null ? ", " + fmt(i.dl, 1) + " dl" : "") + (i.rec && vgRec()[i.rec - 1] ? ", receptet säger " + vgRec()[i.rec - 1] : "")).join("; ") + "." + (v.ref ? "" : " Ingen säker skala i bilden, så det är en grov gissning."); }
   return "Okänt verktyg.";
@@ -32463,7 +32504,7 @@ document.addEventListener("visibilitychange", () => { const K = KO; if (!K) retu
 /* ----- knapparna: i laga-läget och på Mat ----- */
 ckHTML = (f => function(){ const h = f.apply(this, arguments), i = h.indexOf('<div class="ck-dots"'); return i < 0 ? h : h.slice(0, i) + '<div class="ko-row"><button type="button" class="btn sm" data-ko="open">' + KO_MIC + 'Prata med kocken</button><button type="button" class="btn sm ghost" data-vg="open" data-src="laga">' + AI_CAM + 'Väg</button></div>' + h.slice(i); })(ckHTML);
 renderVikt = rgAfter(renderVikt, () => {
-  if (kroppSeg !== "mat" || $("koCard")) return; const at = $("fmCard"); if (at) at.insertAdjacentHTML("afterend", '<div class="ko-two" id="koCard"><button type="button" class="bt-t" data-vg="open">' + AI_CAM + '<span><b>Väg med kameran</b><small>Gram, dl och cm ur en bild</small></span></button><button type="button" class="bt-t dark" data-ko="open">' + KO_MIC + '<span><b>Prata med kocken</b><small>Medan du lagar mat</small></span></button></div>');
+  if (kroppSeg !== "mat" || $("koCard")) return; const at = $("fmCard"); if (at) at.insertAdjacentHTML("afterend", '<div class="ko-two" id="koCard"><button type="button" class="bt-t" data-vg="open">' + AI_CAM + '<span><b>Väg med kameran</b><small>Gram, dl och cm ur en bild</small></span></button><button type="button" class="bt-t dark" data-ko="open">' + KO_MIC + '<span><b>Prata med kocken</b><small>Medan du lagar mat</small></span></button><button type="button" class="bt-t er-lag" data-kf="open">' + AI_CAM + '<span><b>Fota kylen</b><small>Vad kan du laga?</small></span></button><button type="button" class="bt-t er-lag" data-er="ny">' + AI_CAM + '<span><b>Nytt recept</b><small>Från bild eller text</small></span></button></div>');
 });
 try { Object.assign(Q17_OPEN, {"Prata med kocken": () => koOpen()}); } catch(e){}
 // Inställningarna och rättningarna följer med i backupen
@@ -32901,11 +32942,140 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 ssCardHTML = (f => function(){ const h = f.apply(this, arguments); try { if (readOnly || !trKan()) return h; const i = h.indexOf('<small class="fk-hint">'); return i < 0 ? h : h.slice(0, i) + '<button type="button" class="btn ghost tr-go" data-tr="start">' + KO_MIC + 'Kör och prata med tränaren</button>' + h.slice(i); } catch(e){ return h; } })(ssCardHTML);
 try { Object.assign(Q17_OPEN, {"Prata med tränaren": () => trVal()}); } catch(e){}
 
+/* ---------- Egna recept och Fota kylen (31 dec 2026, lr47) ---------- */
+// Nytt recept: fota en kokbok, en skärmdump eller en handskriven lapp, eller klistra in text. Claude gör om det till appens format och byter ut det som inte
+// äts här. Du kollar och sparar, och sedan fungerar det som alla andra recept: laga-läget, kocken, vågen, veckomenyn, inköpslistan och dagboken.
+// Fota kylen: Claude bockar i det den ser i "Vad har jag hemma?", så att middagarna du kan laga kommer överst, och kan hitta på en rätt av det.
+// Recepten ligger i telefonen och i backupen. Bilderna sparas aldrig.
+const erId = () => "egen_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), erEgna = () => RX.filter(r => r.egen), erSpara = () => store("gymschema.egnarecept.v1", {v: 1, l: erEgna().map(erRen)});
+const erRen = r => ({id: r.id, n: r.n, e: r.e, c: r.c, p: r.p, m: r.m, d: r.d, ing: r.ing, st: r.st, tip: r.tip, nu: r.nu, pt: r.pt, byt: r.byt, ts: r.ts});
+// Läses in innan resten av receptkoden startar, därför vanliga funktioner utan konstanter härifrån
+function erSparade(){ try { const v = store("gymschema.egnarecept.v1"); return v && Array.isArray(v.l) ? v.l.map(erFix).filter(Boolean) : []; } catch(e){ return []; } }
+function erUnit(u){
+  const t = rxNorm(u || "").replace(/\.$/, "").trim(), M = {"": "", st: "", styck: "", stycken: "", g: "g", gram: "g", kg: "kg", kilo: "kg", hg: "hg", hekto: "hg", ml: "ml", cl: "cl", dl: "dl", deciliter: "dl", l: "l", liter: "l", msk: "msk", matsked: "msk", matskedar: "msk", tsk: "tsk", tesked: "tsk", teskedar: "tsk", krm: "krm", kryddmatt: "krm", klyfta: "klyfta", klyftor: "klyfta", burk: "burk", burkar: "burk", paket: "paket", skiva: "skiva", skivor: "skiva", nave: "näve", navar: "näve", knippe: "knippe", knippen: "knippe", kruka: "kruka", krukor: "kruka", pase: "påse", pasar: "påse", cm: "cm"}; return Object.prototype.hasOwnProperty.call(M, t) ? M[t] : undefined;
+}
+function erFix(o){
+  const N = (v, lo, hi) => v != null && v !== "" && isFinite(+v) && +v >= lo && +v <= hi ? +v : null, S = (v, n) => String(v == null ? "" : v).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, n); if (!o || !S(o.n, 80) || !Array.isArray(o.ing) || !Array.isArray(o.st)) return null;
+  const ing = o.ing.map(i => Array.isArray(i) ? i : i && typeof i === "object" ? [i.a, i.u, i.n] : [null, "", i]).map(i => {
+    let n = S(i[2], 80), a = N(i[0], .01, 20000), u = erUnit(i[1]); if (!n) return null; if (u === undefined){ n = S(i[1], 20) + " " + n; u = ""; } if (a == null) return [null, "", n]; if (u === "hg"){ a *= 100; u = "g"; } if (u === "cl"){ a *= 10; u = "ml"; } if (u === "l" && a < 1){ a *= 10; u = "dl"; } if (u === "tsk" && a < .4){ a = Math.max(1, Math.round(a * 5)); u = "krm"; } if (u === "msk" && a < .4){ a *= 3; u = "tsk"; } return [+a.toFixed(3), u, n];
+  }).filter(Boolean).slice(0, 40), st = o.st.map(s => S(s, 600).replace(/^\d+[.)]\s*/, "")).filter(Boolean).slice(0, 30); if (!ing.length || !st.length) return null;
+  const nu = o.nu && typeof o.nu === "object" ? o.nu : {}, e = (/\p{Extended_Pictographic}\uFE0F?/u.exec(String(o.e || "")) || ["🍽️"])[0], V = k => Math.round(N(nu[k], 0, 6000) || 0), r = {id: /^egen_[a-z0-9]{4,30}$/.test(o.id) ? o.id : "egen_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n: S(o.n, 80), e, c: ["frukost", "middag", "mellan"].indexOf(o.c) >= 0 ? o.c : "middag", p: Math.max(1, Math.min(12, Math.round(+o.p) || 2)), m: Math.max(1, Math.min(1440, Math.round(+o.m) || 30)), d: S(o.d, 160) || "Eget recept.", ing, st, tags: ["Eget recept"], tip: S(o.tip, 260), nu: {kcal: V("kcal"), p: V("p"), f: V("f"), kh: V("kh"), fib: V("fib")}, pt: ["kyckling", "not", "flask", "fisk", "vego"].indexOf(o.pt) >= 0 ? o.pt : "vego", byt: (Array.isArray(o.byt) ? o.byt : []).map(x => S(x, 120)).filter(Boolean).slice(0, 8), egen: 1, ts: +o.ts || Date.now()};
+  if (r.m <= 30) r.tags.push("Snabb"); return erSh(r);
+}
+// Varorna kopplas till appens varulista, så att inköpslistan och "Vad har jag hemma?" känner igen dem. Resten följer med under sitt eget namn
+function erSh(r){
+  const NN = s => " " + rxNorm(String(s)).replace(/\(.*?\)/g, " ").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim() + " ", konv = (a, u, t) => { if (!t || a == null) return null; if (u === t) return a; if (t === "g" && u === "kg") return a * 1000; if (t === "dl"){ const f = {ml: .01, l: 10, msk: .15, tsk: .05}[u]; return f ? a * f : undefined; } if (t === "st" && u === "") return a; if (t === "burk" && u === "g") return Math.max(1, Math.round(a / 400)); return undefined; };
+  r.sh = []; r.shx = []; r.ing.forEach(i => {
+    const q = String(i[2]).split("|").map(NN); let bl = 0, C = []; SHOP_T.forEach((t, j) => { t[0].split("|").forEach(v => { const k = NN(v); if (k.length < 4 || k.length < bl || !q.some(x => x.indexOf(k) >= 0)) return; if (k.length > bl){ bl = k.length; C = []; } if (C.indexOf(j) < 0) C.push(j); }); });
+    if (!C.length){ const n = String(i[2]).split("|")[0]; if (!/^(vatten|salt|peppar)\b/i.test(n)) r.shx.push([n, /honung|peppar|olja|mjöl|buljong|vinäger|kanel|krydd|bikarbonat|jäst/i.test(n) ? SHOP_HEMMA : 4, i[1] || (i[0] != null ? "st" : ""), i[0]]); return; } const j = C.find(j => { const k = konv(i[0], i[1], SHOP_T[j][2]); return k !== undefined && (i[0] == null || k != null); }), b = j == null ? C[0] : j, k = konv(i[0], i[1], SHOP_T[b][2]); r.sh.push([b, k == null ? null : +k.toFixed(3)]);
+  }); return r;
+}
+function erRad(t){   // "1 1/2 dl ris" → [1.5, "dl", "ris"]
+  t = String(t).replace(/^[\s•*·–-]+/, "").replace(/\s+/g, " ").trim(); if (!t) return null; const B = {"½": .5, "¼": .25, "¾": .75, "⅓": .333, "⅔": .667}; t = t.replace(/^(\d+)\s+(\d)\/(\d)(?=\s)/, (m, a, b, c) => String(+a + b / c)).replace(/^(\d)\/(\d)(?=\s)/, (m, b, c) => String(b / c)).replace(/^(\d+)?\s*([½¼¾⅓⅔])/, (m, a, b) => String((+a || 0) + B[b]));
+  const m = /^(?:ca\.? |cirka |ungefär )?(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*(.*)$/i.exec(t); if (!m || !m[3]) return [null, "", t]; const a = +(m[2] || m[1]).replace(",", "."), w = m[3].split(" "), u = erUnit(w[0]); return u !== undefined && w.length > 1 && w[0] ? [a, u, w.slice(1).join(" ")] : [a, "", m[3]];
+}
+const erUt = i => { const n = String(i[2]).split("|"); return i[0] == null ? n[0] : fmt(i[0], 2) + " " + (i[1] ? i[1] + " " : "") + (!i[1] && i[0] > 1 && n[1] ? n[1] : n[0]); };
+function erNu(r){ try { const L = r.ing.filter(i => i[0] != null).map(i => fmParse(erUt(i))[0]), ok = L.filter(i => i && i.x && i.g > 0); if (!ok.length || ok.length < L.length * .6) return null; const s = fmSum(ok), f = k => Math.round(s[k] / r.p); return {kcal: f("kcal"), p: f("p"), kh: f("kh"), f: f("f"), fib: f("fib")}; } catch(e){ return null; } }
+
+/* ----- bilderna ----- */
+const erBlob = f => new Promise(z => { const i = new Image(), u = URL.createObjectURL(f); i.onload = () => { const s = Math.min(1, 1568 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(i.naturalWidth * s)); c.height = Math.max(1, Math.round(i.naturalHeight * s)); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); canvasBlob(c, .85).then(z); }; i.onerror = () => { URL.revokeObjectURL(u); toast("Kunde inte läsa bilden"); z(null); }; i.src = u; });
+function erValj(klar){ const g = $("erFil"); if (g) g.remove(); const i = document.createElement("input"); i.type = "file"; i.id = "erFil"; i.accept = "image/*"; i.multiple = true; i.hidden = true; document.body.appendChild(i); i.addEventListener("change", async () => { const L = Array.from(i.files || []).slice(0, 4); i.remove(); for (const f of L){ const b = await erBlob(f); if (b) klar({blob: b, url: URL.createObjectURL(b)}); } }); i.click(); }
+const erSlang = P => { if (P && P.ph) P.ph.forEach(p => URL.revokeObjectURL(p.url)); }, erTumme = (P, k) => P.ph.length ? '<div class="er-th">' + P.ph.map((p, i) => '<span><img src="' + p.url + '" alt="Bild ' + (i + 1) + '"><button type="button" data-' + k + '="bort" data-i="' + i + '" aria-label="Ta bort bild ' + (i + 1) + '">×</button></span>').join("") + '</div>' : "";
+const erBilder = async P => { const c = []; for (const p of P.ph) c.push({type: "image", source: {type: "base64", media_type: "image/jpeg", data: await fmB64(p.blob)}}); return c; };
+const erJson = t => { const a = t.indexOf("{"), z = t.lastIndexOf("}"); if (a < 0 || z <= a) return null; try { return JSON.parse(t.slice(a, z + 1)); } catch(e){ return null; } };
+const erNyckelHTML = () => '<div class="card ko-key"><b>Först behövs AI-nyckeln</b><p class="small">Det är Claude som läser bilden. Lägg in nyckeln en gång, så fungerar det här, vågen och coachen.</p><button type="button" class="btn sm" data-er="nyckel">Lägg in nyckeln</button></div>';
+
+/* ----- nytt recept ----- */
+const ER_REGLER = "Byt ut det som inte äts här: socker och sirap mot honung (ungefär tre fjärdedelar av mängden), rapsolja och margarin mot olivolja eller smör, och avokado, jordnötter, pumpafrön och alkohol mot det som ligger närmast i smak eller mot buljong. Skriv varje byte kort i byt, till exempel \"2 msk socker blev 1,5 msk honung\".";
+const ER_FORM = "Svara bara med JSON, inget annat: {\"ok\": true, \"n\": namn, \"e\": en emoji, \"c\": \"frukost\", \"middag\" eller \"mellan\", \"p\": portioner, \"m\": minuter totalt, \"d\": högst 12 ord om rätten, \"ing\": [[mängd som tal eller null, enhet, \"namn i singular|namn i plural\"]], \"st\": [steg], \"tip\": ett kort tips eller tom, \"pt\": \"kyckling\", \"not\", \"flask\", \"fisk\" eller \"vego\", \"nu\": {\"kcal\", \"p\", \"f\", \"kh\", \"fib\"} per portion, \"byt\": [byten]}. Enheter: g, kg, ml, dl, l, msk, tsk, krm, klyfta, burk, paket, skiva, näve, knippe, kruka, påse, eller tom för stycken. Plural behövs bara för stycken.";
+const ER_LAS = "Du gör om ett recept till en matlagningsapps format. Du får bilder av ett recept (kokbok, skärmdump eller handskrivet) eller text. Skriv på svenska vilket språk originalet än är på, och räkna om till svenska mått och celsius. Skriv stegen kort med egna ord, ett moment per steg, och behåll alla tider, temperaturer och mängder. Hitta inte på något som inte står där; är en mängd oläslig, skriv null och nämn det i tip. Kyckling och färs ska alltid bli genomstekta.\n\n" + ER_REGLER + "\n\n" + ER_FORM + " Går det inte att läsa ett recept: {\"ok\": false, \"varfor\": en kort mening på svenska}.";
+const ER_HITTA = "Du är en duktig hemmakock och hittar på en riktigt god middag av det som finns hemma. Använd helst bara det som står i listan plus basvaror: salt, peppar, vanliga kryddor, olivolja, smör, mjöl, buljong, soja, vinäger och honung. Högst två andra saker får behöva köpas, och skriv dem i tip som \"Köp: …\". Använd det som behöver ätas snart först. Rätten ska vara enkel, mätta och gå att laga utan specialredskap. Skriv stegen kort, ett moment per steg, med tider och temperaturer. Kyckling och färs ska vara genomstekta, 72 grader inuti. Använd aldrig socker (honung går bra), rapsolja, avokado, jordnötter, pumpafrön eller alkohol.\n\n" + ER_FORM;
+let ER = null; const erVisas = () => { const o = $("q17Ov"); return !!(ER && o && !o.hidden && q17Open === "nyrx"); };
+function erNytt(){ erSlang(ER); ER = {st: "val", ph: [], txt: "", fel: ""}; erPaint(true); }
+function erAndra(id){ const r = RXM[id]; if (!r || !r.egen) return; ER = {st: "form", ph: [], r, rader: r.ing.map(erUt), and: id, fel: ""}; erPaint(true); }
+async function erKor(content, sys, tillbaka){
+  const P = ER; P.st = "jobb"; P.fel = ""; P.ctl = typeof AbortController === "function" ? new AbortController() : null; erPaint();
+  try {
+    const c = typeof content === "function" ? await content() : content, r = await vgStream({model: VG_SMART, max_tokens: 9000, output_config: {effort: "medium"}, system: sys, messages: [{role: "user", content: c}]}, {signal: P.ctl && P.ctl.signal}); if (ER !== P) return; const o = erJson(r.t); if (o && o.ok === false) throw new Error(String(o.varfor || "Det gick inte att läsa något recept där.").slice(0, 160));
+    const x = o && erFix(Object.assign({}, o, {id: null, ts: Date.now()})); if (!x) throw new Error("Svaret gick inte att läsa. Försök igen."); P.r = x; P.rader = x.ing.map(erUt); P.st = "form"; erPaint(true);
+  } catch(e){ if (ER !== P) return; P.st = tillbaka || "val"; P.fel = e && e.name === "AbortError" ? "" : e.message || "Det gick inte just nu."; erPaint(); }
+}
+function erHTML(){
+  const P = ER, fel = P.fel ? '<p class="ro-f" role="alert">' + esc(P.fel) + '</p>' : "";
+  if (P.st === "jobb") return q17Top(P.hitta ? "Hittar på en rätt" : "Läser receptet") + '<div class="card er-j"><span class="er-sn" aria-hidden="true"></span><b>' + (P.hitta ? "Tittar på det du har" : "Läser och räknar om") + '</b><small>Brukar ta 15 till 30 sekunder.</small><button type="button" class="btn sm ghost" data-er="avbryt">Avbryt</button></div>' + erTumme(P, "x");
+  if (P.st === "form"){
+    const r = P.r, nu = r.nu.kcal ? r.nu : erNu(r) || r.nu; return q17Top(P.and ? "Ändra receptet" : P.hitta ? "Förslaget" : "Kolla receptet") + (P.and ? "" : '<p class="lead">' + (P.hitta ? "Gillar du det? Spara, så kan du laga det direkt." : "Stämmer mängderna och tiderna? Rätta här om något blev fel.") + '</p>') + (r.byt.length && !P.and ? '<div class="card er-byt"><b>Bytte ut</b><ul>' + r.byt.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>' : "") +
+      '<form class="card us-f er-f" id="erF" autocomplete="off"><label>Namn<input id="erN" maxlength="80" required value="' + esc(r.n) + '"></label><div class="er-3"><label>Portioner<input id="erP" inputmode="numeric" value="' + r.p + '"></label><label>Minuter<input id="erM" inputmode="numeric" value="' + r.m + '"></label><label>Sort<select id="erC">' + RX_CAT.filter(c => ["frukost", "middag", "mellan"].indexOf(c[0]) >= 0).map(c => '<option value="' + c[0] + '"' + (c[0] === r.c ? " selected" : "") + '>' + c[1].replace(" & matlåda", "") + '</option>').join("") + '</select></label></div>' +
+      '<label>Ingredienser, en per rad<textarea id="erI" rows="' + Math.min(14, r.ing.length + 1) + '" spellcheck="false">' + esc(P.rader.join("\n")) + '</textarea></label><label>Gör så här, ett steg per rad<textarea id="erS" rows="' + Math.min(16, r.st.length * 3 + 1) + '">' + esc(r.st.join("\n")) + '</textarea></label><div class="er-3"><label>kcal per portion<input id="erK" inputmode="numeric" value="' + (nu.kcal || "") + '"></label><label>Gram protein<input id="erR" inputmode="numeric" value="' + (nu.p || "") + '"></label></div>' + fel + '<button type="submit" class="btn">' + (P.and ? "Spara ändringen" : "Spara receptet") + '</button></form>' + (r.tip && !P.and ? '<div class="gm-tip">' + esc(r.tip) + '</div>' : "") + (P.hitta ? '<button type="button" class="btn ghost" data-er="igen">Hitta på något annat</button>' : "");
+  }
+  return q17Top("Nytt recept") + '<p class="lead">Fota en kokbok, en skärmdump eller en lapp, eller klistra in texten. Det blir steg i laga-läget, och socker och annat du inte äter byts ut.</p>' + (aiKey() ? "" : erNyckelHTML()) + erTumme(P, "er") + '<button type="button" class="btn' + (P.ph.length ? " ghost" : "") + ' er-b" data-er="foto">' + AI_CAM + (P.ph.length ? "En sida till" : "Fota eller välj bild") + '</button><label class="er-l">Eller klistra in texten<textarea id="erT" rows="5" placeholder="Klistra in receptet här">' + esc(P.txt) + '</textarea></label>' + fel +
+    '<button type="button" class="btn" data-er="las"' + (aiKey() ? "" : " disabled") + '>Läs in receptet</button><button type="button" class="exlink" data-er="sjalv">Skriv in det själv i stället</button><p class="small">Bilderna går till Claude med din egen nyckel och sparas inte. Kostar oftast under en halv krona.</p>';
+}
+function erPaint(top){ if (!ER) return; if (!top && !erVisas()) return; const t = $("erT"); if (t && ER.st === "val") ER.txt = t.value; const o = $("q17Ov"), y = !top && o ? o.scrollTop : 0; q17Sheet("nyrx", "Nytt recept", erHTML()); $("q17Ov").scrollTop = y; }
+function erSparaForm(){
+  const P = ER, v = i => (($(i) || {}).value || "").trim(), gamla = P.r, rad = v("erI").split("\n").map(s => s.trim()).filter(Boolean), ing = rad.map(t => { const j = P.rader.indexOf(t); return j >= 0 && gamla.ing[j] ? gamla.ing[j] : erRad(t); }).filter(Boolean), x = erFix(Object.assign(erRen(gamla), {id: P.and || gamla.id, n: v("erN"), p: num(v("erP")) || gamla.p, m: num(v("erM")) || gamla.m, c: v("erC"), ing, st: v("erS").split("\n"), nu: Object.assign({}, gamla.nu, {kcal: num(v("erK")) || 0, p: num(v("erR")) || 0})}));
+  if (!x){ P.fel = "Receptet behöver ett namn, minst en ingrediens och minst ett steg."; erPaint(); return; } if (!x.nu.kcal){ const n = erNu(x); if (n) x.nu = n; }
+  const g = RXM[x.id]; if (g){ delete g._h; delete g._b; Object.assign(g, x); } else { RX.push(x); RXM[x.id] = x; } erSpara(); erKat(); erSlang(P); ER = null; q17Close(); rxPage = null; rxOpen(x.id); toast(g ? "Ändringen är sparad" : "Receptet är sparat"); if (view === "vikt") foodRender();
+}
+function erTaBort(id){ const i = RX.findIndex(r => r.id === id && r.egen); if (i < 0) return; const n = RX[i].n; RX.splice(i, 1); delete RXM[id]; erSpara(); erKat(); if (typeof ck !== "undefined" && ck && ck.id === id) ckQuit(); rxView = null; rxSheet(true); toast(n + " är borttaget"); }
+function erHitta(){
+  if (!aiKey()){ toast("Lägg in AI-nyckeln först"); aiOpen(null); return; } const s = menySet(), n = Math.max(1, Math.min(8, s.pp + s.bx)), har = Object.keys(kyl).map(k => shopName(k, false)), ann = kfS.d && Date.now() - kfS.t < 3 * 864e5 ? kfS.annat : [], sn = kfSnart(); if (!har.length) return; let g = 800; try { g = Math.max(600, Math.min(1100, Math.round(kcalGoal(iso(today())).goal * .3 / 50) * 50)); } catch(e){}
+  const tag = ER && ER.tag || []; ER = {st: "jobb", ph: [], hitta: 1, tag, fel: ""}; erPaint(true); erKor([{type: "text", text: "Det här finns hemma: " + har.concat(ann).join(", ") + "." + (sn.length ? "\nBehöver ätas snart: " + sn.map(k => shopName(k, false)).join(", ") + "." : "") + "\nLaga för " + n + " portioner. Sikta på ungefär " + g + " kcal och minst 40 gram protein per portion." + (tag.length ? "\nInte någon av de här: " + tag.join(", ") + "." : "")}], ER_HITTA, "val");
+}
+
+/* ----- fota kylen ----- */
+let kfS = (() => { const v = store("gymschema.kylfoto.v1"), o = v && typeof v === "object" && !Array.isArray(v) ? v : {}, L = a => Array.isArray(a) ? a.map(String).slice(0, 20) : []; return {d: String(o.d || ""), t: +o.t || 0, n: +o.n || 0, annat: L(o.annat), snart: L(o.snart), osaker: L(o.osaker)}; })(), KF = null;
+const kfNamn = () => { const o = {}; KYL_ITEMS.forEach(g => g.items.forEach(n => { o[shopName(n, false)] = n; })); return o; }, kfSnart = () => Date.now() - kfS.t < 3 * 864e5 ? kfS.snart.filter(n => kyl[n]) : [], kfVisas = () => { const o = $("q17Ov"); return !!(KF && o && !o.hidden && q17Open === "kyl"); };
+const KF_SYS = () => "Du får bilder på en kyl, en frys, ett skafferi eller en köksbänk. Säg vilken mat som finns. Läs etiketterna. Gissa inte på sånt som inte syns.\n\nSvara bara med JSON, inget annat: {\"har\": [namn skrivna exakt som i LISTAN], \"annat\": [annan mat som syns men inte finns i listan, kort på svenska, högst 12], \"snart\": [namn ur har som ser ut att behöva ätas snart eller har ett kort datum], \"osaker\": [namn ur LISTAN som kanske syns]}. Kött och fisk där du inte ser vad det är hör till annat. Är det ingen mat på bilderna: {\"har\": [], \"annat\": [], \"snart\": [], \"osaker\": []}.\n\nLISTAN: " + Object.keys(kfNamn()).join("; ");
+function kfOpen(){ erSlang(KF); KF = {st: "foto", ph: [], fel: ""}; kfPaint(true); }
+function kfHTML(){
+  const P = KF; if (P.st === "jobb") return q17Top("Fota kylen") + '<div class="er-stor"><img src="' + P.ph[0].url + '" alt="Bilden på kylen"><span class="vg-scan" aria-hidden="true"></span></div><div class="card er-j"><b>Tittar efter vad du har</b><small>Brukar ta 10 till 20 sekunder.</small><button type="button" class="btn sm ghost" data-kf="avbryt">Avbryt</button></div>';
+  return q17Top("Fota kylen") + '<p class="lead">Öppna dörren helt och ta en bild. Fota gärna frysen och skafferiet också, upp till fyra bilder. Appen bockar i det den ser och visar vad du kan laga.</p>' + (aiKey() ? "" : erNyckelHTML()) + erTumme(P, "kf") + (P.fel ? '<p class="ro-f" role="alert">' + esc(P.fel) + '</p>' : "") + (P.ph.length < 4 ? '<button type="button" class="btn' + (P.ph.length ? " ghost" : "") + ' er-b" data-kf="foto">' + AI_CAM + (P.ph.length ? "En bild till" : "Ta en bild") + '</button>' : "") + (P.ph.length ? '<button type="button" class="btn" data-kf="kor"' + (aiKey() ? "" : " disabled") + '>Visa vad jag kan laga</button>' : "") + '<p class="small">Bilderna går till Claude med din egen nyckel och sparas inte. Kostar oftast under en halv krona.</p>';
+}
+function kfPaint(top){ if (!KF) return; if (!top && !kfVisas()) return; q17Sheet("kyl", "Fota kylen", kfHTML()); }
+async function kfKor(){
+  const P = KF; if (!P || !P.ph.length) return; P.st = "jobb"; P.fel = ""; P.ctl = typeof AbortController === "function" ? new AbortController() : null; kfPaint(true);
+  try {
+    const c = await erBilder(P); c.push({type: "text", text: "Vad finns det för mat?"}); const r = await vgStream({model: VG_SMART, max_tokens: 6000, output_config: {effort: "low"}, system: KF_SYS(), messages: [{role: "user", content: c}]}, {signal: P.ctl && P.ctl.signal}); if (KF !== P) return; const o = erJson(r.t); if (!o || !Array.isArray(o.har)) throw new Error("Svaret gick inte att läsa. Försök igen.");
+    const N = kfNamn(), low = {}; Object.keys(N).forEach(k => { low[rxNorm(k)] = N[k]; }); const ur = a => (Array.isArray(a) ? a : []).map(x => low[rxNorm(String(x)).trim()]).filter((x, i, l) => x && l.indexOf(x) === i), har = ur(o.har), txt = a => (Array.isArray(a) ? a : []).map(x => String(x).replace(/[<>]/g, "").trim().slice(0, 40)).filter(Boolean).slice(0, 12), annat = txt(o.annat); if (!har.length && !annat.length) throw new Error("Jag ser ingen mat på bilden. Ta en ny med dörren helt öppen och ljuset tänt.");
+    kyl = {}; har.forEach(n => { kyl[n] = 1; }); store(KYL_KEY, kyl); kfS = {d: iso(today()), t: Date.now(), n: har.length, annat, snart: ur(o.snart).filter(n => kyl[n]), osaker: ur(o.osaker).filter(n => !kyl[n]).slice(0, 8)}; store("gymschema.kylfoto.v1", kfS); erSlang(P); KF = null; q17Close(); rxView = null; rxPage = "kyl"; rxDay = null; rxSheet(true); toast("Bockade i " + har.length + (har.length === 1 ? " sak" : " saker"));
+  } catch(e){ if (KF !== P) return; P.st = "foto"; P.fel = e && e.name === "AbortError" ? "" : e.message || "Det gick inte just nu."; kfPaint(true); }
+}
+function kfKort(){
+  const h = '<button type="button" class="btn er-b" data-kf="open">' + AI_CAM + 'Fota kylen</button>'; if (!kfS.t || Date.now() - kfS.t > 2 * 864e5) return h; const sn = kfSnart(), os = kfS.osaker.filter(n => !kyl[n]); if (!sn.length && !os.length && !kfS.annat.length) return h;
+  return h + '<div class="card kf-r">' + (sn.length ? '<p><b>Ät snart:</b> ' + esc(sn.map(n => shopName(n, false)).join(", ")) + '</p>' : "") + (os.length ? '<p><b>Har du det här också?</b></p><div class="sp-chips">' + os.map(n => '<button type="button" data-kyl="' + esc(n) + '" aria-pressed="false">' + esc(shopName(n, true)) + '</button>').join("") + '</div>' : "") + (kfS.annat.length ? '<p class="small">Såg också: ' + esc(kfS.annat.join(", ")) + '</p>' : "") + '</div>';
+}
+
+/* ----- krokarna i receptbladet ----- */
+function erKat(){ const i = RX_CAT.findIndex(c => c[0] === "mina"), n = erEgna().length; if (n && i < 0) RX_CAT.splice(1, 0, ["mina", "Mina"]); else if (!n && i >= 0){ RX_CAT.splice(i, 1); if (rxCat === "mina") rxCat = "alla"; } }
+erKat();
+rxFiltered = (f => function(){ if (rxCat !== "mina") return f.apply(this, arguments); const w = rxNorm(rxQ).split(/\s+/).filter(Boolean); return erEgna().filter(r => (!rxQk.fav || rxFav[r.id]) && (!rxQk.snabb || r.m <= 30) && w.every(q => rxHay(r).indexOf(q) >= 0)).sort((a, b) => b.ts - a.ts); })(rxFiltered);
+rxListHTML = (f => function(){ const h = f.apply(this, arguments), i = h.indexOf('<input type="search" id="rxQ"'); return i < 0 ? h : h.slice(0, i) + '<button type="button" class="btn er-b" data-er="ny">' + AI_CAM + 'Nytt recept från bild eller text</button>' + h.slice(i); })(rxListHTML);
+rxDetailHTML = (f => function(r){ const h = f.apply(this, arguments); return r && r.egen ? h + (r.byt.length ? '<p class="small er-m">Bytt ut: ' + esc(r.byt.join(". ")) + '.</p>' : "") + '<div class="er-ln"><button type="button" class="exlink" data-er="andra" data-id="' + r.id + '">Ändra receptet</button><button type="button" class="exlink" data-er="slang" data-id="' + r.id + '">Ta bort</button></div>' : h; })(rxDetailHTML);
+kylHTML = (f => function(){ const h = f.apply(this, arguments), i = h.indexOf("</p>"); if (i < 0) return h; const L = h.match(/<button type="button" class="rx-row"[\s\S]*?<\/button>/g) || [], topp = L.length ? '<div class="sp-h er-h">' + (/kyl-ok/.test(L[0]) ? "Det här kan du laga nu" : "Närmast att laga") + '</div><div class="card rx-list">' + L.slice(0, 4).join("") + '</div><button type="button" class="btn ghost" data-er="hitta">Hitta på en rätt av det jag har</button>' : ""; return h.slice(0, i + 4) + kfKort() + topp + h.slice(i + 4); })(kylHTML);   // svaret överst, listan att bocka i under
+kylRank = (f => function(){ const l = f.apply(this, arguments), s = kfSnart(); if (!s.length) return l; const n = x => x.got.filter(g => s.indexOf(g) >= 0).length; return l.sort((a, b) => a.need.length - b.need.length || n(b) - n(a) || b.got.length - a.got.length || a.r.m - b.r.m); })(kylRank);
+q17Close = (f => function(){ const k = q17Open, r = f.apply(this, arguments); if (k === "nyrx" && ER){ if (ER.ctl) try { ER.ctl.abort(); } catch(e){} erSlang(ER); ER = null; } if (k === "kyl" && KF){ if (KF.ctl) try { KF.ctl.abort(); } catch(e){} erSlang(KF); KF = null; } if ((k === "nyrx" || k === "kyl") && $("rxOv") && !$("rxOv").hidden) document.documentElement.classList.add("noscroll"); return r; })(q17Close);
+document.addEventListener("click", e => {
+  const k = e.target.closest && e.target.closest("[data-kf]"); if (k){ const a = k.dataset.kf; if (a === "open") kfOpen(); else if (!KF) return; else if (a === "foto") erValj(p => { if (!KF || KF.ph.length > 3){ URL.revokeObjectURL(p.url); return; } KF.ph.push(p); KF.fel = ""; kfPaint(); }); else if (a === "bort"){ const p = KF.ph.splice(+k.dataset.i, 1)[0]; if (p) URL.revokeObjectURL(p.url); kfPaint(); } else if (a === "kor") kfKor(); else if (a === "avbryt" && KF.ctl) KF.ctl.abort(); return; }
+  const b = e.target.closest && e.target.closest("[data-er]"); if (!b) return; const a = b.dataset.er;
+  if (a === "ny") erNytt(); else if (a === "andra") erAndra(b.dataset.id); else if (a === "slang"){ if (b.dataset.sak){ erTaBort(b.dataset.id); return; } b.dataset.sak = "1"; b.textContent = "Tryck igen för att ta bort"; setTimeout(() => { if (b.isConnected){ delete b.dataset.sak; b.textContent = "Ta bort"; } }, 4000); } else if (a === "nyckel"){ q17Close(); aiOpen(null); } else if (a === "hitta") erHitta();
+  else if (!ER) return; else if (a === "foto") erValj(p => { if (!ER || ER.ph.length > 3){ URL.revokeObjectURL(p.url); return; } ER.ph.push(p); ER.fel = ""; erPaint(); }); else if (a === "bort"){ const p = ER.ph.splice(+b.dataset.i, 1)[0]; if (p) URL.revokeObjectURL(p.url); erPaint(); }
+  else if (a === "las"){ ER.txt = ($("erT") || {}).value || ""; if (!ER.ph.length && ER.txt.trim().length < 30){ ER.fel = "Fota receptet eller klistra in texten först."; erPaint(); return; } const P = ER; erKor(async () => (await erBilder(P)).concat({type: "text", text: (P.ph.length ? "Här är receptet" + (P.ph.length > 1 ? ", på flera bilder" : "") + "." : "Här är receptet.") + (P.txt.trim() ? "\n\n" + P.txt.trim().slice(0, 12000) : "")}), ER_LAS); }
+  else if (a === "sjalv"){ ER.st = "form"; ER.r = {id: erId(), n: "", e: "🍽️", c: "middag", p: 2, m: 30, d: "", ing: [], st: [], tip: "", nu: {}, pt: "vego", byt: [], ts: Date.now()}; ER.rader = []; ER.fel = ""; erPaint(true); } else if (a === "avbryt"){ if (ER.ctl) ER.ctl.abort(); } else if (a === "igen"){ ER.tag = (ER.tag || []).concat(ER.r.n); erHitta(); }
+});
+document.addEventListener("submit", e => { if (!e.target || e.target.id !== "erF") return; e.preventDefault(); if (ER) erSparaForm(); });
+try { Object.assign(Q17_OPEN, {"Nytt recept": () => erNytt(), "Fota kylen": () => kfOpen()}); } catch(e){}
+// Kocken kan hitta på ett recept under samtalet, spara det och öppna det i laga-läget
+function erKock(a){ const x = erFix({n: a.namn, e: a.emoji, c: "middag", p: a.portioner, m: a.minuter, ing: (Array.isArray(a.ingredienser) ? a.ingredienser : []).map(t => erRad(t)).filter(Boolean), st: Array.isArray(a.steg) ? a.steg : [], nu: {kcal: a.kcal, p: a.protein}, d: "Kocken hittade på det."}); if (!x) return "Receptet behöver ett namn, ingredienser och steg."; if (!x.nu.kcal){ const n = erNu(x); if (n) x.nu = n; } RX.push(x); RXM[x.id] = x; erSpara(); erKat(); ckStart(x.id, x.p); $("ckOv").hidden = true; if (KO) KO.under = 0; koPaint(); return "Sparat under Mina recept och öppnat i laga-läget: " + x.n + ", " + x.p + " portioner, " + x.st.length + " steg."; }
+const erHemma = () => { const n = Object.keys(kyl); return n.length && Date.now() - kfS.t < 4 * 864e5 ? "Hemma finns: " + n.map(k => shopName(k, false)).concat(kfS.annat).join(", ") + "." : ""; };
+const erExport = () => { const l = erEgna().map(erRen); return l.length ? {v: 1, l} : null; };
+function erImport(y){ try { if (!y || y.v !== 1 || !Array.isArray(y.l)) return 0; let n = 0; y.l.map(erFix).filter(Boolean).forEach(r => { if (RXM[r.id]) return; RX.push(r); RXM[r.id] = r; n = 1; }); if (n){ erSpara(); erKat(); } return n; } catch(e){ return 0; } }
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612312047, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202612312106, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -32937,7 +33107,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "31 dec 20.47", BUILD_NOTE = "Prata med tränaren i Kör passet: säg 10 på 60, så loggas setet";
+const BUILD = "31 dec 21.06", BUILD_NOTE = "Fota kylen och se vad du kan laga, eller fota ett recept så blir det steg i laga-läget";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
