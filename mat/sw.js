@@ -1,8 +1,8 @@
 // Bra mat: sparar appen i telefonen så att den öppnas utan nät. Sidan hämtas färsk när det går, så nya versioner kommer av sig själva.
 // Innehållet och bilderna sparas låsta, precis som de ligger här.
-const C = 'mat-skal-282ae4cb23', T = 'mat-last';
+const C = 'mat-skal-8f02eca17d', T = 'mat-last';
 const SKAL = ['./', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'fonts/caprasimo.woff2', 'fonts/figtree.woff2'];
-const LAST = ["data.enc?v=f84bba57b3", "s.enc?v=779bffe6b3", "l.enc?v=82e5bcf303"];
+const LAST = ["data.enc?v=7eddd87534", "s.enc?v=779bffe6b3", "l.enc?v=82e5bcf303"];
 const full = u => new URL(u, location.href).href;
 self.addEventListener('install', e => { e.waitUntil((async () => {
   const c = await caches.open(C), t = await caches.open(T);
