@@ -1,12 +1,12 @@
 // Allt bra: sparar appen i telefonen så att den öppnas utan nät. Sidan hämtas färsk när det går, så nya versioner kommer av sig själva.
 // Det privata innehållet och bilderna sparas låsta, precis som de ligger här.
-const C = 'bra-skal-cfec937c68', T = 'bra-last';
+const C = 'bra-skal-e3f306225a', T = 'bra-last';
 const SKAL = ['./', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'fonts/caprasimo.woff2', 'fonts/figtree.woff2'];
-const LAST = ["data.enc?v=e8f826a315", "s.enc?v=ce5587f668", "l.enc?v=53fb25c0eb"];
+const LAST = ["data.enc?v=0a7ef5cac0", "s.enc?v=ce5587f668", "l.enc?v=53fb25c0eb"];
 const full = u => new URL(u, location.href).href;
 self.addEventListener('install', e => { e.waitUntil((async () => {
   const c = await caches.open(C), t = await caches.open(T);
-  await Promise.all(SKAL.map(u => c.add(u).catch(() => {})));
+  await Promise.all(SKAL.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => {})));
   await Promise.all(LAST.slice(0, 2).map(async u => { if (!(await t.match(u))) await t.add(u).catch(() => {}); }));
   await self.skipWaiting();
 })()); });
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith(new URL('./', location.href).pathname)) return;
   if (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('/index.html')) {
-    e.respondWith(fetch(r).then(s => { if (s.ok) { const k = s.clone(); caches.open(C).then(c => c.put('./', k)); } return s; }).catch(() => caches.match('./')));
+    e.respondWith(fetch(r, {cache: 'no-cache'}).then(s => { if (s.ok) { const k = s.clone(); caches.open(C).then(c => c.put('./', k)); } return s; }).catch(() => caches.match('./')));
     return;
   }
   const lada = u.pathname.endsWith('.enc') ? T : C;

@@ -177,7 +177,7 @@ html.mork .sida .tillb .rund{box-shadow:0 0 0 1.5px #555}
 .akta b,.ruta b{display:block;font-size:18px;font-weight:800;margin-bottom:2px}
 .par{padding:12px 0;border-bottom:1.5px solid var(--linje)}
 .par b{display:block}
-.tidrad{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:9px 0}
+.tidrad{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;padding:9px 0}
 .tidrad time{font-weight:800;font-variant-numeric:tabular-nums}
 .produkt{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin:18px 0}
 .produkt img{width:96px;height:190px;object-fit:cover;border-radius:14px}
@@ -431,6 +431,40 @@ html.mork #toast{background:#fff;color:#000}
 .ackrad button{background:var(--yta);border-radius:18px;padding:12px 6px 8px;text-align:center}
 .ackrad b{font:400 25px/1 Capra,Georgia,serif}
 .ackrad svg{width:100%;max-width:124px;margin:4px auto 0}
+.arm{--ring:#F7B718;--linje:rgba(255,255,255,.3);margin:-8px -22px 22px;padding:2px 16px 24px;background:#141D44;color:#fff;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 0}
+.arm button{position:relative;display:grid;place-items:center;height:60px;font-weight:750;font-size:15.5px}
+.arm svg{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;transform:rotate(-90deg)}
+.arm span{position:relative}
+.arm .arnu span{color:#F7B718}
+.arm [aria-pressed=true]:before{content:"";position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px;border-radius:50%;background:#fff}
+.arm [aria-pressed=true] span{color:#141D44}
+.aret>h2{margin:30px 0 7px}
+.aret>h2.armh{font-size:44px;margin-top:30px}
+.aret>h3{margin:22px 0 4px}
+.aret>h3:first-of-type{margin-top:0}
+.aret>.rad{padding:12px 0}
+.aret>.rad .om{font-style:normal;font-weight:750;color:var(--ring)}
+.aret .mer .knr{margin:8px 0 6px}
+.kalrad{display:grid;grid-template-columns:56px minmax(0,1fr) 22px;gap:14px;align-items:center;width:100%;text-align:left;background:var(--yta);border-radius:20px;padding:12px 14px 12px 12px;margin-top:8px}
+.kalrad>span:nth-child(2) small{display:block;font-weight:700;color:var(--ring)}
+.kalrad>span:nth-child(2) b{display:block;font-size:18px;line-height:1.24;overflow-wrap:break-word}
+.kalrad>svg{width:22px;height:22px}
+.kalrad.paidag{width:calc(100% - 32px);margin:18px 16px 0}
+.kalb{width:56px;height:60px;border-radius:14px;background:#141D44;color:#fff;display:grid;grid-template-rows:auto 1fr;text-align:center;overflow:hidden}
+.kalb small{background:#C9471A;color:#fff;font-weight:750;font-size:13px;line-height:20px}
+.kalb b{font:400 29px/1 Capra;align-self:center}
+html.mork .kalb{background:#F2F1ED;color:#000}
+.tva2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 4px}
+.tva2 button{background:var(--c);color:var(--ink);border-radius:20px;padding:14px 15px 16px;display:grid;align-content:start;gap:3px}
+.tva2 .sp{width:54px;height:54px;margin:0 0 6px -4px}
+.tva2 small{color:inherit;opacity:.86;font-weight:650}
+.tva2 b{font:400 20px/1.1 Capra;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.nyttkort{position:relative;background:var(--c);color:var(--ink);padding:18px 64px 18px 22px}
+.nyttkn b{display:block;font:400 25px/1.05 Capra}
+.nyttkn span{display:block;margin-top:5px;line-height:1.34}
+.nyttkn em{display:inline-block;margin-top:9px;font-style:normal;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nyttkort .rund{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.16);color:#fff}
+@media (max-width:350px){.arm{padding:2px 8px 20px}.arm svg{width:50px;height:50px;margin:-25px}.arm button{height:54px;font-size:14.5px}.arm [aria-pressed=true]:before{width:38px;height:38px;margin:-19px}.tva2 b{font-size:18px}.aret>h2.armh{font-size:38px}}
 body{font-size:18px}
 #flikar div{grid-template-columns:1fr 1fr}
 #flikar button{font-size:14px}
@@ -851,6 +885,11 @@ function hej(){
   G.hejklar=()=>{S.sedd.hej=1;spara();stang()};
 }
 G.hem=()=>oppna('ark',()=>`<h2>Lägg appen på hemskärmen</h2>${(IOS?['Tryck på Dela, fyrkanten med pilen uppåt. Ser du den inte trycker du på de tre prickarna först.','Välj Lägg till på hemskärmen.','Öppna Bra mat därifrån.']:['Tryck på de tre prickarna i webbläsaren.','Välj Lägg till på startskärmen.','Öppna Bra mat därifrån.']).map((t,i)=>`<div class="tips"><i>${i+1}</i><span>${t}</span></div>`).join('')}`,{namn:'Lägg appen på hemskärmen'});
+/* ny version: letas upp när appen öppnas igen, och byts in när inget är öppet och inget skrivs */
+let nyV=0,lette=0;
+const bytV=()=>{if(!nyV||LAG.length||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')) return;nyV=0;location.reload()};
+const letaV=()=>{if(document.hidden||Date.now()-lette<12e4||!navigator.serviceWorker) return;lette=Date.now();navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
+setInterval(bytV,20000);
 /* ny dag, och en ny länk i samma flik */
 document.addEventListener('visibilitychange',()=>{if(!D||document.hidden) return;if(Vaken.vill) Vaken.pa();timerRad();if(!LAG.length&&ritadDag!==dagNu().iso&&FLIK==='mat') rita()});
 addEventListener('hashchange',()=>{const m=location.hash.match(/k=([\w-]{22})/);if(!m) return;if(m[1]!==NYCKEL){location.reload();return}const r=djupRatt();if(r&&D){history.replaceState({lag:0},'',adress());stangAlla();RATT(r)&&visaRatt(r)}});
@@ -858,7 +897,7 @@ addEventListener('hashchange',()=>{const m=location.hash.match(/k=([\w-]{22})/);
   lasIn();satTema();const m=location.hash.match(/k=([\w-]{22})/);let k=m?m[1]:'';if(!k) try{k=localStorage.getItem(LK)||''}catch(e){}
   if(!crypto.subtle){visaLas('nät');return}
   k?oppnaApp(k):visaLas();
-  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) {let hade=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hade){hade=true;return}nyV=1;bytV()});navigator.serviceWorker.register('sw.js').catch(()=>{});document.addEventListener('visibilitychange',letaV);setInterval(letaV,18e5)}
 })();
 </script>
 </body>

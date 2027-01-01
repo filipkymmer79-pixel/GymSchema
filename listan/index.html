@@ -420,7 +420,7 @@ const Ordnare = (function () {
   const karna = s => [...new Set(ord(s).filter(w => !STOPP.has(w)))].sort().join(' '), exakt = (a, b) => rena(a) === rena(b) || (!!karna(a) && karna(a) === karna(b));
   return {ladda, dela, nycklar, plats, lika, exakt, rena};
 })();
-const FIL = 'data.enc?v=8db1e2d833';
+const FIL = 'data.enc?v=f49e34caa5';
 const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const LS = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};

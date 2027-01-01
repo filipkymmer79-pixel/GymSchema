@@ -1325,8 +1325,11 @@ function poangArk(){
     '<div class="kort"><h2>Så får du poäng</h2>' + rader.map(r => '<div class="prow"><span><b style="font-weight:800">' + r[0] + '</b><small>' + r[2] + '</small></span><b>' + r[1].toLocaleString("sv-SE") + ' p</b></div>').join("") + '</div>' +
     '<div class="kort"><h2>Märken</h2><p class="lead">' + har.length + ' av ' + MARKEN.length + '</p><div class="marken">' + MARKEN.map(m => '<div class="marke' + (har.indexOf(m[0]) >= 0 ? '' : ' last') + '"><i aria-hidden="true">' + m[1] + '</i>' + esc(m[2]) + '</div>').join("") + '</div></div>');
 }
+// Det som är bockat, bokat och skrivet i planen, som en kod att klistra in i Allt bra
+const bockKod = () => "PRIME1." + btoa(Array.from(new TextEncoder().encode(JSON.stringify({v: 1, resa: S.resa, hem: S.hem, bok: S.bok})), c => String.fromCharCode(c)).join("")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 function merArk(){
   ark(toppHTML("Mer") + '<div class="kort"><h2>Poäng och märken</h2><p class="lead">Nivåerna går som en bergsbestigning – från Foten till Toppen.</p><button type="button" class="knapp ljus" data-a="poang">Visa poängen</button></div>' +
+    '<div class="kort"><h2>Allt bra</h2><p class="lead">Allt härifrån finns nu i Allt bra. Ta med det du har bockat av, så slipper du göra det igen.</p><button type="button" class="knapp" data-a="bockar">Kopiera mina bockar</button></div>' +
     '<div class="kort"><h2>Backup</h2><p class="lead">Allt du fyller i sparas bara i den här telefonen. Spara en backup ibland – till exempel i Filer.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knapp" data-a="backup">Spara backup</button><label class="knapp ljus" style="cursor:pointer">Läs in backup<input id="lasIn" type="file" accept="application/json,.json" class="dold"></label></div></div>' +
     '<div class="kort"><h2>Kalendern</h2><p class="lead">Påminnelserna i telefonens kalender.</p><button type="button" class="knapp ljus" data-a="ics">Lägg in i kalendern</button></div>' +
     '<div class="kort"><h2>GymSchema</h2><p class="lead">Träningen – Bruce Lee, Batman-fysiken och klubben – ligger i GymSchema.</p><a class="knapp ljus" href="../">Öppna GymSchema</a></div>' +
@@ -1544,6 +1547,7 @@ function gor(a, b){
   if (a === "ics"){ dela(new Blob([ics()], {type: "text/calendar"}), "prime-paminnelser.ics", "text/calendar", "Prime i kalendern"); return; }
   if (a === "poang"){ poangArk(); return; }
   if (a === "mer"){ rensaKlick = false; merArk(); return; }
+  if (a === "bockar"){ const k = bockKod(), ok = () => toast("Kopierat. Öppna Allt bra och klistra in under Hela planen."); (navigator.clipboard ? navigator.clipboard.writeText(k) : Promise.reject()).then(ok, () => { const t = document.createElement("textarea"); t.value = k; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); let gick = false; try { gick = document.execCommand("copy"); } catch(e){} t.remove(); gick ? ok() : toast("Det gick inte att kopiera"); }); return; }
   if (a === "backup"){ dela(new Blob([JSON.stringify(S)], {type: "application/json"}), "prime-backup-" + idag() + ".json", "application/json", "Prime backup"); return; }
   if (a === "rensa"){ if (!rensaKlick){ rensaKlick = true; merArk(); return; } metroStopp(); S = norm(null); spara(); rensaKlick = false; kandNiva = kandaMarken = null; valdDag = null; veckaOff = 0; stang(); rita(); toast("Allt är rensat"); return; }
   if (a === "egenNy"){ egenArk(); return; }
