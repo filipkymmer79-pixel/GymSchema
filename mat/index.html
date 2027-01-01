@@ -335,7 +335,7 @@ html.mork .dra{background:#F7B718;color:#000}
 .ringrad{display:grid;gap:8px;margin-top:14px}
 .ringrad a{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-decoration:none;font-weight:650;line-height:1.25;border-radius:18px;background:rgba(255,255,255,.14);padding:11px 16px}
 .ringrad a b{font:400 25px/1 Capra}
-.vb-bild{width:min(300px,76vw);height:min(300px,76vw);animation:zoom 7s linear both}
+.vb-bild{width:min(300px,76vw,34vh);height:min(300px,76vw,34vh);animation:zoom 7s linear both}
 @keyframes zoom{from{transform:scale(.94)}to{transform:scale(1.06)}}
 .byte{animation:byte .6s both}
 @keyframes byte{from{opacity:0;transform:translateY(14px)}}
@@ -348,6 +348,8 @@ html.mork .dra{background:#F7B718;color:#000}
 .tva.rorl img+img{animation:blink 1.8s steps(1) infinite}
 @keyframes blink{0%{opacity:0}50%{opacity:1}}
 .nedr{font:400 92px/.9 Capra;font-variant-numeric:tabular-nums}
+@media (max-height:640px){.nedr{font-size:60px}}
+@media (max-height:600px){.tva{width:min(200px,29vh)}.skarm .stort{font-size:22px}}
 .ovk{display:grid;grid-template-columns:104px 1fr auto;gap:15px;align-items:center;width:100%;padding:12px 0;border-bottom:1.5px solid var(--linje)}
 .ovk img{width:104px;height:84px;object-fit:cover;border-radius:14px}
 .ovk b{display:block;font-size:18.5px;line-height:1.2}
@@ -536,7 +538,7 @@ body{font-size:18px}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=23a427a16b", "s": "s.enc?v=779bffe6b3", "l": "l.enc?v=82e5bcf303"};
+const FIL={"data": "data.enc?v=2d42ed6120", "s": "s.enc?v=ebeac5b28e", "l": "l.enc?v=9f27a03f51"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='mat.v1',LK='mat.k';
