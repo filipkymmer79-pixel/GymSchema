@@ -6890,6 +6890,12 @@ a.btn,a.btn:hover{text-decoration:none}
 @media (max-width:350px){.er-3{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.er-sn{animation-duration:3s}}
 .er-h{margin-bottom:-6px}
+/* ---------- Känsla i rösten (1 jan 2027, lr48) ---------- */
+.ro-ka{display:grid;gap:11px}
+.ro-ka>b{font-size:17px}
+:root.ny[data-theme] .ro-ka .seg,.ro-ka .seg{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);box-shadow:none}
+.ro-ka .seg button{min-height:44px;font-size:15px}
+.ro-ka .small{margin:0}
 </style>
 
 <div class="app">
@@ -11733,7 +11739,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "31 dec 21.06" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "1 jan 14.52" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -13064,7 +13070,7 @@ const GU = [
     ["🎙️", "Prata med kocken", "Prata medan du lagar mat: nästa steg, timers, mängder och frågor. Den ser det kameran ser när du slår på den.", "vikt/mat", "#koCard"],
     ["🧊", "Fota kylen", "Ta en bild på kylen, frysen och skafferiet. Appen bockar i det den ser och visar middagarna du kan laga, med det som behöver ätas snart först.", "vikt/mat", "#koCard"],
     ["📖", "Nytt recept", "Fota en kokbok eller en skärmdump, eller klistra in text. Det blir ett recept i appen med steg, timers, inköpslista och näring. Socker och annat du inte äter byts ut.", "vikt/mat", "#koCard"],
-    ["🔊", "Rösten", "Byt telefonens röst mot en som låter som en människa. Den läser upp stegen, svarar i köket och säger till i passet.", "vikt/mat", "#koCard"],
+    ["🔊", "Rösten", "Byt telefonens röst mot en som låter som en människa och kan skratta, sucka och viska. Välj röst, hur mycket känsla och om tränaren ska vara kompis, peppig eller sträng.", "vikt/mat", "#koCard"],
     ["🔎", "Slå upp mat", "244 vanliga livsmedel med kalorier, protein, kolhydrater och fett per 100 g.", "vikt/mat", "#fmCard"],
     ["🥘", "Mina rätter", "Lagar du en stor gryta sparar du den en gång. Sedan räcker det att skriva 300 g och namnet.", "vikt/mat", "#fmCard"],
     ["🥦", "Veckan i mat", "Snittet per dag, bra källor du ätit och hur mycket du gör av med på riktigt.", "vikt/mat", "#fmCard"],
@@ -21340,6 +21346,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["1 jan", "Känsla i rösten: kocken och tränaren kan skratta, sucka och viska. Välj hur mycket, och om tränaren ska vara kompis, peppig eller sträng.", ["Rösten", "Prata med tränaren"]],
   ["31 dec", "Fota kylen, så visar appen vad du kan laga av det du har. Fota ett recept i en kokbok eller en skärmdump, så blir det steg i laga-läget och socker och annat byts ut.", ["Fota kylen", "Nytt recept"]],
   ["31 dec", "Prata med tränaren i Kör passet: säg ”tio på sextio”, så loggas setet och vilan startar. Säg ångra, byt övning, vila två minuter eller fråga vad du vill.", ["Prata med tränaren", "Rösten"]],
   ["31 dec", "Rösten: byt telefonens röst mot en som låter som en människa. Den används av kocken, i passet och när stegen läses upp. Den hör dig bättre också.", ["Rösten", "Prata med kocken"]],
@@ -32343,7 +32350,7 @@ const koCut = t => (koClean(t).match(/[^.!?…]+(?:[.!?…]+(?=\s|$)|$)/g) || []
 function koPush(t){ if (!KO) return; koCut(t).forEach(x => { KO.q.push(x); if (KO.talk && !KO.rl && KO.q.length < 3) roFor(x); }); koNext(); }
 function koNext(){
   const K = KO; if (!K) return; if (K.rl){ while (K.q.length) K.rl.sag(K.q.shift()); if (!K.more) K.rl.slut(); return; } if (K.talk) return; const t = K.q.shift(); if (!t){ if (K.more){ K.st = "tank"; koLive(); return; } const f = K.then; K.then = null; if (f) f(); return; }
-  if (!K.mute && roReady()){ koRo(t); return; } if (!("speechSynthesis" in window) || K.mute){ koNext(); return; } const u = new SpeechSynthesisUtterance(t); u.lang = "sv-SE"; if (svVoice) u.voice = svVoice; u.rate = 1.05; K.talk = u; K.st = "prat"; let d = 0; const end = () => { if (d) return; d = 1; clearTimeout(w); if (KO !== K || K.talk !== u) return; K.talk = null; koNext(); }; u.onend = end; u.onerror = end;
+  if (!K.mute && roReady()){ koRo(t); return; } if (!("speechSynthesis" in window) || K.mute){ koNext(); return; } if (!roUtan(t)){ koNext(); return; } const u = new SpeechSynthesisUtterance(roUtan(t)); u.lang = "sv-SE"; if (svVoice) u.voice = svVoice; u.rate = 1.05; K.talk = u; K.st = "prat"; let d = 0; const end = () => { if (d) return; d = 1; clearTimeout(w); if (KO !== K || K.talk !== u) return; K.talk = null; koNext(); }; u.onend = end; u.onerror = end;
   const w = setTimeout(() => { try { speechSynthesis.cancel(); } catch(e){} end(); }, 4000 + t.length * 120); try { speechSynthesis.speak(u); } catch(e){ end(); } koLive();
 }
 function koHush(){ const K = KO; if (!K) return; if (K.talk && K.talk.stopp) K.talk.stopp(); K.q = []; K.then = null; K.more = false; K.talk = null; K.rl = null; K.ai = 0; try { speechSynthesis.cancel(); } catch(e){} }
@@ -32428,7 +32435,7 @@ async function koAsk(t){
   try {
     const img = await koFrame(), b64 = img ? await fmB64(img) : ""; if (dead()) return;
     K.ms.push({role: "user", content: (img ? [{type: "image", source: {type: "base64", media_type: "image/jpeg", data: b64}}] : []).concat({type: "text", text: t})}); K.ms = koTrim(K.ms); cur.n = K.ms.length - 1;
-    const ctl = K.ctl = typeof AbortController === "function" ? new AbortController() : null, model = img || K.m ? VG_SMART : VG_SNABB, sys = [{type: "text", text: K.m ? K.m.sys : KO_SYS}, {type: "text", text: K.m ? K.m.ctx() : koCtx()}]; K.more = true; K.then = koEfter();
+    const ctl = K.ctl = typeof AbortController === "function" ? new AbortController() : null, model = img || K.m ? VG_SMART : VG_SNABB, sys = [{type: "text", text: (K.m ? K.m.sys : KO_SYS) + roRegiSys()}, {type: "text", text: K.m ? K.m.ctx() : koCtx()}]; K.more = true; K.then = koEfter();
     const onT = d => { if (dead()) return; cur.all += d; buf += d; K.live = cur.all; const m = /^([\s\S]*[.!?…])\s+(?=\S)/.exec(buf); if (m){ buf = buf.slice(m[0].length); koPush(m[1]); } koLive(); };
     for (let n = 0; n < 5; n++){
       const r = await vgStream({model, max_tokens: img || K.m ? 4000 : 2000, output_config: {effort: "low"}, system: sys, tools: K.m ? K.m.tools : KO_TOOLS, messages: K.ms}, {onT, signal: ctl && ctl.signal}); if (dead()) return;
@@ -32442,7 +32449,7 @@ async function koAsk(t){
 // frågan som pågick tas bort ur samtalet, men det som hann sägas ligger kvar
 function koUndo(){ const K = KO, c = K && K.cur; if (!c) return; K.cur = null; K.ctl = null; K.live = ""; if (c.n >= 0) K.ms.length = Math.min(K.ms.length, c.n); if (c.all.trim()){ K.ms.push({role: "user", content: [{type: "text", text: c.q}]}, {role: "assistant", content: [{type: "text", text: c.all.trim()}]}); K.log.push(["ko", koTidy(c.all) + " …"]); } }
 function koAbort(){ const K = KO; if (!K) return; K.run = (K.run || 0) + 1; if (K.ctl) try { K.ctl.abort(); } catch(e){} koUndo(); koHush(); }
-const koTidy = t => String(t || "").replace(/\*\*|__|`/g, "").replace(/\s+/g, " ").trim();
+const koTidy = t => roUtan(String(t || "").replace(/\*\*|__|`/g, ""));
 // de äldsta frågorna släpps, och bara den senaste bilden skickas med
 function koTrim(m){ let l = m.slice(-24); while (l.length && !(l[0].role === "user" && l[0].content.some(b => b.type === "text"))) l = l.slice(1); const last = l.length - 1; return l.map((x, i) => ({role: x.role, content: x.content.filter(b => b.type !== "thinking" && b.type !== "redacted_thinking").map(b => b.type === "image" && i !== last ? {type: "text", text: "(en bild ur kameran)"} : b)})).filter(x => x.content.length); }
 async function koRun(n, a){
@@ -32520,22 +32527,22 @@ function vgImport(y){ try { if (!y || y.v !== 1 || !y.s) return 0; const s = y.s
 // - Öronen: Scribe i stället för Safaris taligenkänning, som går sönder i iOS 26.6 och 27 (bugs.webkit.org 321436).
 // Ljudet spelas genom WebAudio och inte genom <audio>, för ett uppspelat <audio> gör Safaris öron döva i iOS 26.6.
 const RO_KEY = "gymschema.rost.key", RO_ST = "gymschema.rost.v1", RO_API = "https://api.elevenlabs.io/", RO_WS = "wss://api.elevenlabs.io/v1/";
-const RO_FIN = "eleven_v4", RO_LIVE = "eleven_v4_turbo", RO_SNABB = "eleven_flash_v2_5", RO_HZ = 24000, RO_HEJ = "Hej! Nu är det jag som pratar i appen. Säg till när du vill laga mat eller träna.";
+const RO_FIN = "eleven_v4", RO_LIVE = "eleven_v4_turbo", RO_SNABB = "eleven_flash_v2_5", RO_HZ = 24000;
 const RO_FEL = {
   nyckel: "Nyckeln fungerar inte. Kopiera den igen från ElevenLabs.", ratt: "Nyckeln saknar en rättighet. Slå på Text to Speech, Speech to Text och Voices för nyckeln hos ElevenLabs.",
   slut: "Tecknen på ditt ElevenLabs-konto är slut. Telefonens röst tar över så länge.", betal: "Den rösten kräver ett betalkonto hos ElevenLabs. Välj en annan.", rost: "Rösten finns inte kvar på ditt konto. Välj en annan.",
   sparr: "ElevenLabs har spärrat gratiskontot tillfälligt. Stäng av VPN om du har det.", vanta: "ElevenLabs har mycket att göra. Försök igen om en stund.", nat: "Ingen kontakt med ElevenLabs. Kolla nätet.", server: "ElevenLabs svarar inte just nu.", tid: "Rösten tog för lång tid att hämta. Kolla nätet.", ljud: "Telefonen spelade inte upp ljudet. Tryck en gång till.", fel: "Rösten gick inte att hämta."
 };
-let roS = (() => { const v = store(RO_ST), o = v && typeof v === "object" && !Array.isArray(v) ? v : {}; return {vid: String(o.vid || ""), vn: String(o.vn || ""), fran: String(o.fran || ""), mod: o.mod === RO_SNABB ? RO_SNABB : "", pass: o.pass === 0 ? 0 : 1, oron: o.oron === 0 ? 0 : 1, stt: o.stt === 0 ? 0 : 1, enkel: o.enkel ? 1 : 0, nej: o.nej ? 1 : 0, sagt: String(o.sagt || "")}; })();
+let roS = (() => { const v = store(RO_ST), o = v && typeof v === "object" && !Array.isArray(v) ? v : {}; return {vid: String(o.vid || ""), vn: String(o.vn || ""), fran: String(o.fran || ""), mod: o.mod === RO_SNABB ? RO_SNABB : "", pass: o.pass === 0 ? 0 : 1, oron: o.oron === 0 ? 0 : 1, stt: o.stt === 0 ? 0 : 1, enkel: o.enkel ? 1 : 0, kansla: o.kansla === 0 || o.kansla === 1 ? o.kansla : 2, fast: o.fast ? 1 : 0, nej: o.nej ? 1 : 0, sagt: String(o.sagt || "")}; })();
 let roNu = null, roMic = null, roTokP = null, roDbP = null;
 const roNed = {tts: 0, live: 0, stt: 0}, roMem = new Map(), roVan = new Map();
 const roKey = () => { try { return localStorage.getItem(RO_KEY) || ""; } catch(e){ return ""; } }, roSave = () => store(RO_ST, roS), roNet = () => navigator.onLine !== false;
 const roReady = () => !!(roKey() && roS.vid && Date.now() > roNed.tts && audio && audio.state !== "closed");
 const roOra = () => !!(roKey() && roS.oron && roS.stt && roNet() && Date.now() > roNed.stt && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.WebSocket);
 const roErr = (kod, t) => Object.assign(new Error(RO_FEL[kod] || RO_FEL.fel), {kod, raw: String(t || "")});
-const roKod = (s, t) => /permission/i.test(t) ? "ratt" : /quota|insufficient_credits|character_limit|credits? (left|remaining)/i.test(t) ? "slut" : /unusual_activity/i.test(t) ? "sparr" : /paid_plan|payment|free_users|subscription|upgrade|feature_not_available|library voice/i.test(t) || s === 402 ? "betal" : /voice_not_found|voice[^"]{0,60}not (found|exist)/i.test(t) ? "rost" : /invalid_api_key|missing_api_key|unauthorized|authentic/i.test(t) || s === 401 ? "nyckel" : /model|language/i.test(t) && s < 500 ? "modell" : s === 429 || /too_many|system_busy|rate_limit/i.test(t) ? "vanta" : s >= 500 ? "server" : "fel";
+const roKod = (s, t) => /stability/i.test(t) && s < 500 ? "stab" : /permission/i.test(t) ? "ratt" : /quota|insufficient_credits|character_limit|credits? (left|remaining)/i.test(t) ? "slut" : /unusual_activity/i.test(t) ? "sparr" : /paid_plan|payment|free_users|subscription|upgrade|feature_not_available|library voice/i.test(t) || s === 402 ? "betal" : /voice_not_found|voice[^"]{0,60}not (found|exist)/i.test(t) ? "rost" : /invalid_api_key|missing_api_key|unauthorized|authentic/i.test(t) || s === 401 ? "nyckel" : /model|language/i.test(t) && s < 500 ? "modell" : s === 429 || /too_many|system_busy|rate_limit/i.test(t) ? "vanta" : s >= 500 ? "server" : "fel";
 // Efter ett fel vilar tjänsten en stund, och under tiden används telefonens egen röst och egna öron
-function roFail(kod, vad){ vad = vad || "tts"; roNed[vad] = Date.now() + ({nat: 45e3, tid: 60e3, vanta: 30e3, ljud: 20e3, server: 3e5, slut: 6 * 36e5, sparr: 36e5}[kod] || 6e5); if (vad === "tts" && /^(nyckel|ratt|slut|betal|rost|sparr)$/.test(kod)){ const d = kod + iso(today()); if (roS.sagt !== d){ roS.sagt = d; roSave(); toast(RO_FEL[kod]); } } }
+function roFail(kod, vad){ vad = vad || "tts"; if (kod === "stab" && !roS.fast){ roS.fast = 1; roSave(); } roNed[vad] = Date.now() + ({stab: 500, nat: 45e3, tid: 60e3, vanta: 30e3, ljud: 20e3, server: 3e5, slut: 6 * 36e5, sparr: 36e5}[kod] || 6e5); if (vad === "tts" && /^(nyckel|ratt|slut|betal|rost|sparr)$/.test(kod)){ const d = kod + iso(today()); if (roS.sagt !== d){ roS.sagt = d; roSave(); toast(RO_FEL[kod]); } } }
 async function roApi(p, o){
   o = o || {}; let r; try { r = await fetch(RO_API + p, {method: o.method || "GET", cache: "no-store", signal: o.signal, headers: Object.assign({"xi-api-key": o.key || roKey()}, o.body ? {"content-type": "application/json"} : {}), body: o.body ? JSON.stringify(o.body) : undefined}); } catch(e){ throw roErr("nat", e && e.message); }
   if (r.ok) return r; let t = ""; try { t = (await r.text()).slice(0, 800); } catch(e){} throw roErr(roKod(r.status, t), r.status + " " + t);
@@ -32586,21 +32593,21 @@ async function roSpar(k, a){ roMinne(k, a); try { const d = await roDb(), s = d.
 // Bytes till ljudprov. En udda byte i slutet av en bit hör ihop med nästa bit
 const roBitar = () => { let x = -1; return u => { if (x >= 0){ const v = new Uint8Array(u.length + 1); v[0] = x; v.set(u, 1); u = v; x = -1; } if (u.length & 1){ x = u[u.length - 1]; u = u.subarray(0, u.length - 1); } return new Int16Array(u.slice().buffer); }; };
 // Korta fraser och främmande språk läses med den snabba modellen, som är stadigast på några få ord
-const roMod = (t, o) => (o && o.lang && o.lang !== "sv") || t.length < 25 ? RO_SNABB : roS.mod || RO_FIN, roNyck = (t, o) => [(o && o.vid) || roS.vid, roMod(t, o), (o && o.lang) || "sv", t].join("|");
+const roMod = (t, o) => (o && o.lang && o.lang !== "sv") || (t.length < 25 && !/\[/.test(t)) ? RO_SNABB : (o && o.vid && o.vid !== roS.vid ? "" : roS.mod) || RO_FIN, roNyck = (t, o) => [(o && o.vid) || roS.vid, roMod(t, o), (o && o.lang) || "sv", roS.kansla, t].join("|");
 let roAkt = 0; const roKo = [], roPlats = forst => new Promise(z => { if (roAkt < 2){ roAkt++; z(); } else if (forst) roKo.unshift(z); else roKo.push(z); }), roUt = () => { const z = roKo.shift(); if (z) z(); else roAkt--; };   // högst två hämtningar åt gången, annars säger gratiskontot nej
 async function roHamta(t, o){ o = o || {}; await roPlats(!o.sen); try { return await roHamta1(t, o); } finally { roUt(); } }
 async function roHamta1(t, o){
-  const lang = o.lang || "sv", go = m => roApi("v1/text-to-speech/" + encodeURIComponent(o.vid || roS.vid) + "/stream?output_format=pcm_24000", {method: "POST", signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, body: {text: t, model_id: m, language_code: lang, voice_settings: Object.assign({stability: .5, similarity_boost: .8}, lang !== "sv" ? {speed: .85} : {})}});
-  const mod = roMod(t, o); let r; try { r = await go(mod); } catch(e){ if (e.kod === "modell" && mod !== RO_SNABB){ r = await go(RO_SNABB); roS.mod = RO_SNABB; roSave(); } else if (e.kod === "vanta"){ await new Promise(z => setTimeout(z, 600)); r = await go(mod); } else throw e; }
+  const lang = o.lang || "sv", go = m => roApi("v1/text-to-speech/" + encodeURIComponent(o.vid || roS.vid) + "/stream?output_format=pcm_24000", {method: "POST", signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined, body: {text: m === RO_SNABB ? roUtan(t) : t, model_id: m, language_code: lang, voice_settings: Object.assign({stability: m === RO_SNABB ? .5 : roStab(), similarity_boost: .8}, lang !== "sv" ? {speed: .85} : {})}});
+  const mod = roMod(t, o); let r; try { r = await go(mod); } catch(e){ if (e.kod === "modell" && mod !== RO_SNABB){ r = await go(RO_SNABB); if (!o.vid || o.vid === roS.vid){ roS.mod = RO_SNABB; roSave(); } } else if (e.kod === "stab" && !roS.fast){ roS.fast = 1; roSave(); r = await go(mod); } else if (e.kod === "vanta"){ await new Promise(z => setTimeout(z, 600)); r = await go(mod); } else throw e; }
   const L = [], bitar = roBitar(); let n = 0; const ta = u => { const b = bitar(u); if (!b.length) return; L.push(b); n += b.length; if (o.bit) o.bit(b); };
   try { if (r.body && r.body.getReader){ const rd = r.body.getReader(); for (;;){ const x = await rd.read(); if (x.done) break; ta(x.value); } } else ta(new Uint8Array(await r.arrayBuffer())); } catch(e){ throw roErr("nat", e && e.message); }
   if (n < 240) throw roErr("fel", "tomt ljud"); const hel = new Int16Array(n); let i = 0; L.forEach(b => { hel.set(b, i); i += b.length; }); return hel;
 }
 // Hämtar i förväg, så att rösten kommer direkt när det är dags
-function roFor(text, o){ if (!text || !roReady() || !roNet()) return; const t = roTal(text, o && o.lang), k = roNyck(t, o); if (!t || roMem.has(k) || roVan.has(k)) return; const p = roMinns(k).then(a => a || roHamta(t, Object.assign({sen: 1}, o)).then(h => { roSpar(k, h); return h; })); roVan.set(k, p); p.catch(() => {}).then(() => roVan.delete(k)); }
+function roFor(text, o){ if (!text || !roReady() || !roNet()) return; const t = roSkriv(text, o), k = roNyck(t, o); if (!t || roMem.has(k) || roVan.has(k)) return; const p = roMinns(k).then(a => a || roHamta(t, Object.assign({sen: 1}, o)).then(h => { roSpar(k, h); return h; })); roVan.set(k, p); p.catch(() => {}).then(() => roVan.delete(k)); }
 // Läser upp en text. o: end, fel(kod), on, lang, vid, max (så länge väntar den på första ljudet)
 function roTala(text, o){
-  o = o || {}; const t = roTal(text, o.lang), k = roNyck(t, o); let dod = false, sp = null; const bort = kod => { if (dod) return; dod = true; clearTimeout(tm); if (sp) sp.stopp(); if (o.fel) o.fel(kod); }, tm = setTimeout(() => bort(roNet() ? "tid" : "nat"), o.max || 5000);
+  o = o || {}; const t = roSkriv(text, o), k = roNyck(t, o); let dod = false, sp = null; const bort = kod => { if (dod) return; dod = true; clearTimeout(tm); if (sp) sp.stopp(); if (o.fel) o.fel(kod); }, tm = setTimeout(() => bort(roNet() ? "tid" : "nat"), o.max || 5000);
   const H = {t: text, stopp(){ if (dod) return; dod = true; clearTimeout(tm); if (sp) sp.stopp(); }};
   (async () => {
     if (!t){ dod = true; clearTimeout(tm); if (o.end) o.end(); return; } let a = null; try { a = roVan.has(k) ? await roVan.get(k) : await roMinns(k); } catch(e){} if (dod) return; if (!a && !roNet()){ bort("nat"); return; }
@@ -32616,19 +32623,19 @@ function roLedning(o){
   const sp = roSpel({on: () => clearTimeout(tm), end: () => { if (dod) return; dod = true; stada(); o.end(); }, fel: bort, tom: o.tom, ljud: o.ljud}), mening = t => { send({inputs: [{text: t + " ", voice_id: roS.vid}]}); clearTimeout(sk); sk = setTimeout(() => { if (uppe && !stang) send({flush: true}); }, 450); };
   try { ws = new WebSocket(RO_WS + "text-to-dialogue/stream-input?model_id=" + RO_LIVE + "&output_format=pcm_24000&language_code=sv"); } catch(e){ setTimeout(() => bort("fel"), 0); }
   if (ws){
-    ws.onopen = () => { if (dod) return; send({voices: [roS.vid], xi_api_key: roKey(), voice_settings: {stability: .5, similarity: .8}}); uppe = true; ko.forEach(mening); ko = []; if (stang) send({close_socket: true}); };
+    ws.onopen = () => { if (dod) return; send({voices: [roS.vid], xi_api_key: roKey(), voice_settings: {stability: roStab(), similarity: .8}}); uppe = true; ko.forEach(mening); ko = []; if (stang) send({close_socket: true}); };
     ws.onmessage = e => { if (dod) return; let m; try { m = JSON.parse(e.data); } catch(x){ return; } if (m.audio) sp.pcm(bitar(roU8(m.audio))); if (m.is_final){ if (sp.hordes()) sp.slut(); else bort("fel"); } else if (m.error || (m.code && m.message)) bort(roKod(+m.code || 0, JSON.stringify(m))); };
     ws.onclose = e => { if (dod) return; if (sp.hordes()) sp.slut(); else bort(roKod(0, (e && e.reason) || "")); };
     kv = setInterval(() => { if (uppe && !stang) send({keep_alive: true}); }, 8000);
   }
-  return {sag(t){ if (dod || stang) return; t = roTal(t); if (!t) return; if (!sagt.length) tm = setTimeout(() => bort("tid"), 5000); sagt.push(t); if (uppe) mening(t); else ko.push(t); }, slut(){ if (dod || stang) return; stang = true; clearTimeout(sk); if (uppe) send({close_socket: true}); if (!sagt.length){ dod = true; sp.stopp(); stada(); setTimeout(o.end, 0); } }, stopp(){ if (dod) return; dod = true; sp.stopp(); stada(); }};
+  return {sag(t){ if (dod || stang) return; t = roTal(roS.kansla ? roRegi(t) : roUtan(t)); if (!t) return; if (!sagt.length) tm = setTimeout(() => bort("tid"), 5000); sagt.push(t); if (uppe) mening(t); else ko.push(t); }, slut(){ if (dod || stang) return; stang = true; clearTimeout(sk); if (uppe) send({close_socket: true}); if (!sagt.length){ dod = true; sp.stopp(); stada(); setTimeout(o.end, 0); } }, stopp(){ if (dod) return; dod = true; sp.stopp(); stada(); }};
 }
 const roU8 = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return u; };
 const roB64 = b => { const u = new Uint8Array(b.buffer, b.byteOffset, b.byteLength); let s = ""; for (let i = 0; i < u.length; i += 4096) s += String.fromCharCode.apply(null, u.subarray(i, i + 4096)); return btoa(s); };
 
 /* ----- resten av appen: tränaren i passet, Läs upp steget och orden under vilan ----- */
 const RO_LG = {ja: "ja-JP", fr: "fr-FR", en: "en-US", es: "es-ES", it: "it-IT", de: "de-DE"};
-function roMob(t, lang){ if (!t || !("speechSynthesis" in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); if (lang && lang !== "sv"){ u.lang = RO_LG[lang] || lang; u.rate = .85; const v = (speechSynthesis.getVoices() || []).find(v => String(v.lang || "").replace("_", "-").toLowerCase().indexOf(lang) === 0); if (v) u.voice = v; } else { u.lang = "sv-SE"; if (svVoice) u.voice = svVoice; u.rate = 1.02; } speechSynthesis.speak(u); } catch(e){} }
+function roMob(t, lang){ t = roUtan(t); if (!t || !("speechSynthesis" in window)) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); if (lang && lang !== "sv"){ u.lang = RO_LG[lang] || lang; u.rate = .85; const v = (speechSynthesis.getVoices() || []).find(v => String(v.lang || "").replace("_", "-").toLowerCase().indexOf(lang) === 0); if (v) u.voice = v; } else { u.lang = "sv-SE"; if (svVoice) u.voice = svVoice; u.rate = 1.02; } speechSynthesis.speak(u); } catch(e){} }
 function roTyst(){ const h = roNu; roNu = null; if (h) h.stopp(); }
 function roStopp(){ roTyst(); try { speechSynthesis.cancel(); } catch(e){} }
 function roKor(t, o){ roStopp(); const h = roNu = roTala(t, {lang: o.lang, max: o.max, vid: o.vid, on: o.on, end: () => { if (roNu !== h) return; roNu = null; if (o.ses) roSes("auto"); if (o.end) o.end(); }, fel: kod => { if (roNu !== h) return; roNu = null; if (o.ses) roSes("auto"); if (o.fel) o.fel(kod); else { roFail(kod); roMob(t, o.lang); } }}); if (o.ses) roSes("playback"); return h; }
@@ -32697,48 +32704,48 @@ let RP = null; const roVisas = () => { const o = $("q17Ov"); return !!(RP && o &
 const RO_ORD = {female: "kvinna", male: "man", young: "ung", middle_aged: "medelålders", "middle-aged": "medelålders", old: "äldre", calm: "lugn", warm: "varm", confident: "självsäker", casual: "avslappnad", professional: "saklig", deep: "djup", soft: "mjuk", relaxed: "avslappnad", upbeat: "pigg", pleasant: "behaglig", serious: "allvarlig", cheerful: "glad", energetic: "energisk"};
 const roBesk = (x, sv) => { const l = [x.gender, x.age, x.descriptive || x.description].map(v => RO_ORD[String(v || "").toLowerCase().trim()]).filter((v, i, a) => v && a.indexOf(v) === i); if (sv) l.push("svenska"); const s = l.join(", "); return s.charAt(0).toUpperCase() + s.slice(1); };
 const roNamn = n => String(n || "Röst").split(/\s+[-–|]\s+/)[0].trim().slice(0, 40);
-function roKonto(v){ const la = v.labels || {}, vl = Array.isArray(v.verified_languages) ? v.verified_languages : [], q = vl.find(x => /^sv/i.test(x.language || "")), sv = !!q || /^sv|swedish/i.test(la.language || "") || /swedish|svensk|stockholm/i.test(la.accent || ""); return {id: String(v.voice_id), n: roNamn(v.name), egen: /^(cloned|generated|professional)$/.test(v.category || "") && !v.sharing_from && v.is_owner !== false, sv, d: roBesk(la, sv), prov: (q && q.preview_url) || ""}; }
+function roKonto(v){ const la = v.labels || {}, vl = Array.isArray(v.verified_languages) ? v.verified_languages : [], q = vl.find(x => /^sv/i.test(x.language || "")), sv = !!q || /^sv|swedish/i.test(la.language || "") || /swedish|svensk|stockholm/i.test(la.accent || ""); return {id: String(v.voice_id), n: roNamn(v.name), egen: /^(cloned|generated|professional)$/.test(v.category || "") && !v.sharing_from && v.is_owner !== false, sv, d: roBesk(la, sv), prov: (q && q.preview_url) || "", stel: v.category === "professional" && !!v.fine_tuning && !!v.fine_tuning.state && v.fine_tuning.state.eleven_v4 !== "fine_tuned"}; }
 async function roLadda(){
   const P = RP; if (!P) return; P.jobb++; roPaint();
-  try { const j = await (await roApi("v2/voices?page_size=100")).json(); P.L = (j.voices || []).filter(v => v && v.voice_id).map(roKonto).sort((a, b) => (b.sv - a.sv) || (a.egen - b.egen)); P.lfel = ""; } catch(e){ P.L = P.L || []; P.lfel = e.kod === "ratt" ? "Slå på Voices för nyckeln, så kan du välja röst här." : e.message; if (/^(nyckel|nat)$/.test(e.kod)) P.fel = e.message; }
+  try { const j = await (await roApi("v2/voices?page_size=100")).json(); P.L = (j.voices || []).filter(v => v && v.voice_id).map(roKonto).sort((a, b) => (a.stel - b.stel) || (b.sv - a.sv) || (a.egen - b.egen)); P.lfel = ""; } catch(e){ P.L = P.L || []; P.lfel = e.kod === "ratt" ? "Slå på Voices för nyckeln, så kan du välja röst här." : e.message; if (/^(nyckel|nat)$/.test(e.kod)) P.fel = e.message; }
   try { const s = await (await roApi("v1/user/subscription")).json(); P.gratis = s.tier === "free"; P.kvar = Math.max(0, (+s.character_limit || 0) - (+s.character_count || 0)); P.nytt = +s.next_character_count_reset_unix || 0; } catch(e){}
   P.jobb--; if (RP === P){ if (!P.seg) P.seg = P.gratis || !P.L.length ? "mina" : "sv"; roPaint(); if (P.seg === "sv") roBib(); }
 }
 async function roBib(){ const P = RP; if (!P || P.B) return; P.jobb++; P.bfel = ""; roPaint(); try { const j = await (await roApi("v1/shared-voices?page_size=40&language=sv&sort=usage_character_count_1y")).json(); P.B = (j.voices || []).filter(v => v && v.voice_id && v.public_owner_id).map(v => ({id: String(v.voice_id), agare: String(v.public_owner_id), n: roNamn(v.name), sv: true, d: roBesk(v, false), prov: String(v.preview_url || "")})); } catch(e){ P.bfel = e.kod === "ratt" ? "Slå på Voices för nyckeln, så syns de svenska rösterna här." : e.message; } P.jobb--; if (RP === P) roPaint(); }
 async function roNyckel(k){
-  const P = RP; if (!P) return; k = String(k || "").trim(); if (!/^[\w-]{20,}$/.test(k)){ P.fel = "Det ser inte ut som en nyckel. Kopiera hela, den börjar med sk_."; roPaint(); return; } P.fel = ""; P.testar = 1; P.seg = ""; P.L = P.B = null; P.kvar = null; roPaint(); const gammal = roKey(); try { localStorage.setItem(RO_KEY, k); } catch(e){} roNed.tts = roNed.live = roNed.stt = 0; roTokP = null; roS.stt = 1; roS.sagt = ""; roSave();
+  const P = RP; if (!P) return; k = String(k || "").trim(); if (!/^[\w-]{20,}$/.test(k)){ P.fel = "Det ser inte ut som en nyckel. Kopiera hela, den börjar med sk_."; roPaint(); return; } P.fel = ""; P.testar = 1; P.seg = ""; P.L = P.B = null; P.kvar = null; roPaint(); const gammal = roKey(); try { localStorage.setItem(RO_KEY, k); } catch(e){} roNed.tts = roNed.live = roNed.stt = 0; roTokP = null; roS.stt = 1; roS.sagt = ""; roS.mod = ""; roSave();
   await roLadda(); if (RP !== P) return; if (P.fel){ try { if (gammal) localStorage.setItem(RO_KEY, gammal); else localStorage.removeItem(RO_KEY); } catch(e){} P.testar = 0; roPaint(); return; }
   if (!roS.vid || (P.L.length && !P.L.some(v => v.id === roS.vid))){ const v = P.L.find(v => v.sv && !v.egen) || P.L.find(v => !v.egen) || P.L[0]; roS.vid = v ? v.id : "JBFqnCBsd6RMkjVDRZzb"; roS.vn = v ? v.n : "George"; roS.fran = ""; }
   try { await roTok(); roS.stt = 1; } catch(e){ roS.stt = e.kod === "ratt" ? 0 : 1; } roSave(); P.testar = 0; P.byt = 0; if (RP === P){ roPaint(); roProva(); }
 }
-function roProva(){ const P = RP; if (!P) return; ensureAudio(); if (P.spel === "nu"){ roStopp(); P.spel = ""; roPaint(); return; } if (!audio){ P.fel = RO_FEL.ljud; roPaint(); return; } P.spel = "nu"; P.fel = ""; roPaint(); const av = () => { if (RP === P && P.spel === "nu"){ P.spel = ""; roPaint(); } }; roKor(RO_HEJ, {ses: 1, max: 9000, end: av, fel: kod => { P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }}); }
+function roProva(){ const P = RP; if (!P) return; ensureAudio(); if (P.spel === "nu"){ roStopp(); P.spel = ""; roPaint(); return; } if (!audio){ P.fel = RO_FEL.ljud; roPaint(); return; } P.spel = "nu"; P.fel = ""; roPaint(); const av = () => { if (RP === P && P.spel === "nu"){ P.spel = ""; roPaint(); } }; roKor(roHej(), {ses: 1, max: 9000, end: av, fel: kod => { P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }}); }
 // Provet är röstens eget svenska prov när det finns (kostar inget). Annars läser den en kort mening
 async function roLyss(id){
   const P = RP, v = P && (P.L || []).concat(P.B || []).find(x => x.id === id); if (!v) return; ensureAudio(); const samma = P.spel === id; roStopp(); P.spel = samma ? "" : id; P.fel = ""; roPaint(); if (samma || !audio) return; const av = () => { if (RP === P && P.spel === id){ P.spel = ""; roPaint(); } };
   if (v.prov) try { const r = await fetch(v.prov), a = await new Promise((res, rej) => r.arrayBuffer().then(b => { const q = audio.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }, rej)); if (RP !== P || P.spel !== id) return; const s = audio.createBufferSource(); s.buffer = a; s.connect(audio.destination); const h = roNu = {stopp(){ s.onended = null; try { s.stop(); } catch(e){} }}; s.onended = () => { if (roNu === h){ roNu = null; roSes("auto"); av(); } }; roSes("playback"); s.start(); return; } catch(e){ if (RP !== P || P.spel !== id) return; try { const m = new Audio(v.prov), h = roNu = {stopp(){ try { m.pause(); } catch(e){} }}, slut = () => { if (roNu === h){ m.pause(); roNu = null; av(); } }; m.ontimeupdate = () => { if (m.duration && m.duration - m.currentTime < .3) slut(); }; m.onended = m.onerror = slut; await m.play(); return; } catch(x){ if (RP !== P || P.spel !== id) return; } }
-  roKor("Hej! Så här låter jag på svenska.", {vid: id, ses: 1, max: 9000, end: av, fel: kod => { P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }});
+  roKor("[warmly] Hej! [chuckles] Så här låter jag när jag pratar svenska.", {vid: id, ses: 1, max: 9000, end: av, fel: kod => { P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }});
 }
 async function roValj(id){
   const P = RP, v = P && (P.L || []).concat(P.B || []).find(x => x.id === id); if (!v) return; roStopp(); P.fel = ""; P.spel = ""; const forr = [roS.vid, roS.vn, roS.fran]; let vid = v.id;
   if (v.agare && !(P.L || []).some(x => x.id === id)){ P.valjer = id; roPaint(); try { const j = await (await roApi("v1/voices/add/" + encodeURIComponent(v.agare) + "/" + encodeURIComponent(v.id), {method: "POST", body: {new_name: v.n}})).json(); if (j && j.voice_id) vid = String(j.voice_id); } catch(e){ if (e.kod !== "ratt" && !/already|exist/i.test(e.raw)){ P.valjer = ""; P.fel = P.gratis ? "Svenska röster ur biblioteket kräver ett betalkonto hos ElevenLabs. Välj en under På ditt konto." : e.message; if (RP === P) roPaint(); return; } } P.valjer = ""; }
-  roS.vid = vid; roS.vn = v.n; roS.fran = v.agare ? v.id : ""; roNed.tts = roNed.live = 0; roS.sagt = ""; roSave(); if (RP !== P) return; P.spel = "nu"; roPaint(); const av = () => { if (RP === P && P.spel === "nu"){ P.spel = ""; roPaint(); } };
-  roKor(RO_HEJ, {ses: 1, max: 9000, end: av, fel: kod => { if (/^(betal|rost|ratt)$/.test(kod)){ roS.vid = forr[0]; roS.vn = forr[1]; roS.fran = forr[2]; roSave(); } P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }});
+  roS.vid = vid; roS.vn = v.n; roS.fran = v.agare ? v.id : ""; roS.mod = ""; roNed.tts = roNed.live = 0; roS.sagt = ""; roSave(); if (RP !== P) return; P.spel = "nu"; roPaint(); const av = () => { if (RP === P && P.spel === "nu"){ P.spel = ""; roPaint(); } };
+  roKor(roHej(), {ses: 1, max: 9000, end: av, fel: kod => { if (/^(betal|rost|ratt)$/.test(kod)){ roS.vid = forr[0]; roS.vn = forr[1]; roS.fran = forr[2]; roSave(); } P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }});
 }
-const roRad = v => { const on = v.id === roS.vid || (!!roS.fran && roS.fran === v.id); return '<li><button type="button" class="ro-p" data-ro="lyss" data-id="' + esc(v.id) + '" aria-label="' + (RP.spel === v.id ? "Stoppa " : "Lyssna på ") + esc(v.n) + '">' + (RP.spel === v.id ? RO_PAUS : RO_SPELA) + '</button><span><b>' + esc(v.n) + '</b>' + (v.d ? '<small>' + esc(v.d) + '</small>' : '') + '</span>' + (on ? '<b class="ro-on">Vald</b>' : '<button type="button" class="btn sm ghost" data-ro="valj" data-id="' + esc(v.id) + '"' + (RP.valjer ? " disabled" : "") + '>' + (RP.valjer === v.id ? "Hämtar" : "Välj") + '</button>') + '</li>'; };
+const roRad = v => { const on = v.id === roS.vid || (!!roS.fran && roS.fran === v.id); return '<li><button type="button" class="ro-p" data-ro="lyss" data-id="' + esc(v.id) + '" aria-label="' + (RP.spel === v.id ? "Stoppa " : "Lyssna på ") + esc(v.n) + '">' + (RP.spel === v.id ? RO_PAUS : RO_SPELA) + '</button><span><b>' + esc(v.n) + '</b>' + (v.d || v.stel ? '<small>' + esc(v.d) + (v.stel ? (v.d ? '. ' : '') + 'Kan inte spela känslor än' : '') + '</small>' : '') + '</span>' + (on ? '<b class="ro-on">Vald</b>' : '<button type="button" class="btn sm ghost" data-ro="valj" data-id="' + esc(v.id) + '"' + (RP.valjer ? " disabled" : "") + '>' + (RP.valjer === v.id ? "Hämtar" : "Välj") + '</button>') + '</li>'; };
 const roSw = (k, on, n, d) => '<label class="ro-t"><span><b>' + n + '</b><small>' + d + '</small></span><input type="checkbox" role="switch" data-roc="' + k + '"' + (on ? " checked" : "") + '></label>';
 function roHTML(){
   const P = RP, fel = P.fel ? '<p class="ro-f" role="alert">' + esc(P.fel) + '</p>' : "";
-  if (!roKey() || P.byt || P.testar) return q17Top("Rösten") + '<p class="lead">Telefonens röst går inte att göra bättre i en webbapp. Den här låter som en människa, och den hör dig bättre i kök och gym.</p><div class="card"><ol class="gm-steps">' +
+  if (!roKey() || P.byt || P.testar) return q17Top("Rösten") + '<p class="lead">Telefonens röst går inte att göra bättre i en webbapp. Den här låter som en människa, med skratt, suckar och viskningar. Den hör dig bättre i kök och gym också.</p><div class="card"><ol class="gm-steps">' +
     '<li><b>Logga in på ElevenLabs</b><br>Har du redan ett konto där tar du det. Tryck <b>Create Key</b>.<br><a class="btn sm ghost" href="https://elevenlabs.io/app/developers/api-keys" target="_blank" rel="noopener">Öppna ElevenLabs</a></li>' +
     '<li><b>Slå på tre saker för nyckeln</b><br>Text to Speech, Speech to Text och Voices (välj Write). Skapa den och kopiera.</li>' +
     '<li><b>Klistra in den här</b><form id="roF" class="ro-kf" autocomplete="off"><input id="roIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk_…" aria-label="Nyckeln från ElevenLabs"><button type="submit" class="btn"' + (P.testar ? " disabled" : "") + '>' + (P.testar ? "Testar" : "Klar") + '</button></form>' + fel + '</li></ol></div>' +
     '<p class="small">Gratiskontot räcker till ungefär tio minuter prat i månaden. Nyckeln sparas bara i telefonen. Det som läses upp, och det du säger medan den lyssnar, skickas till ElevenLabs.</p>' + (roKey() && !P.testar ? '<button type="button" class="exlink" data-ro="tillbaka">Behåll den gamla nyckeln</button>' : '');
   const L = P.seg === "sv" ? P.B : P.L, tom = P.seg === "sv" ? P.bfel : P.lfel, n = P.mer ? 200 : 6, min = P.kvar != null ? Math.floor(P.kvar / 1000) : 0;
-  return q17Top("Rösten") + '<div class="card ro-nu"><button type="button" class="ro-p stor" data-ro="prova" aria-label="' + (P.spel === "nu" ? "Stoppa" : "Lyssna") + '">' + (P.spel === "nu" ? RO_PAUS : RO_SPELA) + '</button><span><b>' + esc(roS.vn || "Ingen röst vald") + '</b><small>' + (P.kvar != null ? "Kvar den här månaden: " + (min < 1 ? "under en minut" : "ungefär " + min + (min === 1 ? " minut" : " minuter")) : "Pratar i köket och i passet") + '</small></span></div>' + fel +
+  return q17Top("Rösten") + '<div class="card ro-nu"><button type="button" class="ro-p stor" data-ro="prova" aria-label="' + (P.spel === "nu" ? "Stoppa" : "Lyssna") + '">' + (P.spel === "nu" ? RO_PAUS : RO_SPELA) + '</button><span><b>' + esc(roS.vn || "Ingen röst vald") + '</b><small>' + (P.kvar != null ? "Kvar den här månaden: " + (min < 1 ? "under en minut" : "ungefär " + min + (min === 1 ? " minut" : " minuter")) : "Pratar i köket och i passet") + '</small></span></div>' + fel + roKaHTML() +
     '<div class="seg ro-sg" role="group" aria-label="Vilka röster"><button type="button" data-ro="seg" data-s="sv" aria-pressed="' + (P.seg === "sv") + '">Svenska röster</button><button type="button" data-ro="seg" data-s="mina" aria-pressed="' + (P.seg !== "sv") + '">På ditt konto</button></div>' +
     (P.seg === "sv" && P.gratis ? '<p class="small">De här kräver ett betalkonto hos ElevenLabs, det minsta räcker. Att lyssna är gratis.</p>' : '') +
     '<div class="card ro-lc">' + (L && L.length ? '<ul class="ro-l">' + L.slice(0, n).map(roRad).join("") + '</ul>' + (L.length > n ? '<button type="button" class="exlink" data-ro="mer">Visa alla ' + L.length + '</button>' : '') : '<p class="small">' + (P.jobb ? "Hämtar rösterna …" : esc(tom || "Inga röster här.")) + '</p>') + '</div>' +
-    '<div class="card ro-ts">' + roSw("pass", roS.pass, "Även i passet", "Vilan, nästa set och ronderna. Hörs inget där? Slå av tyst läge på telefonens sida.") + (roS.stt ? roSw("oron", roS.oron, "Lyssna med ElevenLabs", "Hör bättre än Safari, även när det låter runt dig.") : '<p class="small">Slå på Speech to Text för nyckeln, så hör den dig bättre också.</p>') + '</div>' +
+    roStHTML() + '<div class="card ro-ts">' + roSw("pass", roS.pass, "Även i passet", "Vilan, nästa set och ronderna. Hörs inget där? Slå av tyst läge på telefonens sida.") + (roS.stt ? roSw("oron", roS.oron, "Lyssna med ElevenLabs", "Hör bättre än Safari, även när det låter runt dig.") : '<p class="small">Slå på Speech to Text för nyckeln, så hör den dig bättre också.</p>') + '</div>' +
     '<div class="ro-ln"><button type="button" class="exlink" data-ro="byt">Byt nyckel</button><button type="button" class="exlink" data-ro="bort">Ta bort nyckeln</button></div>';
 }
 function roPaint(forsta){ if (!RP) return; if (!forsta && !roVisas()) return; const o = $("q17Ov"), y = !forsta && o ? o.scrollTop : 0, i = $("roIn"), v = i ? i.value : "", fok = document.activeElement, a = fok && fok.dataset && fok.dataset.ro ? '[data-ro="' + fok.dataset.ro + '"]' + (fok.dataset.id ? '[data-id="' + CSS.escape(fok.dataset.id) + '"]' : "") : ""; q17Sheet("ros", "Rösten", roHTML()); $("q17Ov").scrollTop = y; if ($("roIn") && v) $("roIn").value = v; if (a && !forsta){ const e = $("q17Ov").querySelector(a); if (e) e.focus({preventScroll: true}); } }
@@ -32760,7 +32767,7 @@ try { Object.assign(Q17_OPEN, {"Rösten": () => roOpen()}); } catch(e){}
 // Lyssna hela tiden: händerna fria, men telefonen pausar musiken medan mikrofonen är på. Bara när jag trycker: musiken spelar emellan.
 // I "hela tiden" går bara det vidare som låter som ett set, ett kommando eller en fråga. Annat prat i gymmet släpps förbi.
 const TR_ST = "gymschema.tranare.v1";
-let trS = (() => { const v = store(TR_ST); return {lage: v && (v.lage === "hela" || v.lage === "tryck") ? v.lage : ""}; })();
+let trS = (() => { const v = store(TR_ST); return {lage: v && (v.lage === "hela" || v.lage === "tryck") ? v.lage : "", stil: v && /^(kompis|pepp|strang)$/.test(v.stil) ? v.stil : "kompis"}; })();
 const TR_SYS = "Du är tränaren i appen GymSchema och pratar med den som står i gymmet och tränar just nu. Allt du skriver läses upp högt mellan seten. Skriv därför som man pratar: en till tre korta meningar, inga listor, inga rubriker, inga symboler eller emojis, och enheter som ord (kilo, sekunder, reps). Svara på svenska, varmt och rakt, utan utfyllnad.\n\n" +
   "Du ser passet, vikterna, appens förslag och vad som är klart under LÄGET. Gör saker med verktygen: logga set, rätta, vila, hoppa över, byta övning för i dag, anteckna. Verktygen gäller direkt, så säg kort vad du gjort. Hitta aldrig på vikter eller reps: logga bara siffror som personen har sagt, och fråga om något är oklart. Byt övning bara när personen har sagt ja till just den. Resten av programmet ändrar du inte.\n\n" +
   "Om vikter: utgå från appens förslag. Först fler reps, sedan mer vikt. Säg ärligt när något är för tungt för bra teknik. Gör något ont: sluta med övningen eller byt till en som inte gör ont, och ta det med sjukgymnasten. Ställ inga diagnoser. Ge inga råd om att dra in hakan. Föreslå inga tricepsövningar över huvudet. Axelpress görs i maskin.\n\n" +
@@ -32915,7 +32922,7 @@ async function trRun(n, a){
 }
 
 /* ----- rutan i Kör passet ----- */
-const TR = {sys: TR_SYS, tools: TR_TOOLS, ctx: trCtx, run: trRun, hello: trHello, local: trLocal, sil: t => !!trTolka(t) || trFraga(t), paint: () => trPaint(), live: () => trLive(), nyckel: "Det kan jag bara svara på med AI-nyckeln. Set, vila och vikter klarar jag utan."};
+const TR = {get sys(){ return TR_SYS + "\n\n" + (TR_STIL[trS.stil] || TR_STIL.kompis)[2]; }, tools: TR_TOOLS, ctx: trCtx, run: trRun, hello: trHello, local: trLocal, sil: t => !!trTolka(t) || trFraga(t), paint: () => trPaint(), live: () => trLive(), nyckel: "Det kan jag bara svara på med AI-nyckeln. Set, vila och vikter klarar jag utan."};
 const TR_STAT = {vila: "Tryck och prata", lyss: "Lyssnar", tank: "Tänker", prat: "Pratar"};
 function trText(){ const K = KO, N = trNu(), sist = K.log.length ? K.log[K.log.length - 1] : null; if (K.typ) return K.hint || "Telefonen kan inte lyssna här."; if (K.st === "lyss" && K.heard) return K.heard; if (K.st === "vila" && K.hint) return K.hint; if ((K.st === "tank" || K.st === "prat") && K.live) return koTidy(K.live).slice(-180); if (sist && sist[0] === "ko") return sist[1].slice(0, 220); return N.s && !N.s.w && N.ex.unit !== "sek" && N.ex.unit !== "reps" ? "Säg till exempel ”10 på " + trKg((draft.sets[N.s.k][N.s.i] || {}).w || 40) + "”" : "Säg klar, fråga eller säg stopp"; }
 function trRowHTML(){
@@ -32925,10 +32932,10 @@ function trRowHTML(){
 function trPaint(){ const e = $("trBar"); if (!e || !trPa()) return; const d = document.createElement("div"); d.innerHTML = trRowHTML(); if (d.firstChild) e.replaceWith(d.firstChild); }
 function trLive(){ const e = $("trBar"); if (!e || !trPa()) return; e.dataset.st = KO.st; $("trS1").textContent = TR_STAT[KO.st]; $("trS2").textContent = trText(); e.querySelector(".tr-orb").setAttribute("aria-label", TR_STAT[KO.st]); }
 function trStart(){
-  if (!draft) return; if (!trS.lage){ trVal(); return; } if (KO) koClose(true); if (!fkOpenNow()) fkOpen(); ensureAudio(); KO = {m: TR, hela: trS.lage === "hela", st: "vila", q: [], ms: [], log: [], act: Date.now(), cam: false, typ: 0}; if (trKan() && k7Rec) k7Stop(); keepAwake(); fkRender(); koTap();
+  if (!draft) return; if (!trS.lage){ trVal(); return; } if (KO) koClose(true); if (!fkOpenNow()) fkOpen(); ensureAudio(); if (roNu) roTyst(); KO = {m: TR, hela: trS.lage === "hela", st: "vila", q: [], ms: [], log: [], act: Date.now(), cam: false, typ: 0}; if (trKan() && k7Rec) k7Stop(); keepAwake(); fkRender(); koTap();
 }
 function trSlut(){ if (!trPa()) return; koAbort(); koCutRec(); KO = null; roMicAv(0); roSes("auto"); roTokP = null; if (fkOpenNow()) fkRender(); }
-function trVal(){ q17Sheet("tr", "Prata med tränaren", q17Top("Prata med tränaren") + '<p class="lead">Säg hur många du tog, så loggas setet och vilan startar. Fråga om vikten, tekniken eller vad som är nästa.</p>' + [["hela", "Lyssna hela tiden", "Du behöver aldrig röra telefonen. Musik från telefonen pausas."], ["tryck", "Bara när jag trycker", "Musiken spelar mellan gångerna."]].map(x => '<button type="button" class="card tr-v" data-tr="lage" data-v="' + x[0] + '" aria-pressed="' + (trS.lage === x[0]) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join("") + '<p class="small">Byt när du vill genom att säga ”lyssna hela tiden” eller ”bara när jag trycker”.</p>' + (roKey() ? "" : '<div class="card ko-key"><b>Hör bäst med den nya rösten</b><p class="small">Safaris eget lyssnande krånglar på nya iPhones. Med en nyckel från ElevenLabs hör tränaren dig bättre och låter som en människa.</p><button type="button" class="btn sm" data-ro="open">Byt röst</button></div>')); }
+function trVal(){ q17Sheet("tr", "Prata med tränaren", q17Top("Prata med tränaren") + '<p class="lead">Säg hur många du tog, så loggas setet och vilan startar. Fråga om vikten, tekniken eller vad som är nästa.</p>' + roStHTML() + [["hela", "Lyssna hela tiden", "Du behöver aldrig röra telefonen. Musik från telefonen pausas."], ["tryck", "Bara när jag trycker", "Musiken spelar mellan gångerna."]].map(x => '<button type="button" class="card tr-v" data-tr="lage" data-v="' + x[0] + '" aria-pressed="' + (trS.lage === x[0]) + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>').join("") + '<p class="small">Byt när du vill genom att säga ”lyssna hela tiden” eller ”bara när jag trycker”.</p>' + (roKey() ? "" : '<div class="card ko-key"><b>Hör bäst med den nya rösten</b><p class="small">Safaris eget lyssnande krånglar på nya iPhones. Med en nyckel från ElevenLabs hör tränaren dig bättre och låter som en människa.</p><button type="button" class="btn sm" data-ro="open">Byt röst</button></div>')); }
 fkHTML = (f => function(){ const h = f.apply(this, arguments); try { const r = trRowHTML(); if (!r) return h; const i = h.indexOf('<div class="fk-prog"'), j = i < 0 ? -1 : h.indexOf('</div>', i); return j < 0 ? h : h.slice(0, j + 6) + r + h.slice(j + 6); } catch(e){ return h; } })(fkHTML);
 fkClose = (f => function(){ trSlut(); return f.apply(this, arguments); })(fkClose);
 // Räknas reps högt (tempot eller kameran) är tränaren tyst så länge, annars hör den sig själv räkna
@@ -33071,11 +33078,45 @@ const erHemma = () => { const n = Object.keys(kyl); return n.length && Date.now(
 const erExport = () => { const l = erEgna().map(erRen); return l.length ? {v: 1, l} : null; };
 function erImport(y){ try { if (!y || y.v !== 1 || !Array.isArray(y.l)) return 0; let n = 0; y.l.map(erFix).filter(Boolean).forEach(r => { if (RXM[r.id]) return; RX.push(r); RXM[r.id] = r; n = 1; }); if (n){ erSpara(); erKat(); } return n; } catch(e){ return 0; } }
 
+/* ----- känslan: regi inom hakparentes (1 jan 2027, lr48) ----- */
+// Filip 1 jan: en reklam från ElevenLabs där rösterna suckar, skrattar och viskar. Det är Eleven v4, som appen redan använder, men med regi i texten: "[whispers] not today".
+// Claude får skriva regi i sina svar, och appens egna fraser får en ton. Regin syns aldrig på skärmen och skickas bara till v4, för andra röster läser upp den som ord.
+// En regi varar i fyra till fem ord (elevenlabs.io/docs/eleven-agents/customization/voice/expressive-mode), därför sätts den precis före orden.
+const RO_TILL = /^(?:(?:very|slightly|softly|quietly|gently|warmly|happily|excitedly|nervously) )?(?:laugh\w*|chuckl\w*|giggl\w*|sigh\w*|exhal\w*|inhal\w*|gasp\w*|breath\w*|whisper\w*|excite\w*|happ\w*|warm\w*|proud\w*|impress\w*|curious\w*|surpris\w*|amus\w*|amaz\w*|sarcas\w*|dry\w*|deadpan|play\w*|mischiev\w*|teas\w*|calm\w*|firm\w*|serious\w*|worr\w*|tired\w*|slow\w*|quick\w*|fast\w*|soft\w*|gentl\w*|quiet\w*|cheer\w*|encourag\w*|confident\w*|energetic\w*|command\w*|shout\w*|thought\w*|hesitat\w*|reliev\w*|disappoint\w*|annoy\w*|sad\w*|snort\w*|hums?|humming|(?:long |short )?pause|clears throat|starts laughing)(?: \w+){0,3}$/i;
+const roUtan = t => String(t == null ? "" : t).replace(/\[[^\]\n]{0,60}(?:\]|$)/g, " ").replace(/\s+([.,!?…])/g, "$1").replace(/\s+/g, " ").trim();
+const roRegi = t => String(t == null ? "" : t).replace(/\[([^\]\n]{0,60})(\]|$)/g, (m, x, z) => z && RO_TILL.test(x.trim()) ? "[" + x.trim().toLowerCase() + "]" : " ").replace(/\s+/g, " ").trim();
+const RO_TON = {kompis: {hej: "[warmly]", bra: "[excited]", kor: "[energetic]"}, pepp: {hej: "[cheerfully]", bra: "[shouting excitedly]", kor: "[energetic]"}, strang: {hej: "[firm]", bra: "[impressed]", kor: "[commanding]"}};
+const RO_SPEL = [[/(^)(Hej!|God morgon!)/, "hej"], [/(^|[.!?] )(Bättre än förra gången|Nytt rekord|Alla set är klara|Passet är sparat|Starkt jobbat)/, "bra"], [/(^)(Dags\.|Nu kör vi)/, "kor"]];
+// appens egna fraser får en ton efter vem som pratar
+function roSpela(t){ const T = RO_TON[(!KO || KO.m) && trS.stil] || RO_TON.kompis; RO_SPEL.forEach(x => { if (x[1] !== "bra" && roS.kansla < 2) return; t = t.replace(x[0], (m, a, b) => a + T[x[1]] + " " + b); }); return t; }
+// Texten så som modellen ska ha den: regi till v4, annars rena ord
+function roSkriv(text, o){ const t = String(text == null ? "" : text), ren = roTal(roUtan(t), o && o.lang); if ((o && o.lang && o.lang !== "sv") || !roS.kansla) return ren; const r = roTal(roRegi(/\[/.test(t) ? t : roSpela(t))); return roMod(r, o) === RO_SNABB ? ren : r; }
+const roStab = () => (roS.fast ? .5 : [.8, .5, .35][roS.kansla]), roKanPa = () => roS.kansla > 0 && roReady() && roS.mod !== RO_SNABB;
+const roRegiSys = () => (roKanPa() ? "\n\nRÖSTEN. Svaret läses upp av en röst som kan spela känslor, som en skådespelare. Därför får du skriva regi inom hakparentes, på engelska, precis före orden den gäller. Det är det enda undantaget från regeln om symboler. Använd bara de här: [warmly], [happy], [excited], [proud], [impressed], [amused], [curious], [surprised], [mischievously], [sarcastic], [whispers], [softly], [calm], [firm], [serious], [slow], [laughs], [chuckles], [sighs], [inhales], [exhales], [gasps], [clears throat]. En regi varar i fyra till fem ord. Den ska komma ur det du faktiskt säger: bli imponerad av ett bra set, skratta åt något dumt, sänk rösten när du delar ett knep, sucka åt bränd lök. Prata som en människa, inte som någon som läser. Skriv aldrig ljudeffekter och nämn aldrig regin. " + (roS.kansla > 1 ? "En till tre regier per svar, gärna ett andetag eller ett skratt där det passar." : "Högst en regi per svar, och bara när den gör skillnad.") + " Gäller det smärta, skador, allergi eller något farligt är du lugn och tydlig, utan skratt." : "");
+const roHej = () => roS.kansla > 1 ? "[inhales] Okej. [whispers] Hör du mig? [excited] Nu är det jag som pratar i appen! [laughs] Säg till när du blir hungrig, [mischievously] eller när det är dags att lida lite i gymmet." : roS.kansla ? "[warmly] Hej! Nu är det jag som pratar i appen. [chuckles] Säg till när du vill laga mat eller träna." : "Hej! Nu är det jag som pratar i appen. Säg till när du vill laga mat eller träna.";
+const TR_STIL = {
+  kompis: ["Kompis", "[warmly] Tio på sextio, snyggt! [chuckles] Det där såg ju nästan lätt ut. Vila två minuter.", "Din stil: en bra träningskompis. Varm, avslappnad och lite skämtsam."],
+  pepp: ["Peppig", "[excited] Ja! Tio på sextio! [laughs] Du är ju inte klok. [shouting excitedly] Ett set till, nu kör vi!", "Din stil: en peppcoach med hög energi. Korta meningar. Du firar varje set som gick bra och tänder till inför nästa."],
+  strang: ["Sträng", "[firm] Tio på sextio. [sarcastic] Var det där allt? [chuckles] Nej. [impressed] Det var bra. Två minuter, sen igen.", "Din stil: en sträng tränare av den gamla skolan. Kort, bestämd och med torr humor. Du kräver lite till men är aldrig elak, och du driver aldrig på när något gör ont."]
+};
+const RO_KA = [["Lugn", "Läser lugnt och jämnt."], ["Lagom", "Ler lite eller suckar ibland."], ["Mycket", "Skrattar, suckar och viskar när det passar, som i ElevenLabs reklam."]];
+const roKaHTML = () => '<div class="card ro-ka"><b>Känsla i rösten</b><div class="seg" role="group" aria-label="Känsla i rösten">' + RO_KA.map((x, i) => '<button type="button" data-ro="kansla" data-id="' + i + '" aria-pressed="' + (roS.kansla === i) + '">' + x[0] + '</button>').join("") + '</div><p class="small">' + (roS.mod === RO_SNABB && roS.kansla ? "Den valda rösten kan inte spela känslor. Välj en annan här under." : RO_KA[roS.kansla][1]) + '</p></div>';
+const roStHTML = () => '<div class="card ro-ka"><b>Tränarens stil</b><div class="seg" role="group" aria-label="Tränarens stil">' + Object.keys(TR_STIL).map(k => '<button type="button" data-ro="stil" data-id="' + k + '" aria-pressed="' + (trS.stil === k) + '">' + TR_STIL[k][0] + '</button>').join("") + '</div></div>';
+// Ett tryck ändrar och låter direkt, så att skillnaden hörs
+function roVisa(text, id){ const P = RP; if (!P) return; ensureAudio(); roStopp(); P.fel = ""; if (!audio){ roPaint(); return; } P.spel = id; roPaint(); const av = () => { if (RP === P && P.spel === id){ P.spel = ""; roPaint(); } }; roKor(text, {ses: 1, max: 9000, end: av, fel: kod => { P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }}); }
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest('[data-ro="kansla"],[data-ro="stil"]'); if (!b) return; const id = b.dataset.id;
+  if (b.dataset.ro === "kansla"){ if (!RP) return; roS.kansla = Math.max(0, Math.min(2, +id || 0)); roSave(); roVisa(roHej(), "nu"); return; }
+  if (!TR_STIL[id]) return; trS.stil = id; store(TR_ST, trS); const ord = TR_STIL[id][1]; if (RP){ roVisa(ord, "stil"); return; }
+  b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (KO) return; ensureAudio(); if (roReady()) roKor(ord, {ses: 1, max: 9000}); else roMob(ord, "sv");
+});
+q17Close = (f => function(){ if (q17Open === "tr"){ roStopp(); roSes("auto"); } return f.apply(this, arguments); })(q17Close);
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202612312106, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202701011452, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -33107,7 +33148,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "31 dec 21.06", BUILD_NOTE = "Fota kylen och se vad du kan laga, eller fota ett recept så blir det steg i laga-läget";
+const BUILD = "1 jan 14.52", BUILD_NOTE = "Kocken och tränaren kan skratta, sucka och viska. Välj hur mycket under Rösten";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
