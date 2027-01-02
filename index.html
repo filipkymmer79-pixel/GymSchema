@@ -6915,6 +6915,17 @@ a.btn,a.btn:hover{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.rf-v i{animation:none;height:18px}}
 .rf-b{background:var(--surface)}
 .rf-p .rf-v{padding-bottom:12px;box-sizing:content-box}
+/* ---------- Nyckeln: vad den får göra (2 jan 2027, lr50) ---------- */
+.rn-l{margin:9px 0 2px;border-radius:14px;background:var(--bg);padding:2px 14px}
+.rn-l>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;font-size:15px}
+.rn-l>div+div{border-top:1px solid var(--line)}
+.rn-l b{font-size:14px;padding:4px 11px;border-radius:99px;background:var(--ink);color:var(--surface)}
+.rn-k{display:grid;gap:11px}
+.rn-k>b{font-size:17px}
+.rn-k .small{margin:0}
+.rn-k .rn-l{margin:0}
+.rn-b{display:flex;flex-wrap:wrap;gap:9px}
+.rn-b .btn{text-decoration:none}
 </style>
 
 <div class="app">
@@ -11758,7 +11769,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "2 jan 13.42" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "2 jan 14.20" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -21366,6 +21377,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["2 jan", "Nyckeln till rösten: sidan visar exakt vad du ska slå på hos ElevenLabs, och säger till om något saknas.", ["Rösten"]],
   ["2 jan", "Hitta rösten i ett klipp: välj en video där du gillar rösten, så får du upp de mest lika och byter med ett tryck.", ["Hitta rösten i ett klipp"]],
   ["1 jan", "Känsla i rösten: kocken och tränaren kan skratta, sucka och viska. Välj hur mycket, och om tränaren ska vara kompis, peppig eller sträng.", ["Rösten", "Prata med tränaren"]],
   ["31 dec", "Fota kylen, så visar appen vad du kan laga av det du har. Fota ett recept i en kokbok eller en skärmdump, så blir det steg i laga-läget och socker och annat byts ut.", ["Fota kylen", "Nytt recept"]],
@@ -32550,7 +32562,7 @@ function vgImport(y){ try { if (!y || y.v !== 1 || !y.s) return 0; const s = y.s
 const RO_KEY = "gymschema.rost.key", RO_ST = "gymschema.rost.v1", RO_API = "https://api.elevenlabs.io/", RO_WS = "wss://api.elevenlabs.io/v1/";
 const RO_FIN = "eleven_v4", RO_LIVE = "eleven_v4_turbo", RO_SNABB = "eleven_flash_v2_5", RO_HZ = 24000;
 const RO_FEL = {
-  nyckel: "Nyckeln fungerar inte. Kopiera den igen från ElevenLabs.", ratt: "Nyckeln saknar en rättighet. Slå på Text to Speech, Speech to Text och Voices för nyckeln hos ElevenLabs.",
+  nyckel: "Nyckeln fungerar inte. Kopiera den igen från ElevenLabs.", ratt: "Nyckeln till rösten saknar en rättighet. Öppna Rösten, så ser du vilken.",
   slut: "Tecknen på ditt ElevenLabs-konto är slut. Telefonens röst tar över så länge.", betal: "Den rösten kräver ett betalkonto hos ElevenLabs. Välj en annan.", rost: "Rösten finns inte kvar på ditt konto. Välj en annan.",
   sparr: "ElevenLabs har spärrat gratiskontot tillfälligt. Stäng av VPN om du har det.", vanta: "ElevenLabs har mycket att göra. Försök igen om en stund.", nat: "Ingen kontakt med ElevenLabs. Kolla nätet.", server: "ElevenLabs svarar inte just nu.", tid: "Rösten tog för lång tid att hämta. Kolla nätet.", ljud: "Telefonen spelade inte upp ljudet. Tryck en gång till.", fel: "Rösten gick inte att hämta."
 };
@@ -32566,7 +32578,7 @@ const roKod = (s, t) => /stability/i.test(t) && s < 500 ? "stab" : /permission/i
 function roFail(kod, vad){ vad = vad || "tts"; if (kod === "stab" && !roS.fast){ roS.fast = 1; roSave(); } roNed[vad] = Date.now() + ({stab: 500, nat: 45e3, tid: 60e3, vanta: 30e3, ljud: 20e3, server: 3e5, slut: 6 * 36e5, sparr: 36e5}[kod] || 6e5); if (vad === "tts" && /^(nyckel|ratt|slut|betal|rost|sparr)$/.test(kod)){ const d = kod + iso(today()); if (roS.sagt !== d){ roS.sagt = d; roSave(); toast(RO_FEL[kod]); } } }
 async function roApi(p, o){
   o = o || {}; let r; try { r = await fetch(RO_API + p, {method: o.method || "GET", cache: "no-store", signal: o.signal, headers: Object.assign({"xi-api-key": o.key || roKey()}, o.body ? {"content-type": "application/json"} : {}), body: o.form || (o.body ? JSON.stringify(o.body) : undefined)}); } catch(e){ throw roErr("nat", e && e.message); }
-  if (r.ok) return r; let t = ""; try { t = (await r.text()).slice(0, 800); } catch(e){} throw roErr(roKod(r.status, t), r.status + " " + t);
+  if (r.ok){ if (!o.key) rnOk(p); return r; } let t = ""; try { t = (await r.text()).slice(0, 800); } catch(e){} const kod = roKod(r.status, t); if (kod === "ratt" && !o.key) rnFel(p, t); throw roErr(kod, r.status + " " + t);
 }
 // "playback" hörs även i tyst läge. När mikrofonen är på sköter telefonen det själv
 function roSes(t){ try { const s = navigator.audioSession, n = roMic ? "auto" : t; if (s && s.type !== n) s.type = n; } catch(e){} }
@@ -32734,7 +32746,7 @@ async function roLadda(){
 }
 async function roBib(){ const P = RP; if (!P || P.B) return; P.jobb++; P.bfel = ""; roPaint(); try { const j = await (await roApi("v1/shared-voices?page_size=40&language=sv&sort=usage_character_count_1y")).json(); P.B = (j.voices || []).filter(v => v && v.voice_id && v.public_owner_id).map(v => ({id: String(v.voice_id), agare: String(v.public_owner_id), n: roNamn(v.name), sv: true, d: roBesk(v, false), prov: String(v.preview_url || "")})); } catch(e){ P.bfel = e.kod === "ratt" ? "Slå på Voices för nyckeln, så syns de svenska rösterna här." : e.message; } P.jobb--; if (RP === P) roPaint(); }
 async function roNyckel(k){
-  const P = RP; if (!P) return; k = String(k || "").trim(); if (!/^[\w-]{20,}$/.test(k)){ P.fel = "Det ser inte ut som en nyckel. Kopiera hela, den börjar med sk_."; roPaint(); return; } P.fel = ""; P.testar = 1; P.seg = ""; P.L = P.B = null; P.kvar = null; roPaint(); const gammal = roKey(); try { localStorage.setItem(RO_KEY, k); } catch(e){} roNed.tts = roNed.live = roNed.stt = 0; roTokP = null; roS.stt = 1; roS.sagt = ""; roS.mod = ""; roSave();
+  const P = RP; if (!P) return; k = String(k || "").trim(); if (!/^[\w-]{20,}$/.test(k)){ P.fel = "Det ser inte ut som en nyckel. Kopiera hela, den börjar med sk_."; roPaint(); return; } P.fel = ""; P.testar = 1; P.seg = ""; P.L = P.B = null; P.kvar = null; roPaint(); const gammal = roKey(); try { localStorage.setItem(RO_KEY, k); } catch(e){} roNed.tts = roNed.live = roNed.stt = 0; roTokP = null; rnB = {}; roS.stt = 1; roS.sagt = ""; roS.mod = ""; roSave();
   await roLadda(); if (RP !== P) return; if (P.fel){ try { if (gammal) localStorage.setItem(RO_KEY, gammal); else localStorage.removeItem(RO_KEY); } catch(e){} P.testar = 0; roPaint(); return; }
   if (!roS.vid || (P.L.length && !P.L.some(v => v.id === roS.vid))){ const v = P.L.find(v => v.sv && !v.egen) || P.L.find(v => !v.egen) || P.L[0]; roS.vid = v ? v.id : "JBFqnCBsd6RMkjVDRZzb"; roS.vn = v ? v.n : "George"; roS.fran = ""; }
   try { await roTok(); roS.stt = 1; } catch(e){ roS.stt = e.kod === "ratt" ? 0 : 1; } roSave(); P.testar = 0; P.byt = 0; if (RP === P){ roPaint(); roProva(); }
@@ -32757,12 +32769,12 @@ const roSw = (k, on, n, d) => '<label class="ro-t"><span><b>' + n + '</b><small>
 function roHTML(){
   const P = RP, fel = P.fel ? '<p class="ro-f" role="alert">' + esc(P.fel) + '</p>' : "";
   if (!roKey() || P.byt || P.testar) return q17Top("Rösten") + '<p class="lead">Telefonens röst går inte att göra bättre i en webbapp. Den här låter som en människa, med skratt, suckar och viskningar. Den hör dig bättre i kök och gym också.</p><div class="card"><ol class="gm-steps">' +
-    '<li><b>Logga in på ElevenLabs</b><br>Har du redan ett konto där tar du det. Tryck <b>Create Key</b>.<br><a class="btn sm ghost" href="https://elevenlabs.io/app/developers/api-keys" target="_blank" rel="noopener">Öppna ElevenLabs</a></li>' +
-    '<li><b>Slå på tre saker för nyckeln</b><br>Text to Speech, Speech to Text och Voices (välj Write). Skapa den och kopiera.</li>' +
+    '<li><b>Logga in på ElevenLabs</b><br>Har du redan ett konto där tar du det. Tryck <b>Create Key</b> och skriv ett namn, till exempel Gym.<br><a class="btn sm ghost" href="https://elevenlabs.io/app/developers/api-keys" target="_blank" rel="noopener">Öppna ElevenLabs</a></li>' +
+    '<li><b>Ändra fyra saker</b><br>De ligger i den här ordningen på sidan. Resten låter du stå på No Access.' + rnLista(Object.keys(RN)) + '</li><li><b>Tryck Create Key igen och kopiera nyckeln</b><br>Den visas bara en gång.</li>' +
     '<li><b>Klistra in den här</b><form id="roF" class="ro-kf" autocomplete="off"><input id="roIn" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk_…" aria-label="Nyckeln från ElevenLabs"><button type="submit" class="btn"' + (P.testar ? " disabled" : "") + '>' + (P.testar ? "Testar" : "Klar") + '</button></form>' + fel + '</li></ol></div>' +
     '<p class="small">Gratiskontot räcker till ungefär tio minuter prat i månaden. Nyckeln sparas bara i telefonen. Det som läses upp, och det du säger medan den lyssnar, skickas till ElevenLabs.</p>' + (roKey() && !P.testar ? '<button type="button" class="exlink" data-ro="tillbaka">Behåll den gamla nyckeln</button>' : '');
   const L = P.seg === "sv" ? P.B : P.L, tom = P.seg === "sv" ? P.bfel : P.lfel, n = P.mer ? 200 : 6, min = P.kvar != null ? Math.floor(P.kvar / 1000) : 0;
-  return q17Top("Rösten") + '<div class="card ro-nu"><button type="button" class="ro-p stor" data-ro="prova" aria-label="' + (P.spel === "nu" ? "Stoppa" : "Lyssna") + '">' + (P.spel === "nu" ? RO_PAUS : RO_SPELA) + '</button><span><b>' + esc(roS.vn || "Ingen röst vald") + '</b><small>' + (P.kvar != null ? "Kvar den här månaden: " + (min < 1 ? "under en minut" : "ungefär " + min + (min === 1 ? " minut" : " minuter")) : "Pratar i köket och i passet") + '</small></span></div>' + fel + roKaHTML() +
+  return q17Top("Rösten") + '<div class="card ro-nu"><button type="button" class="ro-p stor" data-ro="prova" aria-label="' + (P.spel === "nu" ? "Stoppa" : "Lyssna") + '">' + (P.spel === "nu" ? RO_PAUS : RO_SPELA) + '</button><span><b>' + esc(roS.vn || "Ingen röst vald") + '</b><small>' + (P.kvar != null ? "Kvar den här månaden: " + (min < 1 ? "under en minut" : "ungefär " + min + (min === 1 ? " minut" : " minuter")) : "Pratar i köket och i passet") + '</small></span></div>' + (rnBrist().length && P.fel === RO_FEL.ratt ? "" : fel) + rnHTML() + roKaHTML() +
     '<div class="seg ro-sg tre" role="group" aria-label="Vilka röster"><button type="button" data-ro="seg" data-s="sv" aria-pressed="' + (P.seg === "sv") + '">Svenska</button><button type="button" data-ro="seg" data-s="mina" aria-pressed="' + (P.seg === "mina") + '">Ditt konto</button><button type="button" data-ro="seg" data-s="klipp" aria-pressed="' + (P.seg === "klipp") + '">Från klipp</button></div>' +
     ((P.seg === "sv" || (P.seg === "klipp" && rfNu && rfNu.R)) && P.gratis ? '<p class="small">De här kräver ett betalkonto hos ElevenLabs, det minsta räcker. Att lyssna är gratis.</p>' : '') +
     (P.seg === "klipp" ? rfHTML() : '<div class="card ro-lc">' + (L && L.length ? '<ul class="ro-l">' + L.slice(0, n).map(roRad).join("") + '</ul>' + (L.length > n ? '<button type="button" class="exlink" data-ro="mer">Visa alla ' + L.length + '</button>' : '') : '<p class="small">' + (P.jobb ? "Hämtar rösterna …" : esc(tom || "Inga röster här.")) + '</p>') + '</div>') +
@@ -33228,11 +33240,31 @@ function rfHTML(){
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-ro="klipp"],[data-ro="klippspel"]'); if (!b || !RP) return; if (b.dataset.ro === "klipp") rfValj(); else rfSpela(+b.dataset.id); });
 try { Object.assign(Q17_OPEN, {"Hitta rösten i ett klipp": () => { roOpen(); if (RP){ RP.vill = RP.seg = "klipp"; roPaint(); if (roKey()) rfRulla(); } }}); } catch(e){}
 
+/* ----- Nyckeln: vad den får göra (2 jan 2027, lr50) ----- */
+// Filip 2 jan, en skärminspelning av sidan där nyckeln skapas: "Nåt mer man ska trycka i". Sidan har över trettio rader och allt stod på No Access. Steget visar nu de fyra som gäller, i samma ordning som hos ElevenLabs,
+// och saknas någon så säger appen vilken. Felet heter missing_permissions och nämner rättigheten vid namn.
+const RN = {tts: ["Text to Speech", "Access"], stt: ["Speech to Text", "Access"], voices: ["Voices", "Write"], user: ["User", "Access"]}, RN_P = {text_to_speech: "tts", speech_to_text: "stt", voices_read: "voices", voices_write: "voices", user_read: "user"};
+let rnB = {};   // det nyckeln saknar just nu: {tts: 1, voices: "write", …}
+const rnVad = p => /text-to-speech|text-to-dialogue/.test(p) ? "tts" : /speech-to-text|scribe/.test(p) ? "stt" : /v1\/user/.test(p) ? "user" : /voices/.test(p) ? "voices" : "";
+function rnFel(p, t){ const m = /permission[s:]*\s+"?([a-z]+(?:_[a-z]+)+)/i.exec(t), n = m ? m[1].toLowerCase() : "", k = RN_P[n] || (n ? n : rnVad(p)); if (k) rnB[k] = n === "voices_write" || /voices\/add/.test(p) ? "write" : 1; }
+function rnOk(p){ const k = rnVad(p); if (k && rnB[k] && (rnB[k] !== "write" || /voices\/add/.test(p))) delete rnB[k]; }
+const rnNamn = k => RN[k] || [k.replace(/_(read|write)$/, "").split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "), /_write$/.test(k) ? "Write" : "Access"];
+const rnLista = L => '<div class="rn-l" role="list">' + L.map(k => '<div role="listitem"><span>' + esc(rnNamn(k)[0]) + '</span><b>' + rnNamn(k)[1] + '</b></div>').join("") + '</div>';
+const rnBrist = () => Object.keys(RN).filter(k => rnB[k]).concat(Object.keys(rnB).filter(k => !RN[k])), RN_URL = "https://elevenlabs.io/app/developers/api-keys";
+function rnHTML(){ const L = rnBrist(); if (!L.length) return ""; return '<div class="card rn-k" role="alert"><b>Nyckeln saknar ' + (L.length > 1 ? (["", "", "två", "tre", "fyra"][L.length] || L.length) + " saker" : "en sak") + '</b>' + rnLista(L) + '<p class="small">Tryck på de tre prickarna vid nyckeln hos ElevenLabs, sen Edit, och ändra. Nyckeln är densamma, så du behöver inte klistra in den igen.</p><div class="rn-b"><a class="btn sm" href="' + RN_URL + '" target="_blank" rel="noopener">Öppna ElevenLabs</a><button type="button" class="btn sm ghost" data-ro="testa">' + (RP && RP.kollar ? "Testar" : "Testa igen") + '</button></div></div>'; }
+async function rnTesta(ljud){
+  const P = RP; if (!P || P.kollar || !roKey()) return; P.kollar = 1; P.fel = ""; const hade = rnB; rnB = {}; if (hade.tts) rnB.tts = hade.tts; if (hade.voices === "write") rnB.voices = "write"; roPaint(); roNed.tts = roNed.live = roNed.stt = 0; roS.sagt = ""; P.B = null;
+  await roLadda(); try { roTokP = null; await roTok(); roS.stt = 1; } catch(e){ if (e.kod === "ratt") roS.stt = 0; } roSave(); P.kollar = 0; if (RP !== P) return; roPaint(); if (ljud) roProva();
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-ro="testa"]'); if (b && RP){ ensureAudio(); rnTesta(1); } });
+// tillbaka från ElevenLabs: kollar själv om det är fixat
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && RP && rnBrist().length) setTimeout(() => rnTesta(0), 300); });
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202701021342, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202701021420, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -33264,7 +33296,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "2 jan 13.42", BUILD_NOTE = "Hitta rösten i ett klipp: välj en video, så får du upp de mest lika rösterna";
+const BUILD = "2 jan 14.20", BUILD_NOTE = "Nyckeln till rösten: sidan visar exakt vad du ska slå på, och säger till om något saknas";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
