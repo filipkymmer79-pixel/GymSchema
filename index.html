@@ -6896,6 +6896,25 @@ a.btn,a.btn:hover{text-decoration:none}
 :root.ny[data-theme] .ro-ka .seg,.ro-ka .seg{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);box-shadow:none}
 .ro-ka .seg button{min-height:44px;font-size:15px}
 .ro-ka .small{margin:0}
+/* ---------- Hitta rösten i ett klipp (2 jan 2027, lr49) ---------- */
+.ro-sg.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ro-sg.tre button{padding-inline:4px;font-size:15px}
+.rf-k{display:grid;gap:12px;justify-items:start}
+.rf-k>b{font-size:17px}
+.rf-k .small,.rf-k .ro-f{margin:0}
+.rf-h{display:flex;align-items:center;gap:13px;padding:12px 0 14px}
+.rf-h>span{min-width:0;display:grid;gap:3px}
+.rf-h b{font-size:16px;line-height:1.3}
+.rf-h small{color:var(--muted);font-size:14px}
+.rf-h .ro-p{background:var(--ink);color:var(--surface)}
+.rf-p .ro-l{border-top:1px solid var(--line)}
+.rf-v{display:flex;gap:5px;align-items:center;height:34px}
+.rf-v i{width:5px;height:10px;border-radius:3px;background:var(--ink);animation:rfv 1s ease-in-out infinite alternate}
+.rf-v i:nth-child(2){animation-delay:-.7s}.rf-v i:nth-child(3){animation-delay:-.35s}.rf-v i:nth-child(4){animation-delay:-.9s}.rf-v i:nth-child(5){animation-delay:-.5s}
+@keyframes rfv{to{height:30px}}
+@media (prefers-reduced-motion:reduce){.rf-v i{animation:none;height:18px}}
+.rf-b{background:var(--surface)}
+.rf-p .rf-v{padding-bottom:12px;box-sizing:content-box}
 </style>
 
 <div class="app">
@@ -11739,7 +11758,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "1 jan 14.52" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "2 jan 13.42" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -13071,6 +13090,7 @@ const GU = [
     ["🧊", "Fota kylen", "Ta en bild på kylen, frysen och skafferiet. Appen bockar i det den ser och visar middagarna du kan laga, med det som behöver ätas snart först.", "vikt/mat", "#koCard"],
     ["📖", "Nytt recept", "Fota en kokbok eller en skärmdump, eller klistra in text. Det blir ett recept i appen med steg, timers, inköpslista och näring. Socker och annat du inte äter byts ut.", "vikt/mat", "#koCard"],
     ["🔊", "Rösten", "Byt telefonens röst mot en som låter som en människa och kan skratta, sucka och viska. Välj röst, hur mycket känsla och om tränaren ska vara kompis, peppig eller sträng.", "vikt/mat", "#koCard"],
+    ["🎧", "Hitta rösten i ett klipp", "Har du hört en röst du vill ha i en video? Välj klippet, så letar appen upp de mest lika rösterna hos ElevenLabs. Du lyssnar och väljer.", "vikt/mat", "#koCard"],
     ["🔎", "Slå upp mat", "244 vanliga livsmedel med kalorier, protein, kolhydrater och fett per 100 g.", "vikt/mat", "#fmCard"],
     ["🥘", "Mina rätter", "Lagar du en stor gryta sparar du den en gång. Sedan räcker det att skriva 300 g och namnet.", "vikt/mat", "#fmCard"],
     ["🥦", "Veckan i mat", "Snittet per dag, bra källor du ätit och hur mycket du gör av med på riktigt.", "vikt/mat", "#fmCard"],
@@ -21346,6 +21366,7 @@ atCoachLines = (f => function(){
 /* ===== 87: Nytt i appen ===== */
 // [datum, rubrik, [sakernas namn i Allt …]] – nyast först. Namnen ska finnas i guiden; ett som saknas visas utan knapp.
 const Q17_NYTT = [
+  ["2 jan", "Hitta rösten i ett klipp: välj en video där du gillar rösten, så får du upp de mest lika och byter med ett tryck.", ["Hitta rösten i ett klipp"]],
   ["1 jan", "Känsla i rösten: kocken och tränaren kan skratta, sucka och viska. Välj hur mycket, och om tränaren ska vara kompis, peppig eller sträng.", ["Rösten", "Prata med tränaren"]],
   ["31 dec", "Fota kylen, så visar appen vad du kan laga av det du har. Fota ett recept i en kokbok eller en skärmdump, så blir det steg i laga-läget och socker och annat byts ut.", ["Fota kylen", "Nytt recept"]],
   ["31 dec", "Prata med tränaren i Kör passet: säg ”tio på sextio”, så loggas setet och vilan startar. Säg ångra, byt övning, vila två minuter eller fråga vad du vill.", ["Prata med tränaren", "Rösten"]],
@@ -32544,7 +32565,7 @@ const roKod = (s, t) => /stability/i.test(t) && s < 500 ? "stab" : /permission/i
 // Efter ett fel vilar tjänsten en stund, och under tiden används telefonens egen röst och egna öron
 function roFail(kod, vad){ vad = vad || "tts"; if (kod === "stab" && !roS.fast){ roS.fast = 1; roSave(); } roNed[vad] = Date.now() + ({stab: 500, nat: 45e3, tid: 60e3, vanta: 30e3, ljud: 20e3, server: 3e5, slut: 6 * 36e5, sparr: 36e5}[kod] || 6e5); if (vad === "tts" && /^(nyckel|ratt|slut|betal|rost|sparr)$/.test(kod)){ const d = kod + iso(today()); if (roS.sagt !== d){ roS.sagt = d; roSave(); toast(RO_FEL[kod]); } } }
 async function roApi(p, o){
-  o = o || {}; let r; try { r = await fetch(RO_API + p, {method: o.method || "GET", cache: "no-store", signal: o.signal, headers: Object.assign({"xi-api-key": o.key || roKey()}, o.body ? {"content-type": "application/json"} : {}), body: o.body ? JSON.stringify(o.body) : undefined}); } catch(e){ throw roErr("nat", e && e.message); }
+  o = o || {}; let r; try { r = await fetch(RO_API + p, {method: o.method || "GET", cache: "no-store", signal: o.signal, headers: Object.assign({"xi-api-key": o.key || roKey()}, o.body ? {"content-type": "application/json"} : {}), body: o.form || (o.body ? JSON.stringify(o.body) : undefined)}); } catch(e){ throw roErr("nat", e && e.message); }
   if (r.ok) return r; let t = ""; try { t = (await r.text()).slice(0, 800); } catch(e){} throw roErr(roKod(r.status, t), r.status + " " + t);
 }
 // "playback" hörs även i tyst läge. När mikrofonen är på sköter telefonen det själv
@@ -32704,12 +32725,12 @@ let RP = null; const roVisas = () => { const o = $("q17Ov"); return !!(RP && o &
 const RO_ORD = {female: "kvinna", male: "man", young: "ung", middle_aged: "medelålders", "middle-aged": "medelålders", old: "äldre", calm: "lugn", warm: "varm", confident: "självsäker", casual: "avslappnad", professional: "saklig", deep: "djup", soft: "mjuk", relaxed: "avslappnad", upbeat: "pigg", pleasant: "behaglig", serious: "allvarlig", cheerful: "glad", energetic: "energisk"};
 const roBesk = (x, sv) => { const l = [x.gender, x.age, x.descriptive || x.description].map(v => RO_ORD[String(v || "").toLowerCase().trim()]).filter((v, i, a) => v && a.indexOf(v) === i); if (sv) l.push("svenska"); const s = l.join(", "); return s.charAt(0).toUpperCase() + s.slice(1); };
 const roNamn = n => String(n || "Röst").split(/\s+[-–|]\s+/)[0].trim().slice(0, 40);
-function roKonto(v){ const la = v.labels || {}, vl = Array.isArray(v.verified_languages) ? v.verified_languages : [], q = vl.find(x => /^sv/i.test(x.language || "")), sv = !!q || /^sv|swedish/i.test(la.language || "") || /swedish|svensk|stockholm/i.test(la.accent || ""); return {id: String(v.voice_id), n: roNamn(v.name), egen: /^(cloned|generated|professional)$/.test(v.category || "") && !v.sharing_from && v.is_owner !== false, sv, d: roBesk(la, sv), prov: (q && q.preview_url) || "", stel: v.category === "professional" && !!v.fine_tuning && !!v.fine_tuning.state && v.fine_tuning.state.eleven_v4 !== "fine_tuned"}; }
+function roKonto(v){ const la = v.labels || {}, vl = Array.isArray(v.verified_languages) ? v.verified_languages : [], q = vl.find(x => /^sv/i.test(x.language || "")), sv = !!q || /^sv|swedish/i.test(la.language || "") || /swedish|svensk|stockholm/i.test(la.accent || ""); return {id: String(v.voice_id), n: roNamn(v.name), egen: /^(cloned|generated|professional)$/.test(v.category || "") && !v.sharing_from && v.is_owner !== false, sv, d: roBesk(la, sv), prov: (q && q.preview_url) || "", stel: v.category === "professional" && v.is_owner !== false && !v.sharing_from && !!v.fine_tuning && !!v.fine_tuning.state && v.fine_tuning.state.eleven_v4 !== "fine_tuned"}; }
 async function roLadda(){
   const P = RP; if (!P) return; P.jobb++; roPaint();
   try { const j = await (await roApi("v2/voices?page_size=100")).json(); P.L = (j.voices || []).filter(v => v && v.voice_id).map(roKonto).sort((a, b) => (a.stel - b.stel) || (b.sv - a.sv) || (a.egen - b.egen)); P.lfel = ""; } catch(e){ P.L = P.L || []; P.lfel = e.kod === "ratt" ? "Slå på Voices för nyckeln, så kan du välja röst här." : e.message; if (/^(nyckel|nat)$/.test(e.kod)) P.fel = e.message; }
   try { const s = await (await roApi("v1/user/subscription")).json(); P.gratis = s.tier === "free"; P.kvar = Math.max(0, (+s.character_limit || 0) - (+s.character_count || 0)); P.nytt = +s.next_character_count_reset_unix || 0; } catch(e){}
-  P.jobb--; if (RP === P){ if (!P.seg) P.seg = P.gratis || !P.L.length ? "mina" : "sv"; roPaint(); if (P.seg === "sv") roBib(); }
+  P.jobb--; if (RP === P){ if (!P.seg) P.seg = P.vill || (P.gratis || !P.L.length ? "mina" : "sv"); roPaint(); if (P.seg === "sv") roBib(); }
 }
 async function roBib(){ const P = RP; if (!P || P.B) return; P.jobb++; P.bfel = ""; roPaint(); try { const j = await (await roApi("v1/shared-voices?page_size=40&language=sv&sort=usage_character_count_1y")).json(); P.B = (j.voices || []).filter(v => v && v.voice_id && v.public_owner_id).map(v => ({id: String(v.voice_id), agare: String(v.public_owner_id), n: roNamn(v.name), sv: true, d: roBesk(v, false), prov: String(v.preview_url || "")})); } catch(e){ P.bfel = e.kod === "ratt" ? "Slå på Voices för nyckeln, så syns de svenska rösterna här." : e.message; } P.jobb--; if (RP === P) roPaint(); }
 async function roNyckel(k){
@@ -32721,13 +32742,13 @@ async function roNyckel(k){
 function roProva(){ const P = RP; if (!P) return; ensureAudio(); if (P.spel === "nu"){ roStopp(); P.spel = ""; roPaint(); return; } if (!audio){ P.fel = RO_FEL.ljud; roPaint(); return; } P.spel = "nu"; P.fel = ""; roPaint(); const av = () => { if (RP === P && P.spel === "nu"){ P.spel = ""; roPaint(); } }; roKor(roHej(), {ses: 1, max: 9000, end: av, fel: kod => { P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }}); }
 // Provet är röstens eget svenska prov när det finns (kostar inget). Annars läser den en kort mening
 async function roLyss(id){
-  const P = RP, v = P && (P.L || []).concat(P.B || []).find(x => x.id === id); if (!v) return; ensureAudio(); const samma = P.spel === id; roStopp(); P.spel = samma ? "" : id; P.fel = ""; roPaint(); if (samma || !audio) return; const av = () => { if (RP === P && P.spel === id){ P.spel = ""; roPaint(); } };
+  const P = RP, v = P && rfAlla(P).find(x => x.id === id); if (!v) return; ensureAudio(); const samma = P.spel === id; roStopp(); P.spel = samma ? "" : id; P.fel = ""; roPaint(); if (samma || !audio) return; const av = () => { if (RP === P && P.spel === id){ P.spel = ""; roPaint(); } };
   if (v.prov) try { const r = await fetch(v.prov), a = await new Promise((res, rej) => r.arrayBuffer().then(b => { const q = audio.decodeAudioData(b, res, rej); if (q && q.then) q.then(res, rej); }, rej)); if (RP !== P || P.spel !== id) return; const s = audio.createBufferSource(); s.buffer = a; s.connect(audio.destination); const h = roNu = {stopp(){ s.onended = null; try { s.stop(); } catch(e){} }}; s.onended = () => { if (roNu === h){ roNu = null; roSes("auto"); av(); } }; roSes("playback"); s.start(); return; } catch(e){ if (RP !== P || P.spel !== id) return; try { const m = new Audio(v.prov), h = roNu = {stopp(){ try { m.pause(); } catch(e){} }}, slut = () => { if (roNu === h){ m.pause(); roNu = null; av(); } }; m.ontimeupdate = () => { if (m.duration && m.duration - m.currentTime < .3) slut(); }; m.onended = m.onerror = slut; await m.play(); return; } catch(x){ if (RP !== P || P.spel !== id) return; } }
   roKor("[warmly] Hej! [chuckles] Så här låter jag när jag pratar svenska.", {vid: id, ses: 1, max: 9000, end: av, fel: kod => { P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }});
 }
 async function roValj(id){
-  const P = RP, v = P && (P.L || []).concat(P.B || []).find(x => x.id === id); if (!v) return; roStopp(); P.fel = ""; P.spel = ""; const forr = [roS.vid, roS.vn, roS.fran]; let vid = v.id;
-  if (v.agare && !(P.L || []).some(x => x.id === id)){ P.valjer = id; roPaint(); try { const j = await (await roApi("v1/voices/add/" + encodeURIComponent(v.agare) + "/" + encodeURIComponent(v.id), {method: "POST", body: {new_name: v.n}})).json(); if (j && j.voice_id) vid = String(j.voice_id); } catch(e){ if (e.kod !== "ratt" && !/already|exist/i.test(e.raw)){ P.valjer = ""; P.fel = P.gratis ? "Svenska röster ur biblioteket kräver ett betalkonto hos ElevenLabs. Välj en under På ditt konto." : e.message; if (RP === P) roPaint(); return; } } P.valjer = ""; }
+  const P = RP, v = P && rfAlla(P).find(x => x.id === id); if (!v) return; roStopp(); P.fel = ""; P.spel = ""; const forr = [roS.vid, roS.vn, roS.fran]; let vid = v.id;
+  if (v.agare && !(P.L || []).some(x => x.id === id)){ P.valjer = id; roPaint(); try { const j = await (await roApi("v1/voices/add/" + encodeURIComponent(v.agare) + "/" + encodeURIComponent(v.id), {method: "POST", body: {new_name: v.n}})).json(); if (j && j.voice_id) vid = String(j.voice_id); } catch(e){ if (e.kod !== "ratt" && !/already|exist/i.test(e.raw)){ P.valjer = ""; P.fel = P.gratis ? "Röster ur biblioteket kräver ett betalkonto hos ElevenLabs. Välj en under Ditt konto." : e.message; if (RP === P) roPaint(); return; } } P.valjer = ""; }
   roS.vid = vid; roS.vn = v.n; roS.fran = v.agare ? v.id : ""; roS.mod = ""; roNed.tts = roNed.live = 0; roS.sagt = ""; roSave(); if (RP !== P) return; P.spel = "nu"; roPaint(); const av = () => { if (RP === P && P.spel === "nu"){ P.spel = ""; roPaint(); } };
   roKor(roHej(), {ses: 1, max: 9000, end: av, fel: kod => { if (/^(betal|rost|ratt)$/.test(kod)){ roS.vid = forr[0]; roS.vn = forr[1]; roS.fran = forr[2]; roSave(); } P.fel = RO_FEL[kod] || RO_FEL.fel; av(); }});
 }
@@ -32742,9 +32763,9 @@ function roHTML(){
     '<p class="small">Gratiskontot räcker till ungefär tio minuter prat i månaden. Nyckeln sparas bara i telefonen. Det som läses upp, och det du säger medan den lyssnar, skickas till ElevenLabs.</p>' + (roKey() && !P.testar ? '<button type="button" class="exlink" data-ro="tillbaka">Behåll den gamla nyckeln</button>' : '');
   const L = P.seg === "sv" ? P.B : P.L, tom = P.seg === "sv" ? P.bfel : P.lfel, n = P.mer ? 200 : 6, min = P.kvar != null ? Math.floor(P.kvar / 1000) : 0;
   return q17Top("Rösten") + '<div class="card ro-nu"><button type="button" class="ro-p stor" data-ro="prova" aria-label="' + (P.spel === "nu" ? "Stoppa" : "Lyssna") + '">' + (P.spel === "nu" ? RO_PAUS : RO_SPELA) + '</button><span><b>' + esc(roS.vn || "Ingen röst vald") + '</b><small>' + (P.kvar != null ? "Kvar den här månaden: " + (min < 1 ? "under en minut" : "ungefär " + min + (min === 1 ? " minut" : " minuter")) : "Pratar i köket och i passet") + '</small></span></div>' + fel + roKaHTML() +
-    '<div class="seg ro-sg" role="group" aria-label="Vilka röster"><button type="button" data-ro="seg" data-s="sv" aria-pressed="' + (P.seg === "sv") + '">Svenska röster</button><button type="button" data-ro="seg" data-s="mina" aria-pressed="' + (P.seg !== "sv") + '">På ditt konto</button></div>' +
-    (P.seg === "sv" && P.gratis ? '<p class="small">De här kräver ett betalkonto hos ElevenLabs, det minsta räcker. Att lyssna är gratis.</p>' : '') +
-    '<div class="card ro-lc">' + (L && L.length ? '<ul class="ro-l">' + L.slice(0, n).map(roRad).join("") + '</ul>' + (L.length > n ? '<button type="button" class="exlink" data-ro="mer">Visa alla ' + L.length + '</button>' : '') : '<p class="small">' + (P.jobb ? "Hämtar rösterna …" : esc(tom || "Inga röster här.")) + '</p>') + '</div>' +
+    '<div class="seg ro-sg tre" role="group" aria-label="Vilka röster"><button type="button" data-ro="seg" data-s="sv" aria-pressed="' + (P.seg === "sv") + '">Svenska</button><button type="button" data-ro="seg" data-s="mina" aria-pressed="' + (P.seg === "mina") + '">Ditt konto</button><button type="button" data-ro="seg" data-s="klipp" aria-pressed="' + (P.seg === "klipp") + '">Från klipp</button></div>' +
+    ((P.seg === "sv" || (P.seg === "klipp" && rfNu && rfNu.R)) && P.gratis ? '<p class="small">De här kräver ett betalkonto hos ElevenLabs, det minsta räcker. Att lyssna är gratis.</p>' : '') +
+    (P.seg === "klipp" ? rfHTML() : '<div class="card ro-lc">' + (L && L.length ? '<ul class="ro-l">' + L.slice(0, n).map(roRad).join("") + '</ul>' + (L.length > n ? '<button type="button" class="exlink" data-ro="mer">Visa alla ' + L.length + '</button>' : '') : '<p class="small">' + (P.jobb ? "Hämtar rösterna …" : esc(tom || "Inga röster här.")) + '</p>') + '</div>') +
     roStHTML() + '<div class="card ro-ts">' + roSw("pass", roS.pass, "Även i passet", "Vilan, nästa set och ronderna. Hörs inget där? Slå av tyst läge på telefonens sida.") + (roS.stt ? roSw("oron", roS.oron, "Lyssna med ElevenLabs", "Hör bättre än Safari, även när det låter runt dig.") : '<p class="small">Slå på Speech to Text för nyckeln, så hör den dig bättre också.</p>') + '</div>' +
     '<div class="ro-ln"><button type="button" class="exlink" data-ro="byt">Byt nyckel</button><button type="button" class="exlink" data-ro="bort">Ta bort nyckeln</button></div>';
 }
@@ -33112,11 +33133,106 @@ document.addEventListener("click", e => {
 });
 q17Close = (f => function(){ if (q17Open === "tr"){ roStopp(); roSes("auto"); } return f.apply(this, arguments); })(q17Close);
 
+/* ----- Hitta rösten i ett klipp (2 jan 2027, lr49) ----- */
+// Filip 2 jan: samma reklam igen, "This voice possible?". ElevenLabs säger inte vad rösterna heter, men kan söka i sitt röstbibliotek efter dem som liknar ett ljudprov (v1/similar-voices).
+// Appen plockar ut ljudet ur videon i telefonen, tar reda på vem som pratar när och söker en gång per person. Bilden lämnar aldrig telefonen, och rösten i klippet klonas inte.
+const RF_MAX = 90, RF_HZ = 24000, RF_FQ = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+const rfTyp = (d, p) => String.fromCharCode(d.getUint8(p), d.getUint8(p + 1), d.getUint8(p + 2), d.getUint8(p + 3));
+function rfBarn(d, a, b){ const ut = []; while (a + 8 <= b){ let n = d.getUint32(a), h = 8; if (n === 1 && a + 16 <= b){ n = Number(d.getBigUint64(a + 8)); h = 16; } else if (n === 0) n = b - a; if (n < h || a + n > b) break; ut.push({t: rfTyp(d, a + 4), a: a + h, b: a + n}); a += n; } return ut; }
+const rfHit = (d, box, vag) => vag.reduce((x, t) => x && rfBarn(d, x.a, x.b).find(y => y.t === t), box);
+// AudioSpecificConfig ur esds: vilken sorts AAC det är
+function rfAsc(d, a, b){
+  let p = -1; for (let i = a; i + 12 < b; i++) if (d.getUint8(i) === 101 && rfTyp(d, i) === "esds"){ p = i + 8; break; } if (p < 0) return null;
+  const tag = () => { const t = d.getUint8(p++); let n = 0, c; do { c = d.getUint8(p++); n = n << 7 | c & 127; } while (c & 128); return [t, n]; };
+  let t = tag(); if (t[0] === 3){ p += 2; const f = d.getUint8(p++); if (f & 128) p += 2; if (f & 64) p += 1 + d.getUint8(p); if (f & 32) p += 2; t = tag(); } if (t[0] !== 4) return null; const o = d.getUint8(p); if (o !== 0x40 && o !== 0x67) return null; p += 13; t = tag(); if (t[0] !== 5 || t[1] < 2) return null;
+  let bit = 0; const las = n => { let v = 0; for (; n--; bit++) v = v << 1 | d.getUint8(p + (bit >> 3)) >> (7 - (bit & 7)) & 1; return v; }; let typ = las(5); const fi = las(4); if (fi > 12) return null; const kan = las(4); if (typ === 5 || typ === 29){ las(4); typ = las(5); } return typ >= 1 && typ <= 4 && kan ? {typ, fi, kan, asc: Array.from({length: Math.min(t[1], 32)}, (_, i) => d.getUint8(p + i))} : null;
+}
+// Ljudspåren ur en mp4 eller mov. Bara de delar som behövs läses, för en skärminspelning på en minut är över hundra megabyte
+async function rfSpar(f, max){
+  const las = async (a, n) => new DataView(await f.slice(a, a + n).arrayBuffer()); let p = 0, moov = null;
+  for (let i = 0; i < 99 && p + 8 <= f.size; i++){ const h = await las(p, 16); let n = h.getUint32(0); const t = rfTyp(h, 4); if (n === 1) n = Number(h.getBigUint64(8)); else if (n === 0) n = f.size - p; if (!/^[\w ©-]{4}$/.test(t) || n < 8) return []; if (t === "moov"){ if (n > 6e7) return []; moov = await las(p, n); break; } p += n; }
+  if (!moov) return []; const rot = rfBarn(moov, 0, moov.byteLength)[0], ut = [];
+  for (const tr of rfBarn(moov, rot.a, rot.b).filter(x => x.t === "trak")){
+    const hd = rfHit(moov, tr, ["mdia", "hdlr"]), st = rfHit(moov, tr, ["mdia", "minf", "stbl"]); if (!hd || !st || rfTyp(moov, hd.a + 8) !== "soun") continue; const B = {}; rfBarn(moov, st.a, st.b).forEach(x => { B[x.t] = x; }); const co = B.stco || B.co64; if (!B.stsd || !B.stsz || !B.stsc || !co || rfTyp(moov, B.stsd.a + 12) !== "mp4a") continue;
+    const k = rfAsc(moov, B.stsd.a + 8, B.stsd.b); if (!k) continue; const lika = moov.getUint32(B.stsz.a + 4), ant = Math.min(moov.getUint32(B.stsz.a + 8), Math.ceil(max * RF_FQ[k.fi] / 1024)), nc = moov.getUint32(co.a + 4), ns = moov.getUint32(B.stsc.a + 4), delar = []; let s = 0, e = 0, tot = 0;
+    for (let c = 0; c < nc && s < ant; c++){ while (e + 1 < ns && moov.getUint32(B.stsc.a + 8 + 12 * (e + 1)) <= c + 1) e++; const per = moov.getUint32(B.stsc.a + 12 + 12 * e), off = B.co64 ? Number(moov.getBigUint64(co.a + 8 + 8 * c)) : moov.getUint32(co.a + 8 + 4 * c), L = []; for (let i = 0; i < per && s < ant; i++, s++) L.push(lika || moov.getUint32(B.stsz.a + 12 + 4 * s)); const n = L.reduce((x, y) => x + y, 0); delar.push({off, n, L}); tot += n; }
+    const u = new Uint8Array(tot), LL = []; let w = 0;
+    for (const x of delar){ const r = new Uint8Array(await f.slice(x.off, x.off + x.n).arrayBuffer()); if (r.length < x.n) break; u.set(r, w); w += x.n; LL.push(...x.L); }
+    if (w) ut.push({k, d: u.subarray(0, w), L: LL});
+  }
+  return ut;
+}
+// Samma ljud i en egen liten m4a-fil. Den formen läser Safari säkrast, oavsett vad videon är för sort
+function rfM4a(s){
+  const n4 = x => [x >>> 24, x >>> 16 & 255, x >>> 8 & 255, x & 255], nol = n => new Array(n).fill(0), str = t => Array.from(t, c => c.charCodeAt(0)), box = (t, ...d) => { const b = [].concat(...d); return n4(b.length + 8).concat(str(t), b); }, N = s.L.length, hz = RF_FQ[s.k.fi], tid = n4(N * 1024), mx = [].concat(n4(65536), nol(12), n4(65536), nol(12), n4(0x40000000)), des = (t, d) => [t, d.length].concat(d);
+  const ftyp = box("ftyp", str("M4A "), n4(0), str("M4A mp42isom")), esds = box("esds", n4(0), des(3, [0, 1, 0].concat(des(4, [64, 21, 0, 0, 0].concat(n4(0), n4(0), des(5, s.k.asc))), des(6, [2])))), mp4a = box("mp4a", nol(6), [0, 1], nol(8), [0, s.k.kan, 0, 16], nol(4), n4((hz < 65536 ? hz : 0) * 65536), esds);
+  const moov = off => box("moov", box("mvhd", nol(12), n4(hz), tid, n4(65536), [1, 0], nol(10), mx, nol(24), n4(2)), box("trak", box("tkhd", n4(7), nol(8), n4(1), nol(4), tid, nol(12), [1, 0], nol(2), mx, nol(8)), box("mdia", box("mdhd", nol(12), n4(hz), tid, [85, 196, 0, 0]), box("hdlr", nol(8), str("soun"), nol(13)), box("minf", box("smhd", nol(8)), box("dinf", box("dref", n4(0), n4(1), box("url ", n4(1)))), box("stbl", box("stsd", n4(0), n4(1), mp4a), box("stts", n4(0), n4(1), n4(N), n4(1024)), box("stsc", n4(0), n4(1), n4(1), n4(N), n4(1)), box("stsz", n4(0), n4(0), n4(N), ...s.L.map(n4)), box("stco", n4(0), n4(1), n4(off)))))));
+  const h = ftyp.concat(moov(ftyp.length + moov(0).length + 8), n4(s.d.length + 8), str("mdat")), ut = new Uint8Array(h.length + s.d.length); ut.set(h); ut.set(s.d, h.length); return ut.buffer;
+}
+// och som rå AAC med adts-huvuden, om den andra formen inte går
+function rfAdts(s){ const k = s.k, ut = new Uint8Array(s.d.length + 7 * s.L.length); let w = 0, q = 0; for (const n of s.L){ const l = n + 7; ut.set([255, 241, (k.typ - 1) << 6 | k.fi << 2 | k.kan >> 2, (k.kan & 3) << 6 | l >> 11, l >> 3 & 255, (l & 7) << 5 | 31, 252], w); ut.set(s.d.subarray(q, q + n), w + 7); w += l; q += n; } return ut.buffer; }
+// till en kanal i 24 kHz, medelvärdet av de prov som hamnar i samma ruta
+function rfMono(b, max){ const n = Math.min(b.length, Math.round(max * b.sampleRate)), r = b.sampleRate / RF_HZ, ut = new Float32Array(Math.floor(n / r)), K = Array.from({length: b.numberOfChannels}, (_, i) => b.getChannelData(i)); for (let i = 0; i < ut.length; i++){ const a = Math.floor(i * r), e = Math.max(a + 1, Math.floor((i + 1) * r)); let s = 0; for (const c of K) for (let j = a; j < e; j++) s += c[j]; ut[i] = s / (K.length * (e - a)); } return ut; }
+const rfNiva = x => { let s = 0; for (let i = 0; i < x.length; i += 3) s += x[i] * x[i]; return Math.sqrt(s / (x.length / 3 || 1)); };
+function rfWav(x){ const b = new DataView(new ArrayBuffer(44 + x.length * 2)), t = (p, s) => { for (let i = 0; i < 4; i++) b.setUint8(p + i, s.charCodeAt(i)); }; t(0, "RIFF"); b.setUint32(4, 36 + x.length * 2, true); t(8, "WAVE"); t(12, "fmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, RF_HZ, true); b.setUint32(28, RF_HZ * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); t(36, "data"); b.setUint32(40, x.length * 2, true); for (let i = 0; i < x.length; i++) b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true); return new Blob([b.buffer], {type: "audio/wav"}); }
+const rfAv = b => new Promise((ok, nej) => { const q = audio.decodeAudioData(b, ok, nej); if (q && q.then) q.then(ok, nej); });
+// Första spåret som låter. En skärminspelning med mikrofonen på har två
+async function rfLjud(f){
+  if (!audio) throw new Error("Telefonen gav inget ljud till appen. Tryck en gång till."); let sp = [], x = null; try { sp = await rfSpar(f, RF_MAX); } catch(e){}
+  for (const s of sp){ let y = null; for (const g of [rfM4a, rfAdts]) if (!y) try { y = rfMono(await rfAv(g(s)), RF_MAX); if (!y.length) y = null; } catch(e){} if (y && (!x || rfNiva(y) > rfNiva(x))) x = y; if (x && rfNiva(x) > .004) break; }
+  if (!x && f.size < 2.5e8) try { x = rfMono(await rfAv(await f.arrayBuffer()), RF_MAX); } catch(e){}
+  if (!x || !x.length) throw new Error("Ljudet i klippet gick inte att läsa. Spela in skärmen medan klippet spelas, och välj den inspelningen."); if (rfNiva(x) < .0015) throw new Error("Klippet är tyst. Välj ett där rösten hörs."); return x;
+}
+const rfFd = (o, namn, x) => { const fd = new FormData(); Object.keys(o).forEach(k => fd.append(k, o[k])); fd.append(namn, rfWav(x), "rost.wav"); return fd; };
+// Vem pratar när? ElevenLabs skriver ut talet och sätter ett nummer på varje person
+async function rfVem(x){
+  const j = await (await roApi("v1/speech-to-text", {method: "POST", form: rfFd({model_id: "scribe_v2", diarize: "true", timestamps_granularity: "word", tag_audio_events: "false"}, "file", x)})).json(), M = new Map(); let sist = "";
+  (j.words || []).forEach(w => { if (w.type !== "word" || w.start == null || w.end == null) return; const k = String(w.speaker_id || "en"); let p = M.get(k); if (!p) M.set(k, p = {txt: "", bit: []}); const b = p.bit[p.bit.length - 1]; if (sist === k && b && w.start - b[1] < .9) b[1] = w.end; else p.bit.push([w.start, w.end]); p.txt = (p.txt + " " + String(w.text || "").trim()).trim(); sist = k; });
+  return [...M.values()].map(p => Object.assign(p, {s: p.bit.reduce((n, b) => n + b[1] - b[0], 0)})).filter(p => p.s >= .8).sort((a, b) => b.s - a.s).slice(0, 4);
+}
+// bara den personens ord, med en kort paus mellan bitarna
+function rfBitar(x, bit, max){
+  const P = Math.round(.12 * RF_HZ), L = []; let n = 0; for (const b of bit){ const i = Math.max(0, Math.round((b[0] - .04) * RF_HZ)), y = x.slice(i, Math.min(x.length, Math.round((b[1] + .08) * RF_HZ), i + max * RF_HZ - n)); if (y.length < .2 * RF_HZ) continue; for (let k = 0; k < 120; k++){ y[k] *= k / 120; y[y.length - 1 - k] *= k / 120; } L.push(y); n += y.length + P; if (n >= (max - .3) * RF_HZ) break; }
+  const ut = new Float32Array(n); n = 0; L.forEach(y => { ut.set(y, n); n += y.length + P; }); return ut;
+}
+const RF_AC = {american: "amerikansk", british: "brittisk", australian: "australisk", irish: "irländsk", scottish: "skotsk", swedish: "svensk", canadian: "kanadensisk", "transatlantic": "transatlantisk"};
+function rfRost(v){ const q = (Array.isArray(v.verified_languages) ? v.verified_languages : []).find(x => /^sv/i.test(x.language || "")), ac = RF_AC[String(v.accent || "").toLowerCase().trim()], d = roBesk(v, false); return {id: String(v.voice_id), agare: String(v.public_owner_id), n: roNamn(v.name), sv: !!q, d: (d && ac ? d + ", " + ac : d || (ac ? ac.charAt(0).toUpperCase() + ac.slice(1) : "")) + (+v.rate > 1 ? ". Drar " + String(Math.round(v.rate * 10) / 10).replace(".", ",") + " gånger fler tecken" : ""), prov: String((q && q.preview_url) || v.preview_url || "")}; }
+const rfSok = async x => ((await (await roApi("v1/similar-voices", {method: "POST", form: rfFd({top_k: "10"}, "audio_file", x)})).json()).voices || []).filter(v => v && v.voice_id && v.public_owner_id && !v.add_blocked_reason).map(rfRost);
+const rfFel = e => e && e.kod ? (e.kod === "betal" ? "Sökningen kräver ett betalkonto hos ElevenLabs." : /^(fel|modell|rost|stab)$/.test(e.kod) ? "Sökningen hos ElevenLabs gick inte igenom. Prova igen om en stund." : e.message) : (e && e.message) || RO_FEL.fel;
+// flikarna överst i rutan, så att det som händer syns utan att man rullar
+function rfRulla(y){ const o = $("q17Ov"), s = o && o.querySelector(".ro-sg"); if (!s || (y != null && Math.abs(o.scrollTop - y) > 3)) return null; o.scrollTop += s.getBoundingClientRect().top - o.getBoundingClientRect().top - 14; return o.scrollTop; }
+let rfNu = null; const rfAlla = P => (P.L || []).concat(P.B || [], ...((rfNu && rfNu.R) || []).map(p => p.L || []));
+async function rfKor(f){
+  const K = rfNu = {steg: "ljud", R: null, fel: ""}, visa = () => { if (rfNu === K) roPaint(); }; if (RP){ RP.seg = "klipp"; RP.mer = 0; RP.fel = ""; RP.spel = ""; } roStopp(); visa(); const y = RP ? rfRulla() : null;
+  try {
+    const x = await rfLjud(f); if (rfNu !== K) return; K.steg = "vem"; visa(); let R = null; try { R = await rfVem(x); } catch(e){ if (/^(nyckel|nat|sparr)$/.test(e.kod)) throw e; }
+    if (rfNu !== K) return; if (R && !R.length) throw new Error("Hörde ingen som pratar i klippet. Välj ett där rösten hörs tydligare.");
+    K.R = (R || [{txt: "", bit: [[0, 30]]}]).map(p => ({txt: p.txt, x: rfBitar(x, p.bit, 30), L: null, fel: ""})).filter(p => p.x.length); K.steg = "sok"; visa(); if (RP && y != null) rfRulla(y);
+    await Promise.all(K.R.map(async p => { try { p.L = await rfSok(p.x); if (!p.L.length) p.fel = "Hittade ingen som liknar den här rösten."; } catch(e){ p.L = []; p.fel = rfFel(e); } visa(); })); K.steg = "klar";
+  } catch(e){ K.R = null; K.fel = rfFel(e); K.steg = "klar"; }
+  visa();
+}
+function rfValj(){
+  ensureAudio(); let i = $("rfIn"); if (!i){ i = document.createElement("input"); i.type = "file"; i.id = "rfIn"; i.accept = "video/*,audio/*"; i.hidden = true; i.tabIndex = -1; i.setAttribute("aria-hidden", "true"); document.body.appendChild(i); i.addEventListener("change", () => { const f = i.files && i.files[0]; if (f) rfKor(f); }); } i.value = ""; i.click();
+}
+function rfSpela(i){
+  const P = RP, p = rfNu && rfNu.R && rfNu.R[i], id = "klipp" + i; if (!P || !p) return; ensureAudio(); const samma = P.spel === id; roStopp(); P.spel = samma ? "" : id; roPaint(); if (samma || !audio) return;
+  const b = audio.createBuffer(1, p.x.length, RF_HZ), s = audio.createBufferSource(); b.getChannelData(0).set(p.x); s.buffer = b; s.connect(audio.destination); const h = roNu = {stopp(){ s.onended = null; try { s.stop(); } catch(e){} }}; s.onended = () => { if (roNu !== h) return; roNu = null; roSes("auto"); if (RP === P && P.spel === id){ P.spel = ""; roPaint(); } }; roSes("playback"); s.start();
+}
+const RF_STEG = {ljud: "Tar ut ljudet ur klippet", vem: "Lyssnar efter vem som pratar", sok: "Letar efter lika röster"}, rfKort = t => { if (t.length <= 46) return t; const s = t.slice(0, 46); return s.slice(0, Math.max(28, s.lastIndexOf(" "))).replace(/[\s.,!?;:–-]+$/, "") + "\u00a0…"; };
+function rfHTML(){
+  const P = RP, K = rfNu, knapp = (t, g) => '<button type="button" class="btn' + (g ? " ghost" : "") + '" data-ro="klipp">' + t + '</button>';
+  if (!K || !K.R) return K && K.steg !== "klar" ? '<div class="card rf-k" role="status"><b>' + RF_STEG[K.steg] + '</b><div class="rf-v"><i></i><i></i><i></i><i></i><i></i></div></div>' : '<div class="card rf-k"><b>Har du hört en röst du vill ha?</b><p class="small">Välj en video där den pratar, till exempel en skärminspelning. Appen letar upp de mest lika rösterna hos ElevenLabs.</p>' + (K && K.fel ? '<p class="ro-f" role="alert">' + esc(K.fel) + '</p>' : "") + knapp(K ? "Välj ett annat klipp" : "Välj klipp") + '<p class="small">Bara ljudet skickas till ElevenLabs. Rösten i klippet kopieras inte.</p></div>';
+  return K.R.map((p, i) => { const sp = P.spel === "klipp" + i, L = p.L || [], n = P.mer ? 20 : K.R.length > 1 ? 4 : 6; return '<div class="card ro-lc rf-p"><div class="rf-h"><button type="button" class="ro-p" data-ro="klippspel" data-id="' + i + '" aria-label="' + (sp ? "Stoppa" : "Lyssna på") + ' rösten i klippet">' + (sp ? RO_PAUS : RO_SPELA) + '</button><span><b>' + (p.txt ? "”" + esc(rfKort(p.txt)) + "”" : "Rösten i klippet") + '</b><small>' + (p.txt ? "Rösten i klippet. " : "") + (p.L && L.length ? "De här är mest lika:" : "") + '</small></span></div>' + (L.length ? '<ul class="ro-l">' + L.slice(0, n).map(roRad).join("") + '</ul>' + (L.length > n ? '<button type="button" class="exlink" data-ro="mer">Visa fler</button>' : "") : p.L ? '<p class="small">' + esc(p.fel) + '</p>' : '<div class="rf-v" role="status" aria-label="' + RF_STEG.sok + '"><i></i><i></i><i></i><i></i><i></i></div>') + '</div>'; }).join("") + '<div class="ro-ln">' + knapp("Välj ett annat klipp", 1).replace("btn ghost", "btn ghost rf-b") + '</div>';
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest('[data-ro="klipp"],[data-ro="klippspel"]'); if (!b || !RP) return; if (b.dataset.ro === "klipp") rfValj(); else rfSpela(+b.dataset.id); });
+try { Object.assign(Q17_OPEN, {"Hitta rösten i ett klipp": () => { roOpen(); if (RP){ RP.vill = RP.seg = "klipp"; roPaint(); if (roKey()) rfRulla(); } }}); } catch(e){}
+
 /* ---------- Ny version: hämtas av sig själv när appen tas fram igen (15 nov 2026) ---------- */
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202701011452, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202701021342, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
@@ -33148,7 +33264,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "1 jan 14.52", BUILD_NOTE = "Kocken och tränaren kan skratta, sucka och viska. Välj hur mycket under Rösten";
+const BUILD = "2 jan 13.42", BUILD_NOTE = "Hitta rösten i ett klipp: välj en video, så får du upp de mest lika rösterna";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
