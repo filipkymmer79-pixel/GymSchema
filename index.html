@@ -11853,7 +11853,7 @@ function sjLoad(){
   // Första gången. Schemat sköts fram en dag lördag 21 nov 2026. Den som redan körde programmet då (appen uppdateras från en äldre
   // version) får med den dagen. En ny installation börjar på grundschemat.
   let prev = null; try { prev = localStorage.getItem("gymschema.build"); } catch(e){}
-  sjL = prev && prev !== "2 jan 15.37" ? ["2026-11-21"] : [];
+  sjL = prev && prev !== "2 jan 15.47" ? ["2026-11-21"] : [];
   sjFresh = sjL.length > 0;
   sjStore();
   return sjL;
@@ -33345,8 +33345,8 @@ const RN = {tts: ["Text to Speech", "Access"], stt: ["Speech to Text", "Access"]
 let rnB = {};   // det nyckeln saknar just nu: {tts: 1, voices: "write", …}
 const rnVad = p => /convai/.test(p) ? "ring" : /text-to-speech|text-to-dialogue/.test(p) ? "tts" : /speech-to-text|scribe/.test(p) ? "stt" : /v1\/user/.test(p) ? "user" : /voices/.test(p) ? "voices" : "";
 function rnFel(p, t){ const m = /permission[s:]*\s+"?([a-z]+(?:_[a-z]+)+)/i.exec(t), n = m ? m[1].toLowerCase() : "", k = RN_P[n] || (n ? n : rnVad(p)); if (k) rnB[k] = n === "voices_write" || /voices\/add/.test(p) ? "write" : 1; }
-function rnOk(p){ const k = rnVad(p); if (k && rnB[k] && (rnB[k] !== "write" || /voices\/add/.test(p))) delete rnB[k]; }
-const rnNamn = k => RN[k] || [k.replace(/_(read|write)$/, "").split("_").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" "), /_write$/.test(k) ? "Write" : "Access"];
+function rnOk(p){ const k = rnVad(p); if (k === "ring") Object.keys(rnB).forEach(x => { if (!RN[x]) delete rnB[x]; }); if (k && rnB[k] && (rnB[k] !== "write" || /voices\/add/.test(p))) delete rnB[k]; }
+const rnNamn = k => RN[k] || [k.replace(/_(read|write)$/, "").split("_").map(w => w === "to" ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" "), /_write$/.test(k) ? "Write" : "Access"];
 const rnLista = L => '<div class="rn-l" role="list">' + L.map(k => '<div role="listitem"><span>' + esc(rnNamn(k)[0]) + '</span><b>' + rnNamn(k)[1] + '</b></div>').join("") + '</div>';
 const rnBrist = () => Object.keys(RN).filter(k => rnB[k]).concat(Object.keys(rnB).filter(k => !RN[k])), RN_URL = "https://elevenlabs.io/app/developers/api-keys";
 function rnHTML(){ const L = rnBrist(); if (!L.length) return ""; return '<div class="card rn-k" role="alert"><b>Nyckeln saknar ' + (L.length > 1 ? (["", "", "två", "tre", "fyra", "fem"][L.length] || L.length) + " saker" : "en sak") + '</b>' + rnLista(L) + '<p class="small">Tryck på de tre prickarna vid nyckeln hos ElevenLabs, sen Edit, och ändra. Nyckeln är densamma, så du behöver inte klistra in den igen.</p><div class="rn-b"><a class="btn sm" href="' + RN_URL + '" target="_blank" rel="noopener">Öppna ElevenLabs</a><button type="button" class="btn sm ghost" data-ro="testa">' + (RP && RP.kollar ? "Testar" : "Testa igen") + '</button></div></div>'; }
@@ -33378,7 +33378,7 @@ nextExPhrase = (f => function(ex){
 // Nyckeln stannar i telefonen: den hämtar en engångsbiljett (client_secrets), och samtalet öppnas med biljetten. Minuterna kostar, så ledningen stängs när ingen pratar och öppnas igen när det hörs något.
 const RI_ST = "gymschema.samtal.v1", RI_MODS = {max: "eleven_realtime_v1_max", mini: "eleven_realtime_v1_mini"}, RI_HZ = 24000, RI_VILA = 60e3, RI_SLUT = 40 * 60e3;
 let RI = null;
-let riS = (() => { const v = store(RI_ST), o = v && typeof v === "object" && !Array.isArray(v) ? v : {}; return {minne: (Array.isArray(o.minne) ? o.minne : []).filter(x => x && typeof x.x === "string").slice(-60), sist: Array.isArray(o.sist) ? o.sist.filter(x => Array.isArray(x) && x.length === 2).slice(-16) : [], sistT: +o.sistT || 0, mod: o.mod === "mini" ? "mini" : "max", tpm: +o.tpm || 0, kvar: o.kvar == null ? null : +o.kvar, ok: o.ok ? 1 : 0, alla: o.alla === 0 ? 0 : 1, eko: o.eko === 0 ? 0 : 1, fel: o.fel && o.fel.t ? o.fel : null}; })();
+let riS = (() => { const v = store(RI_ST), o = v && typeof v === "object" && !Array.isArray(v) ? v : {}; return {minne: (Array.isArray(o.minne) ? o.minne : []).filter(x => x && typeof x.x === "string").slice(-60), sist: Array.isArray(o.sist) ? o.sist.filter(x => Array.isArray(x) && x.length === 2).slice(-16) : [], sistT: +o.sistT || 0, mod: o.mod === "mini" ? "mini" : "max", tpm: +o.tpm || 0, kvar: o.kvar == null ? null : +o.kvar, gratis: o.gratis ? 1 : 0, ok: o.ok ? 1 : 0, alla: o.alla === 0 ? 0 : 1, eko: o.eko === 0 ? 0 : 1, fel: o.fel && o.fel.t ? o.fel : null}; })();
 const riSave = () => store(RI_ST, riS), riSkicka = x => { const w = RI && RI.ws; if (!w || w.readyState !== 1) return false; try { w.send(JSON.stringify(x)); RI.skT = Date.now(); return true; } catch(e){ return false; } };
 const riStil = () => (TR_STIL[trS.stil] || TR_STIL.kompis)[2].replace("Din stil: ", "");
 // Det som alltid gäller. Resten hämtar den själv med verktygen, så att varje svar går fort och kostar lite
@@ -33401,18 +33401,18 @@ function riLaget(){
   if (fkOpenNow() && draft){ const N = trNu(); L.push("Passet körs nu: " + trSet(N) + (N.vilar ? " Vilar, " + koLeft(tEnd - Date.now()) + " kvar." : "")); } const r = ckOpenNow() && koRx(); if (r) L.push("Laga-läget är öppet: " + r.n + ", " + (koCk().step === 0 ? "plocka fram allt" : koCk().step > r.st.length ? "klart" : "steg " + koCk().step + " av " + r.st.length) + "."); return L.join(" ");
 }
 function riInstr(){ const D = riDelar(); let m = ""; try { const x = menyFor(iso(today())); if (x) m = "MIDDAG I DAG ENLIGT MENYN: " + x.r.n + " (recept-id " + x.r.id + ")."; } catch(e){} return riSys() + "\n\nLÄGET NÄR SAMTALET BÖRJADE\n" + [D.nu, D.pass, D.vecka, D.atlet, D.vanor, D.mat, m, riLaget()].filter(Boolean).join("\n").slice(0, 9000) + (riS.minne.length ? "\n\nDET HAR HAN BETT DIG KOMMA IHÅG\n" + riS.minne.map(x => "- " + x.x).join("\n") : "") + (RI && !RI.log.length && riS.sist.length ? "\n\nFÖRRA SAMTALET (" + (Date.now() - riS.sistT < 864e5 ? "i dag eller i går" : "för flera dagar sedan") + ")\n" + riS.sist.map(x => (x[0] === "du" ? "Filip: " : "Du: ") + x[1]).join("\n") : ""); }
-const riRost = () => (RI && RI.utan) || !roS.vid ? "default" : roS.vid;
+const riRost = () => (RI && RI.utan) || !roS.vid ? undefined : roS.vid;
 const riSess = () => RI.enkel ? {type: "realtime", model: RI_MODS[riS.mod], instructions: riInstr(), tools: RI_TOOLS, audio: {input: {transcription: {language: "sv"}, turn_detection: {type: "semantic_vad"}}, output: {voice: riRost()}}} : ({type: "realtime", model: RI_MODS[riS.mod], instructions: riInstr(), output_modalities: ["audio"], max_duration_seconds: 7200, max_response_output_tokens: 4096, tool_choice: "auto", tools: RI_TOOLS,
   audio: {input: {format: {type: "audio/pcm", rate: RI_HZ}, transcription: {language: "sv"}, turn_detection: {type: "semantic_vad", eagerness: "medium", create_response: true, interrupt_response: true}}, output: {format: {type: "audio/pcm"}, voice: riRost()}}});
 
 /* ----- ledningen ----- */
 async function riKoppla(){
-  const R = RI, nr = ++R.nr, dod = () => RI !== R || R.nr !== nr; R.redo = 0; R.resp = null; R.vill = 0; const S = riSess(), j = await (await roApi("v1/convai/realtime/client_secrets", {method: "POST", body: R.enkel ? {session: {type: "realtime", model: S.model}} : {expires_after: {anchor: "created_at", seconds: 600}, session: S}})).json(); if (dod()) return false; if (!j || !j.value) throw roErr("fel", "ingen biljett");
+  const R = RI, nr = ++R.nr, dod = () => RI !== R || R.nr !== nr; R.redo = 0; R.resp = null; R.vill = 0; const S = riSess(); let j = {value: roKey()}; if (!R.direkt) try { j = await (await roApi("v1/convai/realtime/client_secrets", {method: "POST", body: R.enkel ? {session: S} : {expires_after: {anchor: "created_at", seconds: 600}, session: S}})).json(); } catch(e){ if (e && e.kod === "nat") e.bilj = 1; throw e; } if (dod()) return false; if (!j || !j.value) throw roErr("fel", "ingen biljett");
   await new Promise((ok, nej) => {
-    let klar = 0, upp = 0; const ws = R.ws = new WebSocket(RO_WS + "convai/realtime", ["realtime", "openai-insecure-api-key." + j.value]), av = f => { clearTimeout(tm); ws.onmessage = ws.onclose = null; if (R.ws === ws) R.ws = null; try { ws.close(1000); } catch(e){} nej(f); }, tm = setTimeout(() => { if (!klar) av(roErr("tid")); }, 12000), fram = () => { if (klar) return; klar = 1; clearTimeout(tm); ok(); };
+    let klar = 0, upp = 0, finns = 0; const ws = R.ws = new WebSocket(RO_WS + "convai/realtime", ["realtime", "openai-insecure-api-key." + j.value]), av = f => { clearTimeout(tm); ws.onmessage = ws.onclose = null; if (R.ws === ws) R.ws = null; try { ws.close(1000); } catch(e){} nej(f); }, tm = setTimeout(() => { if (!klar) av(roErr("tid")); }, 12000), fram = () => { if (klar) return; klar = 1; clearTimeout(tm); ok(); };
     const stall = () => { if (!upp && !dod()){ upp = 1; riSkicka({type: "session.update", session: S}); setTimeout(() => { if (!klar && !dod() && ws.readyState === 1) fram(); }, 4000); } };
     ws.onopen = () => setTimeout(stall, 900); ws.onerror = () => {};
-    ws.onmessage = e => { if (dod()) return; let m; try { m = JSON.parse(e.data); } catch(x){ return; } if (m.type === "session.created"){ stall(); return; } if (m.type === "session.updated"){ fram(); return; } if (m.type === "error" && !klar){ av(riErr(m.error)); return; } riHand(m); };
+    ws.onmessage = e => { if (dod()) return; let m; try { m = JSON.parse(e.data); } catch(x){ return; } if (m.type === "session.created"){ finns = 1; stall(); return; } if (m.type === "session.updated"){ fram(); return; } if (m.type === "error" && !klar){ const f = riErr(m.error); if (finns && !R.direkt && /^(fel|modell|stab)$/.test(f.kod)){ riFelNot(f); fram(); } else av(f); return; } riHand(m); };
     ws.onclose = e => { clearTimeout(tm); if (dod()) return; R.ws = null; R.redo = 0; if (!klar) nej(riErr({message: (e && e.reason) || "", code: String((e && e.code) || "")})); else riBrot(); };
   });
   return !dod();
@@ -33424,9 +33424,9 @@ const riText = (roll, t) => riSkicka({type: "conversation.item.create", item: {t
 const riNot = t => riText("du", "(Systemmeddelande, inte sagt av Filip) " + t), riBe = () => { const R = RI; if (!R) return; if (R.resp){ R.vill = 1; return; } R.vill = 0; if (riSkicka({type: "response.create"})) R.bett = Date.now(); };
 // Samtalet kopplas upp, och det som sagts tidigare i samma samtal följer med
 async function riUpp(vakna){
-  const R = RI; for (let n = 0; ; n++) try { if (!await riKoppla()) return false; break; } catch(e){ if (RI !== R) return false; if (!R.utan && roS.vid && (e.kod === "rost" || e.kod === "betal" || (/voice/i.test(e.raw) && !/^(ratt|nyckel|slut)$/.test(e.kod)))){ R.utan = 1; riHint("Den valda rösten går inte att ringa med på ditt konto. Du hör en annan så länge.", 9000); continue; } if (!R.enkel && /^(fel|modell|stab)$/.test(e.kod)){ R.enkel = 1; riFelNot(e); continue; } if (n < 2 && /^(tid|nat|server|vanta)$/.test(e.kod)){ await new Promise(z => setTimeout(z, 500 + n * 900)); if (RI !== R) return false; continue; } throw e; }
+  const R = RI; for (let n = 0; ; n++) try { if (!await riKoppla()) return false; break; } catch(e){ if (RI !== R) return false; if (!R.utan && roS.vid && (e.kod === "rost" || e.kod === "betal" || (/voice/i.test(e.raw) && !/^(ratt|nyckel|slut)$/.test(e.kod)))){ R.utan = 1; riHint("Den valda rösten går inte att ringa med på ditt konto. Du hör en annan så länge.", 9000); continue; } if (!R.enkel && /^(fel|modell|stab)$/.test(e.kod)){ R.enkel = 1; riFelNot(e); continue; } if (e.bilj && n && !R.direkt && roNet()){ R.direkt = 1; continue; } if (n < 2 && /^(tid|nat|server|vanta)$/.test(e.kod)){ await new Promise(z => setTimeout(z, 500 + n * 900)); if (RI !== R) return false; continue; } throw e; }
   const gammalt = R.log.filter(x => x[1]).slice(-18); gammalt.forEach(x => riText(x[0], x[1])); R.notT = Date.now();
-  if (vakna) riNot("Samtalet har vilat. " + riLaget()); else if (gammalt.length) riNot("Ledningen bröts en kort stund. Fortsätt där ni var, utan att nämna det. " + riLaget()); R.redo = 1; R.act = Date.now(); R.sover = 0; R.tal = 0; R.bett = R.vant = 0; R.tung = 0; R.avb = null; if (!R.t0) R.t0 = Date.now(); if (!riS.ok){ riS.ok = 1; riSave(); } if (vakna || gammalt.length) R.ring.forEach(b => riSkicka({type: "input_audio_buffer.append", audio: roB64(b)})); R.ring = []; R.fors = 0; return true;
+  if (vakna) riNot("Samtalet har vilat. " + riLaget()); else if (gammalt.length) riNot("Ledningen bröts en kort stund. Fortsätt där ni var, utan att nämna det. " + riLaget()); R.redo = 1; R.act = Date.now(); R.sover = 0; R.tal = 0; R.bett = R.vant = 0; R.tung = 0; R.avb = null; if (!R.t0) R.t0 = Date.now(); if (!riS.ok || (riS.fel && !R.enkel)){ riS.ok = 1; if (!R.enkel) riS.fel = null; riSave(); } if (vakna || gammalt.length) R.ring.forEach(b => riSkicka({type: "input_audio_buffer.append", audio: roB64(b)})); R.ring = []; R.fors = 0; return true;
 }
 function riBrot(){ const R = RI; if (!R) return; riTysta(1); R.resp = null; R.fors = (R.fors || 0) + 1; if (R.fors > 4){ riFel(roErr("nat")); return; } R.st = "ring"; riPaint(); setTimeout(() => { if (RI === R && !R.ws) riUpp().then(ok => { if (ok) riLage(); }, riFel); }, [0, 300, 1200, 3000, 6000][R.fors]); }
 // Ingen pratar: ledningen stängs, mikrofonen ligger kvar. Hörs något öppnas den igen, och det som sades först kommer med
@@ -33514,7 +33514,7 @@ function riLagg(tyst){
 // Vad samtalet drog: ElevenLabs räknar i tecken, så skillnaden före och efter ger tecken per minut
 async function riKvar(nar, R, s){ R = R || RI; try { const j = await (await roApi("v1/user/subscription")).json(), n = +j.character_count; if (!R || !isFinite(n)) return; riS.gratis = j.tier === "free" ? 1 : 0; riS.kvar = Math.max(0, (+j.character_limit || 0) - n); if (nar === "fore"){ R.tecken = n; riFaKvar(); } else if (R.tecken != null && n > R.tecken && R.linje > 15){ const p = (n - R.tecken) / (R.linje / 60); riS.tpm = Math.round(riS.tpm ? riS.tpm * .6 + p * .4 : p); } riSave(); } catch(e){} }
 function riFel(e){
-  const R = RI; if (!R) return; const k = (e && e.kod) || "", n = (e && e.name) || ""; if (k === "ratt" || k === "nyckel"){ riLagg(1); riSida(k === "nyckel" ? RO_FEL.nyckel : ""); return; } R.nr++; riTysta(1); const w = R.ws; R.ws = null; R.redo = 0; if (w){ w.onmessage = w.onclose = null; try { w.close(); } catch(x){} }
+  const R = RI; if (!R) return; const k = (e && e.kod) || "", n = (e && e.name) || ""; if (k === "ratt" || k === "nyckel"){ riFelNot(e); riLagg(1); riSida(k === "nyckel" ? RO_FEL.nyckel : ""); return; } R.nr++; riTysta(1); const w = R.ws; R.ws = null; R.redo = 0; if (w){ w.onmessage = w.onclose = null; try { w.close(); } catch(x){} }
   riFelNot(e); R.st = "fel"; R.fel = n === "NotAllowedError" ? "Mikrofonen är avstängd för appen. Tillåt den när telefonen frågar, eller slå på den under Inställningar i telefonen." : k === "slut" ? "Minuterna hos ElevenLabs är slut för den här månaden." : k === "betal" ? "ElevenLabs släpper inte igenom samtalet på ditt konto. Det kan behöva ett betalkonto." : k === "nat" || k === "tid" ? "Ingen kontakt. Kolla nätet och ring igen." : k === "server" || k === "vanta" ? "ElevenLabs har mycket att göra just nu. Ring igen om en stund." : "Samtalet gick inte fram." + (e && e.ri ? " (" + String(e.ri).replace(/[{}"]/g, "").slice(0, 90) + ")" : ""); riStor(); riPaint();
 }
 function riMik(){ const R = RI; if (!R || R.st === "fel") return; R.mik0 = R.mik0 ? 0 : 1; if (R.mik0){ R.tal = 0; riSkicka({type: "input_audio_buffer.append", audio: roB64(new Int16Array(RI_HZ))}); } if (!R.mik0 && R.sover === 1) riVakna(); riLage(); riPaint(); }
@@ -33534,7 +33534,7 @@ function riTick(){
 }
 // Hörs högtalaren i mikrofonen lyssnar den bara när den själv är tyst
 function riHalv(){ const R = RI; if (!riS.eko) return; R.halv = 1; riHint("Högtalaren hörs i mikrofonen. Med hörlurar kan du prata rakt över. Annars trycker du på skärmen för att avbryta.", 12000); }
-document.addEventListener("visibilitychange", () => { const R = RI; if (!R || R.st === "fel") return; if (document.visibilityState === "hidden"){ riTysta(1); R.sover = 0; riSov(); R.bak = 1; if (roMic) roMic.ut = null; roMicAv(0); } else if (R.bak){ R.bak = 0; ensureAudio(); keepAwake(); R.golv = .01; riMic().then(() => { if (RI === R && !R.mik0) riVakna(); }, riFel); } });
+document.addEventListener("visibilitychange", () => { const R = RI; if (!R || R.st === "fel") return; if (document.visibilityState === "hidden"){ riTysta(1); R.sover = 0; riSov(); R.bak = 1; if (roMic) roMic.ut = null; roMicAv(0); } else if (R.bak){ R.bak = 0; if (Date.now() - R.sovT > 6e5){ riLagg(1); return; } ensureAudio(); keepAwake(); R.golv = .01; riMic().then(() => { if (RI === R && !R.mik0) riVakna(); }, riFel); } });
 
 /* ----- skärmen: det som ligger överst, som text med nummer på allt som går att trycka på ----- */
 // Vanor med ai: 0, nycklar och lösenord följer aldrig med
@@ -33712,7 +33712,7 @@ function riRita(t){
     V[i] = (R.v && R.v[i] != null ? R.v[i] * .6 + v * .4 : v); S[i].style.clipPath = "inset(" + ((1 - Math.max(.1, Math.min(1, V[i]))) * 50).toFixed(1) + "% 0 round 99px)"; } R.v = V;
 }
 /* ----- sidan om samtalet ----- */
-const riMinuter = () => riS.kvar == null ? null : Math.floor(riS.kvar / (riS.tpm || 720));
+const riMinuter = () => riS.kvar == null ? null : Math.floor(riS.kvar / (riS.tpm || (riS.gratis ? (riS.mod === "max" ? 830 : 715) : riS.mod === "max" ? 510 : 425)));
 function riSidaHTML(fel){
   const nyckel = !!roKey(), k = riMinuter(); return q17Top("Ring coachen") + '<p class="lead">Prata som i telefon. Du kan prata rakt över, och coachen når allt i appen: loggar mat och set, startar timers, öppnar sidor och trycker åt dig.</p>' + (fel ? '<p class="ro-f" role="alert">' + esc(fel) + '</p>' : "") +
     (nyckel ? rnHTML() + (RI ? "" : '<button type="button" class="btn ri-ring" data-ri="ring">' + RI_LUR + 'Ring</button>') : '<div class="card rn-k"><b>Samtalet behöver rösten från ElevenLabs</b><p class="small">Det är samma nyckel som till kocken och tränaren. Du lägger in den en gång.</p><div class="rn-b"><button type="button" class="btn sm" data-ro="open">Lägg in nyckeln</button></div></div>') +
@@ -33738,9 +33738,10 @@ try { Object.assign(Q17_OPEN, {"Ring coachen": () => riSida()}); } catch(e){}
 // En iPhone tar ofta fram appen ur minnet utan att ladda om den, och då syns inte en ny version förrän appen stängts helt.
 // När appen blir synlig frågar den servern efter version.json. Finns en nyare laddas sidan om – men bara just när appen tas fram
 // och inget pågår (vilotimer, öppet blad, guide, boxning, kamera, skrivande), och högst en gång per version, så det kan aldrig bli en slinga.
-const UPD_TS = 202701021537, UPD_KEY = "gymschema.upd";
+const UPD_TS = 202701021547, UPD_KEY = "gymschema.upd";
 let updAt = 0, updWant = 0, updTouch = 0;
 function updBusy(){
+  if (RI) return true;
   if (document.body.classList.contains("timer-on") || document.documentElement.classList.contains("noscroll")) return true;
   if (Array.from(document.querySelectorAll(".sheet,.scan,.guide,.boxrun,.at-view")).some(e => e.getClientRects().length)) return true;
   const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
@@ -33770,7 +33771,7 @@ window.addEventListener("pageshow", e => { if (e.persisted) updCheck(); });
 setTimeout(updCheck, 4000);
 
 /* ---------- Start ---------- */
-const BUILD = "2 jan 15.37", BUILD_NOTE = "Ring coachen: tryck på den gröna luren och prata som i telefon";
+const BUILD = "2 jan 15.47", BUILD_NOTE = "Ring coachen: tryck på den gröna luren och prata som i telefon";
 dlApply();
 draft = restoreDraft();
 if (draft) selType = draft.type;
