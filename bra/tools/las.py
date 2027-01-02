@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Allt bra: låser innehållet och bilderna till filerna som appen läser.
 
-Användning:  BRA_K=<nyckel> python3 bra/tools/las.py innehall.json bilder/s bilder/l bra/
+Användning:  BRA_K=<nyckel> python3 bra/tools/las.py innehall.json bilder/s bilder/l bilder/f bra/
 
 Nyckeln är 16 slumpbyte i base64url utan "=" (22 tecken). Den finns bara i Filips länk, efter #k=, och i hans telefon.
 Klartexten (innehall.json och bilderna) läggs aldrig i repot. Byt inte nyckel, för då slutar länken att fungera.
@@ -38,10 +38,10 @@ def packa(mapp):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
+    if len(sys.argv) != 6:
         sys.exit(__doc__)
-    k, (inn, s, l, ut) = nyckel(), sys.argv[1:]
+    k, (inn, s, l, f, ut) = nyckel(), sys.argv[1:]
     data = json.dumps(json.load(open(inn, encoding="utf-8")), ensure_ascii=False, separators=(",", ":")).encode()
-    for namn, b in (("data.enc", data), ("s.enc", packa(s)), ("l.enc", packa(l))):
+    for namn, b in (("data.enc", data), ("s.enc", packa(s)), ("l.enc", packa(l)), ("f.enc", packa(f))):
         open(os.path.join(ut, namn), "wb").write(las(k, b))
         print(namn, len(b) // 1024, "kB")
