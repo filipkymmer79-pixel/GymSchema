@@ -572,10 +572,27 @@ html.mork .f-videor .kn.farg{background:#fff;color:#000}
 .fkrut figure>span svg{width:26px;height:26px}
 .fkrut figcaption{display:flex;justify-content:space-between;gap:4px;font-size:14px;color:var(--svag);margin-top:5px;font-weight:650}
 .fkrut figcaption b{color:var(--fg);font-weight:800}
-.fkfinns{display:grid;grid-template-columns:30px minmax(0,1fr) 20px;gap:10px;align-items:center;width:100%;text-align:left;padding:13px 0;border-top:1.5px solid var(--linje)}
+.fkfinns{display:grid;grid-template-columns:22px 42px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 0;border-top:1.5px solid var(--linje)}
+.fkfinns>img,.fkfinns>span{height:56px;border-radius:8px;background:var(--yta)}
 .fkfinns em{font-style:normal;font-weight:800;color:var(--svag);font-size:15px}
 .fkfinns b{font-weight:750;font-size:17px;overflow-wrap:anywhere}
 .fkfinns svg{width:20px;height:20px;color:var(--svag)}
+.fkdold{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1}
+.fkremsa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;margin:16px 0 4px}
+.fkremsa span{position:relative;display:block;overflow:hidden;border-radius:9px;background:var(--yta);aspect-ratio:3/4}
+.fkremsa b{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.62);color:#fff;font:400 25px/1 Capra}
+.fkremsa img,.fkalla img,.fkett img,.fkfinns img{display:block;width:100%;height:100%;object-fit:cover}
+.fkremsa img:not([src]),.fkalla img:not([src]),.fkett img:not([src]),.fkfinns img:not([src]){visibility:hidden}
+.fkalla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.fkalla button{display:block;overflow:hidden;border-radius:9px;background:var(--yta);aspect-ratio:3/4}
+.sida .block .fkdag{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:30px 0 12px}
+.fkdag small{font:650 16px/1.2 Fig,sans-serif;letter-spacing:0;color:var(--svag)}
+.fkett{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:end;padding-right:54px}
+.fkett>img{aspect-ratio:3/4;height:auto;border-radius:14px;background:var(--yta)}
+.fkett small{font-size:16px;line-height:1.35;color:var(--svag);padding-bottom:2px}
+.fkett+h2{margin:16px 0 6px;font-size:27px;line-height:1.14;overflow-wrap:anywhere}
+.fkrest{margin-top:10px}
+#filmkoll .knr+p{margin-top:12px;line-height:1.35}
 .par.hittad{background:var(--yta);border-radius:14px;padding-left:12px;padding-right:12px;margin-left:-12px;margin-right:-12px}
 .brevrad{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;padding:13px 0;border-top:1.5px solid var(--linje)}
 .brevrad b{display:block;font-weight:750;font-size:17px;line-height:1.3}
@@ -623,7 +640,7 @@ html.mork .f-videor .kn.farg{background:#fff;color:#000}
 <noscript><p style="padding:24px">Appen behöver JavaScript.</p></noscript>
 <script>
 'use strict';
-const FIL={"data": "data.enc?v=9001c3b4b9", "s": "s.enc?v=63ec968801", "l": "l.enc?v=a5bd2c8fd3"};
+const FIL={"data": "data.enc?v=a106e8321c", "s": "s.enc?v=63ec968801", "l": "l.enc?v=fad62b7dfd", "f": "f.enc?v=b14877de15"};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS='bra.v1',LK='bra.k';
@@ -1612,7 +1629,8 @@ G.bokfraga=()=>{let visa=0;const l=oppna('ark',()=>{const F=bokFragor();if(!F.le
 
 /* ---- videor ---- */
 let vidFilter='';
-const videoHtml=()=>D.videor.map(([g,L])=>`<h2>${esc(g)}</h2>${L.map(([n,t,h])=>h?`<details class="par hela"><summary><span><b>${esc(n)}</b>${t}</span>${ik('ner')}</summary>${h.map(([a,b])=>`<div class="tidrad ${/^\d/.test(a)?'':'rad'}"><time>${esc(a)}</time><span>${esc(b)}</span></div>`).join('')}</details>`:`<div class="par"><b>${esc(n)}</b>${t}</div>`).join('')}`).join('');
+const fkRader=h=>h.map(([a,b])=>`<div class="tidrad ${/^\d/.test(a)?'':'rad'}"><time>${esc(a)}</time><span>${esc(b)}</span></div>`).join('');
+const videoHtml=()=>D.videor.map(([g,L])=>`<h2>${esc(g)}</h2>${L.map(([n,t,h])=>h?`<details class="par hela"><summary><span><b>${esc(n)}</b>${t}</span>${ik('ner')}</summary>${fkRader(h)}</details>`:`<div class="par"><b>${esc(n)}</b>${t}</div>`).join('')}`).join('');
 /* ---- Kolla filmerna innan de skickas. Allt sker på telefonen och inget laddas upp. Listan ligger i den låsta datan:
    D.filmer = [[namnen], byte, sekunder, bredd, höjd, rubriken bland videorna, tre bildavtryck] ---- */
 const fkNamn=n=>String(n).toLowerCase().replace(/\.[a-z0-9]{2,4}$/,'').replace(/^[0-9a-f]{8}-(?=.{6})/,'').replace(/[ _]\(?\d{1,2}\)?$/,'').trim();
@@ -1626,15 +1644,16 @@ function fkAvtryck(c,v){ // 8 gånger 8 jämförelser mellan ljusa och mörka ru
   let h='';for(let y=0;y<8;y++){let r=0;for(let x=0;x<8;x++) r=r*2+(m[y*9+x]>m[y*9+x+1]+3?1:0);h+=r.toString(16).padStart(2,'0')}return h;
 }
 const fkSkillnad=(a,b)=>{let n=0;for(let i=0;i<16;i+=2){let x=parseInt(a.slice(i,i+2),16)^parseInt(b.slice(i,i+2),16);while(x){n+=x&1;x>>=1}}return n};
-function fkTitta(x){ // längden, en liten bild och avtrycken
-  return new Promise(klar=>{const v=document.createElement('video'),c=document.createElement('canvas'),u=URL.createObjectURL(x.f);let slut=false;
-    const bort=()=>{if(slut) return;slut=true;clearTimeout(t);v.removeAttribute('src');v.load();URL.revokeObjectURL(u);klar(x)},t=setTimeout(bort,9000);
+function fkTitta(x){ // längden, en liten bild och avtrycken. iPhone läser inte bilden förrän filmen har spelats, så den startas tyst och stoppas direkt
+  return new Promise(klar=>{const v=document.createElement('video'),c=document.createElement('canvas'),u=URL.createObjectURL(x.f);let slut=false,igang=false;
+    const bort=()=>{if(slut) return;slut=true;clearTimeout(t);v.pause();v.removeAttribute('src');v.load();v.remove();URL.revokeObjectURL(u);klar(x)},t=setTimeout(bort,12000),vila=ms=>new Promise(j=>setTimeout(j,ms));
     const till=s=>new Promise(j=>{const k=setTimeout(j,2500);v.onseeked=()=>{clearTimeout(k);requestAnimationFrame(()=>j())};v.currentTime=s});
-    v.muted=true;v.playsInline=true;v.preload='auto';v.onerror=bort;
-    v.onloadeddata=async()=>{v.onloadeddata=null;x.d=v.duration;x.w=v.videoWidth;x.h=v.videoHeight;
-      try{for(const k of [.2,.5,.8]){await till(x.d*k);if(slut) return;x.a.push(fkAvtryck(c,v));if(k===.2||!x.bild){const H=Math.round(132*x.h/x.w)||132;c.width=132;c.height=Math.min(H,300);c.getContext('2d').drawImage(v,0,0,132,H);if(x.a[x.a.length-1]) x.bild=c.toDataURL('image/jpeg',.72)}}}catch(e){}
+    const borja=async()=>{if(igang) return;igang=true;x.d=v.duration;x.w=v.videoWidth;x.h=v.videoHeight;
+      try{const s=v.play();await Promise.race([s&&s.catch(()=>{}),vila(1500)]);v.pause()}catch(e){}
+      try{for(const k of [.2,.5,.8]){await till(x.d*k);if(slut) return;let a=fkAvtryck(c,v);for(let n=0;!a&&n<3&&!slut;n++){await vila(120);a=fkAvtryck(c,v)}x.a.push(a);if(k===.2||!x.bild){const H=Math.round(132*x.h/x.w)||132;c.width=132;c.height=Math.min(H,300);c.getContext('2d').drawImage(v,0,0,132,H);if(a) x.bild=c.toDataURL('image/jpeg',.72)}}}catch(e){}
       bort()};
-    v.src=u;v.load()});
+    v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.className='fkdold';v.onerror=bort;v.onloadedmetadata=v.onloadeddata=borja;
+    document.body.append(v);v.src=u;v.load()});
 }
 function fkHitta(x){ // säkert på storleken eller namnet, annars på bilderna
   const n=fkNamn(x.f.name),r=D.filmer.find(r=>r[1]===x.f.size||(n.length>11&&r[0].includes(n)));if(r) return r;if(!x.d) return null;
@@ -1642,9 +1661,9 @@ function fkHitta(x){ // säkert på storleken eller namnet, annars på bilderna
   return null;
 }
 async function fkKolla(filer){
-  const tur=++fkTur;FK={i:0,klar:false,L:[...filer].map((f,i)=>({f,nr:i+1,a:[],d:0,bild:''}))};fkRita();
+  const tur=++fkTur;let tomma=0;FK={i:0,klar:false,L:[...filer].map((f,i)=>({f,nr:i+1,a:[],d:0,bild:''}))};fkRita();
   for(const x of FK.L){
-    x.r=fkHitta(x);if(!x.r){await fkTitta(x);if(tur!==fkTur) return;x.r=fkHitta(x)}
+    x.r=fkHitta(x);if(!x.r&&tomma<3){await fkTitta(x);if(tur!==fkTur) return;tomma=x.a.some(Boolean)?0:tomma+1;x.r=fkHitta(x)} // går tre i rad inte att läsa räcker det att jämföra namn och storlek
     if(x.r&&!x.r[5]){x.sk='1';x.r=null}else x.sk=x.r?'':S.fsk[fkId(x)]||''; // utan rubrik: skickad men inte genomgången än
     FK.i++;if(!x.r||FK.i%4===0) fkRita();
   }
@@ -1653,19 +1672,35 @@ async function fkKolla(filer){
 const fkRita=()=>{const e=$('#filmkoll');if(e) e.innerHTML=fkInne()};
 const fkTid=s=>s?(s<60?Math.round(s)+' s':Math.floor(s/60)+' min '+(Math.round(s%60)?Math.round(s%60)+' s':'')):'';
 const fkRut=L=>`<div class="fkrut">${L.map(x=>`<figure>${x.bild?`<img src="${x.bild}" alt="">`:`<span>${ik('spela')}</span>`}<figcaption><b>${x.nr}</b>${fkTid(x.d)}</figcaption></figure>`).join('')}</div>`;
+/* en liten bild av varje film, i samma ordning som bland bilderna i telefonen. De ligger i ett eget låst paket som hämtas när de behövs */
+Pack.f=null;let fkHamtar=null;
+const fkAntal=()=>D.vagg.reduce((n,g)=>n+g[1].length,0);
+const fkImg=n=>n?`<img ${Pack.f?`src="${urlUr('f',n)}"`:`data-f="${n}"`} alt="" decoding="async">`:`<span>${ik('spela')}</span>`;
+const fkHamta=()=>Pack.f||!FIL.f?Promise.resolve():fkHamtar||(fkHamtar=las_(FIL.f,NYCKEL).then(b=>{Pack.f=lasPack(b);$$('img[data-f]').forEach(i=>{i.src=urlUr('f',i.dataset.f);i.removeAttribute('data-f')})}).catch(()=>{fkHamtar=null}));
+const fkBildAv=n=>{for(const [d,L] of D.vagg) for(const [b,m] of L) if(m===n) return [b,d];return ['','']};
+function fkVagg(){
+  const t=D.filmkoll;
+  return `<section class="band f-videor" style="padding-top:calc(env(safe-area-inset-top) + 76px)"><h1>${esc(t.vagg)}</h1><p class="lead">${esc(t.vaggx)}</p></section><div class="block f-videor" style="padding-top:2px">${D.vagg.map(([d,L])=>`<h2 class="fkdag">${esc(datum(d))}<small>${esc(L.length===1?t.enfilm:fy(t.filmer,L.length))}</small></h2><div class="fkalla">${L.map(([b,n])=>`<button data-g="fkvisa|${esc(n)}" aria-label="${esc(n)}">${fkImg(b)}</button>`).join('')}</div>`).join('')}</div>`;
+}
+G.fkvagg=()=>{oppna('sida',fkVagg,{namn:D.filmkoll.vagg});fkHamta()};
+G.fkvisa=([n])=>{
+  let v=null,g='';for(const [h,L] of D.videor){const r=L.find(x=>x[0]===n);if(r){v=r;g=h}}if(!v) return;const [b,d]=fkBildAv(n);
+  oppna('ark',()=>`<div class="fkett">${fkImg(b)}<small>${esc(g)}${d?'<br>'+esc(fy(D.filmkoll.sparad,datum(d))):''}</small></div><h2>${esc(n)}</h2><p>${v[1]}</p>${v[2]?`<div class="hela fkrest">${fkRader(v[2])}</div>`:''}`,{klass:'f-videor',namn:n});fkHamta();
+};
 function fkInne(){
   const t=D.filmkoll,valj=(k,x)=>`<label class="kn ${k}" tabindex="0">${esc(x)}<input type="file" accept="video/*" multiple class="vis" data-i="filmval"></label>`;
-  if(!FK) return `<h2>${esc(t.h)}</h2><p>${esc(fy(t.x,new Set(D.filmer.map(r=>r[5]).filter(Boolean)).size))}</p><div class="knr">${valj('farg',t.valj)}</div><p><small>${esc(t.tips)}</small></p>`;
+  if(!FK){const N=D.vagg.flatMap(g=>g[1]),n=fkAntal();setTimeout(fkHamta);return `<h2>${esc(t.h)}</h2><p>${esc(fy(t.x,n))}</p><button class="fkremsa" data-g="fkvagg" aria-label="${esc(t.alla_)}">${N.slice(0,8).map(([b],i)=>`<span>${fkImg(b)}${i===7?`<b>+${n-7}</b>`:''}</span>`).join('')}</button><div class="knr"><button class="kn farg" data-g="fkvagg">${esc(t.alla_)}</button>${valj('tom',t.valj)}</div><p><small>${esc(t.tips)}</small></p>`}
   const n=FK.L.length;if(!FK.klar) return `<h2>${esc(t.h)}</h2><p>${esc(t.kollar.replace('#',Math.min(n,FK.i+1)).replace('#',n))}</p><div class="fkstapel"><i style="width:${Math.round(FK.i/n*100)}%"></i></div>`;
-  const fi=FK.L.filter(x=>x.r),sk=FK.L.filter(x=>!x.r&&x.sk),ny=FK.L.filter(x=>!x.r&&!x.sk),kan=ny.length&&navigator.canShare&&(()=>{try{return navigator.canShare({files:ny.map(x=>x.f)})}catch(e){return false}})();
-  return `<h2>${esc(!ny.length?(sk.length?t.inget:n===1?t.en:fy(t.alla,n)):ny.length===1?t.nyen:fy(t.ny,ny.length))}</h2>
-  ${ny.length?`<p>${esc(t.nyx)}</p>${fkRut(ny)}<div class="knr">${kan?`<button class="kn farg" data-g="fkdela">${ik('dela')}${esc(t.dela)}</button>`:''}<button class="kn ${kan?'tom':'farg'}" data-g="fkskickat">${esc(t.skickat)}</button></div>`:`<p>${esc(t.allax)}</p>`}
+  setTimeout(fkHamta);const fi=FK.L.filter(x=>x.r),sk=FK.L.filter(x=>!x.r&&x.sk),ny=fkNya(),ol=FK.L.filter(fkOlast),kan=ny.length&&navigator.canShare&&(()=>{try{return navigator.canShare({files:ny.map(x=>x.f)})}catch(e){return false}})();
+  return `<h2>${esc(ny.length?(ny.length===1?t.nyen:fy(t.ny,ny.length)):ol.length?(ol.length===1?t.olast1:fy(t.olast,ol.length)):sk.length?t.inget:n===1?t.en:fy(t.alla,n))}</h2>
+  ${ny.length?`<p>${esc(t.nyx)}</p>${fkRut(ny)}<div class="knr">${kan?`<button class="kn farg" data-g="fkdela">${ik('dela')}${esc(t.dela)}</button>`:''}<button class="kn ${kan?'tom':'farg'}" data-g="fkskickat">${esc(t.skickat)}</button></div>`:ol.length?'':`<p>${esc(t.allax)}</p>`}
+  ${ol.length?`${ny.length?`<h3>${esc(ol.length===1?t.olast1:fy(t.olast,ol.length))}</h3>`:''}<p>${esc(t.olastx)}</p><div class="knr" style="margin-top:12px"><button class="kn farg" data-g="fkvagg">${esc(t.alla_)}</button></div>`:''}
   ${sk.length?`<h3>${esc(t.sk)}</h3><p>${esc(t.skx)}</p>${fkRut(sk)}`:''}
-  ${fi.length?`${ny.length||sk.length?`<h3>${esc(fi.length===1?t.fien:fy(t.fi,fi.length))}</h3>`:'<div style="height:20px"></div>'}${fi.map(x=>`<button class="fkfinns" data-g="film|${esc(x.r[5])}"><em>${x.nr}</em><b>${esc(x.r[5])}</b>${ik('fram')}</button>`).join('')}`:''}
-  <div class="knr" style="margin-top:20px">${valj('tom',t.fler)}</div>`;
+  ${fi.length?`${ny.length||sk.length||ol.length?`<h3>${esc(fi.length===1?t.fien:fy(t.fi,fi.length))}</h3>`:'<div style="height:20px"></div>'}${fi.map(x=>`<button class="fkfinns" data-g="fkvisa|${esc(x.r[5])}"><em>${x.nr}</em>${fkImg(fkBildAv(x.r[5])[0])}<b>${esc(x.r[5])}</b>${ik('fram')}</button>`).join('')}`:''}
+  <div class="knr" style="margin-top:20px">${valj('tom',t.fler)}${ol.length?'':`<button class="kn tom" data-g="fkvagg">${esc(t.alla_)}</button>`}</div>`;
 }
 GI.filmval=(v,a,el)=>{const f=[...(el.files||[])].filter(f=>/^video\//.test(f.type)||/\.(mp4|mov|m4v|webm)$/i.test(f.name));if(f.length) fkKolla(f);else if(el.files&&el.files.length) toast(D.filmkoll.fel)};
-const fkNya=()=>FK?FK.L.filter(x=>!x.r&&!x.sk):[];
+const fkOlast=x=>!x.r&&!x.sk&&!x.a.some(Boolean),fkNya=()=>FK?FK.L.filter(x=>!x.r&&!x.sk&&!fkOlast(x)):[];
 G.fkdela=async()=>{const L=fkNya();try{await navigator.share({files:L.map(x=>x.f)})}catch(e){if(!(e&&e.name==='AbortError')) toast(D.filmkoll.delafel)}};
 G.fkskickat=()=>{const i=dagNu().iso;fkNya().forEach(x=>{S.fsk[fkId(x)]=i;x.sk=i});spara();fkRita();toast(D.filmkoll.antecknat)};
 G.filmkoll=()=>{visaAvsnitt('videor')};
